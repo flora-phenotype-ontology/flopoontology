@@ -28,9 +28,9 @@ Version 0.1. Categorical traits only; sizes (leaf length, plant height and other
 ## Use
 
 ```bash
-pip install torch open_clip_torch safetensors huggingface_hub pillow
-python flopovision.py photo.jpg                 # one photograph
-python flopovision.py a.jpg b.jpg c.jpg --json  # several photographs of one plant: probabilities are averaged
+pip install git+https://github.com/flora-phenotype-ontology/FLOPOVision
+flopovision photo.jpg                 # one photograph
+flopovision a.jpg b.jpg c.jpg --json  # several photographs of one plant: probabilities are averaged
 ```
 
 ```python
@@ -41,8 +41,8 @@ model.predict(['a.jpg', 'b.jpg'])
 model.predict(['a.jpg', 'b.jpg'], per_photo=True)   # one result per photograph
 ```
 
-`flopovision.py` downloads BioCLIP 2 and the heads on first use. Files: `flopovision-heads.safetensors` (the heads),
-`config.json` (traits, values, number of training species per value), `flopovision.py` (inference),
+The package downloads BioCLIP 2 and the heads on first use. Files: `flopovision-heads.safetensors` (the heads),
+`config.json` (traits, values, number of training species per value), `flopovision.py` (a single-file copy of the inference code),
 `train_release.py` (training).
 
 ## How it was trained
@@ -111,8 +111,8 @@ view: a head returns a distribution for every photograph, including a photograph
 
 The heads and the code are released under the MIT licence. BioCLIP 2 is MIT-licensed by its authors. The flora texts come
 from World Flora Online and other published floras; the photographs from iNaturalist Open Data (CC0 and Creative Commons
-licences; no photograph is redistributed here). Code and training pipeline:
-<https://github.com/flora-phenotype-ontology/flopoontology> (`flopovision/`, `flopo2/traitvision/`). Model:
-<https://huggingface.co/bio-ontology-research-group/FLOPOVision>.
+licences; no photograph is redistributed here). Code and documentation:
+<https://github.com/flora-phenotype-ontology/FLOPOVision>. Extraction of the flora values and the evaluation pipeline:
+<https://github.com/flora-phenotype-ontology/flopoontology> (`flopo2/traitvision/`).
 
 A paper describing the method is in preparation.

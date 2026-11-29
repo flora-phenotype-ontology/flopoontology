@@ -1207,3 +1207,71 @@ Native range (longitude -12 to 45, latitude 28 to 62; 1,995 observations), predi
 (1-degree block bootstrap 0.41 to 0.55), solar radiation +0.38 (0.30 to 0.49), log precipitation -0.26 (-0.33 to -0.18),
 latitude -0.48 (-0.54 to -0.42); the identifications give the same values within 0.01. All four are in the direction of
 Arista et al. 2013 (blue increases with temperature and sunshine, decreases with precipitation and latitude).
+
+## 29. Seeds and ablations on the rebuilt labels (24–25 Nov 2026)
+
+Labels `labels-v5.tsv` / `agreed-v5.tsv` / `measure-labels-v3.tsv` (vascular plants only, copies and
+position-specific statements removed). ORIX jobs 411436, 411437, 411503; outputs `pilot-v1/baseline-v6/<name>`.
+Identification: unseen genera, 1,553 candidates per observation on average (chance 0.0007), 15,000 observations.
+
+| run | categorical: first / top 10 | + sizes + counts: first / top 5 / top 10 | within family (60): first |
+|---|---|---|---|
+| full, seeds 0–3 | 0.068–0.069 / 0.310–0.311 | 0.112–0.114 / 0.317 / 0.435 | 0.309–0.312 |
+| no observer bags | 0.071 / 0.313 | 0.113 / 0.316 / 0.438 | 0.308 |
+| no class-weight cap | 0.067 / 0.306 | 0.111 / 0.314 / 0.432 | 0.307 |
+| one value (alternatives ignored) | 0.062 / 0.277 | 0.104 / 0.298 / 0.416 | 0.297 |
+| per photo (no species bags) | 0.059 / 0.274 | 0.103 / 0.292 / 0.412 | 0.297 |
+| adjacent values count a little | 0.060 / 0.275 | 0.100 / 0.275 / 0.383 | 0.289 |
+
+Seed spread is about 0.001, so differences of half a point are real.
+
+- Set-valued labels ("or") and species bags each add about one point first place and 2–3 points top ten.
+- Soft credit for neighbouring values hurts: leaf shape 0.528 -> 0.332, leaf apex 0.515 -> 0.418, top ten -5 points.
+- Observer bags do not help identification; they help the observer-annotated test (leaf arrangement 0.493 -> 0.563,
+  leaf margin 0.608 -> 0.683, spines 0.722 -> 0.781, flower colour 0.654 -> 0.685) and cost a little on some
+  flora-agreed tests (flower colour 0.652 -> 0.642, leaf arrangement 0.641 -> 0.619).
+- The class-weight cap makes no measurable difference.
+- Sizes alone: 0.026 first among all candidates, 0.227 within the family.
+
+### 28d. All traits within the 1,000 most observed species (2026-11-26)
+
+`colour_cline.py select_top` -> `atlas/`: the 1,000 most observed labelled species outside the 115 of section 28 (each with
+9,830 or more research-grade observations), 1,000 observations each, 998,638 photographs (998,432 downloaded). ORIX job
+418592 (embedding and 26 traits with the genus held out, 17 minutes). `atlas_scan.py atlas` -> `atlas/atlas-scan.tsv`.
+
+Species with a second form at 10% or more and regional structure more than 0.1 above the permutation level: leaf shape 17,
+flower colour 15 of 808, leaf apex 14, stem hair 12, leaf texture 11, leaf margin 10, leaf persistence 8; habit 6,
+life span 2, substrate 2, spines 0. Strongly regional forms are rare in species chosen only for being common (flower
+colour: 15 of 808, against 15 of 110 in the species chosen for colour forms).
+
+Flower colour: several of the 15 are species with described colour varieties (to verify against the literature before use):
+Aesculus pavia red against yellow (R2 0.59), Muenchhusia (Hibiscus) moscheutos white against pink (0.44), Eriogonum
+umbellatum yellow against white (0.30), Mirabilis laevis white against pink (0.23), Erysimum capitatum yellow against orange
+(0.20), Claytonia sibirica white against pink (0.17).
+
+Other traits: the strongest cases are mostly readings of something else. Stem hair in cacti follows the spines
+(Echinocereus, Cylindropuntia); substrate "epiphytic" in Acacia saligna and Fraxinus americana (0.40, 0.36) and habit in
+Calotropis procera have no botanical meaning and vary with how the species is photographed in different regions. Unlike in
+the 115 species, the control traits are not free of strong cases here (habit 6, substrate 2), so for traits other than
+flower colour a regional pattern from this scan is a candidate at best.
+
+Reading: an atlas of colour forms is supported; an atlas of other traits needs organ-specific crops and a per-trait check
+like the pimpernel test before any pattern is reported.
+
+## 30. All iNaturalist vascular-plant photographs: the rare species (2026-11-28)
+
+IBEX bulk run (`flopo2/traitvision/bulk/`, `tools/ibex/inat_*.sbatch`, data in `/ibex/project/c2014/hohndor/flopo-inat`):
+117,114,429 research-grade photographs of Tracheophyta in 119 batches; batches 0-8 are the 8.1 million photographs of the
+125,713 species with at most 200 observations (median 21 photographs per species). Fingerprints with BioCLIP 2 on shared
+GPU workers (30/s per GTX 1080 Ti, 40/s per P100).
+
+Heads (`fold_heads.py` on ORIX, `pilot-v1/fold-heads-v1`): five genus-fold heads per trait as in `trait_atlas_fit.py`,
+and a flowering/fruiting head on all phenology annotations as in `phenology_head.py`. `bulk_heldout.py` scores each
+photograph with the head trained without its genus; flower traits use photographs with flowering >= 0.5, fruit traits
+fruiting >= 0.5. Species names are iNaturalist's, matched to the flora labels by exact name only.
+
+Held out, flowering plants with at least 3 used photographs and a flora value (`local-corpora/trait-vision/bulk/heldout-summary.txt`):
+flower colour 0.74 of 18,171 species (most common value 0.37; all photographs 0.72), habit 0.88, leaf hair 0.80,
+leaf shape 0.62, corolla shape 0.49, fruit colour 0.51. Flower colour by mean probability of the top value: >= 0.6 gives
+0.83 (12,211 species), >= 0.8 gives 0.905 (7,564 species). At >= 0.8, 25,545 rare flowering species without a flora
+value get a flower colour, 5,968 of them in genera absent from the floras.
