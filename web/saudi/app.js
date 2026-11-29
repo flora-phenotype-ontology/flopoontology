@@ -1441,10 +1441,9 @@ async function photoTraits(params) {
   const trait = meta.traits[params.get("trait")] ? params.get("trait") : "flower_colour";
   const info = meta.traits[trait];
   const base = `${PHOTOMAP}${trait}/`;
-  let index;
-  try { index = await cached(`photomap-${trait}`, () => requestJson(base + "index.json")); }
-  catch (err) { setView(`<h1>Traits from photographs</h1><p class="muted">The map of ${esc(info.label)} is not available in this release.</p><p><a href="#/photos">Flower colour</a></p>`); return; }
-  const values = index.values;
+  // The search index (all taxa, about 2 MB per trait) is fetched only when the search box is used; the map needs only
+  // the world, genus or family file, and traits.json carries each trait's total and most photographed species.
+  const loadIndex = () => cached(`photomap-${trait}`, () => requestJson(base + "index.json"));
   const colourOf = (v, k) => (/colour/.test(trait) ? PHOTO_COLOURS[v] : PHOTO_PALETTE[k % PHOTO_PALETTE.length]) || "#999";
   const rank = params.get("rank") || "", name = params.get("taxon") || "";
   const minPhotos = Number(params.get("min") || 1);
@@ -1466,9 +1465,11 @@ async function photoTraits(params) {
     }
   } catch (err) { missing = true; rel = "world.json"; }
   if (!doc) {
-    doc = await cached(`photomap-${trait}-world`, () => requestJson(base + "world.json"));
+    try { doc = await cached(`photomap-${trait}-world`, () => requestJson(base + "world.json")); }
+    catch (err) { setView(`<h1>Traits from photographs</h1><p class="muted">The map of ${esc(info.label)} is not available in this release.</p><p><a href="#/photos">Flower colour</a></p>`); return; }
     cells = doc.cells; title = "All plants";
   }
+  const values = doc.values;
   const asked = (params.get("values") || "").split(",").filter((v) => values.includes(v));
   const photoState = { mode: ["share", "count"].includes(params.get("view")) ? params.get("view") : "top",
     values: new Set(asked.length ? asked : [values.includes("blue") ? "blue" : values[values.length - 1]]), smooth: params.has("smooth") && [0, 1, 2, 5].includes(Number(params.get("smooth"))) ? Number(params.get("smooth")) : 2 };
@@ -1486,7 +1487,7 @@ async function photoTraits(params) {
   } else if (rank === "species") {
     list = `<p><button type="button" class="link" data-rank="genus" data-taxon="${esc(name.split(" ")[0])}">All of <i>${esc(name.split(" ")[0])}</i></button></p>`;
   } else if (!rank) {
-    list = `<h3>Most photographed</h3><ul class="plain taxa-list">${index.taxa.filter((t) => t[1] === "species").slice(0, 15).map((t) => `<li><button type="button" class="link" data-rank="species" data-taxon="${esc(t[0])}"><i>${esc(t[0])}</i></button> <span class="num muted">${n(t[3])}</span></li>`).join("")}</ul>`;
+    list = `<h3>Most photographed</h3><ul class="plain taxa-list">${(info.top || []).map((t) => `<li><button type="button" class="link" data-rank="species" data-taxon="${esc(t[0])}"><i>${esc(t[0])}</i></button> <span class="num muted">${n(t[1])}</span></li>`).join("")}</ul>`;
   }
   const family = doc.family && rank !== "family" ? `<p class="muted">Family <button type="button" class="link" data-rank="family" data-taxon="${esc(doc.family)}">${esc(doc.family)}</button></p>` : "";
   const sure = meta.confident && meta.confident[trait] ? `, and ${pct(meta.confident[trait].agree)} where the model is at least ${pct(meta.confident[trait].threshold)} sure` : "";
@@ -1494,7 +1495,7 @@ async function photoTraits(params) {
   setView(html`<h1>Traits from photographs</h1>
     <div class="field"><label for="photo-trait">Trait</label>
       <select id="photo-trait">${traitNames.map((t) => `<option value="${t}"${t === trait ? " selected" : ""}>${esc(meta.traits[t].label)}${t === "flower_colour" ? "" : " (experimental)"}</option>`).join("")}</select></div>
-    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${n(index.photographs)} research-grade iNaturalist photographs ${whose}, in cells of ${index.cell}°${index.batches.length < 119 ? ` (${n(index.batches.length)} of 119 batches of the photographs processed so far)` : ""}. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface. Scroll or pinch to zoom in; finer cells of 0.25° appear when zoomed in. This is a model's reading, not a botanist's.${caution}</p>
+    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${info.photographs ? n(info.photographs) + " " : ""}research-grade iNaturalist photographs ${whose}, in cells of ${doc.cell}°. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface. Scroll or pinch to zoom in; finer cells of 0.25° appear when zoomed in. This is a model's reading, not a botanist's.${caution}</p>
     ${missing ? `<p class="muted"><i>${esc(name)}</i> has no photographs for this trait; the map shows all plants.</p>` : ""}
     <div class="map-layout">
       <div>
@@ -1524,14 +1525,22 @@ async function photoTraits(params) {
     </div>`);
   document.getElementById("photo-trait").addEventListener("change", (e) => go(rank, name, minPhotos, e.target.value));
   const search = document.getElementById("photo-search"), options = document.getElementById("photo-taxa");
-  const byName = new Map(index.taxa.map((t) => [t[0].toLowerCase(), t]));
-  search.addEventListener("input", () => {
+  let index = null, byName = null, indexLoading = null;
+  const needIndex = () => indexLoading ||= loadIndex().then((ix) => {
+    index = ix; byName = new Map(ix.taxa.map((t) => [t[0].toLowerCase(), t]));
+    search.placeholder = "e.g. Lysimachia arvensis, Iris, Malvaceae"; suggest();
+  }).catch(() => { search.placeholder = "The list of names could not be loaded"; });
+  const suggest = () => {
     const q = search.value.trim().toLowerCase();
-    if (q.length < 2) { options.innerHTML = ""; return; }
+    if (!index || q.length < 2) { options.innerHTML = ""; return; }
     options.innerHTML = index.taxa.filter((t) => t[0].toLowerCase().startsWith(q)).slice(0, 20)
       .map((t) => `<option value="${esc(t[0])}">${esc(t[1])}, ${n(t[3])} photographs</option>`).join("");
+  };
+  search.addEventListener("focus", () => { if (!index) { search.placeholder = "Loading the list of names…"; needIndex(); } });
+  search.addEventListener("input", () => { needIndex(); suggest(); });
+  search.addEventListener("change", async () => {
+    await needIndex(); const hit = byName && byName.get(search.value.trim().toLowerCase()); if (hit) go(hit[1], hit[0]);
   });
-  search.addEventListener("change", () => { const hit = byName.get(search.value.trim().toLowerCase()); if (hit) go(hit[1], hit[0]); });
   document.getElementById("photo-min").addEventListener("change", (e) => go(rank, name, Number(e.target.value)));
   view.querySelectorAll("[data-rank]").forEach((b) => b.addEventListener("click", () => go(b.dataset.rank, b.dataset.taxon)));
   if (!window.L) return;
@@ -1546,7 +1555,7 @@ async function photoTraits(params) {
   const borders = L.geoJSON(shapes, { pane: "photoBorders", style: { color: "#7d8a83", weight: 0.5, fill: false }, interactive: false });
   const renderer = L.canvas();
   // Two layers of the same maps: 1° cells, and 0.25° cells (photomap/fine/) loaded once the map is zoomed in.
-  const coarse = { step: index.cell, cells };
+  const coarse = { step: doc.cell, cells };
   let fine = null;
   const pickCells = (d) => (rank === "species" && !missing ? d.species[name] || [] : d.cells);
   const loadFine = async () => {
@@ -1638,7 +1647,7 @@ async function photoTraits(params) {
     L.DomEvent.on(b, "click", (e) => { L.DomEvent.stop(e); map.setView([20, 10], 2); }); return b; };
   reset.addTo(map);
   sync(); draw();
-  if (shown.length && rank && !missing) map.fitBounds(shown.map((c) => [[c[0], c[1]], [c[0] + index.cell, c[1] + index.cell]]).flat(), { maxZoom: 6, padding: [10, 10] });
+  if (shown.length && rank && !missing) map.fitBounds(shown.map((c) => [[c[0], c[1]], [c[0] + doc.cell, c[1] + doc.cell]]).flat(), { maxZoom: 6, padding: [10, 10] });
 }
 
 const reasonLabel = (reason) => reason.replace(/_/g, " ").replace(/^no ontology term:/, "no ontology term: ");
