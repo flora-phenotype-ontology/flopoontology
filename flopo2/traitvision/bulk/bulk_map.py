@@ -20,7 +20,7 @@ import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument('base', type=Path); ap.add_argument('taxa'); ap.add_argument('out', type=Path)
-ap.add_argument('--trait', default='flower_colour'); ap.add_argument('--limit', type=int, default=0, help='first N batches only (test)'); ap.add_argument('--cell', type=float, default=1.0)
+ap.add_argument('--trait', default='flower_colour'); ap.add_argument('--limit', type=int, default=0, help='first N batches only (test)'); ap.add_argument('--cell', type=float, default=1.0); ap.add_argument('--skip-index', action='store_true', help='no index file (a finer layer of the same maps)')
 a = ap.parse_args()
 if a.trait.isdigit():
     a.trait = sorted(json.loads((a.base / 'fold-heads' / 'fold-config.json').read_text())['traits'])[int(a.trait)]
@@ -135,5 +135,6 @@ for fname, fi in f_index.items():
                                  'cells': encode(fk[j] % NC, fc[j], fs[j]), 'genera': gen})
     index.append([fname, 'family', fname, int(fc[j].sum()), len(j)])
 index.sort(key=lambda r: -r[3])
-dump(T / 'index', {'trait': a.trait, 'values': classes, 'cell': a.cell, 'batches': used, 'photographs': int(C.sum()), 'taxa': index})
+if not a.skip_index:
+    dump(T / 'index', {'trait': a.trait, 'values': classes, 'cell': a.cell, 'batches': used, 'photographs': int(C.sum()), 'taxa': index})
 print('species', len(species), 'genera', len(genera), 'families', len(families), 'photographs', int(C.sum()))

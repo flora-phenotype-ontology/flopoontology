@@ -1451,22 +1451,27 @@ async function photoTraits(params) {
   const go = (r, t, m = minPhotos, tr = trait) => {
     location.hash = `#/photos?${new URLSearchParams({ ...(tr !== "flower_colour" ? { trait: tr } : {}), ...(t ? { rank: r, taxon: t } : {}), ...(m > 1 ? { min: m } : {}) })}`;
   };
-  let doc, cells, title, missing = false;
+  let doc, cells, title, missing = false, rel = "world.json";
   try {
     if (rank === "species" || rank === "genus") {
       const genus = name.split(" ")[0];
+      rel = `g/${encodeURIComponent(photoFile(genus))}.json`;
       doc = await cached(`photomap-${trait}-g-${genus}`, () => requestJson(`${base}g/${encodeURIComponent(photoFile(genus))}.json`));
       cells = rank === "genus" ? doc.cells : doc.species[name] || [];
       title = `<i>${esc(name)}</i>`;
     } else if (rank === "family") {
+      rel = `f/${encodeURIComponent(photoFile(name))}.json`;
       doc = await cached(`photomap-${trait}-f-${name}`, () => requestJson(`${base}f/${encodeURIComponent(photoFile(name))}.json`));
       cells = doc.cells; title = esc(name);
     }
-  } catch (err) { missing = true; }
+  } catch (err) { missing = true; rel = "world.json"; }
   if (!doc) {
     doc = await cached(`photomap-${trait}-world`, () => requestJson(base + "world.json"));
     cells = doc.cells; title = "All plants";
   }
+  const asked = (params.get("values") || "").split(",").filter((v) => values.includes(v));
+  const photoState = { mode: ["share", "count"].includes(params.get("view")) ? params.get("view") : "top",
+    values: new Set(asked.length ? asked : [values.includes("blue") ? "blue" : values[values.length - 1]]), smooth: params.has("smooth") && [0, 1, 2, 5].includes(Number(params.get("smooth"))) ? Number(params.get("smooth")) : 2 };
   const whose = info.photos === "flowers" ? "that show flowers" : info.photos === "fruits" ? "that show fruits" : "of vascular plants";
   const shown = cells.filter((c) => c[2] >= minPhotos);
   const photos = cells.reduce((s, c) => s + c[2], 0);
@@ -1489,7 +1494,7 @@ async function photoTraits(params) {
   setView(html`<h1>Traits from photographs</h1>
     <div class="field"><label for="photo-trait">Trait</label>
       <select id="photo-trait">${traitNames.map((t) => `<option value="${t}"${t === trait ? " selected" : ""}>${esc(meta.traits[t].label)}${t === "flower_colour" ? "" : " (experimental)"}</option>`).join("")}</select></div>
-    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${n(index.photographs)} research-grade iNaturalist photographs ${whose}, in cells of ${index.cell}°${index.batches.length < 119 ? ` (${n(index.batches.length)} of 119 batches of the photographs processed so far)` : ""}. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value; paler cells are mixed. This is a model's reading, not a botanist's.${caution}</p>
+    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${n(index.photographs)} research-grade iNaturalist photographs ${whose}, in cells of ${index.cell}°${index.batches.length < 119 ? ` (${n(index.batches.length)} of 119 batches of the photographs processed so far)` : ""}. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface. Scroll or pinch to zoom in; finer cells of 0.25° appear when zoomed in. This is a model's reading, not a botanist's.${caution}</p>
     ${missing ? `<p class="muted"><i>${esc(name)}</i> has no photographs for this trait; the map shows all plants.</p>` : ""}
     <div class="map-layout">
       <div>
@@ -1498,6 +1503,15 @@ async function photoTraits(params) {
         <div id="photo-map" class="worldmap" role="img" aria-label="World map of the predicted ${esc(info.label)} per grid cell"></div>
         <div class="map-legend">${values.map((v, k) => `<span><i style="background:${colourOf(v, k)}"></i>${esc(v)}</span>`).join("")}
           <label class="muted">Cells with at least <select id="photo-min">${[1, 3, 10, 30].map((m) => `<option value="${m}"${m === minPhotos ? " selected" : ""}>${m}</option>`).join("")}</select> photographs</label></div>
+        <div class="photo-controls">
+          <fieldset><legend>Show</legend>
+            ${[["top", "the most frequent value in each cell"], ["share", "where chosen values occur: their share of the photographs"], ["count", "where chosen values occur: number of photographs"]]
+              .map(([v, l]) => `<label><input type="radio" name="pm-mode" value="${v}"${photoState.mode === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset>
+          <fieldset id="pm-values"${photoState.mode === "top" ? " hidden" : ""}><legend>Chosen values (one or several)</legend>
+            ${values.map((v, k) => `<label><input type="checkbox" value="${esc(v)}"${photoState.values.has(v) ? " checked" : ""}> <i class="swatch" style="background:${colourOf(v, k)}"></i>${esc(v)}</label>`).join("")}
+            <label class="smooth">Smoothing <select id="pm-smooth">${[[0, "none"], [1, "about 1°"], [2, "about 2°"], [5, "about 5°"]].map(([v, l]) => `<option value="${v}"${photoState.smooth === v ? " selected" : ""}>${l}</option>`).join("")}</select></label></fieldset>
+          <div id="pm-ramp" class="map-legend"></div>
+        </div>
       </div>
       <aside class="country-panel" aria-live="polite">
         <h2>${title}</h2>${rank && !missing ? `<p class="muted">${esc(rank)} · <button type="button" class="link" data-rank="" data-taxon="">all plants</button></p>` : ""}${family}
@@ -1522,19 +1536,109 @@ async function photoTraits(params) {
   view.querySelectorAll("[data-rank]").forEach((b) => b.addEventListener("click", () => go(b.dataset.rank, b.dataset.taxon)));
   if (!window.L) return;
   const shapes = await cached("countries", () => requestJson(new URL("data/countries.geojson", document.baseURI).href));
-  const map = L.map("photo-map", { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1, maxZoom: 8, preferCanvas: true }).setView([20, 10], 2);
+  const map = L.map("photo-map", { scrollWheelZoom: true, wheelPxPerZoomLevel: 120, worldCopyJump: true, minZoom: 1, maxZoom: 10, preferCanvas: true }).setView([20, 10], 2);
   map.attributionControl.setPrefix("").addAttribution("Country outlines: Natural Earth · photographs: iNaturalist");
   L.geoJSON(shapes, { style: { color: "#9aa59f", weight: 0.5, fillColor: "#f3f1ea", fillOpacity: 1 }, interactive: false }).addTo(map);
+  // the smoothed surface lies above the land, with the country borders drawn again on top of it
+  map.createPane("photoHeat").style.zIndex = 410;
+  map.createPane("photoBorders").style.zIndex = 420;
+  map.getPane("photoBorders").style.pointerEvents = "none";
+  const borders = L.geoJSON(shapes, { pane: "photoBorders", style: { color: "#7d8a83", weight: 0.5, fill: false }, interactive: false });
   const renderer = L.canvas();
-  const step = index.cell;
-  for (const c of shown) {
-    let top = 0; for (let k = 1; k < values.length; k++) if (c[3 + k] > c[3 + top]) top = k;
-    const r = L.rectangle([[c[0], c[1]], [c[0] + step, c[1] + step]], { renderer, weight: 0,
-      fillColor: colourOf(values[top], top), fillOpacity: 0.25 + 0.7 * (c[3 + top] / 100) });
-    r.bindTooltip(`${c[0]}°, ${c[1]}° · ${n(c[2])} photograph${c[2] === 1 ? "" : "s"}<br>${values.map((v, k) => [v, c[3 + k]]).filter((x) => x[1] >= 5).sort((a, b) => b[1] - a[1]).map(([v, s]) => `${esc(v)} ${s}%`).join(", ")}`, { sticky: true });
-    r.addTo(map);
-  }
-  if (shown.length && rank && !missing) map.fitBounds(shown.map((c) => [[c[0], c[1]], [c[0] + step, c[1] + step]]).flat(), { maxZoom: 6, padding: [10, 10] });
+  // Two layers of the same maps: 1° cells, and 0.25° cells (photomap/fine/) loaded once the map is zoomed in.
+  const coarse = { step: index.cell, cells };
+  let fine = null;
+  const pickCells = (d) => (rank === "species" && !missing ? d.species[name] || [] : d.cells);
+  const loadFine = async () => {
+    if (fine !== null) return;
+    fine = false;
+    try { const d = await cached(`photomap-fine-${trait}-${rel}`, () => requestJson(`${PHOTOMAP}fine/${trait}/${rel}`)); fine = { step: d.cell, cells: pickCells(d) }; } catch (err) { /* no finer layer in this release */ }
+  };
+  const layerData = () => (map.getZoom() >= 4 && fine ? fine : coarse);
+  let drawn = null;
+  const RAMP = [[255, 247, 236], [253, 212, 158], [252, 141, 89], [215, 48, 31], [127, 0, 0]];
+  const ramp = (t) => { t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i;
+    return RAMP[i].map((a, j) => Math.round(a + f * (RAMP[i + 1][j] - a))); };
+  const blur = (a, nx, ny, sigma) => {   // separable Gaussian; longitude wraps around
+    const r = Math.ceil(3 * sigma), w = []; for (let d = -r; d <= r; d++) w.push(Math.exp(-(d * d) / (2 * sigma * sigma)));
+    const tmp = new Float32Array(a.length);
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { let s = 0; for (let d = -r; d <= r; d++) s += w[d + r] * a[y * nx + ((x + d + nx) % nx)]; tmp[y * nx + x] = s; }
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { let s = 0; for (let d = -r; d <= r; d++) { const yy = y + d; if (yy >= 0 && yy < ny) s += w[d + r] * tmp[yy * nx + x]; } a[y * nx + x] = s; }
+  };
+  const draw = () => {
+    if (drawn) map.removeLayer(drawn);
+    if (photoState.mode === "top") map.removeLayer(borders); else borders.addTo(map);
+    const { step, cells: all } = layerData();
+    const use = all.filter((c) => c[2] >= minPhotos);
+    const legend = document.getElementById("pm-ramp");
+    if (photoState.mode === "top") {
+      legend.innerHTML = "";
+      drawn = L.layerGroup();
+      for (const c of use) {
+        let top = 0; for (let k = 1; k < values.length; k++) if (c[3 + k] > c[3 + top]) top = k;
+        const r = L.rectangle([[c[0], c[1]], [c[0] + step, c[1] + step]], { renderer, weight: 0, fillColor: colourOf(values[top], top), fillOpacity: 0.25 + 0.7 * (c[3 + top] / 100) });
+        r.bindTooltip(`${c[0]}°, ${c[1]}° · ${n(c[2])} photograph${c[2] === 1 ? "" : "s"}<br>${values.map((v, k) => [v, c[3 + k]]).filter((x) => x[1] >= 5).sort((a, b) => b[1] - a[1]).map(([v, s]) => `${esc(v)} ${s}%`).join(", ")}`, { sticky: true });
+        drawn.addLayer(r);
+      }
+      drawn.addTo(map);
+      return;
+    }
+    const chosen = values.map((v, k) => k).filter((k) => photoState.values.has(values[k]));
+    const nx = Math.round(360 / step), ny = Math.round(180 / step);
+    const tot = new Float32Array(nx * ny), sel = new Float32Array(nx * ny);
+    for (const c of use) {
+      const iy = Math.floor((c[0] + 90) / step + 1e-6), ix = Math.floor((c[1] + 180) / step + 1e-6);
+      if (iy < 0 || iy >= ny || ix < 0 || ix >= nx) continue;
+      let s = 0; for (const k of chosen) s += c[3 + k];
+      tot[iy * nx + ix] += c[2]; sel[iy * nx + ix] += (c[2] * s) / 100;
+    }
+    const sigma = photoState.smooth / step;
+    if (sigma > 0) { blur(tot, nx, ny, sigma); blur(sel, nx, ny, sigma); }
+    let max = 0; if (photoState.mode === "count") for (const v of sel) if (v > max) max = v;
+    // the share scale runs from 0 to the 98th percentile of the shares where there are enough photographs
+    let top = 1;
+    if (photoState.mode === "share") {
+      const sh = []; for (let i = 0; i < tot.length; i++) if (tot[i] >= 3) sh.push(sel[i] / tot[i]);
+      sh.sort((a, b) => a - b); top = sh.length ? Math.max(0.02, sh[Math.floor(0.98 * (sh.length - 1))]) : 1;
+    }
+    // the image is drawn in Web Mercator rows, so that it lies on the map without distortion
+    const W = nx, H = nx, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d"), img = ctx.createImageData(W, H), LAT = 85.0511;
+    for (let row = 0; row < H; row++) {
+      const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (row + 0.5)) / H))) * 180) / Math.PI;
+      const iy = Math.min(ny - 1, Math.max(0, Math.floor((lat + 90) / step)));
+      for (let x = 0; x < W; x++) {
+        const t = tot[iy * nx + x]; if (t < 0.05) continue;
+        const v = photoState.mode === "share" ? sel[iy * nx + x] / t / top : max ? Math.log1p(sel[iy * nx + x]) / Math.log1p(max) : 0;
+        const [r, g, b] = ramp(v), o = 4 * (row * W + x);
+        img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b;
+        img.data[o + 3] = Math.round(255 * (photoState.mode === "share" ? Math.min(1, t / 3) * 0.9 : v > 0.02 ? 0.9 : 0));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    drawn = L.imageOverlay(cv.toDataURL(), [[-LAT, -180], [LAT, 180]], { opacity: 1, className: "photo-heat", pane: "photoHeat" }).addTo(map);
+    const names = chosen.map((k) => values[k]).join(" + ") || "no value chosen";
+    legend.innerHTML = `<span class="muted">${photoState.mode === "share" ? `Share of photographs that show ${esc(names)}` : `Photographs that show ${esc(names)}`}</span>
+      <span class="ramp-bar" style="background:linear-gradient(to right, ${RAMP.map((c) => `rgb(${c})`).join(",")})"></span>
+      <span class="muted">${photoState.mode === "share" ? `0% – ${Math.round(100 * top)}% or more` : `1 – ${n(Math.round(max))}`}${photoState.smooth ? `, smoothed over about ${photoState.smooth}°` : ""}; pale where few photographs</span>`;
+  };
+  const sync = () => {   // remember the view in the address without loading the page again
+    const p = new URLSearchParams(location.hash.split("?")[1] || "");
+    for (const k of ["view", "values", "smooth"]) p.delete(k);
+    if (photoState.mode !== "top") { p.set("view", photoState.mode); p.set("values", [...photoState.values].join(",")); p.set("smooth", photoState.smooth); }
+    history.replaceState(null, "", `#/photos?${p}`);
+    document.getElementById("pm-values").hidden = photoState.mode === "top";
+  };
+  view.querySelectorAll('input[name="pm-mode"]').forEach((r) => r.addEventListener("change", () => { photoState.mode = r.value; sync(); draw(); }));
+  view.querySelectorAll("#pm-values input").forEach((c) => c.addEventListener("change", () => { c.checked ? photoState.values.add(c.value) : photoState.values.delete(c.value); sync(); draw(); }));
+  document.getElementById("pm-smooth").addEventListener("change", (e) => { photoState.smooth = Number(e.target.value); sync(); draw(); });
+  map.on("zoomend", async () => { if (map.getZoom() >= 4 && fine === null) await loadFine(); draw(); });
+  const reset = L.control({ position: "topleft" });   // back to the whole world after zooming in
+  reset.onAdd = () => { const b = L.DomUtil.create("button", "map-reset"); b.type = "button"; b.textContent = "World"; b.title = "Show the whole world";
+    L.DomEvent.on(b, "click", (e) => { L.DomEvent.stop(e); map.setView([20, 10], 2); }); return b; };
+  reset.addTo(map);
+  sync(); draw();
+  if (shown.length && rank && !missing) map.fitBounds(shown.map((c) => [[c[0], c[1]], [c[0] + index.cell, c[1] + index.cell]]).flat(), { maxZoom: 6, padding: [10, 10] });
 }
 
 const reasonLabel = (reason) => reason.replace(/_/g, " ").replace(/^no ontology term:/, "no ontology term: ");
