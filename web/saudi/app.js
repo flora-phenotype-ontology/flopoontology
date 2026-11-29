@@ -1424,6 +1424,119 @@ async function placesMap() {
   };
 }
 
+/* ---------------------------------------------------------------- photo traits */
+/* Traits predicted from iNaturalist photographs (FLOPOVision, genus held out), per grid cell; built on IBEX by
+   flopo2/traitvision/bulk/bulk_map.py into photomap/<trait>/ (index, world, g/<genus>, f/<family>; stored gzip-compressed,
+   served by nginx with gzip_static) and photomap/traits.json (held-out agreement per trait). */
+const PHOTOMAP = new URL("photomap/", document.baseURI).href;
+const PHOTO_COLOURS = { black: "#2b2b2b", blue: "#3d6fd6", brown: "#8a5a2b", green: "#4f9a3c", orange: "#ef8a22", pink: "#ef9cc1",
+  purple: "#8c4fb4", red: "#d23a2b", white: "#d6dbe2", yellow: "#f1d12c" };  // white drawn pale grey-blue, to show on the paper background
+const PHOTO_PALETTE = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#56b4e9", "#d55e00", "#8c564b", "#f0e442", "#3b3b3b", "#9a9a9a", "#17becf"];
+const photoFile = (name) => name.replace(/[^A-Za-z0-9._-]/g, "_");
+const pct = (x) => `${Math.round(100 * x)}%`;
+async function photoTraits(params) {
+  const meta = await cached("photomap-traits", () => requestJson(PHOTOMAP + "traits.json")).catch(() => null);
+  if (!meta) { setView(`<h1>Traits from photographs</h1><p class="muted">The map data are not available in this release.</p>`); return; }
+  const traitNames = Object.keys(meta.traits).sort((a, b) => (a === "flower_colour" ? -1 : b === "flower_colour" ? 1 : meta.traits[a].label.localeCompare(meta.traits[b].label)));
+  const trait = meta.traits[params.get("trait")] ? params.get("trait") : "flower_colour";
+  const info = meta.traits[trait];
+  const base = `${PHOTOMAP}${trait}/`;
+  let index;
+  try { index = await cached(`photomap-${trait}`, () => requestJson(base + "index.json")); }
+  catch (err) { setView(`<h1>Traits from photographs</h1><p class="muted">The map of ${esc(info.label)} is not available in this release.</p><p><a href="#/photos">Flower colour</a></p>`); return; }
+  const values = index.values;
+  const colourOf = (v, k) => (/colour/.test(trait) ? PHOTO_COLOURS[v] : PHOTO_PALETTE[k % PHOTO_PALETTE.length]) || "#999";
+  const rank = params.get("rank") || "", name = params.get("taxon") || "";
+  const minPhotos = Number(params.get("min") || 1);
+  const go = (r, t, m = minPhotos, tr = trait) => {
+    location.hash = `#/photos?${new URLSearchParams({ ...(tr !== "flower_colour" ? { trait: tr } : {}), ...(t ? { rank: r, taxon: t } : {}), ...(m > 1 ? { min: m } : {}) })}`;
+  };
+  let doc, cells, title, missing = false;
+  try {
+    if (rank === "species" || rank === "genus") {
+      const genus = name.split(" ")[0];
+      doc = await cached(`photomap-${trait}-g-${genus}`, () => requestJson(`${base}g/${encodeURIComponent(photoFile(genus))}.json`));
+      cells = rank === "genus" ? doc.cells : doc.species[name] || [];
+      title = `<i>${esc(name)}</i>`;
+    } else if (rank === "family") {
+      doc = await cached(`photomap-${trait}-f-${name}`, () => requestJson(`${base}f/${encodeURIComponent(photoFile(name))}.json`));
+      cells = doc.cells; title = esc(name);
+    }
+  } catch (err) { missing = true; }
+  if (!doc) {
+    doc = await cached(`photomap-${trait}-world`, () => requestJson(base + "world.json"));
+    cells = doc.cells; title = "All plants";
+  }
+  const whose = info.photos === "flowers" ? "that show flowers" : info.photos === "fruits" ? "that show fruits" : "of vascular plants";
+  const shown = cells.filter((c) => c[2] >= minPhotos);
+  const photos = cells.reduce((s, c) => s + c[2], 0);
+  const total = values.map((_, k) => cells.reduce((s, c) => s + c[2] * c[3 + k], 0) / Math.max(1, photos));
+  const shareBar = (shares) => `<span class="colour-bar">${values.map((v, k) => shares[k] >= 1 ? `<i title="${esc(v)} ${Math.round(shares[k])}%" style="width:${shares[k]}%;background:${colourOf(v, k)}"></i>` : "").join("")}</span>`;
+  let list = "";
+  if (rank === "genus" && doc.species) {
+    const sp = Object.entries(doc.species).map(([s, c]) => [s, c.reduce((a, x) => a + x[2], 0)]).sort((a, b) => b[1] - a[1]);
+    list = `<h3>Species (${n(sp.length)})</h3><ul class="plain taxa-list">${sp.slice(0, 300).map(([s, k]) => `<li><button type="button" class="link" data-rank="species" data-taxon="${esc(s)}"><i>${esc(s)}</i></button> <span class="num muted">${n(k)}</span></li>`).join("")}</ul>`;
+  } else if (rank === "family" && doc.genera) {
+    list = `<h3>Genera (${n(doc.genera.length)})</h3><ul class="plain taxa-list">${doc.genera.map((g) => `<li><button type="button" class="link" data-rank="genus" data-taxon="${esc(g)}"><i>${esc(g)}</i></button></li>`).join("")}</ul>`;
+  } else if (rank === "species") {
+    list = `<p><button type="button" class="link" data-rank="genus" data-taxon="${esc(name.split(" ")[0])}">All of <i>${esc(name.split(" ")[0])}</i></button></p>`;
+  } else if (!rank) {
+    list = `<h3>Most photographed</h3><ul class="plain taxa-list">${index.taxa.filter((t) => t[1] === "species").slice(0, 15).map((t) => `<li><button type="button" class="link" data-rank="species" data-taxon="${esc(t[0])}"><i>${esc(t[0])}</i></button> <span class="num muted">${n(t[3])}</span></li>`).join("")}</ul>`;
+  }
+  const family = doc.family && rank !== "family" ? `<p class="muted">Family <button type="button" class="link" data-rank="family" data-taxon="${esc(doc.family)}">${esc(doc.family)}</button></p>` : "";
+  const sure = meta.confident && meta.confident[trait] ? `, and ${pct(meta.confident[trait].agree)} where the model is at least ${pct(meta.confident[trait].threshold)} sure` : "";
+  const caution = trait === "flower_colour" ? "" : ` <strong>Experimental.</strong> Within species, only flower colour has passed a check of its regional patterns so far; on the other maps a pattern within a species can come from how the plants were photographed and needs checking before it is read as biology.`;
+  setView(html`<h1>Traits from photographs</h1>
+    <div class="field"><label for="photo-trait">Trait</label>
+      <select id="photo-trait">${traitNames.map((t) => `<option value="${t}"${t === trait ? " selected" : ""}>${esc(meta.traits[t].label)}${t === "flower_colour" ? "" : " (experimental)"}</option>`).join("")}</select></div>
+    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${n(index.photographs)} research-grade iNaturalist photographs ${whose}, in cells of ${index.cell}°${index.batches.length < 119 ? ` (${n(index.batches.length)} of 119 batches of the photographs processed so far)` : ""}. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value; paler cells are mixed. This is a model's reading, not a botanist's.${caution}</p>
+    ${missing ? `<p class="muted"><i>${esc(name)}</i> has no photographs for this trait; the map shows all plants.</p>` : ""}
+    <div class="map-layout">
+      <div>
+        <div class="field"><label for="photo-search">Find a species, genus or family</label>
+          <input id="photo-search" type="search" autocomplete="off" placeholder="e.g. Lysimachia arvensis, Iris, Malvaceae" list="photo-taxa"><datalist id="photo-taxa"></datalist></div>
+        <div id="photo-map" class="worldmap" role="img" aria-label="World map of the predicted ${esc(info.label)} per grid cell"></div>
+        <div class="map-legend">${values.map((v, k) => `<span><i style="background:${colourOf(v, k)}"></i>${esc(v)}</span>`).join("")}
+          <label class="muted">Cells with at least <select id="photo-min">${[1, 3, 10, 30].map((m) => `<option value="${m}"${m === minPhotos ? " selected" : ""}>${m}</option>`).join("")}</select> photographs</label></div>
+      </div>
+      <aside class="country-panel" aria-live="polite">
+        <h2>${title}</h2>${rank && !missing ? `<p class="muted">${esc(rank)} · <button type="button" class="link" data-rank="" data-taxon="">all plants</button></p>` : ""}${family}
+        <dl class="kv"><dt>Photographs</dt><dd class="num">${n(photos)}</dd><dt>Cells</dt><dd class="num">${n(cells.length)}</dd></dl>
+        <p>${shareBar(total)}</p>
+        <ul class="plain">${values.map((v, k) => [v, total[k], k]).sort((a, b) => b[1] - a[1]).filter((x) => x[1] >= 1).map(([v, s, k]) => `<li><i class="swatch" style="background:${colourOf(v, k)}"></i>${esc(v)} <span class="num muted">${Math.round(s)}%</span></li>`).join("")}</ul>
+        ${rank === "species" && !missing ? `<p><a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(name)}" target="_blank" rel="noopener">The species on iNaturalist</a></p>` : ""}
+        ${list}
+      </aside>
+    </div>`);
+  document.getElementById("photo-trait").addEventListener("change", (e) => go(rank, name, minPhotos, e.target.value));
+  const search = document.getElementById("photo-search"), options = document.getElementById("photo-taxa");
+  const byName = new Map(index.taxa.map((t) => [t[0].toLowerCase(), t]));
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    if (q.length < 2) { options.innerHTML = ""; return; }
+    options.innerHTML = index.taxa.filter((t) => t[0].toLowerCase().startsWith(q)).slice(0, 20)
+      .map((t) => `<option value="${esc(t[0])}">${esc(t[1])}, ${n(t[3])} photographs</option>`).join("");
+  });
+  search.addEventListener("change", () => { const hit = byName.get(search.value.trim().toLowerCase()); if (hit) go(hit[1], hit[0]); });
+  document.getElementById("photo-min").addEventListener("change", (e) => go(rank, name, Number(e.target.value)));
+  view.querySelectorAll("[data-rank]").forEach((b) => b.addEventListener("click", () => go(b.dataset.rank, b.dataset.taxon)));
+  if (!window.L) return;
+  const shapes = await cached("countries", () => requestJson(new URL("data/countries.geojson", document.baseURI).href));
+  const map = L.map("photo-map", { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1, maxZoom: 8, preferCanvas: true }).setView([20, 10], 2);
+  map.attributionControl.setPrefix("").addAttribution("Country outlines: Natural Earth · photographs: iNaturalist");
+  L.geoJSON(shapes, { style: { color: "#9aa59f", weight: 0.5, fillColor: "#f3f1ea", fillOpacity: 1 }, interactive: false }).addTo(map);
+  const renderer = L.canvas();
+  const step = index.cell;
+  for (const c of shown) {
+    let top = 0; for (let k = 1; k < values.length; k++) if (c[3 + k] > c[3 + top]) top = k;
+    const r = L.rectangle([[c[0], c[1]], [c[0] + step, c[1] + step]], { renderer, weight: 0,
+      fillColor: colourOf(values[top], top), fillOpacity: 0.25 + 0.7 * (c[3 + top] / 100) });
+    r.bindTooltip(`${c[0]}°, ${c[1]}° · ${n(c[2])} photograph${c[2] === 1 ? "" : "s"}<br>${values.map((v, k) => [v, c[3 + k]]).filter((x) => x[1] >= 5).sort((a, b) => b[1] - a[1]).map(([v, s]) => `${esc(v)} ${s}%`).join(", ")}`, { sticky: true });
+    r.addTo(map);
+  }
+  if (shown.length && rank && !missing) map.fitBounds(shown.map((c) => [[c[0], c[1]], [c[0] + step, c[1] + step]]).flat(), { maxZoom: 6, padding: [10, 10] });
+}
+
 const reasonLabel = (reason) => reason.replace(/_/g, " ").replace(/^no ontology term:/, "no ontology term: ");
 
 /* The pending statements of one source and reason, grouped by phrase (case-folded). */
@@ -2028,7 +2141,7 @@ function route() {
   routing = routing.then(() => { routeQueued = false; return renderRoute(); });
   return routing;
 }
-const PAGE_TITLES = { overview: "", taxa: "Taxa", taxon: "Taxon", traits: "Traits", identify: "Identify", query: "Query", coverage: "Coverage", map: "Map", patterns: "Patterns", compare: "Compare", about: "About", downloads: "Downloads", term: "Term" };
+const PAGE_TITLES = { overview: "", taxa: "Taxa", taxon: "Taxon", traits: "Traits", identify: "Identify", query: "Query", coverage: "Coverage", map: "Map", photos: "Traits from photographs", patterns: "Patterns", compare: "Compare", about: "About", downloads: "Downloads", term: "Term" };
 async function renderRoute() {
   const [path, qs] = location.hash.replace(/^#/, "").split("?");
   const parts = (path || "/").split("/").filter(Boolean);
@@ -2052,6 +2165,7 @@ async function renderRoute() {
     else if (section === "query") await query(new URLSearchParams(qs || ""));
     else if (section === "coverage") await coverage();
     else if (section === "map") await placesMap();
+    else if (section === "photos") await photoTraits(new URLSearchParams(qs || ""));
     else if (section === "patterns") await patterns(parts[1]);
     else if (section === "compare") await compare(parts[1], parts[2]);
     else if (section === "about") await about();

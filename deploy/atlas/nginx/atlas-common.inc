@@ -49,6 +49,17 @@ location = /data/countries.geojson {
     add_header Cache-Control "public, max-age=86400";
 }
 
+# Photo-trait maps of the "Photo traits" page (flopo2/traitvision/bulk/bulk_map.py, linked in by tools/atlas_release.py).
+# "^~" keeps the data-IRI patterns below from matching these paths.
+# The files are stored gzip-compressed only (NAME.json.gz) and sent as they are; gunzip covers a client without gzip.
+location ^~ /photomap/ {
+    gzip_static always;
+    gunzip on;
+    default_type application/json;
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+
 # Bulk downloads of the release (tools/atlas_downloads.py): gzipped N-Quads and TSV tables.
 # "^~" keeps the data-IRI patterns below from matching these paths.
 location ^~ /downloads/ {

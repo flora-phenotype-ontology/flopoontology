@@ -92,6 +92,23 @@ def _places(release: Path, data: Path) -> None:
     )
 
 
+def _photomap(release: Path, data: Path) -> None:
+    """Photo-trait maps (``data/photomap``, built on IBEX by flopo2/traitvision/bulk/bulk_map.py), linked into web/."""
+    src = data / "photomap"
+    if not src.is_dir():
+        return
+    for source in src.rglob("*"):
+        target = release / "web" / "photomap" / source.relative_to(src)
+        if source.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(source, target)
+        except OSError:
+            shutil.copy2(source, target)
+
+
 def build(stamp: str, out: Path = RELEASES, data: Path = DATA, web: Path = WEB) -> Path:
     release = out / stamp
     if release.exists():
@@ -108,6 +125,7 @@ def build(stamp: str, out: Path = RELEASES, data: Path = DATA, web: Path = WEB) 
     shutil.copytree(web, release / "web")
     shutil.copy2(data / "summary.json", release / "web" / "summary.json")
     _places(release, data)
+    _photomap(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
@@ -161,6 +179,7 @@ def build_web(stamp: str, base: Path, out: Path = RELEASES, data: Path = DATA, w
     shutil.copytree(web, release / "web")
     shutil.copy2(base / "web" / "summary.json", release / "web" / "summary.json")
     _places(release, base if (base / "rdf").is_dir() else data)
+    _photomap(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
