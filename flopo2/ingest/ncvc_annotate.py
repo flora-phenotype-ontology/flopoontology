@@ -47,6 +47,7 @@ from flopo2.annotation.provenance import FREQUENCY_ALIASES, stable_statement_id
 from flopo2.ingest import ncvc_guide
 from flopo2.ingest.colour_words import COLOUR_ATTRIBUTE, colour_value
 from flopo2.owl import carrier as carrier_rules
+from flopo2.annotation import ovary_position
 from flopo2.owl import position as flopo_position
 from flopo2.owl.annotation_class import ensure_annotation_class_iri
 from flopo2.verify import gates
@@ -2398,13 +2399,19 @@ def _mark_approximate(assertion: dict, word: str, text: str) -> None:
     # Search the text itself: lower-casing can change its length ("İ"), which shifts every offset.
     pattern = re.compile(re.escape(word), re.IGNORECASE)
     found = pattern.search(text, start, end)  # a cue outside the statement is no evidence for it
+    if found is None and word.lower().startswith("sub"):
+        # the transcription gives the English word; the source may print it in its own language
+        # ("ovaire subinfère" read as subinferior): the source's own sub- word is the cue
+        found = re.search(r"\bsub-?\w+", text[start:end], re.IGNORECASE)
+        if found is not None:
+            found = re.compile(re.escape(found.group(0))).search(text, start, end)
     position = found.start() if found else -1
     if position < 0 or assertion.get("modality_start") is not None:
         return  # no locatable cue: keep the generalisation without an unsupported qualifier
     assertion["value_qualifier"] = "approximately"
-    assertion["modality_text"] = text[position : position + len(word)]
+    assertion["modality_text"] = found.group(0)
     assertion["modality_start"] = position
-    assertion["modality_end"] = position + len(word)
+    assertion["modality_end"] = found.end()
 
 
 def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposition]]:
@@ -3213,6 +3220,7 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
                 whole = carrier_rules.carrier_for(assertion)
                 if whole is not None:
                     assertion["carrier"] = whole
+                ovary_position.apply(assertion)            # "ovary 1/2 inferior" is half-inferior
                 ensure_annotation_class_iri(assertion)
             disposition.assertion = assertion
             if not hold_code:

@@ -120,6 +120,12 @@ has its own degree cue ("pale yellow or white" stays a relation).
 10. **Colours** are read on the ISCC-NBS backbone; compounds of two hues are the intermediate
    category.
 11. **Measurements** must be anchored on their printed numbers.
+12. **Ovary position** (`flopo2/annotation/ovary_position.py`, 2026-11-30): a fraction printed before
+   superior or inferior ("ovary 1/2 inferior", "less than 1/2 superior", "ca. 1/3-inferior") states a
+   partly inferior ovary, FLOPO:0991133 half-inferior. A sub- word the transcription gives in English
+   but the source prints in its own language ("ovaire subinfère") keeps its qualifier approximately,
+   with the source's word as the cue. Corpora annotated before that date:
+   `python -m flopo2.verify.apply_ovary_position` (91 and 23 records in 13 floras on 2026-11-30).
 
 ## Reviewing what is left
 
