@@ -40,6 +40,7 @@ CANDIDATE = "http://phenomebrowser.net/flopo/candidate/"
 PROMPT_VERSION = "flopo_postclassification_eq_v3_grounded"
 CHUNK_SIZE = 20
 MARKER = "FLOPO AUTOMATICALLY REVIEWED EQ"
+SYNONYM_SCOPES = {s: OIO["has" + s.capitalize() + "Synonym"] for s in ("exact", "related", "broad", "narrow")}
 
 
 def digest(value) -> str:
@@ -787,6 +788,13 @@ def promote(args):
     if {d["candidate"] for d in decisions} != set(items) or len(decisions) != len(items):
         raise ValueError("Incomplete candidate accounting")
     passed = {d["candidate"] for d in decisions if d["status"] == "pass"}
+    # Optional column "synonyms" of the candidate file: "exact:superior ovary|related:hypogynous"
+    # (the candidate file is fingerprinted by prepare, so the synonyms are part of the reviewed input).
+    synonyms = {r["signature"]: r.get("synonyms") or "" for r in read_tsv(args.candidates)}
+    for value in synonyms.values():
+        for scoped in filter(None, value.split("|")):
+            if scoped.partition(":")[0] not in SYNONYM_SCOPES or not scoped.partition(":")[2].strip():
+                raise ValueError(f"Bad synonym (scope:word, scope exact/related/broad/narrow): {scoped}")
     registry = build_registry(args.release)
     allocator = IdAllocator(registry)
     labels_by_iri = {entry.iri: entry.label for entry in registry}
@@ -839,6 +847,9 @@ def promote(args):
                         ),
                     )
                 )
+                for scoped in filter(None, synonyms.get(rep["signature"], "").split("|")):
+                    scope, _, word = scoped.partition(":")
+                    module.add((cls, SYNONYM_SCOPES[scope], Literal(word.strip())))
                 module.add((cls, ANN.automaticReviewRun, Literal(manifest["run_id"])))
                 module.add((cls, ANN.automaticReviewModel, Literal(rm["model"])))
                 module.add(

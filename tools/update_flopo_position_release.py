@@ -73,6 +73,13 @@ def update_table(counts: Path, min_taxa: int, table: Path = position.POSITIONED_
             rows = list(csv.DictReader(handle, delimiter="\t"))
     have = {(r["part"], r["position"]) for r in rows}
     used = {int(r["flopo_id"].split("_")[1]) for r in rows if r["flopo_id"].startswith("FLOPO_")}
+    # The global allocator (flopo2.ids.registry) takes the next free number of the whole ontology, which can be in
+    # this block (FLOPO_0996043-0996046, ovary position, 2026-11-30): never reissue an identifier the registry has.
+    registry = Path("config/flopo_id_registry.tsv")
+    if registry.exists():
+        with registry.open(encoding="utf-8", newline="") as handle:
+            used |= {int(r["flopo_num"]) for r in csv.DictReader(handle, delimiter="\t")
+                     if r["flopo_num"].isdigit() and FIRST_ID <= int(r["flopo_num"]) <= LAST_ID}
     labels = {r["label"].lower() for r in rows}
     next_id = max(used | {FIRST_ID - 1}) + 1
     added = 0
