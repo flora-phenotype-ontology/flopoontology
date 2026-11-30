@@ -1275,3 +1275,30 @@ flower colour 0.74 of 18,171 species (most common value 0.37; all photographs 0.
 leaf shape 0.62, corolla shape 0.49, fruit colour 0.51. Flower colour by mean probability of the top value: >= 0.6 gives
 0.83 (12,211 species), >= 0.8 gives 0.905 (7,564 species). At >= 0.8, 25,545 rare flowering species without a flora
 value get a flower colour, 5,968 of them in genera absent from the floras.
+
+## 31. Species identification by the species' number of observations (2026-11-30)
+
+`flopo2/traitvision/bulk/bulk_identify.py` (`tools/ibex/inat_identify.sbatch`, IBEX job 56759908; result
+`local-corpora/trait-vision/bulk/identify-by-observations.json`). Per-photograph predictions of all 117 million photographs from
+the genus-fold heads (section 30); fixed rule of section 19, the 26 categorical traits only (no sizes or counts, no learned
+weights; the comparable earlier figure is 0.068 first / 0.310 in the first ten). Candidates: the 9,725 species iNaturalist has
+photographs of and the floras describe for at least 4 of the 8 pilot traits; for an observation, those of its genus fold
+(about 1,970, 76-79 within the family). Per bin of research-grade observations per species, up to 2,000 species, one
+observation each; scored among 1,553 candidates (the true species and a random draw), as in the earlier test.
+
+| observations per species | species | photographs per observation | first | first 10 | + place: first / 10 | within family: first (chance) | flora values read exactly: first |
+|---|---|---|---|---|---|---|---|
+| 1-5 | 2,000 | 3.1 | 0.042 | 0.223 | 0.134 / 0.510 | 0.201 (0.080) | 0.987 |
+| 6-20 | 1,576 | 3.0 | 0.051 | 0.244 | 0.141 / 0.515 | 0.211 (0.080) | 0.988 |
+| 21-50 | 1,023 | 2.9 | 0.052 | 0.264 | 0.144 / 0.520 | 0.218 (0.075) | 0.977 |
+| 51-200 | 1,480 | 2.7 | 0.062 | 0.269 | 0.155 / 0.543 | 0.223 (0.083) | 0.983 |
+| 201-1,000 | 1,454 | 2.3 | 0.051 | 0.254 | 0.150 / 0.542 | 0.215 (0.084) | 0.990 |
+| 1,001-10,000 | 1,254 | 2.0 | 0.100 | 0.331 | 0.216 / 0.632 | 0.286 (0.101) | 0.994 |
+| > 10,000 | 523 | 1.7 | 0.138 | 0.442 | 0.296 / 0.707 | 0.348 (0.086) | 0.990 |
+
+Chance first 0.0006; place alone 0.004-0.011. The observation lies in a country WCVP lists for its species for 95-98%.
+From 1 to 1,000 observations the rate is flat (4-6% first, 22-27% in the first ten, 13-16% with place); above 1,000 it doubles.
+The heads never saw the genus, but BioCLIP 2 was trained on iNaturalist photographs with names, and common species are the ones
+it has seen most; the rise for common species may be that, or better photographs and flora descriptions of common species.
+The flat part from 1 to 1,000 observations is the case trait-based identification is meant for: a species with few photographs
+is identified as well as one with hundreds.
