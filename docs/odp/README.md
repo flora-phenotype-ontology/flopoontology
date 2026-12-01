@@ -127,6 +127,16 @@ says the same in a form a reasoner can check, for example to find a taxon with b
 yellow" and "flowers absent". The download `plain-records.nt.gz` has the records, places, taxa and
 term names as N-Triples for stores that take triples only.
 
+A flora that describes a genus or a family states the traits of all its species there ("ovary
+inferior" in the description of the family). A species of that flora is linked to such a record
+with `fb:inherits` when the flora states nothing of that trait (the part, with its position, whole
+and carrier, and the attribute) for the species itself; a genus record comes before a family
+record. The record stays that of the genus or the family (its `fb:taxon`), so counts,
+contradictions, the OWL taxon axioms and the identification use only what a flora states of the
+species. Inheritance stays within one flora (or a flora and its separately published genus
+descriptions, Flore d'Afrique centrale): a family description is regional, and Flora Zimbabwe's
+Gesneriaceae have a superior ovary where Caribbean *Gesneria* has an inferior one.
+
 ### From text to annotation
 
 1. A language model transcribes each statement of a description: part, quality, value, and the

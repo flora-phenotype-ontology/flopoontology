@@ -324,8 +324,33 @@ class Builder:
             return False
         return (key, record.get("source_id", ""), self._text_key(record.get("text", ""))) in self.copies
 
+    def higher_taxon_records(self, key: str, corpus: Path) -> dict[tuple[str, str], dict[tuple, list[URIRef]]]:
+        """The records of the genus and family descriptions of a flora: (rank, name) -> trait key -> records."""
+
+        if not hasattr(self, "_trait_keys"):
+            self._trait_keys = _TraitKeys()
+        found: dict[tuple[str, str], dict[tuple, list[URIRef]]] = defaultdict(lambda: defaultdict(list))
+        corpora = [(key, corpus)] + [(k, SOURCES[k]["corpus"]) for k in INHERIT_FROM.get(key, ()) if k in SOURCES and SOURCES[k]["corpus"].exists()]
+        for owner, path in corpora:
+            for line in path.open(encoding="utf-8"):
+                record = json.loads(line)
+                rank, name = taxon_rank(record.get("taxon", ""), "genus" if owner in GENUS_SOURCES else record.get("taxon_rank", ""))
+                if rank not in {"genus", "family"} or not record.get("assertions"):
+                    continue
+                if record.get("language") == "ar" or self.is_copy(owner, record) or self._misfiled(owner, record):
+                    continue
+                for index, assertion in enumerate(record["assertions"]):
+                    if (assertion.get("gate") or {}).get("status") == "blocked":
+                        continue
+                    formal = formal_assertion_iri(assertion["source_statement_id"], index, assertion)
+                    found[(rank, name)][self._trait_keys(assertion)].append(formal)
+        return found
+
     def index_corpus(self, key: str, corpus: Path, graph: Graph) -> Counter:
         counts: Counter = Counter()
+        higher = self.higher_taxon_records(key, corpus)
+        own: dict[URIRef, set] = defaultdict(set)
+        ancestors: dict[URIRef, tuple[str, str]] = {}
         source = URIRef(BASE + "saudi-flora/source/" + key)
         for line in corpus.open(encoding="utf-8"):
             record = json.loads(line)
@@ -342,11 +367,18 @@ class Builder:
                                bryophyte=self._plant_group(record.get("taxon_family", ""), record.get("text", "")))
             statements = {s["statement_id"]: s for s in record.get("source_statements") or []}
             text = record.get("text", "")
+            rank, genus = taxon_rank(record["taxon"], record.get("taxon_rank", ""))
+            family = (record.get("taxon_family") or "").split(" ")[0]
+            inherits = rank == "species" and (("genus", genus) in higher or ("family", family) in higher)
+            if inherits:
+                ancestors[taxon] = (genus, family)
             for index, assertion in enumerate(record.get("assertions") or []):
                 formal = formal_assertion_iri(assertion["source_statement_id"], index, assertion)
                 self._index_assertion(graph, formal, assertion, taxon, source, statements, text)
                 counts["assertions"] += 1
                 counts[f"gate_{assertion['gate']['status']}"] += 1
+                if inherits and assertion["gate"]["status"] != "blocked":
+                    own[taxon].add(self._trait_keys(assertion))
             for span in record.get("unresolved_spans") or []:
                 node = URIRef(BASE + "saudi-flora/pending/" + _digest(key, record["source_id"], span["start"], span["end"], span["reason"]))
                 graph.add((node, RDF.type, FB.PendingStatement))
@@ -362,6 +394,20 @@ class Builder:
                     graph.add((node, FB.quality, URIRef(iri(span["candidate_pato_id"]))))
                     self.used_terms.add(curie(span["candidate_pato_id"]))
                 counts["pending"] += 1
+        # A species states its own traits; what it leaves unsaid, its genus or else its family states.
+        for taxon, (genus, family) in ancestors.items():
+            mine = own.get(taxon, set())
+            from_genus = higher.get(("genus", genus), {})
+            for rank, stated in (("genus", from_genus), ("family", higher.get(("family", family), {}))):
+                for trait, records in stated.items():
+                    if trait in mine or (rank == "family" and trait in from_genus):
+                        continue
+                    for formal in records:
+                        graph.add((taxon, FB.inherits, formal))
+                    counts[f"inherited_from_{rank}"] += len(records)
+                    counts["inherited_traits"] += 1
+            if any(t not in mine for t in from_genus) or any(t not in mine for t in higher.get(("family", family), {})):
+                counts["taxa_inheriting"] += 1
         return counts
 
     def _index_assertion(self, g: Graph, formal: URIRef, a: dict, taxon, source, statements, text) -> None:
@@ -1106,7 +1152,14 @@ class Builder:
                 counts["growth_traits"] = self.ncvc_extras(cfg, index)
             else:
                 counts["occurrences"] = self.collenette_extras(cfg, places, key=key)
-            counts.update(_disposition_counts(cfg["dispositions"]))
+            if cfg.get("snapshot"):
+                # The dispositions belong to the run that is rewriting the corpus, not to the snapshot
+                # indexed here (WFO, 28 Nov 2026: 4.66M statements of the full run against the 343
+                # assertions of the 15-record snapshot). Count the snapshot's own statements.
+                counts["phenotype_rows"] = counts["assertions"] + counts["pending"]
+                counts["rows_formalized"] = counts["assertions"]
+            else:
+                counts.update(_disposition_counts(cfg["dispositions"]))
             for name, sink in ((f"{key}/index", index), (f"{key}/places", places)):
                 files[name] = sink.close()
             self.summary[key] = dict(counts)
@@ -1142,6 +1195,73 @@ class Builder:
         }
         (self.out / "summary.json").write_text(json.dumps(self.summary, indent=1) + "\n")
         return self.summary
+
+
+# ---------------------------------------------------------------------------------------------
+# Traits stated for a genus or a family (user request of 2026-11-30): a flora that describes a genus
+# or a family states its traits once, for all its species ("ovary inferior" in the description of the
+# family). A species of that flora is linked to such a record with fb:inherits when the flora states
+# nothing of that trait for the species itself; the genus comes before the family. Only within the
+# flora: a family description is regional (Flora Zimbabwe's Gesneriaceae have a superior ovary,
+# Caribbean Gesneria an inferior one). The records stay those of the genus or the family (their
+# fb:taxon), so counts, contradictions and identification use only what a flora states of a species.
+
+# A flora whose genus descriptions are published as a source of their own; that source states the rank
+# "species" for every description, which are all genera.
+INHERIT_FROM = {"fdac": ("fdac-genera",)}
+GENUS_SOURCES = {"fdac-genera"}
+OLD_FAMILY_NAMES = {"Compositae", "Gramineae", "Leguminosae", "Palmae", "Cruciferae", "Labiatae", "Umbelliferae", "Guttiferae"}
+_AUTHOR_PARTICLES = {"de", "van", "von", "ex", "et", "du", "f.", "d'", "la", "le", "der", "den", "auct.", "hort."}
+_INFRAGENERIC = {"sect.", "subg.", "subgen.", "ser.", "subsect.", "tribe", "trib."}
+
+
+def taxon_rank(name: str, stated: str = "") -> tuple[str, str]:
+    """('family'|'genus'|'species'|'', the genus or family name) of a printed name with its author."""
+
+    words = name.replace("\u00d7", " \u00d7 ").split()
+    if not words or not words[0][:1].isupper():
+        return "", ""
+    first = words[0]
+    if first.endswith("aceae") or first in OLD_FAMILY_NAMES:
+        return ("family", first) if len(words) == 1 or not words[1][:1].islower() or words[1] in _AUTHOR_PARTICLES else ("", "")
+    if len(words) == 1:
+        return ("genus", first)
+    second = words[1]
+    if second in _INFRAGENERIC:
+        return "", ""
+    if second == "\u00d7" or (second[:1].islower() and second not in _AUTHOR_PARTICLES):
+        return "species", first
+    # A capital second word is an author ("Celtis L.") or an old capitalised epithet ("Manilkara
+    # Welwitschii", Flora Gabon): the flora's stated rank decides, a genus only when it says so.
+    return ("genus", first) if (stated or "").lower() == "genus" else ("species", first)
+
+
+class _TraitKeys:
+    """What a record states a trait of: the part (with its position, its whole and its carrier) and the
+    attribute (shape, length, ovary position)."""
+
+    def __init__(self) -> None:
+        from flopo2.verify.data_model import _load_attribute_ids, nearest_shared_attribute
+
+        self._ids = _load_attribute_ids(Path("config/pato_lexicon.tsv"))
+        self._nearest = nearest_shared_attribute
+        self._cache: dict[str, str] = {}
+
+    def attribute(self, a: dict) -> str:
+        if a.get("value_terms") or a.get("qualitative_value_relation"):
+            return a.get("pato_id") or ""
+        quality = a.get("pato_id") or ""
+        if quality not in self._cache:
+            self._cache[quality] = self._nearest([quality], self._ids) or quality
+        return self._cache[quality]
+
+    def __call__(self, a: dict) -> tuple:
+        return (
+            a.get("po_id"), self.attribute(a),
+            tuple(sorted(a.get("bearer_context_qualities") or [])),
+            (a.get("bearer_whole") or {}).get("whole_term", ""),
+            (a.get("carrier") or {}).get("carrier_term", ""),
+        )
 
 
 def _disposition_counts(path: Path) -> Counter:
@@ -1250,7 +1370,7 @@ def main(argv: list[str] | None = None) -> None:
         # taxon_iri added), not the live corpus the run is rewriting.
         snapshot = RDF_DIR / f"{key}-corpus-tagged.jsonl"
         if snapshot.exists():
-            SOURCES[key] = {**SOURCES[key], "corpus": snapshot}
+            SOURCES[key] = {**SOURCES[key], "corpus": snapshot, "snapshot": True}
             print(f"{key}: full run unfinished; using the previous atlas snapshot {snapshot}", file=sys.stderr)
         else:
             available.remove(key)

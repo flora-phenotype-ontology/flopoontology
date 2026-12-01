@@ -445,7 +445,7 @@ async function taxonPage(t) {
       return;
     }
   }
-  const [g, info, names, allRecords, merged, places, growth, pending, notes, conflicts] = await Promise.all([
+  const [g, info, names, allRecords, merged, places, growth, pending, notes, conflicts, inherited] = await Promise.all([
     groups(),
     sparql(`SELECT (SAMPLE(?l) AS ?label) (SAMPLE(?a) AS ?auth) (SAMPLE(?f) AS ?family) (SAMPLE(?o) AS ?order) (SAMPLE(?w) AS ?wfo) (SAMPLE(?ip) AS ?ipni)
       (GROUP_CONCAT(DISTINCT ?ar; separator="، ") AS ?arabic) (SAMPLE(?elo) AS ?emin) (SAMPLE(?ehi) AS ?emax) (SAMPLE(?nr) AS ?range) WHERE {
@@ -471,6 +471,9 @@ async function taxonPage(t) {
     sparql(`SELECT ?kind ?text ?src WHERE { VALUES ?kind { fb:abundance fb:habitat } ${T} ?kind ?node . ?node rdfs:label ?text ; fb:source/rdfs:label ?src }`),
     sparql(`SELECT ?c (SAMPLE(?k) AS ?kind) (SAMPLE(?cm) AS ?note) (SAMPLE(?bs) AS ?between) (GROUP_CONCAT(STR(?m); separator=" ") AS ?members) WHERE {
       ?c a fb:Conflict ; fb:taxon ${T} ; fb:kind ?k ; rdfs:comment ?cm ; fb:betweenSources ?bs ; fb:member ?m } GROUP BY ?c`),
+    // Traits a flora states for the genus or the family and not for this species (fb:inherits).
+    sparql(`SELECT ?r ?label ?text ?src ?anc ?al WHERE { ${T} fb:inherits ?r . ?r rdfs:label ?label ; fb:text ?text ; fb:taxon ?anc ;
+      fb:source/rdfs:label ?src ; fb:status ?st FILTER(STR(?st) != "blocked") ?anc rdfs:label ?al }`),
   ]);
   const pane = document.getElementById("tpane");
   if (!pane) return;
@@ -603,6 +606,16 @@ async function taxonPage(t) {
     <p class="muted">These statements failed an automatic check. They are kept for the record and are not counted as traits.</p>
     <ul>${blocked.map((r) => `<li><b>${esc(r.label)}</b> <span class="chip ${sourceClass(r.source)}">${esc(r.source)}</span><br>${highlight(r.context, r.text)}</li>`).join("")}</ul></details>` : "";
 
+  const byAncestor = new Map();
+  for (const r of inherited) {
+    const k = `${r.anc}|${r.src}`;
+    (byAncestor.get(k) || byAncestor.set(k, { anc: r.anc, al: r.al, src: r.src, rows: new Map() }).get(k)).rows.set(r.r, r);
+  }
+  const inheritedHtml = byAncestor.size ? `<h3>Stated for its genus or family</h3>
+    <p class="muted">The flora describes these traits once, for the genus or the family, and states nothing of them for this species. They are not counted among its annotations.</p>
+    ${[...byAncestor.values()].map((a) => `<details class="pending inherited"><summary>${n(a.rows.size)} from <a href="${taxonHref(a.anc)}"><i>${esc(a.al)}</i></a> <span class="chip ${sourceClass(a.src)}">${esc(a.src)}</span></summary>
+      <ul>${[...a.rows.values()].sort((x, y) => x.label.localeCompare(y.label)).map((r) => `<li title="${esc(r.text)}"><b>${esc(r.label)}</b></li>`).join("")}</ul></details>`).join("")}` : "";
+
   pane.innerHTML = html`
     <div class="taxon-head">
       <h1>${esc(i.label)}</h1>
@@ -620,6 +633,7 @@ async function taxonPage(t) {
         <h2>Traits</h2>
         ${conflictBox}
         ${records.length ? `<p class="muted">${n(records.length)} annotations. Select a row to see the sentence it was read from, and to say whether the annotation is right.</p><p class="reviewbar" id="reviewbar" hidden></p><div class="tablewrap"><table class="traits"><thead><tr><th scope="col">Statement</th><th scope="col">Value</th><th scope="col">Source and review</th></tr></thead><tbody>${traitRows}</tbody></table></div>` : `<p class="muted">No trait annotations yet.</p>`}
+        ${inheritedHtml}
         ${blockedHtml}
         ${pending.length ? `<details class="pending"><summary>${n(pending.length)} statements not yet annotated</summary><ul>${pending.map((p) => `<li>${highlight(p.context, p.text)} <span class="muted">— ${esc(p.reason.replace(/_/g, " "))}</span></li>`).join("")}</ul></details>` : ""}
       </div>
