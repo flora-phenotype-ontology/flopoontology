@@ -12,6 +12,7 @@ staged endpoint.
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import time
 import urllib.parse
@@ -22,8 +23,11 @@ from pathlib import Path
 def main() -> None:
     endpoint, web = sys.argv[1], Path(sys.argv[2])
     queries = json.loads((web / "precomputed-queries.json").read_text(encoding="utf-8"))
-    out = web / "precomputed"
-    out.mkdir(exist_ok=True)
+    # Written to a temporary folder and renamed when every query has an answer: the deploy skips this
+    # step when web/precomputed exists, so a failed run must not leave part of it behind.
+    final, out = web / "precomputed", web / "precomputed.partial"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir()
     for name, query in queries.items():
         started = time.time()
         request = urllib.request.Request(
@@ -34,6 +38,8 @@ def main() -> None:
         rows = [{k: v["value"] for k, v in b.items()} for b in bindings]
         (out / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"precomputed {name}: {len(rows)} rows in {time.time() - started:.1f}s")
+    shutil.rmtree(final, ignore_errors=True)
+    out.rename(final)
 
 
 if __name__ == "__main__":

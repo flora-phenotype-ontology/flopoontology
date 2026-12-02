@@ -100,7 +100,7 @@ start_qlever() {  # colour stamp
   docker run -d --name "$name" --restart unless-stopped -u "$(id -u):$(id -g)" \
     -p "127.0.0.1:$port:$port" -v "$RELEASES/$2/index:/data" -w /data \
     --entrypoint /qlever/qlever-server "$QLEVER_IMAGE" \
-    -i atlas -p "$port" -j 8 -m 8G -c 4G -s 30s --index-description "FLOPO Trait Atlas $2" >/dev/null
+    -i atlas -p "$port" -j 8 -m 16G -c 4G -s 120s --index-description "FLOPO Trait Atlas $2" >/dev/null
   for _ in $(seq 120); do
     curl -sf "http://127.0.0.1:$port/?query=ASK%7B%3Fs%20%3Fp%20%3Fo%7D" -H 'Accept: application/sparql-results+json' \
       | grep -q true && return 0
@@ -183,6 +183,9 @@ checks preflight "$REL" ${LIVE_STAMP:+--previous "$RELEASES/$LIVE_STAMP"} || die
 
 # Stage 2: QLever index, candidate endpoint on the idle colour, staging checks and parity.
 if [[ $WEB_ONLY == 0 ]]; then
+if [[ ${REUSE_INDEX:-0} == 1 && -f $REL/index/atlas.meta-data.json ]]; then
+log "the QLever index of $STAMP is used again"
+else
 log "QLever index"
 mkdir -p "$REL/index"
 files=(); for f in "$REL"/rdf/*.nq; do files+=(-f "rdf/$(basename "$f")"); done
@@ -195,6 +198,7 @@ echo '{"num-triples-per-batch": 1000000}' > "$REL/index/settings.json"
 docker run --rm -u "$(id -u):$(id -g)" -v "$REL:/data" -w /data --entrypoint /qlever/qlever-index "$QLEVER_IMAGE" \
   -i index/atlas "${files[@]}" -F nq -s index/settings.json -j "${QLEVER_INDEX_THREADS:-2}" \
   -m "${QLEVER_INDEX_MEMORY:-6G}" > "$REL/index.log" 2>&1 || { tail -20 "$REL/index.log"; die "index build failed"; }
+fi
 log "QLever $COLOUR on port ${PORT[$COLOUR]}"
 start_qlever "$COLOUR" "$STAMP"
 fi
