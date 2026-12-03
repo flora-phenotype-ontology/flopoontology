@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00438",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Begonia plieranensis",
+   "reason": "measurement_missing_unit",
+   "statement": "are sparse and irregularly distributed",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "pubescence",
+   "context": "ll), its thicker stems 4–5 mm wide (vs. ca. 2 mm wide), the hairs on leaves are pale green or white on a green base (vs. red or dark hairs on a dark red base), are sparse and irregularly distributed (vs. dense and regularly distributed), the lamina is larger, 11.2–16 × 5–8 cm (vs. 6–9 × 2.3–3.5 cm), with broad side 2",
+   "id": "P00438"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trichome of leaf: sparse PATO:0001609",
+   "fix": "The subject comes from the preceding clause ('the hairs on leaves'). Transcribe hairs (trichome, container leaf) with sparse PATO:0001609 and 'irregularly distributed' as a spatial-pattern value. Drop the '(vs. ...)' part, which describes the compared taxon.",
+   "reason": "This is a diagnosis, but the transcribed clause states the hair density of this taxon. The entity and the quality ('leaf', 'pubescence' with a missing unit) were mis-transcribed."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/flora_review_rules.tsv (irregularly scattered -> sparse, PATO:0001609)",
+   "fix": "Read 'sparse and irregularly distributed' as sparse PATO:0001609 (the rules already map 'irregularly scattered', 'sparsely distributed' and 'scattered' to it) on the trichomes of the leaf: bearer trichome PO:0000282, container leaf PO:0025034, or leaf sparsely hairy. No unit is involved: this is a pilosity value, not a measurement. The 'vs. dense and regularly distributed' half compares another species and is left out.",
+   "reason": "The phrase is a pilosity value with an existing rule; the row was held as a measurement missing a unit, and the part of the sentence that is a comparison with another taxon is only the 'vs.' half."
+  }
+ },
+ {
+  "key": "patterns:P00414",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Dyckia saxatilis",
+   "reason": "measurement_missing_unit",
+   "statement": "slightly recurved",
+   "transcribed_entity": "anther",
+   "transcribed_quality": "orientation",
+   "context": "mens, the blades very broadly obovate, emarginate; filaments connate for 2 mm above the common tube with the petals, the anthers triangular-elliptic, subacute, slightly recurved; style very short.",
+   "id": "P00414"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "anther recurved PATO:0002211",
+   "fix": "Transcribe the value recurved PATO:0002211, with 'slightly' as a degree/approximation qualifier, instead of the attribute 'orientation'. Annotate with pattern 00.",
+   "reason": "The quality slot holds the attribute and the value is in the statement, so the annotator expected a measurement. No unit is involved."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Annotate anther, recurved PATO:0002211 (a plain value, no unit); 'slightly' is a degree and is kept in RDF only, as for 'slightly recurved' elsewhere. The row must not go to the measurement check: it has no number and no dimension.",
+   "reason": "An orientation value was transcribed as an orientation, but the row was held as a measurement missing a unit; the basic pattern covers it without any number."
+  }
+ },
+ {
+  "key": "patterns:P00071",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Dolichos trilobus",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Twining herbs",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "twining",
+   "context": "Twining herbs. Stems slender, glabrous or subglabrous. Leaves pinnately 3-foliolate; stipules ovate, ca. 3 mm, veins conspicuous; pet",
+   "id": "P00071"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "config/flopo_flora_value_terms.tsv FLOPO:0991108 climbing",
+   "fix": "Apply the reviewed habit-noun rule: 'twining herbs' -> whole plant PO:0000003 with climbing FLOPO:0991108 (twining is a kind of climbing; the twining value class has no EQ signature yet, so climbing is used until it has one) plus herbaceous PATO:0002352. Add 'twining herb(s)' to the source words of climbing and give the legacy whole-plant climbing phenotype class its signature.",
+   "reason": "The value class exists and already carries vine/liana among its bearer words; only the noun form and the missing EQ signature of the legacy habit class blocked the row."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining: a climbing quality of a plant by virtue of its stem winding spirally around a support",
+   "fix": "Add twining as a child of climbing FLOPO:0991108, a sibling of root-climbing FLOPO:0991319. Also add the synonym 'volubile' (French). 'Herbs' is herbaceous (habit noun).",
+   "reason": "There is no twining value, and the existing FLOPO class has no EQ signature to give it one."
+  }
+ },
+ {
+  "key": "patterns:P00250",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Chamaecrista parvistipula",
+   "reason": "explicit_disjunction",
+   "statement": "sepals reddish or the inner subpetaloid",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "reddish",
+   "context": "cate, bracteolate above middle; bracteoles ovate obtuse or lance-acuminate, 1-2.5 mm, persistent; buds ovoid-acuminate, minutely strigulose at least to middle; sepals reddish or the inner subpetaloid, ovate- or lance-acuminate, 8-11.5 mm; petals newly expanded pale or cream yellow, by noon of first day in sun fading p",
+   "id": "P00250"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "alternative with its own bearer",
+   "fix": "Slots: two operands with different bearers: (sepal, reddish) or (inner sepal [FLOPO inner FLOPO:0991378 via pattern 18], petaloid FLOPO:0991141, approximately for 'sub-'). OWL: the taxon has phenotype some (P1 or P2), where P1 and P2 are the two phene classes. Pattern 07 only allows unions over values of one bearer.",
+   "reason": "The alternatives differ in both the part (all sepals or the inner ones) and the quality."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/08-alternative-with-frequency.md",
+   "fix": "Two operands on sepal PO:0009031: reddish (colour) and, for the inner sepals only, subpetaloid (petal-like). The second operand carries the inner position (FLOPO:0991378 in bearer_context_qualities, pattern 18) and is unioned with the first under one_of across attributes (07b), keeping 'the inner' as the operand's context. Add 'subpetaloid' as an exact synonym of petaloid FLOPO:0991141, which is missing from its synonyms.",
+   "reason": "The two values sit under different attributes (colour and shape) and one of them is limited to a position, which is exactly the alternative-with-its-own-constraint case; the disjunction was held although both terms exist."
+  }
+ },
+ {
+  "key": "patterns:P00365",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Maxillaria crocea",
+   "reason": "relation_to_another_part",
+   "statement": "dorsal(ais) sépala(s) e pétala(s) posição em relação a(s) coluna(s) recurvada(s)",
+   "transcribed_entity": "dorsal petal",
+   "transcribed_quality": "position",
+   "context": "s por pseudobulbo/mais curta que folha(s). Flor: sépala(s) pétala(s) e principal cor e padrão amarela; labelo principal cor e padrão amarelo/castanho/vermelho; dorsal(ais) sépala(s) e pétala(s) posição em relação a(s) coluna(s) recurvada(s); sépala(s) formato lanceolada(s)/ápice(s) agudo(s); pétala(s) formato lanceolada(s)/ápice(s) agudo(s); pétala(s) tamanh",
+   "id": "P00365"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "dorsal sepal and petals: recurved",
+   "fix": "There are two records: the dorsal sepal (sepal with its position, pattern 18) recurved PATO:0002211, and the petals recurved PATO:0002211. 'Em relação à coluna' only says what the orientation is measured against. It is not a second part.",
+   "reason": "An orchid has no 'dorsal petal'. The text gives the orientation of the dorsal sepal and the petals, and its value is 'recurvadas'."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "column (gynostemium): the fused androecium and style of an orchid flower; FLOPO anatomy class part of flower PO:0009046",
+   "fix": "With the column grounded, the statement is pattern 09: dorsal sepal PO:0009031 and petal PO:0009032 recurved (PATO:0002211) towards the column, the phrase 'posição em relação a(s) coluna(s)' kept as comparison_text. 'Dorsal' is not a series position in config/flora_context_words.tsv; if the flora means the median sepal it stays cue text.",
+   "reason": "The relation itself is covered; the second term of the relation has no PO class, which is what left the row unannotated."
+  }
+ },
+ {
+  "key": "patterns:P00554",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Hoffmannia decurrens",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "calyx and hypanthium rufousvillous or villosulous",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "rufousvillous",
+   "context": " many-flowered, sessile or short-pedunculate, the branches rufous-villosulous, the flowers subsessile, or the pedicels sometimes 5 mm. long, the bracts minute; calyx and hypanthium rufousvillous or villosulous, the hypanthium obovoid, 2.5-3 mm. long, the calyx-lobes triangular or narrowly triangular, 1-1.5 mm. long, obtuse; cor",
+   "id": "P00554"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Split the coordinated bearers into calyx PO:0009060 and hypanthium. Split the OCR join 'rufousvillous' into villous FLOPO:0991051 plus hair colour rufous. 'Villosulous' is approximately villous, so the union collapses to villous (approximately).",
+   "reason": "Two bearers, an OCR join and a near-synonym alternative blocked a covered construction."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "villosulous: covered with minute, soft, shaggy hairs (diminutive of villous FLOPO:0991051)",
+   "fix": "Add it as a FLOPO pilosity value under PATO:0000066, sibling of villous FLOPO:0991051 and puberulent; then 'rufous-villous or villosulous' is a 07a union of two pilosity values on the calyx PO:0009060, with the hypanthium PO:0009065 as a second record. 'rufous' is the colour of the hairs and belongs to the trichomes, not to the calyx.",
+   "reason": "One value is in hand (villous) and the other is a diminutive with no term, so the union cannot be formed; the alternatives are of one attribute, not a continuum."
+  }
+ },
+ {
+  "key": "patterns:P00510",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Anulocaulis annulatus",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "exserted 1-2 mm",
+   "transcribed_entity": "stamen",
+   "transcribed_quality": "exserted",
+   "context": "hes of inflorescence; perianth 9-10 mm, tube very pale pink to rose-pink, densely shaggy-hairy, limbs very pale pink to rose-pink, gradually flared; stamens 3, exserted 1-2 mm.Fruitsbroadly fusiform, 3.5-6 × 2.1-2.7 mm, not secreting mucilage when wetted; ribs 10, well defined, linear, low, nar",
+   "id": "P00510"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "relational_quality_with_magnitude",
+   "fix": "Stamen exserted (PATO:0000623), towards the perianth or the tube when the clause names it, with the projecting length 1-2 mm. OWL: the relational quality only. RDF: fb:low 1, fb:high 2, mm, as the extent of the exsertion.",
+   "reason": "A relation that carries a measurement, as in \"exserted up to 2 mm beyond anthers\"."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "The quality is the value exserted PATO:0000623 (not an attribute), so the gate's attribute check rejects it although the numbers are right. Stamen PO:0009029 with exserted PATO:0000623, and the projection 1-2 mm kept as fb:low 1, fb:high 2, unit mm. Allow a value quality to carry a length when the wording is 'exserted N mm' / 'included by N mm'; the structure it projects beyond (the perianth) stays in the comparison text.",
+   "reason": "A measurement of a projection whose quality is a value (exserted); the numbers are fine and only the attribute rule blocks it."
+  }
+ },
+ {
+  "key": "patterns:P00361",
+  "item": {
+   "flora": "ncvc-saudi",
+   "taxon": "Anabasis articulata (Forssk.) Moq.",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "The fruit is winged",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "winged",
+   "context": ", composed of nodes and short internodes. The leaves are opposite and reduced to small scales. The flowers are bisexual, axillary, solitary and reddish-yellow. The fruit is winged and surrounded by a membrane.",
+   "id": "P00361"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "winged = PATO:0104354 winged (exact synonym alate: 'a shape quality inhering in a bearer by virtue of the bearer having one or more conspicuous, thin, flattened extensions that project from its main body')",
+   "fix": "The class exists in config/pato_lexicon.tsv but has no lexicon/rule row, so the word hit a phenotype class with no EQ signature. Add a rule 'winged/alate' -> PATO:0104354 for fruit PO:0009001 (and seed, pod, capsule), then the record is fruit has characteristic some winged.",
+   "reason": "The structure is a plain part + quality on a fruit; only the grounding row for the adjective is absent. Do not propose a new FLOPO value: PATO already carries the quality intended for a fruit."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "flopo2/ingest/ncvc_normalization.tsv row Q75 sends fruit 'winged' to the primitive class FLOPO_0900021, which has no EQ signature. Row Q83 holds 'winged' because there is no wing-bearing term. The PATO lexicon now has winged (PATO:0104354, synonym alate). Map both rows to PATO:0104354 on fruit PO:0009001. 'Surrounded by a membrane' is a separate statement.",
+   "reason": "The part and the quality both have terms. Only an out-of-date normalization rule blocks it."
+  }
+ },
+ {
+  "key": "patterns:P00328",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Rosa tibetica",
+   "reason": "explicit_disjunction",
+   "statement": "prickles scattered or in pairs, yellowish",
+   "transcribed_entity": "spine",
+   "transcribed_quality": "yellowish",
+   "context": "Shrubs small. Branchlets slightly curved, glabrous; prickles scattered or in pairs, yellowish, straight, often intermixed with bristles. Leaves including petiole ca. 4 cm; stipules mostly adnate to petiole, free p",
+   "id": "P00328"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "'scattered' (distributed PATO:0001566) and 'in pairs' (paired FLOPO:0991004) are both spatial pattern (PATO:0000060), so 07a applies without a pair-table row. Ground the bearer to prickle PO:0025169 (Rosa has prickles, not spines) and keep 'yellowish' as a separate approximate colour record (pattern 01). If 'scattered' is judged a doubtful grounding, add the pair (PATO_0001566, FLOPO_0991004) to config/flora_union_pairs.tsv instead.",
+   "reason": "A disjunction of two values of one attribute; the bearer word, not the union, was the obstacle."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "prickles ... yellowish",
+   "fix": "The bearer is prickle PO:0025169, not spine. 'Yellowish' is pattern 00 with approximately (pattern 01). The disjunction 'scattered or in pairs' belongs to a separate arrangement record.",
+   "reason": "Prickles are epidermal outgrowths; spines are modified organs. The disjunction does not involve the colour."
+  }
+ },
+ {
+  "key": "patterns:P00072",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Tillandsia fasciculata var. fasciculata",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "spikes rarely less than 10 cm",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "length",
+   "context": "Inflorescences palmate, slightly stipitate, with short sterile bracteate base, spikes rarely less than 10 cm. Floral bracts 3 cm--4.8 cm.",
+   "id": "P00072"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Read 'rarely less than 10 cm' as a strict lower bound (value_low 10, unit cm, low_exclusive) of the spike (spike inflorescence PO:0030117) with frequency rare in RDF, and 'rarely more than' as the mirror upper bound as for P00053. Add 'rarely less than', 'rarely more than', 'seldom less than' to the cue list and drop the sentence that a negated cue is never a bound.",
+   "reason": "This is a bounded measurement with a frequency qualifier; only the cue wording is unrecognised, and the pattern is the place to fix it."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "usual bound with rare exceedance",
+   "fix": "Bearer: spike (inflorescence branch), not the whole inflorescence. Length with a usual minimum of 10 cm, and 'rarely' attached to falling below it. RDF only: fb:low 10 cm, fb:undershootFrequency 'rarely'. No OWL bound.",
+   "reason": "This is the lower-bound mirror of P00053. Pattern 02 leaves 'rarely less than' unread."
+  }
+ },
+ {
+  "key": "patterns:P00213",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Cousinia caespitosa",
+   "reason": "relation_to_another_part",
+   "statement": "ribs apically prolonged into a tooth",
+   "transcribed_entity": "rib",
+   "transcribed_quality": "apically prolonged into a tooth",
+   "context": "to a 1.5-2 mm spine; inner phyllaries broadly linear, ca. 15 × 1 mm, apex acuminate. Corolla purplish red, ca. 1.2 cm, tube ca. 9 mm. Achene brown, ca. 5.5 mm, ribs apically prolonged into a tooth. Fl. and fr. Jul-Sep. Rocky mountain slopes; ca. 3200 m. W Xinjiang (Wuqia) [Kazakhstan].",
+   "id": "P00213"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "part present at a position",
+   "fix": "Slots: the part present (tooth), the host part (rib of the achene), the region (apex). OWL: has part some (rib and part of some achene and has part some (apical region and has part some tooth)). RDF: record with fb:bearer rib, fb:presentPart tooth, fb:region apex.",
+   "reason": "'prolonged into a tooth' states that a part is present at the apex of another part. No pattern covers this."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Split the quality: rib is prolonged (increased length PATO_0000573) at its apex, and the part it is prolonged into is a tooth. The relation 'into' needs a row: 'prolonged into X / produced into X' -> PATO:0000573 towards tooth PO_0025518 (as 'exceeding X' is read for comparison). Bearer: achene rib (fruit PO_0009001 with 'rib' a ridge of the achene, whose class was rejected as a generic part and must be resolved from the organ).",
+   "reason": "The second part (the tooth) is stated; only the 'into' relation and the rib's grounding are missing."
+  }
+ },
+ {
+  "key": "patterns:P00161",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Belvisia platyrhynchos Copel.",
+   "reason": "relation_to_another_part",
+   "statement": "somewhat constricted below the spike",
+   "transcribed_entity": "lamina",
+   "transcribed_quality": "constricted below the spike",
+   "context": "le to clearly stalked, stipe up to 1(-4) cm long, 2-4 mm thick; lamina linear-lanceolate to linear, 5-75 by 1-5 cm, index 5-20; narrowed towards base and apex, somewhat constricted below the spike; spike lanceolate to linear-lanceolate, 2-10 by 0.5-2 cm, index 3-11.5. Sori: Sori close to the midrib, when ripe cover",
+   "id": "P00161"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The lamina is constricted PATO:0001847 with respect to another part (the spike), which is the position branch of pattern 09. Add 'below X' / 'above X' as relation cues that take the named part as the towards target, with the 'spike' grounded to the sorus-bearing distal part of the lamina (sorus PO:0025359 is in PO; a FLOPO class for the fertile part of a fern lamina would ground it exactly). 'somewhat' is a degree cue in RDF.",
+   "reason": "The relation word 'below' is not in the cue table of pattern 09, so the second part was never named and the row fell to relation_to_another_part."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "region defined by a landmark",
+   "fix": "Bearer: the region of the lamina just below (proximal to) the fertile spike, as part of the lamina and adjacent to the spike. Quality: constricted PATO:0001847, with 'somewhat' as value_qualifier approximately. OWL: has part some (lamina and has part some (region and adjacent to some spike) and has characteristic some constricted). RDF keeps the landmark and the cue 'below the spike'.",
+   "reason": "Constricted exists. The place is set by another part, not by a fixed region such as the apex, base or margin, so slot 1 cannot hold it and pattern 09 does not fit, because constricted is not relational."
+  }
+ }
+]

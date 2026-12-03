@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00550",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "disarticulating (breaking up at maturity): a structural quality of a spikelet by virtue of its separating into its units at maturity",
+  "reason": "Disarticulating ('breaking up at maturity') is a structural quality (under PATO:0000141, alongside dehiscent FLOPO:0991149 and jointed FLOPO:0991154) of the spikelet PO:0009051, with 'at maturity' already handled as the mature bearer state. Answer A invents a 'part present at a position' pattern and introduces abscission zone PO:0000146 and spikelet rachilla PO:0009080, neither of which is in the statement.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00156",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The value class climbing FLOPO:0991108 and bearer whole plant PO:0000003 already exist; the statement only needs the grounding rule for 'climber' (row Q10 in flopo2/ingest/ncvc_normalization.tsv) to map to that EQ pair instead of the unsigned class FLOPO_0985031. Answer A wrongly classifies a grounding rule for an existing term as 'missing_term'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00283",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+  "reason": "The definition of climbing FLOPO:0991108 already includes twining round a support and existing rules (R0321 twiner, R0614 voluble) map to it, so row Q12 in ncvc_normalization.tsv should ground 'twining' to whole plant PO:0000003 + climbing FLOPO:0991108 instead of the unsigned class FLOPO_0985034. Answer B needlessly proposes a new value class when an existing term and rule update suffice.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00064",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "position of greatest width",
+  "reason": "Both docs/odp/README.md and docs/odp/17-value-defined-by-a-measure.md explicitly state that pattern 17 defines value classes and no annotation record carries it, while docs/annotation-context-patterns.md lists 'position of greatest width' as an open new pattern. Answer B treats pattern 17 as an existing record-level annotation pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00244",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, kind C region)",
+  "reason": "In FLOPO, fertile PATO:0000955 on leaf lamina PO:0020039 is an allowed EQ combination for spore-bearing fern laminae, and 'upper part' is already a distal region in config/flora_context_words.tsv that only needs to be read in the prefix form 'upper part of <organ>'. Answer B rejects PATO:0000955 and fabricates a sorus PO:0025359 presence pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00553",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "position of greatest width",
+  "reason": "As with P00064, pattern 17 defines value classes and no annotation record carries it, whereas 'position of greatest width' is an open new pattern in docs/annotation-context-patterns.md. Answer A also wrongly claims that a widest point above 0.5 entails obovate in pattern 17, whose core for obovate PATO:0001936 requires >= 0.6.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00327",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "sympodial unit (shoot segment of a sympodium, from one axillary bud to its terminal inflorescence); count container",
+  "reason": "In Solanum descriptions, 'Sympodial units typically 3-6-foliate' counts the leaves (PO:0025034, '-foliate') borne on a sympodial unit, requiring a container term for sympodial unit and a 'foliate -> leaf' row in config/flora_counted_parts.tsv. Answer B confuses '-foliate' (leaves) with '-foliolate' (leaflets, PO:0020049).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00350",
+  "verdict": "neither",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "Rule R1674 already maps French 'lianeux' to climbing FLOPO:0991108, and the record failed only because the transcribed English quality 'liana' hit row Q14 in flopo2/ingest/ncvc_normalization.tsv (unsigned FLOPO_0900035 'whole plant lianescent'). Answer A uses the wrong decision 'missing_term' and cites FLOPO_0985031 instead of FLOPO_0900035, while Answer B targets docs/flora-annotation-playbook.md and proposes adding 'lianeux' (already present) with an extra ligneous PATO:0002348 quality.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00233",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "comparison with an implied second term",
+  "reason": "'abaxially paler' (following 'adaxially tinged gray-blue' in the same sentence) is the open new pattern 'comparison with an implied second term' listed in docs/annotation-context-patterns.md. Answer A describes that exact pattern in its target and fix but contradicts itself by setting the decision to 'not_annotatable'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00390",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The value class latrorse FLOPO:0991373 (with exact synonyms 'laterally dehiscent' and 'déhiscence latérale' for anther PO:0009066) already exists, so only a phrase grounding rule under pattern 00 is missing. Answer A identifies the same term and rule but misclassifies a missing grounding rule as 'missing_term'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00415",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "reason": "'branches that frequently exceed 50 mm' is a strict lower bound on branch (PO:0025073) length (PATO:0000122) with frequency qualifier 'frequently', covered by pattern 02 once 'exceed' is added alongside 'exceeding' in the strict lower-bound cues (and frequency-qualified records already stay out of OWL). Answer A confuses a frequency-qualified lower bound with 'bound on the maximum' ('to more than 1 m').",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00291",
+  "verdict": "B",
+  "decision": "not_annotatable",
+  "target": "",
+  "reason": "'with or without long, stiff hairs near sinuses' disjoins presence and absence of the same part, which is tautological in OWL and held by the negation policy rather than flattened to an invented 'sometimes' frequency cue as Answer A proposes.",
+  "confidence": "high"
+ }
+]

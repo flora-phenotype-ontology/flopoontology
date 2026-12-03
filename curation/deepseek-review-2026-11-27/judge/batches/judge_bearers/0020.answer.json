@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:upper and medial laminal cell",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100) with has position upper (FLOPO:0991376), and laminal cell with has position median (FLOPO:0991381): one record for each position",
+  "reason": "FLOPO already has a dedicated anatomy class for moss leaf lamina cells (laminal cell, FLOPO_0986100), whereas plant cell (PO_0009002) part of non-vascular leaf (PO_0025075) is too broad because it includes costal, alar and border cells. Answer A also specifies splitting the conjoined series positions upper (FLOPO:0991376) and median (FLOPO:0991381) into one record per position under pattern 18.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:inner basal cell",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100) at the base of the phyllid with position inner (FLOPO_0991378), patterns 12 and 18",
+  "reason": "In moss leaf descriptions, inner basal cells are laminal cells (FLOPO_0986100) in the base region of the phyllid located towards the costa (inner position FLOPO_0991378) as opposed to marginal or alar cells. Answer B misreads 'inner' in its target as an 'inner face' surface and misuses basal (FLOPO_0991002), which is defined for organs arising at the base of a stem or shoot system.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:flowering face",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "In Dorstenia, the flowering face is the flower-bearing upper surface of the expanded inflorescence receptacle (coenanthium), whereas PO's receptacle (PO_0009064, exact synonym 'flower receptacle') is the receptacle of a single flower. No reviewed region exists for a 'flower-bearing face', and a genus-specific class for 13 statements is not warranted.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:foliolar",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Foliolar' is an English adjective ('pertaining to a leaflet') produced here as a transcription/normalisation artefact for French 'folioles', and grounding it via rule:bearer to leaflet (PO_0020049) would also misannotate the pair counts ('Folioles 3-4 paires', '15-20 paires') as counts of single leaflets. It should be rejected and fixed in normalisation rather than added as a bearer synonym.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:spathe lobe",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "phyllome lamina lobe (PO_0025514) part of spathe (FLOPO_0986007), pattern 12; 'central lobe' takes has position median (FLOPO_0991381), pattern 18",
+  "reason": "A spathe (FLOPO_0986007) is an inflorescence bract (PO_0009054) and therefore a phyllome, so its lobes are expressed as phyllome lamina lobe (PO_0025514) part of spathe (FLOPO_0986007) under pattern 12 (with median FLOPO_0991381 for 'central lobe' under pattern 18), matching bract lobe. Answer A wrongly claims that no PO lobe class exists and fails to provide a valid part class.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:staminal ring",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "The examples mix distinct structures under 'staminal ring': an intrastaminal floral disc ('bourrelet intrastaminal', FLOPO_0986025), a ring of connate filaments or whorl of stamens ('staminal ring 1', staminal tube FLOPO_0986013), and the stamen-bearing hypanthial ring of Myrtaceae. Because the phrase is ambiguous without context, an unconditional rule to floral disc is unsafe.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:involucre margin",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "bract margin (PO_0025011) part of involucre (PO_0009100), margin with container",
+  "reason": "An involucre (PO_0009100) is a collective phyllome structure composed of involucral bracts, so its margin (e.g. 'margen escarioso glabro') is expressed as bract margin (PO_0025011) part of involucre (PO_0009100) in a part-of-whole bearer rule with container_id. Answer B relies on the context-table margin region, which reads stage/context qualifiers rather than a part named in the bearer slot.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:capsule pedicel",
+  "verdict": "B",
+  "decision": "rule:bearer",
+  "target": "infructescence fruit pedicel (PO_0004536)",
+  "reason": "A fruit pedicel is a shoot axis that bears a fruit rather than a part of the fruit (PO_0004536 is part_of infructescence PO_0006342), so Answer A's pattern 12 rule would falsely assert in OWL that the pedicel is part_of the capsule fruit (PO_0030091). Answer B rightly uses rule:bearer as a narrower term for infructescence fruit pedicel (PO_0004536) and notes the French moss caveat where 'pédicelle' of a capsule is the seta (PO_0030032).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:asexual reproduction",
+  "verdict": "both",
+  "decision": "not_a_part",
+  "target": "",
+  "reason": "Both answers rightly classify 'asexual reproduction' as a biological process rather than a plant structure (not_a_part) and note that the underlying moss presence/absence statements refer to asexual propagule (FLOPO_0986119). Whether target is left empty or notes FLOPO_0986119 makes no difference for a not_a_part decision.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:below midrib",
+  "verdict": "B",
+  "decision": "not_a_part",
+  "target": "",
+  "reason": "'Below midrib' is a count-position cue ('1-3 [sori/pinnae] below midrib') where the counted bearer is named elsewhere in the sentence and leaf midvein (PO_0020139) is only the landmark in pattern 14. Treating the phrase as a rule:bearer_part (Answer A) is wrong because the phrase itself does not name the bearer.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:capsule wing",
+  "verdict": "B",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Defining the new class at the organ level as 'fruit wing' (is_a cardinal organ part PO_0025001, part_of fruit PO_0009001, outgrowth of the pericarp PO_0009084), parallel to seed wing (FLOPO_0986091) and fruit beak (FLOPO_0986139), covers winged capsules, samaras and nutlets across floras. Answer A restricts the class to capsule fruit (PO_0030091) while listing the broader 'fruit wing' and the rejected generic word 'aile' as synonyms.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:corolla sinus",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "phyllome sinus (PO_0025383) part_of corolla (PO_0009059), pattern 12",
+  "reason": "The notch between corolla lobes is a phyllome sinus (PO_0025383) qualified by its whole, corolla (PO_0009059), which requires rule:bearer_part with part_of corolla (PO_0009059) in the target so the rule sets container_id. Answer B uses rule:bearer with bare phyllome sinus (PO_0025383) as target, dropping the corolla container from the rule despite mentioning it in the reason.",
+  "confidence": "high"
+ }
+]

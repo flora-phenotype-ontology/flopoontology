@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:blue-tinged",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "new: partial colour (tinge) of a part",
+  "reason": "A blue-tinged organ (such as a white petal faintly suffused with blue or a filament 'blue-tinged for ± 0.8-1.2 mm') has a partial wash or secondary flush of blue rather than an approximate overall blue hue. Pattern 01 (docs/odp/01-approximate-value.md) is restricted to '±', 'sub-' and '-ish' colour words where the whole part is roughly that colour.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:palatable",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "edible (PATO_0002139)",
+  "reason": "In flora descriptions ('Berries palatable', 'Berries palatable but sour'), 'palatable' states that the fruit is fit to eat, which maps directly to the existing term PATO_0002139 edible ('suitable for use as food'). Answer A unnecessarily mints a subjective flavour class and lists 'edible' as a synonym, colliding with PATO_0002139.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:subcalycine",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Across the examples ('bractéoles subcalicinales' versus 'Flowers small, subcalycine'), the word shifts between position just beneath the calyx and calyx-like appearance, so no single safe rule or class applies. Answer B also misapplies docs/odp/09-relation-to-another-part.md, which requires an explicit relation cue and a verbatim target part span ('calyx') in the source clause.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:isostemonous",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Isostemonous is a genuine botanical structural quality of an androecium or flower (stamens in one whorl equal in number to the perianth parts), parallel to existing FLOPO classes under PATO:0000141 such as didynamous (FLOPO:0991167) and tetradynamous (FLOPO:0991350). Answer B misuses docs/odp/10-ratio-to-another-part.md, which is for 1-D dimension ratios against a verbatim target noun phrase in the text.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:geotropic",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "In flora descriptions of pods and inflorescences, 'geotropic' is a distinct botanical orientation quality (growing or turning downward towards or into the ground, unlike passive hanging in PATO_0104035 pendent) under PATO:0000133 orientation. Answer B also cites a wrong identifier, claiming PATO:0000366 is 'up' when PATO:0000366 in ont/quality.obo is 'left'.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:supramedian",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "In 'soro(s) supramediano(s)' and 'wings supramedian to subapical', supramedian is the asserted positional quality of the sorus or wing (under PATO_0000140 position, sibling of FLOPO:0991299 medial (sensu botany) and FLOPO:0991328 intramarginal), not a context qualifier selecting a member of a series as in pattern 18 (docs/odp/18-position-of-the-bearer.md).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:finely denticulate",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "dentated (PATO_0001205)",
+  "reason": "Denticulate means minutely dentate and maps by rule to the existing broader term PATO_0001205 dentated (with 'finely' as a degree modifier), following the repository's established mappings of diminutives such as lobulate to lobed (PATO_0001979), crenulate to scalloped (PATO_0001889), and muriculate to muricate (FLOPO:0991139).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:stellately divergent",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "spreading (PATO_0104356)",
+  "reason": "Follicles or carpels that are 'stellately divergent' diverge outward from the floral axis, which is the orientation quality PATO_0104356 spreading ('directed outward and diverging from a principal axis'). PATO:0002065 star shaped is a shape quality and does not describe the orientation of diverging follicles.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:densely silvery",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "The examples ('or densely silvery to yellowish s...') show that 'densely silvery' is a transcription fragment truncated before the indumentum adjective ('sericeous', 'scaly', or 'stellate-lepidote') that 'densely' and 'silvery' modify. Answer A also misidentifies PATO:0001164 (dense, a mass-density quality under PATO:0001019) as 'dense pubescence'.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:violet-veined",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "new: quality of a named part of the bearer (vascular bundle PO_0005020 part of petal + violet PATO_0001424)",
+  "reason": "In 'petal: darker violet-veined', the colour violet (PATO_0001424) inheres in the veins (vascular bundle PO_0005020, exact synonym 'vein') of the petal rather than the whole petal, requiring the part-of-bearer pattern. Answer B is an empty placeholder.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:without white markings",
+  "verdict": "A",
+  "decision": "rule:negated_value",
+  "target": "not multi-colored (PATO_0001533)",
+  "reason": "Used on leaves (such as Goodyera species) to contrast plain green leaves with the white-marked leaves of congeners, this is captured directly by negating PATO_0001533 multi-colored (exact synonym 'variegated') while leaving the colour of the absent markings in the source text, as existing rules do for spotted and mottled patterns.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:calyx lobe length",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Like 'leaf length' and 'length' in the previous review, 'calyx lobe length' is a measurement heading rather than a quality or plant structure, and its examples mix a lobe count ('male flower: 5') with 1-D and 2-D measurements ('lobos del cáliz c. 2 mm', 'the lobes 2.5 × 1.82 mm'). A bearer rule on a quality candidate would lose the dimension and misannotate the count.",
+  "confidence": "high"
+ }
+]

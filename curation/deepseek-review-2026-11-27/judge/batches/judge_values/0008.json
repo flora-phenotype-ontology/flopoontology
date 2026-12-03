@@ -1,0 +1,475 @@
+[
+ {
+  "key": "values:minutely apiculate",
+  "item": {
+   "word": "minutely apiculate",
+   "floras": 2,
+   "statements": 28,
+   "examples": [
+    "leaf apex: apex obtuse or minutely apiculate",
+    "lip: minutely apiculate",
+    "floral bract: minutely apiculate or mucronulate"
+   ],
+   "with": [
+    "anther (PO_0009066)",
+    "leaf lamina (PO_0020039)",
+    "fruit (PO_0009001)",
+    "sepal (PO_0009031)",
+    "bract (PO_0009055)",
+    "leaf apex (PO_0020137)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:flopo_value",
+   "target": "mucronulate (FLOPO:0991055)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A minute abrupt point at the apex is a mucronulate apex, and the floras use the two words as alternatives ('minutely apiculate or mucronulate'). PATO has 'apiculate' only as a synonym of the attribute sharpness (PATO_0000944), which cannot be used as a value."
+  },
+  "answer_B": {
+   "decision": "rule:pato",
+   "target": "sharpness (PATO_0000944)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "apiculate"
+   ],
+   "reason": "PATO:0000944 sharpness has 'apiculate' as an EXACT synonym and is defined as a shape quality of the bearer's having a sharp or tapered end or point. 'Minutely' and the apex ('leaf apex PO:0020137', 'lip', 'bract apex') are a degree cue and a region, kept outside the class."
+  }
+ },
+ {
+  "key": "values:densely covered with lanceolate brown scales",
+  "item": {
+   "word": "densely covered with lanceolate brown scales",
+   "floras": 2,
+   "statements": 10,
+   "examples": [
+    "rhizome: densely covered with lanceolate b..."
+   ],
+   "with": [
+    "rhizome (PO_0004542)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/odp/00-part-and-quality.md (rhizome has part trichome PO_0000282 (synonym scale) with lanceolate and brown; rhizome scaly PATO_0001804)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A whole statement. The shape and colour belong to the scales, which are a part of the rhizome, not a quality word."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: indumentum with scale type (scaly PATO:0001804 + density + shape and colour of the scales)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Several statements at once: the rhizome is densely covered with scales (scaly, PATO:0001804) whose own qualities are lanceolate (PATO:0001877) and brown (FLOPO:0988003). The scale qualities inhere in the trichomes (PO:0000282, whose synonyms include scale and squama), so this is a compound, not a single term."
+  }
+ },
+ {
+  "key": "values:acrid-tasting",
+  "item": {
+   "word": "acrid-tasting",
+   "floras": 2,
+   "statements": 10,
+   "examples": [
+    "whole plant: acrid-tasting",
+    "whole plant: acrid- or slightly sweet-tasting",
+    "stem: acrid-tasting",
+    "stem: acrid- to sweet-tasting"
+   ],
+   "with": [
+    "whole plant (PO_0000003)",
+    "stem (PO_0009047)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rejected",
+   "target": "",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "acrid",
+    "pungent-tasting"
+   ],
+   "reason": "Acrid is exactly the word PATO uses in the definition of bitter (PATO:0002474: 'an acrid, sharp, or disagreeable flavor'), and the floras use acrid against 'sweet' in the same sentence, so a presumed separate acrid class would be doubtful; read 'acrid-tasting' as bitter and add it as a synonym or rule word for PATO:0002474."
+  },
+  "answer_B": {
+   "decision": "new_class",
+   "target": "",
+   "label": "acrid",
+   "parent": "PATO:0001329",
+   "definition": "A flavourful quality inhering in a plant structure by virtue of its having a sharp, burning or irritating taste.",
+   "synonyms": [
+    "acrid-tasting",
+    "acrid tasting"
+   ],
+   "reason": "A real taste quality used for diagnosis (e.g. latex and stems of Euphorbiaceae). PATO has bitter but no acrid, and FLOPO:0991340 sour sits under the same parent PATO:0001329. Sweet-tasting in the same statements needs its own rule."
+  }
+ },
+ {
+  "key": "values:hairs erect",
+  "item": {
+   "word": "hairs erect",
+   "floras": 2,
+   "statements": 18,
+   "examples": [
+    "stem: à poils dressés ou étalés",
+    "stem: ascending to erect hairs",
+    "leaf blade: Axils of secondary veins on lower..."
+   ],
+   "with": [
+    "stem (PO_0009047)",
+    "leaf lamina (PO_0020039)",
+    "pedicel (PO_0030112)",
+    "petal (PO_0009032)",
+    "lower lemma"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1: part of the bearer)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The hairs of the bearer (trichome PO_0000282) are erect (PATO_0000622). This is a quality of a part of the bearer."
+  },
+  "answer_B": {
+   "decision": "rule:pato",
+   "target": "erect (PATO_0000622)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "erect hairs",
+    "poils dressés"
+   ],
+   "reason": "The word states the direction of the hairs, which is PATO_0000622 erect; the bearer is the trichome (PO_0000282, hair is a synonym), a nested part of the stem, leaf or pedicel that the sentence names."
+  }
+ },
+ {
+  "key": "values:length of foot",
+  "item": {
+   "word": "length of foot",
+   "floras": 2,
+   "statements": 11,
+   "examples": [
+    "anther cap: foot ca. 4 mm",
+    "column: foot ca. 1 mm",
+    "column: foot ca. 10 mm"
+   ],
+   "with": [
+    "FLOPO_0986015",
+    "FLOPO_0986034"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:bearer",
+   "target": "column foot (FLOPO_0986081)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The foot is the orchid column foot, a part. The quality is length (PATO_0000122) with a measured value."
+  },
+  "answer_B": {
+   "decision": "rejected",
+   "target": "",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A measurement heading, not a quality: it is the length (PATO:0000122) of a 'foot', and 'foot' was already rejected as a generic part that needs the organ it belongs to (anther cap, column). The number belongs to the organ itself."
+  }
+ },
+ {
+  "key": "values:neck length",
+  "item": {
+   "word": "neck length",
+   "floras": 2,
+   "statements": 42,
+   "examples": [
+    "fruit: neck 0–2 mm",
+    "fruit: de 2-3 x 2 mm",
+    "fruit: ca. 0.2 mm"
+   ],
+   "with": [
+    "fruit (PO_0009001)",
+    "bulb (PO_0025356)",
+    "rhizome (PO_0004542)",
+    "hypanthium (PO_0009065)",
+    "nectary (PO_0009035)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rejected",
+   "target": "",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": "",
+   "reason": "'Neck' was rejected on 2026-11-13 as a generic part that needs its organ, and the statements attach the measurement to a fruit, a bulb, a rhizome, a hypanthium or a nectary with no class for the narrowed portion. Where the whole organ is narrowed at one end the quality is already FLOPO:0991297 necked."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/00-part-and-quality.md (part of the part: the neck of the fruit, bulb or hypanthium; length PATO_0000122); necked = FLOPO:0991297",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "This is the length of the neck of the bearer, which is a part of the part plus a measurement. Several examples ('de 2-3 x 2 mm') are mislabelled overall sizes and should be rejected one by one."
+  }
+ },
+ {
+  "key": "values:deltoid-acuminate",
+  "item": {
+   "word": "deltoid-acuminate",
+   "floras": 2,
+   "statements": 12,
+   "examples": [
+    "stipule: stipules deltoidacuminate",
+    "corolla: the lobes deltoidacuminate",
+    "stipule: with deltoid-acuminate or lanceol...",
+    "stipule: the uppermost deltoid- acuminate..."
+   ],
+   "with": [
+    "stipule (PO_0020041)",
+    "sepal (PO_0009031)",
+    "bract (PO_0009055)",
+    "bracteole (PO_0009043)",
+    "corolla (PO_0009059)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "new: compound of two values (continuum of two shapes)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "deltoid-acuminate",
+    "deltoid acuminate"
+   ],
+   "reason": "Two shape values joined by a hyphen describe one continuous outline between them, the continuum of docs/annotation-context-patterns.md ('linear-lanceolate'), not one class: PATO has only two such compounds (lance-ovate PATO:0002337, lanceolate-triangular PATO:0002338) and none for deltoid with acuminate. Deltoid alone is PATO:0001875 triangular and acuminate PATO:0002228."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: conjunction of two values (triangular PATO_0001875 + acuminate PATO_0002228)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "deltoidacuminate"
+   ],
+   "reason": "A triangular outline with an acuminate apex: two qualities of different attributes that both hold. This is not a continuum, so no single term is needed."
+  }
+ },
+ {
+  "key": "values:lobe length",
+  "item": {
+   "word": "lobe length",
+   "floras": 2,
+   "statements": 192,
+   "examples": [
+    "corolla: 8-11 mm",
+    "corolla: lobes 0.5–0.75 mm",
+    "corolla: 1.3--1.7 cm × ca. 5 mm"
+   ],
+   "with": [
+    "corolla (PO_0009059)",
+    "calyx (PO_0009060)",
+    "leaf lamina (PO_0020039)",
+    "perianth (PO_0009058)",
+    "petal (PO_0009032)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1, part of the bearer: corolla lobe FLOPO_0986006 or the lobe of the named organ) + length PATO_0000122, numbers per docs/odp/05-range-with-extremes.md",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A measurement of a part of the bearer (the lobe), not a quality word; the lobe is the bearer and length the quality."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: length of a part of the bearer (part of the bearer, slot 1) + length measurement",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The measurement is of the lobes of the corolla, calyx or leaf blade, not of the organ: the bearer is substituted by its lobe class (corolla lobe FLOPO:0986006, calyx lobe FLOPO:0986005, leaf lamina lobe PO:0025517) with length PATO:0000122, as 'hair length' was handled in the previous review. Most of the examples are ordinary measurements ('corolla: 8-11 mm'), where the flora's organ word is the bearer."
+  }
+ },
+ {
+  "key": "values:exospore length",
+  "item": {
+   "word": "exospore length",
+   "floras": 2,
+   "statements": 18,
+   "examples": [
+    "spore: average exospore length 38-42 µm",
+    "spore: average exospore length 32-36 µm",
+    "spore: average exospore length 39-44 µm",
+    "spore: average exospore length 30-33 µm"
+   ],
+   "with": [
+    "plant spore (PO_0025017)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:pato",
+   "target": "length (PATO_0000122)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "PO models no spore-wall layer for the exospore (only perispore FLOPO_0986069 was added, for ornamentation), so the measurement is read as the length of the plant spore (PO_0025017), which the candidate table already allows as 'plant spore length'. A new anatomy class for the exospore is a PO/GO question, not a quality."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "This is length (PATO_0000122) of the exospore of the plant spore (PO_0025017), a measurement and not a new quality. The exospore needs a FLOPO anatomy class beside perispore (FLOPO_0986069) before these rows can be grounded."
+  }
+ },
+ {
+  "key": "values:slightly longer",
+  "item": {
+   "word": "slightly longer",
+   "floras": 2,
+   "statements": 24,
+   "examples": [
+    "perianth bristle: slightly longer to shorter than n...",
+    "bract: slightly longer to shorter than i...",
+    "leaf: or slightly longer than culm",
+    "pedicel: slightly longer in fruit"
+   ],
+   "with": [
+    "bract (PO_0009055)",
+    "sepal (PO_0009031)",
+    "stamen (PO_0009029)",
+    "fertile frond",
+    "leaf (PO_0025034)",
+    "FLOPO_0986044"
+   ]
+  },
+  "answer_A": {
+   "decision": "rejected",
+   "target": "",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "This is a comparison stated without its second term, like 'shorter' and 'smaller' in the previous review. Complete phrases ('longer than the culm') go to docs/odp/09."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A comparison of length with a stated second term (\"than the culm\", \"than the sepals\"): the quality is increased length (PATO:0000573) towards that part, with \"slightly\" kept as source text. Without the second term it would be rejected as the previous review rejected 'shorter'."
+  }
+ },
+ {
+  "key": "values:punctate-lepidote",
+  "item": {
+   "word": "punctate-lepidote",
+   "floras": 2,
+   "statements": 12,
+   "examples": [
+    "sepal: pimctulatelepidote inside",
+    "leaf sheath: punctate-lepidote",
+    "leaf blade: punctate-lepidote"
+   ],
+   "with": [
+    "sepal (PO_0009031)",
+    "leaf sheath (PO_0020104)",
+    "leaf lamina (PO_0020039)",
+    "bract (PO_0009055)",
+    "flower bract (PO_0009034)",
+    "leaf (PO_0025034)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "new: compound of two values (punctate and scaly together)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "punctate lepidote",
+    "punctate and lepidote"
+   ],
+   "reason": "The two parts are separate qualities of one surface: punctate PATO:0001512 (dotted) and lepidote = scaly PATO:0001804 (previous review C235), on an indumentum that is both dotted and scaly. That is the conjunction the alternatives pattern handles with a union over statements (docs/annotation-context-patterns.md, section 2), not a new term; FLOPO:0991304 stellate-lepidote covers only the star-haired scale type."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: conjunction of two values (scaly PATO_0001804 + punctate PATO_0001512)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "punctulate-lepidote"
+   ],
+   "reason": "Covered with scattered minute scales that look like dots: scaly and punctate both hold. Unlike stellate-lepidote (FLOPO:0991304), it says nothing new about the shape of the scales."
+  }
+ },
+ {
+  "key": "values:cinereous-lepidote",
+  "item": {
+   "word": "cinereous-lepidote",
+   "floras": 2,
+   "statements": 79,
+   "examples": [
+    "leaf: cinereous-lepidote",
+    "inflorescence: densely cinereous-lepidote",
+    "branch: branchlets slender, brittle, subo...",
+    "leaf: cinereous-lepi- dote beneath"
+   ],
+   "with": [
+    "leaf (PO_0025034)",
+    "bract (PO_0009055)",
+    "inflorescence (PO_0009049)",
+    "leaf lamina (PO_0020039)",
+    "inflorescence bract (PO_0009054)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "new: two values of one bearer (scaly PATO_0001804 and cinereous, blue (ISCC-NBS level 2) FLOPO_0988025)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "cinereous lepidote",
+    "ashy-lepidote",
+    "cinereo-lepidote"
+   ],
+   "reason": "Ashen-lepidote: the part is covered with scales (scaly PATO:0001804, rule C235) that are cinereous, a colour already read on the ISCC-NBS backbone (FLOPO:0988025, whose NARROW synonym is cinereous). A conjunction of two existing values, like 'pale-lepidote', so neither a new term nor a continuum."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1, part of the bearer): scaly PATO_0001804 on the organ + grey PATO_0000950 of its scales (trichome PO_0000282)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Two values: lepidote (scaly) and an ash-grey colour of the scales, as with pale-lepidote."
+  }
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00058",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Mucuna pesa",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liane'ou herbe volubile",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liane'ou herbe volubile; rameaux grêles, pubescents, à entre-nœuds de ± 15 cm de long.'Feuilles'à pétiole de 8-14 cm de long et rachis de 3,5 c",
+   "id": "P00058"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "'Liane' becomes whole plant climbing FLOPO:0991108 plus woody. 'Herbe volubile' becomes herbaceous plus twining (see P00071). The two are alternatives (pattern 07) over operands that are habit nouns. Each habit noun needs a reviewed EQ signature.",
+   "reason": "Same construction as P00213 in the earlier review: habit nouns without an EQ definition."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "config/flopo_flora_value_terms.tsv FLOPO:0991108 climbing",
+   "fix": "Apply the reviewed habit-noun rule: 'liane' -> whole plant PO:0000003 with climbing FLOPO:0991108 plus ligneous PATO:0002348, 'herbe volubile' -> whole plant with climbing plus herbaceous PATO:0002352, joined as one_of because 'ou' is a plain alternative. Add 'liane' and 'herbe volubile' to the source words of climbing and give the legacy whole-plant climbing phenotype class its EQ signature.",
+   "reason": "The value class exists and already lists liana/vine among its bearer words; only the French noun forms and the EQ signature of the legacy habit class are missing."
+  }
+ },
+ {
+  "key": "patterns:P00247",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Macromitrium fragilicuspis",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "long (1 mm), fragile, multistratose subulae",
+   "transcribed_entity": "leaf apex",
+   "transcribed_quality": "long",
+   "context": "‑incurved above when dry, erect‑spreading when wet, 1.7–2.3 mm long (to 3.0 mm long with intact leaf tips), 0.5 mm wide, lanceolate; apices abruptly rounded to long (1 mm), fragile, multistratose subulae; margins entire to obscurely crenulate by bulging cell walls, recurved below, plane to weakly recurved above, enlarged ",
+   "id": "P00247"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "leaf apex PO:0020137, shape long subulate",
+   "fix": "The statement says the apices are drawn out into long, fragile, multistratose subulae about 1 mm long; 'subulae' is a structure (a narrow awl-shaped point of the apex), not the quality 'long'. Annotate the leaf apex as subulate PATO:0001954 and fragile PATO:0001362, and give the length of the subula, 1 mm, as a length of that region; 'multistratose' belongs to the subula too. If the subula is to be a bearer of its own, it needs a FLOPO term.",
+   "reason": "The transcribed quality 'long' comes from the parenthetical '(1 mm)' and drops the word 'subulae', which names the structure that is long. 'Long' alone is a length word with no measurement and no bearer."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "leaf apex (subula) + length PATO:0000122 = 1 mm",
+   "fix": "The '(1 mm)' is the length of the subula. Transcribe the entity as leaf apex / awn, the quality length with value 1 mm, and 'fragile' and 'multistratose' as separate statements. 'abruptly rounded to long … subulae' is a continuum of apex forms (pattern 07 continuum).",
+   "reason": "'long' was transcribed as the quality with a number, but the number belongs to the length attribute."
+  }
+ },
+ {
+  "key": "patterns:P00069",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Gnetum hainanense",
+   "reason": "count_container_not_grounded",
+   "statement": "each collar with (40-)60-80(-90) flowers",
+   "transcribed_entity": "flower",
+   "transcribed_quality": "amount",
+   "context": "30) × 3-7.5 cm, leathery, lateral veins 6-8 on each side. Male inflorescences simple or once branched; male spikes 1.5-3 cm × 3-4 mm, involucral collars 12-20, each collar with (40-)60-80(-90) flowers plus 15-20(-30) sterile female flowers, basal hairs forming a dense cushion. Female inflorescences borne on old branche",
+   "id": "P00069"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "collar (Gnetum) - a whorl of united bracts on the axis of a male or female spike, in whose axils the flowers stand",
+   "fix": "Propose it as a collective phyllome structure (like PO:0025023) part_of spike inflorescence PO:0030117. The count then uses pattern 03: flower PO:0009046, value_low 60, value_high 80, value_min_extreme 40, value_max_extreme 90, unit count, with the collar as container. OWL: has part some (flower and part of some (collar and part of some spike inflorescence)); 'each' makes it a per-container count (pattern 03 with a container, not pattern 14, because the collar is the structure that bears the flowers).",
+   "reason": "The structure is fine and the count pattern exists, but the collar of a Gnetum spike has no PO or FLOPO class, so the container cannot be grounded."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Add a grounding rule: 'collar' / 'involucral collar' (Gnetum) becomes involucre PO:0009100 as the container. Bearer: staminate flower PO:0025600 (male spike). Count 60-80 with extremes 40 and 90 (pattern 05). 'Plus 15-20(-30) sterile female flowers' is a separate count.",
+   "reason": "Only the container is ungrounded. It is better to map it to the existing involucre class than to add a genus-specific term."
+  }
+ },
+ {
+  "key": "patterns:P00388",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Smilax myosotiflora",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Herbaceous climber",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "climber",
+   "context": "Herbaceous climber; stems slender but rigid, loosely branching, terete, smooth, light green, internodes 2–15 cm long, 1–2 mm thick. Leaves",
+   "id": "P00388"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "climber (habit noun): a plant that climbs on other plants; rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "As the reviewed rules for 'liane', 'climber' and 'lianescent' (C354), add 'climber/climbers' to the climbing rule for whole plant. Then 'Herbaceous' is a second, separate record: whole plant herbaceous PATO:0002352 (in config/pato_lexicon.tsv).",
+   "reason": "The structure is a whole plant with a habit; the noun has no lexicon rule, which is why it fell to a phenotype class with no EQ signature."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Change normalization row Q10 'climber' to flopo_value FLOPO:0991108 climbing on whole plant PO:0000003. 'Herbaceous' gives a second record (PATO herbaceous, as in the NCVC rules).",
+   "reason": "Two qualities of the whole plant, both with terms. Only the held growth-form class blocks it."
+  }
+ },
+ {
+  "key": "patterns:P00232",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Adenia dolichosiphon",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "paler below",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "paler",
+   "context": "riangular or lanceolate, apex obtuse to acute with mucro 0·5–1 mm. long, margin entire, cordate to truncate or hastate at the base, membranous, greenish above, paler below, not punctate, with 3–5(7) main nerves from the base, 1–2(4) pairs of nerves from the midrib and rather indistinct reti",
+   "id": "P00232"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "comparison with an implied second term ('above')",
+   "fix": "The target is the other surface of the same blade, named in the same clause ('greenish above'). Reading it needs the open pattern the previous reviews named 'comparison with an implied second term': leaf lamina abaxial epidermis PO_0000049 paler (PATO:0000328 low saturation, or a 'paler' colour relation) towards the adaxial epidermis PO_0000050, with the target marked implied.",
+   "reason": "'paler below' compares one surface of the blade with the other; the second term is implied, and the pattern is still open."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "comparison with an implied second term",
+   "fix": "The bearer is leaf lamina abaxial epidermis PO:0000049 ('below'), with increased lightness towards the adaxial side ('above', the clause before). OWL: has part some (leaf lamina abaxial epidermis and has characteristic some (increased lightness and towards some leaf lamina adaxial epidermis)).",
+   "reason": "'paler' needs the other surface as its second term. The source gives it only by contrast with the previous clause."
+  }
+ },
+ {
+  "key": "patterns:P00329",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pleurospermum rotundatum",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "base covered by remnant fibrous sheaths",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "covered",
+   "context": "Plants (30–)50–60(–80) cm. Root brown, long-cylindric, ca. 1.5 cm thick, unbranched. Stem purple-green, thinly ribbed, base covered by remnant fibrous sheaths. Basal petioles 5–15 cm; sheaths broadly ovate; blades broadly ovate, 12–20 × 10–15 cm, 1–2-ternate; ultimate segments ",
+   "id": "P00329"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Same rule as for 'covered with hairs': 'base covered by remnant fibrous sheaths' says a leaf sheath PO:0020104 is present as a part at the base of the stem PO:0009047 and is fibrous FLOPO:0991026; 'remnant' is non-deciduous (PATO:0001732) or vestigial and stays in RDF. 'base' is the region row of config/flora_context_words.tsv (proximal region of the stem).",
+   "reason": "The covering is a part with a texture, which the basic pattern states; 'covered' was again taken as the quality."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "parts borne on a part",
+   "fix": "Bearer: stem base. A carried part: leaf sheath with the qualities fibrous and persistent. OWL: has part some (stem base and has part some (leaf sheath and has characteristic some fibrous and has characteristic some persistent)). RDF: fb:bearer stem base, fb:carriedPart leaf sheath, with the qualities of the carried part.",
+   "reason": "The statement says that a part (old sheaths) is present at a place on another part. This 'part present at a place' is listed as open."
+  }
+ },
+ {
+  "key": "patterns:P00128",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Crotalaria retusa (Lima) Polhill",
+   "reason": "explicit_disjunction",
+   "statement": "branches with spreading straight or slightly crisped hairs",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "pubescent",
+   "context": "Racemes short and dense in flower, with the rhachis elongating only as the pods begin to develop; branches with spreading straight or slightly crisped hairs; calyx subglabrous, with hairs only at the base of the tube.",
+   "id": "P00128"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 on branch PO:0025073",
+   "fix": "The attributes belong to the hairs, not to the branch: bearer trichome (PO:0000282), part_of branch (PO:0025073), with spreading (PATO:0104356) and straight (PATO:0002180) or crisped (FLOPO:0991148) as alternatives of the same hair. The branch itself is pubescent (PATO:0000455) if the flora states an indumentum.",
+   "reason": "'spreading straight or slightly crisped hairs' describes the shape of the individual hairs; the transcribed quality 'pubescent' on the stem drops exactly the content of the phrase."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Branch pubescent holds without condition (separate record). The disjunction is about the hairs: bearer trichome PO:0000282 part of branch, union of straight PATO:0002180 or crisped FLOPO:0991148, with 'slightly' as a degree cue in RDF. 'spreading' is a separate orientation record. The two values are under different attributes, so add the pair to config/flora_union_pairs.tsv.",
+   "reason": "The 'or' joins two hair forms that both have terms. It is pattern 07 once the hairs, not the branch, are the bearer."
+  }
+ },
+ {
+  "key": "patterns:P00030",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Viola lanceolata",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "acaulescent",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "acaulescent",
+   "context": "Plantsperennial, acaulescent, stoloniferous, 5–30 cm; stolons pale, often rooting and leafy at nodes; rhizome slender, fleshy. Leaves basal, 2–6(–9)",
+   "id": "P00030"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (negation)",
+   "fix": "Read the privative prefix 'a-' inside the word, as the review reads 'e-' in eglandular and 'leafless' elsewhere: acaulescent = stem PO:0009047 absent (pattern 15), the inverse of the existing caulescent rule C344 (stem present). 'perennial' and 'stoloniferous' (stolon PO:0003024 present, rule C208) are separate records, so no new habit term is needed.",
+   "reason": "The negation cue is inside the word, exactly the case the negation pattern already handles for 'eglandular'."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "acaulescent: a growth-form quality of a plant whose aerial stem is absent or so short that the leaves seem to arise from the ground (FLOPO value class, to give FLOPO_0980080 'whole plant acaulescent' its EQ signature)",
+   "fix": "Ground 'acaulescent' as a value of the whole plant (pattern 00), not as a negation cue. Absence of the stem (pattern 15) would be false: the plant has a rhizome and stolons.",
+   "reason": "The phenotype class exists in the registry, but no value term carries the meaning, so the annotator misread the word as a negation."
+  }
+ },
+ {
+  "key": "patterns:P00319",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Didymodon perobtusus",
+   "reason": "explicit_disjunction",
+   "statement": "papillae absent visible or low, simple, 1 over each lumen",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "papillate",
+   "context": "lls in 1 layer; basal laminal cells differentiated medially, walls thin or thick, quadrate to rectangular, not perforated; distal laminal cells 9-11 wide, 1:1, papillae absent visible or low, simple, 1 over each lumen, lumens sub-quadrate to irregular, walls evenly thickened, weakly convex on both sides of lamina, 1-stratose. Specializ",
+   "id": "P00319"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "papilla PO:0025166, low (decreased height PATO:0000569) or absent",
+   "fix": "The clause describes the papillae, not the leaf as a whole. The bearer is the papilla PO:0025166, with 'low' (decreased height) or absence (negated presence, pattern 15) - the phrase is garbled ('absent visible or low') and a curator must choose between absence and low. 'simple' is a branching value of the papilla and '1 over each lumen' is a count at a position (pattern 14, per_lumen), not part of this record.",
+   "reason": "The transcribed entity (leaf) and quality (papillate) do not match the words: the text weakens or denies the papillae instead of asserting them of the leaf."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "bearer distal laminal cell, not leaf",
+   "fix": "The statement is about papillae of the distal laminal cells: absent, or low, simple, 1 over each lumen (\"visible\" is garbled). Re-transcribe with bearer leaf lamina cell and papillae as an optional part (see P00291) with count 1 per lumen.",
+   "reason": "The entity is the cells, not the leaf, and the quality 'papillate' merges an absent-or-present alternative."
+  }
+ },
+ {
+  "key": "patterns:P00049",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Mimosa cainguensis",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "exserted 5.5-6.5 mm",
+   "transcribed_entity": "filament",
+   "transcribed_quality": "exserted",
+   "context": "e lobes 0.75-0.9 x 0.5 mm, thinly ascending-puberulent dorsally; filaments lilac-pink, united below the stipitate glabrous ovary into a very short stemonozone, exserted 5.5-6.5 mm; ovules 4. Pods 10 or more per capitulum, subsessile, in profile narrowly oblong obtuse (6—) 10— 15 x 4.5-5 mm, (l-)2-4",
+   "id": "P00049"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Read 'exserted' as the positional quality exserted PATO:0000623 on the filament PO:0009067, and the number as a second record: length PATO:0000122, value_low 5.5, value_high 6.5, unit mm (UO:0000016), of the part of the filament that projects. 'Exserted N mm' therefore gives two records, not one quality carrying a measurement; the projected extent can alternatively be written as extends beyond PATO:0002464 towards the corolla (pattern 09).",
+   "reason": "Both the quality (exserted) and the attribute of the number (length) exist; the number was attached to the wrong quality instead of to a measurement."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "exsertion length",
+   "fix": "Same as P00032 in the earlier review. OWL: filament exserted PATO:0000623 (towards the corolla). RDF: the length of the projecting portion, 5.5-6.5 mm, with the cue 'exserted', not stored as the filament length.",
+   "reason": "The number measures how far the filaments project, not the filament itself."
+  }
+ },
+ {
+  "key": "patterns:P00592",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Litsea gongshanensis",
+   "reason": "explicit_disjunction",
+   "statement": "Umbels solitary or in cluster of 2 or 3",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "umbel",
+   "context": "t midrib abaxially, glabrous adaxially, pinninerved, lateral veins 8-10 pairs, transverse veinlets conspicuous abaxially, base cuneate, apex shortly acuminate. Umbels solitary or in cluster of 2 or 3, axillary, male umbel 3- or 4-flowered; peduncle 5-10 mm, sparsely puberulent. Male flowers: pedicel 1.5-2 mm, sericeou",
+   "id": "P00592"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the umbel (umbel inflorescence, PO). The quality is the alternative solitary FLOPO:0991003 or fascicled FLOPO:0991098 (in clusters of 2-3: count 2-3 per cluster, pattern 14).",
+   "reason": "'Umbel' was transcribed as the quality, but it is the bearer; the statement is about arrangement."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "As the earlier 'solitary or 2 or 3 together' item: 'solitary or in cluster of 2 or 3' is a count of umbels, 1 to 3, per axil — 'solitary' is the count 1, 'or' between whole numbers is a range, and the umbel grounds to PO:0030129 with the axil/node as container. Do not treat it as a disjunction of values.",
+   "reason": "A count range written with 'solitary' and 'or'; the count pattern covers it and the previous review read the same wording as a count."
+  }
+ },
+ {
+  "key": "patterns:P00504",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pimpinella hirtella",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "to ± 5 mm.",
+   "transcribed_entity": "leaflet",
+   "transcribed_quality": "length",
+   "context": " or palmatisect or pinnate with 1–2 pairs of broadly ovate or deltoid-ovate, acute or obtuse, dentate to pinnatipartite leaflets, the lower pair often shortly (to ± 5 mm.) petiolulate; petiole slender, 3–8 cm. including the narrow, striate, tapering, membranous-margined, 1–2.5 cm. sheath; ",
+   "id": "P00504"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "As P00037/P00085: 'shortly (to ± 5 mm.) petiolulate' is an inclusive, approximate upper bound — petiolule PO:0020050, length PATO:0000122, value_high 5, unit mm, value_qualifier approximately ('±'). The bearer is the petiolule, not the leaflet; 'the lower pair' is a position (FLOPO:0991377 lower, pattern 18).",
+   "reason": "A parenthesised 'to ±' upper bound: both the bound cue and the '±' cue exist in the bounded-measurement pattern."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "petiolule PO:0020050 (of the lower leaflet pair), length",
+   "fix": "The 5 mm is the length of the petiolule of the lower pair (\"shortly (to ± 5 mm) petiolulate\"), not of the leaflet. The cue \"to ±\" also needs \"±\" among the approximation words in UPPER_BOUND_EVIDENCE (pattern 02 with pattern 01).",
+   "reason": "The transcribed bearer is wrong. The bound cue would also be missed."
+  }
+ }
+]

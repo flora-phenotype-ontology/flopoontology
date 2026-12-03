@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00458",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "comparison with an implied second term",
+  "reason": "The statement '2 lateral thinner nerves' has no 'than X' and compares the lateral nerves with the other nerves of the same organ, which is an open new pattern in docs/annotation-context-patterns.md. Pattern 09 (answer B) requires an explicit target phrase after the relation word in the clause that does not ground to the same bearer class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00159",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "septum of a cell (cross-wall dividing a cell or hair) and Sphagnum hyaline cell",
+  "reason": "Answer A wrongly maps the cellular cross-wall of a Sphagnum hyaline cell to PO:0000030 (septum), which is defined in PO as a multi-tissue partition dividing a cavity formed by the fusion of organs such as an ovary or anther, and contradicts its own decision by admitting that the hyaline cell container has no PO class. Answer B correctly identifies that both the cellular cross-wall and the hyaline cell are missing terms.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00339",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "Perigynia ... black distally",
+  "reason": "The transcriber turned 'Perigynia ... black distally' into entity 'fruit' (a Carex perigynium is a sac-like bract PO:0009044, not the achene fruit) and quality 'color' (the bare attribute instead of the value 'black', causing measurement_missing_unit). The region cue 'distally' is already in config/flora_context_words.tsv, so the failure is a transcription error rather than a missed context pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00369",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "fruit spine (emergence): a hard or firm, pointed outgrowth of the fruit wall; FLOPO anatomy class part of fruit PO:0009001",
+  "reason": "PO has only leaf-, stipule-, petiole-, and root-spine classes (PO:0025173, PO:0025174, PO:0025613, PO:0030088, PO:0030089) and no general spine or fruit spine class, and generic 'spine' cannot ground without its organ. Answer B pretends 'spine' can ground in pattern 00 using bearer_container, a slot that only exists for count patterns.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00313",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "region of insertion",
+  "reason": "In 'style shortly trifid, subapically to apically inserted', the target organ (ovary) is not named in the style clause and the informative taxonomic character is the region of insertion on the ovary. Pattern 09 (answer A) requires an explicit target phrase after the relation word and drops the region into comparison_text, which would reduce the annotation to the trivial statement that the style is inserted on the ovary.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00461",
+  "verdict": "A",
+  "decision": "not_annotatable",
+  "target": "",
+  "reason": "The transcribed statement is 'not many-flowered', a negated indefinite count that has no OWL class (pattern 13 requires non-negated presence) and is redundant with the explicit count '(10-20 flowers per inflorescence)' elsewhere in the sentence. Answer B admits that 'not many-flowered' must be dropped, which makes this row not_annotatable rather than an instance of pattern 03.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00020",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "part present at a position",
+  "reason": "Presence of a structure at a landmark ('stems rooting at the nodes') is explicitly listed in docs/annotation-context-patterns.md as an open new pattern that is not yet implemented in docs/odp/. Answer B mistakes the design note in docs/annotation-context-patterns.md for an existing implemented pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00374",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "bound on the maximum",
+  "reason": "'To more than 2 cm' states a lower bound on the maximum inflorescence length rather than a lower bound on every inflorescence, and is listed as an open new pattern ('bound on the maximum') in docs/annotation-context-patterns.md. Reading it as a strict lower bound (>2 cm) under pattern 02 (answer B) would falsely assert in OWL that all inflorescences exceed 2 cm.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00405",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "'rib': a longitudinal raised ridge on the surface of an organ (fruit, stem); not a vein",
+  "reason": "Although config/flora_counted_parts.tsv maps 'ribbed' to 'rib', 'rib' itself has no ontology term or bearer rule in PO or FLOPO (PO has only costa and rib zone, and generic 'rib' was rejected in the candidate review). Answer B overlooks that the counted part 'rib' cannot ground once split.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00200",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "'inflated to spherical' -> a FLOPO value 'inflated (botany)': a shape quality inhering in a basal or distal portion of an organ by virtue of that portion being swollen and rounded, like a vesicle",
+  "reason": "Answer A misuses PATO:0001851 (swollen, a transient abnormal enlargement under structure rather than shape) and applies pattern 07b ('or' union across attributes) to 'slightly inflated to spherical', which has 'to' (a continuum) and a degree modifier and is excluded by pattern 07b's rules. Answer B rightly proposes a botanical shape value under PATO:0000052 so both the basal swelling and the continuum to PATO:0001499 (spherical) share the shape attribute.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00355",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/flora-annotation-playbook.md (growth-form rows)",
+  "reason": "The needed terms (whole plant PO:0000003, climbing FLOPO:0991108, ligneous PATO:0002348) already exist; the row was held only because the growth-form rule Q14 ('liana') still points to primitive class FLOPO_0900035 without an EQ signature. Answer B contradicts itself by choosing 'missing_term' while stating in its reason that the term exists.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00558",
+  "verdict": "neither",
+  "decision": "transcription_error",
+  "target": "pubescent hair PATO:0001320 on calyx PO:0009060",
+  "reason": "The transcriber merged the number from 'Calyx ca. 3.5 cm' with 'pubescent' and wrote the attribute 'pubescence' as the quality (causing measurement_missing_unit), so the decision is transcription_error rather than existing_pattern (answer A). However, answer B cites PATO:0000455 (pubescent, the maturity quality for puberty) instead of botanical pilosity PATO:0001320 (pubescent hair).",
+  "confidence": "high"
+ }
+]

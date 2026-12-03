@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:lauriform",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Lauriform is a loose analogy to a laurel leaf with no fixed geometric outline in standard botanical terminology, and A's proposed 2-D shape definition improperly mixes outline, apex, margin dentition and 3-D revolute rolling. Because floras set it beside elliptic, rejecting it is safer than minting a doubtful shape class.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:widest at the base",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: position of greatest width",
+  "reason": "Pattern 17 (cited by A) only defines value classes from numeric ratios and explicitly states that no annotation record carries it. Statements placing the widest point along the axis belong to the open annotation pattern 'position of greatest width' listed in docs/annotation-context-patterns.md, as in B.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:echinoid",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "In Solanum descriptions, echinoid refers to a multi-rayed branched (stellate or dendritic) trichome type rather than a spiny surface (PATO_0001365). Because most statements attach the phrase to the stem or leaf, B's rule would falsely annotate unarmed stems and leaves as spiny.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:laterally attached",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Being attached by the side is a non-relational attachment quality sibling to basifixed (FLOPO:0991135), dorsifixed (FLOPO:0991134) and medifixed (FLOPO:0991267) under PATO:0001435. Contrary to B, several bearers (such as indusia, fruits and trichomes) do not name a second part, and pattern 09 with PATO:0001667 attached to would lose the lateral point of attachment.",
+  "confidence": "medium"
+ },
+ {
+  "key": "values:rooting at the nodes",
+  "verdict": "A",
+  "decision": "rule:entity_presence",
+  "target": "shoot-borne nodal root (PO_0003005) present",
+  "reason": "PO already has the exact pre-composed class shoot-borne nodal root (PO_0003005), defined as a shoot-borne root forming at a shoot axis node. Answer A uses this single class in the required target format, whereas B combines two PO identifiers in a target string that cannot be applied as an entity-presence rule.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:tubercle length",
+  "verdict": "neither",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Both answers map to PO_0025352 tubercle, which in PO is specifically the cactus podarium (an enlarged leaf base fused with the shoot axis), not the generic warts, Rumex valve callosities or Cyperaceae style bases on the listed bearers ('tubercles' is rejected in config/flora_rejected_bearer_words.tsv for this reason). Moreover, '<part> length' is a transcribed measurement attribute phrase rather than a part or quality word.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:poriform",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "punctiform (PATO_0001366)",
+  "reason": "A poriform stigma, gland or fig ostiole is minute and dot- or point-like, which is covered by the existing class punctiform (PATO_0001366). Answer B unnecessarily proposes a new shape class under the wrong parent PATO:0000984 porous, which is a porosity disposition rather than a shape.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:lobe shape",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, part of the bearer): corolla lobe FLOPO_0986006 or the lobe of the named organ + shape value",
+  "reason": "Both answers rightly classify 'lobe shape' as a slot-1 part-of-the-bearer pattern in which the existing shape values (such as obovate PATO_0001936 or triangular PATO_0001875) inhere in the organ's lobe (corolla lobe FLOPO_0986006, calyx lobe FLOPO_0986005, leaf lamina lobe PO_0025517). Because pattern decisions do not generate lexical rules, the minor difference in target phrasing does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:reddish tinged",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "red (PATO_0000322)",
+  "reason": "Value rules must target PATO qualities or FLOPO flora value classes (FLOPO:0991xxx); B targets the colour-backbone class FLOPO:0988001, which is not in config/flopo_flora_value_terms.tsv and is rejected by the rule builder. Mapping to red (PATO_0000322, which has 'reddish' as a related synonym) matches the existing rules for 'red tinged' and 'tinged reddish'.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:longitudinally fissured",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "fissured (FLOPO:0991022) [bark|stem|branch|trunk|rhytidome]",
+  "reason": "As stated in docs/flora-annotation-playbook.md, 'longitudinally fissured' maps directly to fissured (FLOPO:0991022) with the directional modifier dropped, and A properly constrains the bearers to bark and axes so mistranscribed anther dehiscence slits are excluded. Answer B's slot-1 pattern fails because a fissure is not a PO anatomical part.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:dibrachiate",
+  "verdict": "B",
+  "decision": "rule:flopo_value",
+  "target": "medifixed (FLOPO:0991267)",
+  "reason": "In Myrtaceae and general trichome terminology, a dibrachiate hair is a two-armed (T-shaped or malpighian) trichome attached between its two horizontally spreading arms, matching the definition and related synonyms of medifixed (FLOPO:0991267). Answer A's bifurcated (PATO_0001784) describes an apical dichotomous fork and wrongly assumes the two branches are always equal.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:base rounded-cuneate",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (continuum between rounded/obtuse PATO_0001935 and cuneate PATO_0001955) on the leaf base",
+  "reason": "Both the continuum representation for hyphenated shape compounds and the slot-1 base region are already implemented and documented in docs/annotation-context-patterns.md, which B cites with the exact PATO identifiers (PATO_0001935 and PATO_0001955). Answer A wrongly labels compound shapes a new pattern.",
+  "confidence": "high"
+ }
+]

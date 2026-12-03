@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00524",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "Both the bearer (whole plant PO:0000003) and the value (climbing FLOPO:0991108) already exist; the transcribed quality 'liana' matched row Q14 in ncvc_normalization.tsv (FLOPO_0900035 'whole plant lianescent'), which failed only because it lacks an EQ signature. Because a grounding rule/signature is missing rather than an ontology term, B's existing_pattern decision is right and A's missing_term decision is wrong.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00441",
+  "verdict": "B",
+  "decision": "not_annotatable",
+  "target": "",
+  "reason": "'Lip similar to petals' does not state in what quality the lip and petals agree (and the parenthetical shape and dimensions are separate annotatable statements), matching the earlier rejection of 'similar' (C245). Answer A's proposal to create a quality-less, OWL-less record with fb:towards violates the annotation model.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00452",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "reason": "'At mouth' on a leaf sheath (PO:0020104) designates the apical opening of the same organ rather than a second part, so it fits the existing kind-C region slot in docs/annotation-context-patterns.md (pinned BSPO apical region with concave PATO:0001857) by adding a context-word row. Answer B needlessly proposes a new pattern and misuses 'towards' on a non-relational shape quality.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00051",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "",
+  "reason": "The source text reads 'style c. 1.5 mm, deeply 4-lobed, lobes 0.5 mm long' and never mentions a stigma, so transcribed_entity 'stigma' is a transcription error for style (PO:0009074). Answer B overlooks the wrong transcribed entity.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00465",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "dimension in cells",
+  "reason": "'Mostly 4–5 cells thick' states the thickness (PATO:0000915) of the moss leaf margin/limbidium (FLOPO:0986075) measured in cell layers, which is neither a UO length measurement nor a pattern 03 count of an anatomical part ('cell layer' and 'cells thick' are rejected as bearers in config/flora_rejected_bearer_words.tsv). Answer A contradicts itself by targeting pattern 03 (03-count-of-parts.md) while proposing a thickness measurement with a non-UO unit 'cell layer'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00451",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "corm PO:0025355; length PATO:0000122 and width PATO:0000921",
+  "reason": "Both answers identify that 'Cormo' is the bearer (corm PO:0025355) rather than a quality of the whole plant, and decompose the statement into upper-bound length (PATO:0000122, ca. 5 cm) and width (PATO:0000921, ca. 3 cm) under pattern 02. They differ only in whether the corrected identifiers are placed in target or solely in fix.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00387",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "peristome cilia: absent, or 1-2 rudimentary",
+  "reason": "Both answers catch that the clause describes the cilia of the moss peristome (PO:0030042) in the capsule sentence rather than the leaf, and re-transcribe it as a usual absence or an alternative count of 1–2 rudimentary, fragile (PATO:0001362) cilia. The difference in target wording does not affect the decision or grounding, though A accurately notes that peristome cilia belong to the endostome rather than the exostome.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00046",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "glabrous PATO:0000453 on leaf lamina adaxial epidermis PO:0000050",
+  "reason": "Both answers recognize that transcribed_quality 'pubescent' contradicts the source span 'adaxially glabrous' and replace it with glabrous (PATO:0000453) on the leaf lamina adaxial epidermis (PO:0000050). The only difference is whether the corrected terms are written in target or only in fix.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00048",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "reason": "PO already has leaf sinus (PO:0025384), PATO already has the relational quality extends to (PATO:0002463), and veinlet maps to leaf lamina vein (PO:0020138, rule C270), so pattern 09 covers the relational construction once 'reaching' is added to the cue table (with 'acroscopic' as a separate missing position value). Answer A falsely claims that PO has no sinus class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00148",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "stem internode PO:0020142, glaucous PATO:0104277",
+  "reason": "In 'internodes 22–35 cm, initially thickly white powdery', the transcriber output both the wrong entity ('stem' instead of stem internode PO:0020142) and the wrong quality ('color' with a spurious numeric bound instead of the waxy bloom glaucous PATO:0104277, with 'initially' as young PATO:0000309). Answer B wrongly blames a grounding rule for the transcriber's 'color' output.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00027",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md and config/flora_counted_parts.tsv",
+  "reason": "'1-2-celled apiculus' is a compound part-count word (pattern 03) counting plant cells (PO:0009002) in the apiculus; it failed because config/flora_counted_parts.tsv currently routes '-celled' only to locule rather than plant cell in gametophyte structures (as noted in config/flora_rejected_bearer_words.tsv). Answer B misinterprets '1-2-celled' as a length measurement in cell units.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00445",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+  "reason": "Habit nouns are already normalized to whole-plant EQ assertions in flopo2/ingest/ncvc_normalization.tsv (pattern 00); 'Liane' was transcribed as whole plant + liana and hit row Q14 (FLOPO_0900035 'whole plant lianescent'), failing only because that row still points to a primitive class without an EQ signature instead of whole plant PO:0000003 with climbing FLOPO:0991108 (and ligneous PATO:0002348). No new pattern is required.",
+  "confidence": "high"
+ }
+]

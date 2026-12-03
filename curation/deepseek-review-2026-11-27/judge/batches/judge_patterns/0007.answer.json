@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00185",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "length of a shape feature",
+  "reason": "The bound 'to 1 cm' measures the length of the acumen (the drawn-out tip formed by an acuminate apex), not the whole leaf blade or the leaf apex as a generic region. Answer B reduces the statement to pattern 02 ('leaf apex length <= 1 cm'), which loses the shape quality 'acuminate' (PATO:0002228) and misattributes the acumen's length to PO:0020137.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00236",
+  "verdict": "B",
+  "decision": "transcription_error",
+  "target": "quality: glabrous with frequency rarely, not 'frequency'",
+  "reason": "The transcriber placed the modifier attribute 'frequency' into the quality slot instead of the actual quality 'glabrous' (PATO:0000453) with frequency 'rarely'. Answer A wrongly points to pattern 13 (docs/odp/13-indefinite-count.md, which is for 'few'/'many' part counts) and incoherently mentions 'pubescent hair' (PATO:0001320).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00280",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "comparison within a series",
+  "reason": "Pattern 09 requires a target class distinct from the bearer (relation_target_is_not_the_bearer) and has no slot for a position on the target, whereas here two differently positioned members of the same series ('glume' with lower FLOPO:0991377 vs upper FLOPO:0991376) are compared with the head noun elided. Answer A's workaround relies on pre-composed PO classes for glumes, which fails for series members like upper/lower lemma or outer/inner tepal that are not in the bearer catalogues.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00386",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "pebbled: a seed surface covered with low, rounded, closely set convexities like pebbles (FNA Caryophyllaceae usage)",
+  "reason": "The disjunction structure 'X or, less frequently, Y' is already handled by pattern 08 once both values ground, so the blocker is the ungrounded surface quality 'pebbled'. Answer B misuses PATO:0001759 ('granular'), which in PATO is a composition quality ('containing granules', under PATO:0000025 composition) rather than a surface texture of rounded elevations.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00531",
+  "verdict": "A",
+  "decision": "not_annotatable",
+  "target": "flowering season",
+  "reason": "Calendar flowering period ('late summer-fall') is a region-dependent phenological observation rather than a morphological entity-quality phenotype in FLOPO. Answer B invents an out-of-scope phenology pattern and degrades the OWL side to a trivial 'flower present' assertion.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00164",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "before or after a stage",
+  "reason": "Here 'withering' (senescent PATO:0001487) is the primary asserted quality of the lower ('proximal') cauline leaves and 'by flowering' expresses a temporal bound relative to flowering stage PO:0007616, which is the open 'before or after a stage' pattern. Answer B wrongly treats the asserted quality 'withering' as a pattern-04 bearer-state context word and misreads 'proximal cauline' as a region of the leaf rather than the lower cauline leaves.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00529",
+  "verdict": "both",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "reason": "Both answers identify the exact same valid decomposition and identifiers: tepal (PO:0009033) with amount (PATO:0000070) 3 in the pistillate flower (flower PO:0009046 with female PATO:0000383, patterns 03 and 12), and '± inégaux' as a separate statement of unequal (FLOPO:0991101, approximately). Whether putting the counted noun 'tepals' into the quality slot is resolved by re-transcribing the row (A) or by extending the annotator's pattern-03 count-splitting pass to French phrases (B) makes no difference to the resulting annotation.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00335",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "glabrescent FLOPO:0991052 on the upper part of the stipe",
+  "reason": "Both answers make the same decision ('transcription_error') and give the same fix: the transcriber turned 'upward glabrate' into negated 'pubescent', whereas 'glabrate' grounds positively to glabrescent (FLOPO:0991052, rule C230) on the distal region ('upward') of the stipe (stalk PO:0025066, rule C264). The minor difference in how they phrase the target string does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00062",
+  "verdict": "A",
+  "decision": "not_annotatable",
+  "target": "",
+  "reason": "In this Portuguese matrix description, 'neutra(s)' is stated as the colour ('cor') of the calyx of staminate flowers, which is a vague matrix placeholder with no grounding to any colour quality. Answer B's fix would only parse the staminate-flower context while leaving an ungroundable quality (or worse, allowing the unscoped floral-sex rule for 'neutral' -> sterile PATO:0000956 to misannotate calyx colour as sterility).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00540",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "bound on the maximum",
+  "reason": "This standalone clause reports the maximum height often reached by tall individuals ('often reaches 50 inches (130 cm)'), which is the open 'bound on the maximum' pattern documented in docs/annotation-context-patterns.md. Answer A's appeal to pattern 05 (docs/odp/05-range-with-extremes.md) fails because pattern 05 requires both a usual range in the same span and an extreme printed in parentheses (here '(130 cm)' is a unit conversion of 50 inches, not a parenthesised extreme).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00163",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (row Q14 liana)",
+  "reason": "The row failed with 'flopo_phenotype_class_without_eq_signature' specifically because row Q14 in flopo2/ingest/ncvc_normalization.tsv already maps 'liana' to the primitive class FLOPO_0900035, and base rules of kind flopo_phenotype_class are not overridden by extra rule tables unless replaced. Answer B accurately pinpoints row Q14 and decomposes liana into whole plant (PO:0000003) with existing terms climbing (FLOPO:0991108) and ligneous (PATO:0002348), whereas Answer A misclassifies it as 'missing_term' despite using existing terms and overlooking Q14.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00293",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "usual value with a parenthesised extreme",
+  "reason": "A parenthesised qualitative prefix like '(obovate-)oblong' is the qualitative analogue of pattern 05's numeric extremes in parentheses and requires a new pattern asserting the usual value oblong (PATO:0000946) in OWL while recording obovate (PATO:0001936) as an extreme in RDF. Answer B leaves an incomplete placeholder identifier ('PATO:0000?') and tries to force a continuum ('obovate-oblong') into a pattern-08 union operand, which the data model forbids.",
+  "confidence": "high"
+ }
+]

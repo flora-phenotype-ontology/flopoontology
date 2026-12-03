@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00512",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Clibadium grandifolium",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "eciliados",
+   "transcribed_entity": "phyllary margin",
+   "transcribed_quality": "eciliate",
+   "context": "(2) mm de largo; involucros 34 mm de ancho; filarias 79, ovadas a obovadas, 2.73.8 mm de largo y 1.73 mm de ancho, agudas en el ápice, márgenes ciliados o eciliados; páleas que abrazan a los flósculos del radio (ocasionalmente también abrazan a un flósculo del disco) 2.53.4 mm de la",
+   "id": "P00512"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Add \"eciliado/eciliate\" to the privative cues anyway. \"Márgenes ciliados o eciliados\" is a union of ciliated and not ciliated, which says nothing in OWL.",
+   "reason": "\"Ciliate or eciliate\" only says that the character varies. The union is a tautology, as the reviewed pair table already decided for \"eglandular or ...\" rows."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "'márgenes ciliados o eciliados': the pair glabrous|ciliated is already accept in config/flora_union_pairs.tsv, so 07b applies to the phyllary margin PO:0025011. Read 'eciliados' with the same in-word 'e-' negation as 'eglandular' → glabrous PATO:0000453. Fix the OCR'd Spanish accents ('márgenes') in the transcription; the numbers in the clause are lost to OCR and are not part of this statement.",
+   "reason": "Two alternative indumentum values of the margin, one of them written with a privative prefix; both the union and the negation exist."
+  }
+ },
+ {
+  "key": "patterns:P00479",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Hackelia bella",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "petiolate to not quite ½ their length",
+   "transcribed_entity": "petiole",
+   "transcribed_quality": "length",
+   "context": "metimes with subappressed hairs below, to nearly tomentose. Radical leaves very many, 15-26 cm long, 22-45 mm wide, elliptic, obtuse, often minutely apiculate, petiolate to not quite ½ their length; lower cauline leaves 8-13 cm long, 6-17 mm wide, linear to narrowly elliptic, early deciduous; mid to upper cauline le",
+   "id": "P00479"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "fraction of the bearer's own dimension",
+   "fix": "Slots: bearer (petiole PO:0020038), attribute (length), and the value as a fraction of the bearer's own total length ('to not quite ½ their length' = petiole length up to just under half the blade length, unit ratio). The reference dimension is the blade ('their' = the radical leaves, i.e. the blade), so it can be towards leaf lamina PO:0020039 as in pattern 10 with a ratio below 1 — but here the ratio bounds the petiole against the blade, not one dimension against the same dimension of another part, so pattern 10 needs the check that the compared dimensions differ. OWL: petiole has characteristic some (length and towards some leaf lamina), no data range; RDF: ratioLow 0.5, ratioHigh 1.0, inclusive flags false.",
+   "reason": "A one-sided bound on a fraction of another dimension; the bound reader refuses it and the ratio pattern requires both parts' dimensions to be comparable."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/10-ratio-to-another-part.md",
+   "fix": "Bearer petiole, ratio of length towards the radical leaf ('their' = the leaves), upper bound below 0.5. This needs the '½' glyph in the fraction table and 'to not quite' as an upper-bound cue.",
+   "reason": "A length as a fraction of the whole leaf is pattern 10. The cue and glyph are missing."
+  }
+ },
+ {
+  "key": "patterns:P00195",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Anthurium oxycarpum",
+   "reason": "measurement_missing_unit",
+   "statement": "2.4–3.",
+   "transcribed_entity": "flower",
+   "transcribed_quality": "length",
+   "context": " as creamy and tan, tapered, erect, held at 140–170 degree angle from peduncle, 4–8.5 cm long, 6–10 mm diam. near base, 3–7 mm diam. near apex; flowers square, 2.4–3.2 mm in both directions, the sides moderately straight parallel to spiral, straight to jaggedly sigmoid perpendicular to",
+   "id": "P00195"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "flower PO:0009046, length PATO:0000122, 2.4-3.2 mm (the transcription cut '2.4-3.2 mm in both directions' to '2.4-3.')",
+   "fix": "Re-transcribe the span as 'flowers square, 2.4-3.2 mm in both directions': square PATO:0000413 is a reviewed shape value of the flower, and the measurement is length (and width) 2.4-3.2 mm, unit mm, not a value '3.' without a unit. 'in both directions' stays as cue text in RDF.",
+   "reason": "The transcribed quality and number do not match the text: the sentence gives a range to 3.2 mm in both directions and a square shape."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The source says 'flowers square, 2.4–3.2 mm in both directions'. Record length and width of the flower, each 2.4-3.2 mm (pattern 00). The square shape is a separate record.",
+   "reason": "The transcription cut the range at '3.' and lost the unit."
+  }
+ },
+ {
+  "key": "patterns:P00142",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Erythronium revolutum",
+   "reason": "measurement_missing_unit",
+   "statement": "tepals uniformly clear violet-pink at anthesis",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "color",
+   "context": " mottled with irregular streaks of brown or white, broadly lanceolate to ovate, margins entire to ± wavy. Scape 15–40 cm. Inflorescences 1–3-flowered. Flowers: tepals uniformly clear violet-pink at anthesis, with yellow banding at base, lanceolate to narrowly elliptic, 25–40 mm, inner with small auricles at base; stamens ± a",
+   "id": "P00142"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "violet-pink: the compound colour name of the ISCC-NBS colour backbone, a hue between violet PATO:0001424 and pink PATO:0000954",
+   "fix": "Add the colour value (a FLOPO colour-backbone class, as for the other ISCC-NBS hues), and stop sending hyphenated colour words to the measurement parser. The bearer is the tepal (PO:0009033), not the petal; 'at anthesis' is the flowering stage (PO:0007616) and 'uniformly' a qualifier in RDF; 'with yellow banding at base' is a separate statement with the base as its region.",
+   "reason": "The structure (part, colour quality, value) is ordinary, but no class names this hue, so the row fell through to the measurement path and left the attribute 'colour' as the quality."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "tepal PO:0009033, colour",
+   "fix": "The bearer is tepal (Erythronium has tepals), not petal. Colour violet-pink (pink PATO:0000954, approximately, or a violet/pink blend), 'uniformly' concolorous FLOPO:0991069, 'at anthesis' flowering stage PO:0007616 (in the context table). 'with yellow banding at base' is a separate statement about the base region.",
+   "reason": "It was held as 'measurement_missing_unit' for a colour statement, and the bearer is wrong."
+  }
+ },
+ {
+  "key": "patterns:P00249",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Platanthera peramoena",
+   "reason": "relation_to_another_part",
+   "statement": "rostellum lobes directed forward",
+   "transcribed_entity": "rostellum",
+   "transcribed_quality": "lobes directed forward",
+   "context": "es dentate-lacerate, rarely nearly entire, lateral lobes narrowly cuneate, middle lobe broadly cuneate-flabellate, emarginate to 2-fid; spur clavate, 20–30 mm; rostellum lobes directed forward, spreading, angular; pollinaria straight to geniculate; pollinia directed forward; viscidia orbiculate; ovary slender, ",
+   "id": "P00249"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "rostellum lobe FLOPO:0986102 + antrorse PATO:0002238",
+   "fix": "The bearer is the rostellum lobe (rules R3551-R3553); 'directed forward' already maps to antrorse (R0781). 'spreading' and 'angular' are further qualities of the same bearer. No second part is involved.",
+   "reason": "The orientation of the lobes was transcribed as a quality of the rostellum and misread as a relation to another part."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The bearer is the rostellum lobe (rostellum FLOPO:0986017, lobe as its part), and 'directed forward' is an orientation quality towards the flower: use the orientation row with anterior orientation PATO:0002490 (or a reviewed 'directed toward' cue) and the flower PO:0009046 as target. Add 'directed forward'/'directed toward' to the cue table; 'spreading, angular' are further values of the same lobes.",
+   "reason": "A relational orientation: the lobes face something (the front of the flower, i.e. towards the pollinator side), which is the towards construction of pattern 09, not a unary shape. The wording was not in the table, so it was left as one long quality phrase."
+  }
+ },
+ {
+  "key": "patterns:P00588",
+  "item": {
+   "flora": "flora-zimbabwe",
+   "taxon": "Amauropelta bergiana (Schltdl.) Holttum<br /> var. bergiana",
+   "reason": "relation_to_another_part",
+   "statement": "not meeting the veins of the adjacent lobes",
+   "transcribed_entity": "vein",
+   "transcribed_quality": "meeting",
+   "context": "ort, pale hairs, many of which are hooked, upper surface with short, straight hairs. \\n\\nUltimate lobes oblong, apex rounded, margins entire; veins 8-10 pairs, not meeting the veins of the adjacent lobes.\\n\\nRhachis pale brown, with scattered hooked hairs below.\\n\\nSori numerous, small, rounded, submarginal on the veins; ",
+   "id": "P00588"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/15-absence-of-a-part.md",
+   "fix": "A part that is present but lacks a quality is that pattern's second form: leaf lamina vein PO:0020138 with anastomosing FLOPO:0991128 negated and negation_scope 'quality', the cue being 'not' inside the span. 'the veins of the adjacent lobes' is the second term and, being of the same class as the bearer, is kept in comparison_text rather than in the towards slot ('relation target is not the bearer').",
+   "reason": "The negation pattern covers a denied quality of a present part; the annotator's check looked for a separate negation word and found only the fused 'not'."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "mutual relation of like parts",
+   "fix": "Slots: the bearer (vein of an ultimate lobe), the relation (separated from PATO:0001505), and the target, the same kind of part qualified as belonging to an adjacent lobe. The target is the bearer's own class, so the rule relation_target_is_not_the_bearer must allow it. Record it in RDF only, as OWL cannot say 'of the adjacent lobe'.",
+   "reason": "Veins of adjacent segments meeting or not meeting is a key fern character. Pattern 09 forbids a target of the bearer's own class."
+  }
+ },
+ {
+  "key": "patterns:P00535",
+  "item": {
+   "flora": "powo-kew",
+   "taxon": "Phleum alpinum L.",
+   "reason": "process_or_event",
+   "statement": "disarticulating below each fertile floret",
+   "transcribed_entity": "spikelet",
+   "transcribed_quality": "disarticulating below each fertile floret",
+   "context": " Spikelets comprising 1 fertile florets; without rhachilla extension. Spikelets oblong; laterally compressed; truncate; 3-3.8 mm long; breaking up at maturity; disarticulating below each fertile floret.",
+   "id": "P00535"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "part present at a position",
+   "fix": "Spikelet PO:0009051 has part an abscission zone PO:0000146 that is part of the spikelet rachilla PO:0009080, located below each fertile floret. RDF keeps the position text. OWL: has part some (abscission zone and part of some spikelet rachilla), with the position as a restriction.",
+   "reason": "The disarticulation point of a grass spikelet is the presence of an abscission zone at a place. No pattern states where in a part another part sits."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "disarticulating (breaking up at maturity): a structural quality of a spikelet or inflorescence by virtue of its separating into its units at maturity at the named place",
+   "fix": "Add a FLOPO value under PATO:0000141 structural quality, sibling of FLOPO:0991149 dehiscent (which needs a set line or pore) and FLOPO:0991154 jointed: the spikelet separates at the rachilla joints. The place 'below each fertile floret' stays in RDF as a cue with the part it names (flower, spikelet rachilla PO:0009080) and 'at maturity' as the stage. The word covers both 'disarticulating' and 'breaking up'.",
+   "reason": "Bearer and stage are fine; the quality has no term - FLOPO has dehiscent and jointed but nothing for a structure that breaks into units at maturity."
+  }
+ },
+ {
+  "key": "patterns:P00324",
+  "item": {
+   "flora": "powo-neotropical",
+   "taxon": "Adelobotrys adscendens (Sw.) Triana",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "liana",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Habit: Arbusto, trepadora, liana, epífita, hemiepífita.",
+   "id": "P00324"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows Q09–Q15 of flopo2/ingest/ncvc_normalization.tsv)",
+   "fix": "Add the reviewed habit rule liana / liane / lianeux / trepadora / climber -> whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, which also gives FLOPO_0985031 'whole plant climbing phenotype' an EQ signature. The other words of the POWO habit list are separate records (arbusto -> frutescent FLOPO:0987002, epífita -> epiphytic FLOPO:0991110, hemiepífita likewise).",
+   "reason": "The value class and its two components exist; only the word rule and the EQ signature of the growth-form class are missing."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liana → climbing FLOPO:0991108 on whole plant (EQ signature for FLOPO_0985031)",
+   "fix": "Give FLOPO_0985031 'whole plant climbing phenotype' the EQ signature PO:0000003 + FLOPO:0991108, or add a rule mapping 'liana' to climbing. The habit list 'arbusto, trepadora, liana, epífita' is then a pattern 07 union.",
+   "reason": "The term exists. The grounding stops at a FLOPO phenotype class that has no EQ signature (same as P00077 of the 2026-11-14 review)."
+  }
+ },
+ {
+  "key": "patterns:P00234",
+  "item": {
+   "flora": "feis-plants",
+   "taxon": "Ailanthus altissima",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "short shoots bear flowers and rarely reach more than 18 inches (46 cm) long",
+   "transcribed_entity": "branch",
+   "transcribed_quality": "length",
+   "context": "ight bole. Branches are brittle and self-pruning . There are 2 branch types: long and short shoots. Long shoots are sterile and may extend 18 feet (5 m), while short shoots bear flowers and rarely reach more than 18 inches (46 cm) long . The large, malodorous leaves are pinnately compound, with prominent glands on the back of each leaflet. Leaflets rang",
+   "id": "P00234"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Branch short shoot PO_0004701: length at most 46 cm (18 in -> 46 cm, source_unit in, factor 2.54; inches were made a unit on 2026-11-15), frequency 'rarely', cue 'rarely reach more than'. Ground 'short shoots' to short shoot PO_0004701 and keep 'long shoots' (sterile, to 5 m) as a separate record.",
+   "reason": "An upper bound on a length with a known unit and an existing conversion; 'rarely reach more than' is a usual bound with a rare exceedance at worst, not an unsupported bound."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "usual bound with rare exceedance",
+   "fix": "Slots: bearer (short shoot, fertile), usual upper bound 46 cm (converted from 18 in), frequency of exceeding it 'rarely'. RDF: fb:high 46 with fb:usualBound and the cue. No OWL class, because the bound is exceeded. The bearer should be short shoot, not branch.",
+   "reason": "'rarely reach more than' is a negated cue that pattern 02 holds on purpose. The usual maximum still needs a representation."
+  }
+ },
+ {
+  "key": "patterns:P00196",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Salvia phaenostemma",
+   "reason": "measurement_missing_unit",
+   "statement": "ovadas",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "shape",
+   "context": ". Nov. Regni Veg. Beih. 110: t. 19, f. 40 (1939).PorB.B. Klitgaard.Arbustoserectos 1(-3) m; tallos esparcidamente hírtulos o glabrescentes. Hojas 6-10 ×4-6 cm, ovadas o lanceoladas, membranáceas, ambas superficies glabrescentes, labase redondeada o atenuada, los márgenes crenado-serrad",
+   "id": "P00196"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The source says 'Hojas ... ovadas o lanceoladas'. Leaf shape: ovate PATO:0001891 or lanceolate, a union (pattern 07). It is not a measurement.",
+   "reason": "The transcription kept only 'ovadas', dropped the alternative and treated the shape as a measurement."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "This is the basic part-and-quality record with no measurement: leaf PO:0025034 (or the blade) with ovate FLOPO:0991024. What is missing is a lexicon row, not a pattern: add the Spanish forms ovada/ovado/ovadas/ovados to the lexicon as ovate, and make the parser stop sending an -ada/-ado shape adjective to the measurement path.",
+   "reason": "A grounding rule for a Spanish shape word; the value class exists and the pattern is the simplest one."
+  }
+ },
+ {
+  "key": "patterns:P00108",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Callichilia inaequalis",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Lianeou",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Lianeou petitarbuste, atteignant 10 m de longueur.Feuille: pétiole atteignant 4(–7) mm ; limbe elliptique à obovale, 2–3 fois a",
+   "id": "P00108"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Split the glued 'Lianeou petitarbuste' into 'Liane ou petit arbuste'. Annotate it as a union (pattern 07) of liana (climbing FLOPO:0991108 + ligneous, see P00096) and shrub habit. 'petit' is dropped.",
+   "reason": "The text says liana or small shrub. The transcription kept liana alone, from a glued word."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows)",
+   "fix": "Fix the OCR split 'Lianeou' to 'Liane ou petit arbuste' and add the French habit noun 'liane' to the growth-form rule: whole plant PO:0000003 climbing FLOPO:0991108 with ligneous PATO:0002348. 'petit arbuste' is the second operand of an alternative over habit (07b), not a second quality of the plant.",
+   "reason": "The habit value class exists and the reviewed rule for 'liane' exists; the word did not ground because of the missing space, so no EQ signature was found."
+  }
+ },
+ {
+  "key": "patterns:P00278",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Werauhia capitata",
+   "reason": "measurement_missing_unit",
+   "statement": "Fls. sésiles",
+   "transcribed_entity": "flower",
+   "transcribed_quality": "pedicel",
+   "context": "laterales; ramas laterales cortamente pedunculadas, 1 cm, con 2 fls.; brácteas florales co-laterales, 2–2.5 cm, subcartáceas, ecarinadas, glabras, verde crema. Fls. sésiles; sépalos 1.6–2.2 cm, verdes enla antesis, luego canela a canela café; pétalos blanco crema. Frs. 3–4.5 cm; coma de las ",
+   "id": "P00278"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "flower + sessile (sensu botany) PATO:0001436",
+   "fix": "'Fls.' is the abbreviation for flowers and 'sésiles' means sessile. Transcribe flower sessile with no number, and add 'sésil(es)' as a quality rule if missing.",
+   "reason": "'pedicel' was transcribed as a measured quality, but the text states sessile flowers."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Stamens adnate to the corolla at the base: fused with PATO:0000642 (the 'adnate to' row) towards corolla PO:0009059, with 'at the base' as the region (slot 1 of docs/annotation-context-patterns.md, region row 'at the base'). 'semi-' is the approximation qualifier (pattern 01). The French cue 'adné à' / 'semi-adné' must be added to the relation table.",
+   "reason": "An attachment relation with its target present, which pattern 09 reads; only the French wording of the cue was missing."
+  }
+ }
+]

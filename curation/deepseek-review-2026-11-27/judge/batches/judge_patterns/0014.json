@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00248",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Utricularia appendiculata E.A.Bruce",
+   "reason": "process_or_event",
+   "statement": "déhiscentes par une seule fente longitudinale abaxiale",
+   "transcribed_entity": "capsule",
+   "transcribed_quality": "dehiscent by single longitudinal abaxial slit",
+   "context": "-orbiculaire, à lèvre supérieure largement triangulaire ou oblongue et beaucoup plus petite. Capsules globuleuses, obliquement et dorsiventralement comprimées, déhiscentes par une seule fente longitudinale abaxiale. Graines: très nombreuses, étroitement cylindriques; testa strié longitudinalement et pourvu de nombreuses papilles cou",
+   "id": "P00248"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "longitudinally dehiscent (rimose): dehiscent by a slit or slits running along the length of the bearer; child of dehiscent FLOPO:0991149",
+   "fix": "Same term as P00240. 'single' and 'abaxial' can go into the record (a count of 1 slit; abaxial as a region via slot 1); the class is capsule longitudinally dehiscent.",
+   "reason": "Dehiscence mode is a structural quality. The parent exists but no longitudinal child does."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "longitudinally dehiscent",
+   "fix": "Capsule fruit PO:0030091 with the new value class, a child of dehiscent FLOPO:0991149: opening at maturity by one or more slits that run lengthwise. 'Single' is a count of slits and 'abaxial' a position, so both stay in RDF as source words. Add the French cue 'déhiscent(e) par une fente longitudinale' to the rule words.",
+   "reason": "Dehiscent FLOPO:0991149 and the named kinds exist, but none of them is dehiscence by a longitudinal slit, which is the standard anther and capsule character in these floras."
+  }
+ },
+ {
+  "key": "patterns:P00439",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Kalanchoe dyeri",
+   "reason": "measurement_missing_unit",
+   "statement": "oblong",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "shape",
+   "context": "15 mm., lanceolate to elliptic, acute but not apiculate, pure white, spreading. Calyx-tube 1-1·75 mm. long; sepals 6-12 mm. long and 1-4 mm. broad at the base, oblong, attenuate, obtuse to acute, separated by rounded sinuses, fleshy. Flowers large, upright, in 3-8-flowered cymes, formi",
+   "id": "P00439"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "'oblong' is the shape value oblong PATO:0000946 on sepal PO:0009031 (a valid PO-PATO combination), plain pattern 00 with no number and no unit; 'attenuate', 'obtuse to acute' and 'fleshy' are separate records of the same sepal.",
+   "reason": "A shape adjective of the basic pattern, held as a measurement missing its unit only because the sepal measures precede it in the clause."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "sepal oblong PATO:0000946",
+   "fix": "Transcribe the value oblong PATO:0000946 instead of the attribute 'shape'. Annotate with pattern 00.",
+   "reason": "The value has a term. Putting the attribute in the quality slot made the annotator expect a measurement."
+  }
+ },
+ {
+  "key": "patterns:P00000",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Desmodium salicifolium densiflorum (Poir. ex Lam.) DC.",
+   "reason": "process_or_event",
+   "statement": "à peine allongés à la fructification",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "elongation",
+   "context": "Feuilles: à pétiole de 0,6–2 cm de long. Racèmes: axillaires ou terminaux, courts, de 3–6 cm de long, simples, denses, à peine allongés à la fructification; rachis pas ou à peine apparent par suite de la densité des fleurs ou des gousses. Gousses: à articles de 4,5–5 mm de l",
+   "id": "P00000"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (stage, kind A)",
+   "fix": "'à la fructification' is the stage kind A of the context table, which has 'in fruit', 'at fruiting', 'fruiting' → PO:0001002 fruit development stage, but no French row: add it (with 'à la fructification', 'en fruit') so the record is inflorescence during the fruit stage. 'allongés' is not a process: it is elongated PATO:0001154, with 'à peine' as an approximately cue (pattern 01), and 'rachis pas ou à peine apparent' is a separate statement (inconspicuous PATO:0000464).",
+   "reason": "The stage word is already a reviewed cue in English and the value elongated exists; only the French row and the approximate cue are missing."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "timing of a change",
+   "fix": "Bearer inflorescence (raceme), the attribute length, the stage of the change (PO fruiting stage) and its degree ('à peine' = scarcely) in RDF. OWL can say at most that the inflorescence at fruiting is not elongated compared with flowering. A bare stage qualifier (kind A) plus 'elongated' as a shape would misread the statement, so only the record is safe.",
+   "reason": "The statement describes how the racemes change between flowering and fruiting ('scarcely lengthening in fruit'). It is not a state that holds at one stage."
+  }
+ },
+ {
+  "key": "patterns:P00165",
+  "item": {
+   "flora": "powo-kew",
+   "taxon": "Festuca arvernensis Auquier, Kerguélen & Markgr.-Dann.",
+   "reason": "process_or_event",
+   "statement": "breaking up at maturity",
+   "transcribed_entity": "spikelet",
+   "transcribed_quality": "breaking up at maturity",
+   "context": "Leaf-blade apex obtuse. Spikelets comprising 3-5 fertile florets; with diminished florets at the apex. Spikelets oblong; laterally compressed; 7.2-8.5 mm long; breaking up at maturity; disarticulating below each fertile floret. Rhachilla internodes obscured by lemmas.",
+   "id": "P00165"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'breaking up at maturity' = disarticulating: the spikelet separating at maturity into its florets below each fertile floret",
+   "fix": "Add the phrase rule spikelet PO:0009051 (and the rhachilla) 'breaking up / disarticulating at maturity' -> jointed FLOPO:0991154, a structural quality of having joints at which the bearer readily separates, with mature PATO:0001701 as the stage in RDF. Dehiscent FLOPO:0991149 is the wrong sibling: the spikelet does not open, it separates.",
+   "reason": "The quality exists in FLOPO but the wording is not in any rule table, so the row was held as a process."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/flora_review_rules.tsv (quality rule)",
+   "fix": "Add a quality rule: 'breaking up at maturity' / 'breaking up' → jointed FLOPO:0991154 (the existing rules R0659 and R1568 read 'disarticulating' the same way). The stage 'at maturity' is read by the existing context word (kind A). The bearer is the spikelet; the following clause, 'disarticulating below each fertile floret', gives the place.",
+   "reason": "This is a quality under the name of a process: separating at joints at maturity, which FLOPO jointed already covers."
+  }
+ },
+ {
+  "key": "patterns:P00557",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Cryptanthus colnagoi",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "fundido(s) por 1.1 - 1.3 cm",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "fused",
+   "context": "s) 3 - 3.5 cm largo/no aromática(s); sépala(s) 1.5 - 1.8 cm largo/aguda(s)/verde; pétala(s) 2.2 - 2.5 cm largo/margen(es) imbricada(s) de 1.6 hasta 1.8 cm alt./fundido(s) por 1.1 - 1.3 cm/patente(s)/blanca/callosidad(es) ausente(s)/apéndice(s) ausente(s); estambre(s) exserto(s)/1.9 - 2.1 cm alt.; antera(s)",
+   "id": "P00557"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/16-quality-of-a-whole-towards-its-parts.md",
+   "fix": "Read 'pétalas fundidas por X' as two statements. First, corolla connate FLOPO:0991067 (petals towards each other). Second, corolla tube length 1.1-1.3 cm, because the fused part of the petals is the tube.",
+   "reason": "A rule turns the extent of fusion into the length of an existing part, so no new pattern is needed."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "extent of fusion",
+   "fix": "Slots: bearer (petal PO:0009032), quality connate FLOPO:0991067 towards the other petals of the whorl, and an extent - the length of the united portion, 1.1-1.3 cm, unit cm, with 'fundido(s) por' as cue. OWL: 'has part' some (petal and 'has characteristic' some (connate and towards some petal)) plus 'has part' some (perianth tube FLOPO:0986010 and 'has characteristic' some (length and has magnitude some decimal[>= 1.1, <= 1.3])); RDF keeps the cue and both numbers. 'patente(s)' and the other values of the clause are separate records.",
+   "reason": "Connate exists, but a number saying how far two parts are united is neither an attribute of the value nor a length of the bearer, and no pattern reads it - hence numeric_quality_not_pato_attribute."
+  }
+ },
+ {
+  "key": "patterns:P00320",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Erica benguelensis",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "couvert de cils simples, courts et allongés, entremêlés de longs cils glanduleux",
+   "transcribed_entity": "branch",
+   "transcribed_quality": "covered",
+   "context": "Arbustes ou petits arbres, jusqu'à 15 m de haut; rameaux jeunes couvert de cils simples, courts et allongés, entremêlés de longs cils glanduleux; rameaux âgés glabrescents. Feuilles quaternées à subquaternées, sur 4 rangs; pétiole ciliolé-glanduleux, glabrescent, ",
+   "id": "P00320"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add a rule 'couvert(e) de X / covered with X': X is a part of the bearer, not a quality. Here the branch (PO:0025073) has trichome PO:0000282 as a part (simple, short, elongated hairs) and glandular trichome PO:0004509 (long glandular hairs), and the branch itself is ciliated PATO:0001408; 'covered' is never the value (review C240: the covering is the quality).",
+   "reason": "The covering is a part with its own qualities, which the basic part-and-quality pattern states; the row was held only because 'covered' had been rejected as a value word."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "rameaux jeunes couvert de cils ... entremêlés de longs cils glanduleux",
+   "fix": "'covered' is not a quality and nothing is compared. Re-transcribe as two records: young branch (state 'jeunes', pattern 04) ciliate or pubescent, and trichome part of the branch glandular, with the long/short hair lengths left out.",
+   "reason": "The annotator read 'couvert de' as a relation. The statement describes the indumentum of the young branchlets: a mixture of short simple hairs and long glandular hairs."
+  }
+ },
+ {
+  "key": "patterns:P00289",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Priva cordifolia",
+   "reason": "process_or_event",
+   "statement": "splitting into 2",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "splitting",
+   "context": "hooked hairs. Corolla 8-12 mm long, tube c. as long or slightly exceeding the calyx; limb 2-lipped with 5, unequal lobes. Fruit 4-5 mm long, broadly obcordate, splitting into 2, glabrous but echinulate and pitted pyrenes with 1-2 seeds in each, enclosed within inflated, persistent calyx.",
+   "id": "P00289"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Add the cue \"splitting into N\" on a fruit as a count of mericarp PO:0020075 (amount N) with container fruit PO:0009001. The fruit is a schizocarp (PO:0030098).",
+   "reason": "\"Fruit splitting into 2\" gives the number of mericarps (here the pyrenes) of a schizocarp: a count, not a process."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "schizocarpous (splitting into 2): a separation quality inhering in a fruit by virtue of its breaking apart at maturity into one-seeded units that separate from one another",
+   "fix": "Add it as a child of PATO:0000141 (structural quality), sibling of FLOPO:0991149 dehiscent, whose definition (opening to release contents) does not cover a fruit that stays closed and falls apart. With the term, annotate fruit PO:0009001 schizocarpous, plus pyrene FLOPO:0986026 count 2 by pattern 03 ('into 2' with the pyrenes as the counted part), and 'glabrous but echinulate and pitted' as ordinary qualities of the fruit.",
+   "reason": "The bearer and the count are fine; what no term covers is the quality of separating into units without opening. FLOPO:0991154 jointed (separating at a joint) and FLOPO:0991149 dehiscent are both close but neither says that the fruit breaks into two parts."
+  }
+ },
+ {
+  "key": "patterns:P00393",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pouteria macrocarpa",
+   "reason": "measurement_missing_unit",
+   "statement": "slightly arcuate",
+   "transcribed_entity": "secondary vein",
+   "transcribed_quality": "shape",
+   "context": "in pellicle or subglabrous; venation eucamptodromous, with a thin marginal vein, midrib not raised on the upper surface, secondary veins 19-28 pairs, parallel, slightly arcuate; intersecondaries absent; tertiaries numerous, fine, oblique. Petiole stout, 0.5-0.7(-2) cm long, broadened, not channe",
+   "id": "P00393"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/flora_value_term_rules.tsv (rule C185 arcuate -> PATO:0000406 curved)",
+   "fix": "'slightly arcuate' is the reviewed rule 'arcuate = curved like a bow' with a degree cue; there is no measurement and no unit. Record: secondary leaf vein PO:0020140 (of the leaflet), curved PATO:0000406, 'slightly' kept as a degree qualifier in RDF. The row reached the measurement path only because 'slightly' was read as a numberless measurement.",
+   "reason": "The term and its rule exist; the word never needed a unit, so 'measurement_missing_unit' was the wrong hold."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Ground 'arcuate' to curved PATO:0000406, and keep 'slightly' as a degree cue (pattern 01). The bearer is the secondary vein of the leaf lamina. This is a shape, not a measurement.",
+   "reason": "A shape of a vein. It was sent to the measurement branch by mistake."
+  }
+ },
+ {
+  "key": "patterns:P00092",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Schoenoplectus pungens",
+   "reason": "process_or_event",
+   "statement": "scales shorter to longer than internodes",
+   "transcribed_entity": "scale",
+   "transcribed_quality": "length",
+   "context": "ommon three-square bulrush, chair-maker’s rush, scirpe acere Scirpus pungens Vahl, Enum. Pl. 2: 255. 1805. Rhizomes often vertical, 1–6 mm diam., firm to hard; scales shorter to longer than internodes, disintegrating to fibers. Culms sharply trigonous, sides convex to concave proximally, deeply concave to flat distally",
+   "id": "P00092"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave held. 'disintegrating to fibers' in the same clause is a separate statement (see P00104).",
+   "reason": "'shorter to longer than internodes' spans ratios on both sides of 1, so it says nothing about the length of the scales."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The comparison reader already takes 'shorter than'/'longer than X'; here the two are the ends of a continuum of the same relational quality, so the scale PO:0006003 (the rhizome scales) gets length towards internode PO:0005005 with the continuum between decreased and increased length. 'shorter to longer than internodes' sets no bound, so no numbers.",
+   "reason": "Both operands are the same relational quality towards the same grounded target (internode); the continuum of a relational quality is the only piece the annotator did not read, not a process."
+  }
+ },
+ {
+  "key": "patterns:P00537",
+  "item": {
+   "flora": "flora-gabon",
+   "taxon": "Dichapetalum tomentosum Engler",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liane en général de petite taille",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liane en général de petite taille ou arbuste lianescent. Stems: Tiges le plus souvent nettement lenticellées; avec l'âge, l'écorce se fissure longitudi-n",
+   "id": "P00537"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liane / liana (habit noun) -> rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "The same rule as for the other 'liane' rows: whole plant PO:0000003, climbing FLOPO:0991108. 'en general de petite taille' is decreased height PATO:0000569 (a separate record) and 'ou arbuste lianescent' an alternative value (frutescent habit FLOPO:0987002, 07b with a reviewed pair).",
+   "reason": "The value exists and the bearer grounds; only the noun has no lexicon rule, so the row hit a phenotype class with no EQ signature."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Same rule as P00524: 'liane' and 'arbuste lianescent' both become whole plant climbing FLOPO:0991108, so the alternative collapses to one value. 'De petite taille' is too vague; leave it out.",
+   "reason": "Both alternatives map to the same existing value."
+  }
+ },
+ {
+  "key": "patterns:P00074",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Hanceola exserta",
+   "reason": "developmental_stage_context",
+   "statement": "lobes elliptic",
+   "transcribed_entity": "corolla",
+   "transcribed_quality": "elliptic",
+   "context": "lue, funnelform-tubular, to 2.5 cm; tube ca. 1.9 cm, throat ca. 1 cm wide, puberulent; limb glabrous inside, upper lip ca. 3 mm; lower lip ca. 6 mm, spreading, lobes elliptic. Stamens distinctly exserted. Fl. Sep-Oct.",
+   "id": "P00074"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "corolla lobe FLOPO:0986006, elliptic PATO:0000947",
+   "fix": "The text says the lobes are elliptic, not the corolla: bearer corolla lobe FLOPO:0986006 with elliptic PATO:0000947, the lobe being part of the corolla PO:0009059. The corolla's own shape is funnelform-tubular (funnel-shaped PATO:0002521) in the preceding clause and is a separate record.",
+   "reason": "Entity and quality do not match the span: the shape word modifies 'lobes', and a bearer for the lobe exists."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: corolla lobe FLOPO:0986006 of the lower lip of the corolla (position lower FLOPO:0991377). Quality: elliptic PATO:0000947.",
+   "reason": "'Lobes elliptic' refers to the lobes of the lower lip, not to the corolla. There is no stage in the clause."
+  }
+ },
+ {
+  "key": "patterns:P00131",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Dioscorea martini",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Stem twining to left",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "twining",
+   "context": "Rootstock unknown. Stem twining to left, woolly. Leaves alternate, simple; petiole (2--)4--8 cm, hairy; leaf blade long cordate, 6.5--12 × 5--6(--12) cm, adaxi",
+   "id": "P00131"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'to the left' (sinistrorse): the direction in which a stem coils round its support, a value under coiling PATO:0001794, sibling of the corresponding dextrorse",
+   "fix": "Annotate stem (PO:0009047), not the whole plant, as climbing (FLOPO:0991108), whose definition already covers twining, and add the direction as a FLOPO value with 'to left' as its cue; add the lexicon rule twining → FLOPO:0991108 as proposed in the earlier review. 'woolly' in the same clause is a separate statement.",
+   "reason": "The diagnostic content of the statement is the handedness of the twining, and no term in PATO or FLOPO states it; the bearer is also wrong."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining: a climbing quality of a stem that coils round its support (child of climbing FLOPO:0991108); with children sinistrorse (twining to the left) and dextrorse (to the right)",
+   "fix": "Add 'twining' under climbing for stem/petiole bearers (proposed in the 2026-11-14 review and not yet in config/flopo_flora_value_terms.tsv). Add the handedness children, since the twining direction is diagnostic in Dioscorea. The bearer is stem PO:0009047, not whole plant. Give FLOPO_0985034 'twining climbing phenotype' that EQ signature.",
+   "reason": "The structure is fine. PATO has only coiled, and no class says 'twining to the left'."
+  }
+ }
+]

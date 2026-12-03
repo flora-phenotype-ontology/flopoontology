@@ -1,0 +1,322 @@
+[
+ {
+  "id": "P00440",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'numerous' after a part noun ('bracts numerous') is one of the pattern's three amounts (many) and is already listed in INDEFINITE_AMOUNTS, but the row was sent to the numeric-count check because the adjective follows the noun. Route 'part noun + numerous/many/few/several' to pattern 13: bract PO:0009055 present, count_word many, container the inflorescence (PO:0009049); 'densely imbricate' and 'ovate, mucronate' are separate statements.",
+  "reason": "An indefinite count of the bracts, not a measurement: the structure is exactly 'seeds numerous' of pattern 13, and only the word order kept it on the count path.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00441",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave unannotated, as the previous review left 'similar' (C245, P00025, P00066): it names no quality in which the lip and the petals agree. The measurable content of the same clause (lip 2.7-4.6 × 2-3.7 mm, narrowly obovate-spatulate) can be annotated on its own, but a shape statement 'petals' cannot be attached without saying in what respect.",
+  "reason": "'Similar' does not say in what respect; the earlier decisions rejected 'similar' even where the second term is named.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00442",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "The table reads 'adnate to, fused with' as fused with PATO:0000642 (and FLOPO:0991129 adnate where grounded), but it has no cue for 'X-funcles adnate to the wall of Y' in which the bearer is the funicle, not the seed. Output: funicle PO:0020006 with FLOPO:0991129 adnate, towards fruit septum PO:0025268, comparison_text 'adnate to the wall of septum'. The measurement 'through ±1 mm' becomes the length of the fused portion in RDF. The transcription must return the funicle as bearer.",
+  "reason": "Attachment to another part with both terms named and grounded (funicle and septum); only the cue and the bearer reading are missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00443",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'2-lobed' has a PATO term of its own (bilobed PATO:0002214), so the pattern's condition (a) holds and no count is split: annotate the leaf apex with bilobed. 'unequally' is not a count position but the quality FLOPO:0991101 unequal (a size quality of the set of two lobes); the leaf apex is the bearer and 'unequally' is a second statement on the lobes (PATO unequal), kept as cue text.",
+  "reason": "A shaped apex with a relation between its two lobes; both the value class and the inequality class exist.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00444",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave unannotated. 'In all respects a smaller and more slender plant' compares the species with O. pocockiae, another taxon, and gives no absolute value; 'smaller' was rejected before (C243) and a comparison with another taxon is not a phenotype of this one. The absolute characters in the same sentence (edentate filaments, absence of stipule-like wings) are annotatable on their own.",
+  "reason": "Comparison with another taxon ('nearest to O. pocockiae ... a smaller plant'), not a statement about this plant alone.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00445",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+  "fix": "Give 'liane' the EQ signature already decided for liana/liane (P00117, P00136, P00020): whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, replacing the primitive class FLOPO_0900035. Add 'liane' as the French synonym of row Q14. 'à extrémités velues' is a separate statement: the young shoot tips ('extrémités') hairy.",
+  "reason": "The habit noun is in the growth-form table and the value classes exist; only the rule and the EQ signature were not applied to the French word.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00446",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Unlobed is the negated value (rule C239: not lobed, the negation of PATO:0001979) and 'palmately 3-5-lobed' is FLOPO:0991158 palmately lobed with a lobe count 3-5. Both are values of the lobing character, so this is a 07a union on the leaf lamina: one_of [negated lobed, palmately lobed]. Add the pair (not lobed, palmately lobed) to config/flora_union_pairs.tsv if the attribute check does not pass, and keep 'to about two-thirds' as the depth of division (open, RDF only).",
+  "reason": "An alternative between not lobed and a kind of lobing; the negation rule and the lobing value both exist, only the union of the two was not formed.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00447",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "This is not a measurement (hence 'missing unit'): 'green to brown' is a continuum between two colour values. Read it as the continuum pattern (reified qualitative_value_relation, as 'ovate to lanceolate'): inflorescence PO:0009049 colour, FLOPO green FLOPO:0988006 to brown FLOPO:0988003. Do not send a colour value to the measurement parser; a quality that is only the attribute 'colour' has no unit.",
+  "reason": "A transition between two colour values; the continuum pattern exists and was not applied.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00448",
+  "decision": "new_pattern",
+  "target": "germination type",
+  "fix": "Slots: bearer seed PO:0009010 (or the seedling PO:0008037), stage seed germination stage PO:0007057, and the type value epigeal (cotyledons raised above ground) or hypogeal. OWL: seed has characteristic some (epigeal, a FLOPO value under the aerial position FLOPO:0991036) present_during seed germination stage; RDF keeps the stage and the source words. The value class epigeal is missing (only subterranean FLOPO:0991035 and aerial FLOPO:0991036 exist as positions).",
+  "reason": "A germination type, stated as a process; no pattern holds a stage with a value of that stage.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00449",
+  "decision": "existing_pattern",
+  "target": "docs/odp/05-range-with-extremes.md",
+  "fix": "As the previous review's P00453/P00084: 'thick' with a number names the attribute thickness PATO:0000915, not the value increased thickness. Annotate mesocarp PO:0009087 thickness 0.5 mm ('ca.' as approximately, pattern 01). Map 'thick' in the measurement attribute table.",
+  "reason": "An ordinary measurement whose attribute word was taken as a value, exactly the case already reviewed.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00450",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "'Indistinct above' is the pair 'indistinct' -> inconspicuous PATO:0000464 (rule C175) on the nerve, scoped to the adaxial surface with the slot 1 surface cue 'above' (the row for leaf/blade is in config/flora_context_words.tsv; extend it to vein/nerve). The contrasting 'prominent beneath' is a second statement (PATO:0001482) on the abaxial surface. There is no developmental stage in the clause.",
+  "reason": "A visibility value on a surface of the bearer; the rule and the surface cue exist and the qualifier is not a stage.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00451",
+  "decision": "transcription_error",
+  "target": "corm PO:0025355; length PATO:0000122 and width PATO:0000921",
+  "fix": "'Cormo' is a part of the plant, not a quality of the whole plant. Re-transcribe: bearer corm PO:0025355 (in a fern flora the underground stem, 'cormo'), length up to ca. 5 cm and width up to ca. 3 cm ('hasta ca.' is an inclusive upper bound, pattern 02; 'hasta' belongs to the range of both dimensions). 'oblongo o ovoide' is a separate shape statement on the corm.",
+  "reason": "The entity slot holds the whole plant and the quality slot a part name; the part and its dimensions are plain.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00452",
+  "decision": "new_pattern",
+  "target": "shape of a region of the bearer (region with its own quality)",
+  "fix": "Slots: bearer (leaf sheath PO:0020104), a region of it named by a landmark that PO does not class ('at mouth', 'at the orifice', 'at the throat'), and the quality of that region (concave PATO:0001857). OWL: leaf sheath has characteristic some (concave and towards some BSPO distal region) — or simply the sheath with the modal value if no region can be pinned. RDF keeps the region words with offsets. Partial in effect with slot 1, but slot 1 only accepts the reviewed region rows (apex, base, margin), and a sheath mouth is none of them.",
+  "reason": "A shape value holding at a named place on the part that is not one of the region classes the context table knows.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00453",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Split '9-12-flowered': the 'flowered' -> flower row is in config/flora_counted_parts.tsv; counted part flower PO:0009046, count 9-12, unit count. The container is the inflorescence, and the word 'rachis' in the clause is the inflorescence axis PO:0020122 (the rachis of an orchid inflorescence), which is the part the flowers stand on, not the container.",
+  "reason": "The counted part is in the reviewed table; only the container (inflorescence axis) failed to ground.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00454",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (negation)",
+  "fix": "As the previous review's P00024/P00169 for 'eglandular': read the privative prefix 'e-' (ebracteate, ebracteolatus) as a negation cue inside the word itself, so the gate finds the cue in the source span. Then peduncle PO:0009053 with bract PO:0009055 present, negated ('ebracteados' = without bracts).",
+  "reason": "Negation is a pattern, but the cue sits inside the word and the check that it stands in the source failed.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00455",
+  "decision": "transcription_error",
+  "target": "labellum lobe; perpendicular to PATO:0002434 towards the disc",
+  "fix": "The transcribed entity 'sepal' does not occur in this list-style character string: the bearer is the lateral lobe of the labellum (FLOPO labellum lobe FLOPO_0986028; the labellum itself is FLOPO:0980978), and the target is the disc (the callus/disc of the lip). Re-transcribe as labellum lateral lobe perpendicular to the disc, comparison_text 'perpendicular(es) no plano(s) do disco'. 'perpendicular' without its second term was rejected before (C368); here the second term is named, so pattern 09 applies.",
+  "reason": "The entity is wrong for the text, and the relation has both terms so it is not the rejected bare 'perpendicular'.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00456",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (continuum) and docs/odp/08-alternative-with-frequency.md",
+  "fix": "'Parallel or occasionally divergent' is a continuum between two positional values with the second one rare: lobe with qualitative_value_relation parallel to (PATO:0002272) to divergent from (PATO:0002424), 'occasionally' as the frequency of the second operand (pattern 08), not a plain union. Neither value needs a second term when the lobes are parallel or divergent with respect to one another (compare the fastigiate reading of FLOPO:0991180).",
+  "reason": "A continuum plus a frequency, both patterns existing; the transcriber treated it as a plain alternative.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00457",
+  "decision": "existing_pattern",
+  "target": "docs/odp/12-part-of-qualified-whole.md",
+  "fix": "'Flower-buds' is a bearer state/stage (flower bud PO:0000056, or immature PATO:0001501 on the flower) in the qualified whole, and 'in some specimens' is not a condition of the specimen but a frequency ('sometimes'): flower bud PO:0000056 with deep red, frequency sometimes. 'The pedicels, bracts and sepals ... are uniformly deep red' is a second statement on its own bearers.",
+  "reason": "A sex/stage qualifier on the bearer plus a frequency; the qualified-whole pattern and the frequency qualifier exist.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00458",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "'Thinner' with its second term in the clause ('alternate with the other 5-7'): nerve (vascular bundle PO:0005020, or leaf vein) decreased thickness PATO:0000592 towards the other (more salient) nerves, comparison_text '2 lateral thinner nerves that do not reach the apex'. The earlier C364 rejection of 'thinner' applies only when no second term is named; here the compared set is the 5-7 salient nerves. 'that do not reach the apex' is a separate statement (percurrent/excurrent values).",
+  "reason": "A comparison of thickness with its second term in the source, which pattern 09 covers.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00459",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'Pennate nerves numerous' is the indefinite count: nervure (leaf vein PO_0020140 / vascular bundle PO_0005020) present, count_word many, container leaf lamina PO_0020039. 'held at ± 90° from the midrib' is a second statement (orientation, pattern 01 for '±') and 'inconspicuous' the inconspicuous rule (C175).",
+  "reason": "'Numerous' is one of the three amounts of pattern 13 and is in the word list; the row was held as a count without a number.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00460",
+  "decision": "existing_pattern",
+  "target": "docs/odp/12-part-of-qualified-whole.md",
+  "fix": "There is no developmental stage: 'Male flower:' is the sex of the qualified whole (kind B). The floral nectary ('gland' in Salix; flower nectary PO:0009056) of a male flower, colour brown (FLOPO brown with '-ish' as approximately, pattern 01, as P00028). 'small' is a separate size statement. Pattern 12 with bearer_whole flower, quality male PATO:0000384.",
+  "reason": "A sex qualifier misread as a stage, and the part is inside the qualified whole.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00461",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave unannotated (as the previous review's P00246, the same sentence): 'not many-flowered' is redundant against the parenthesis '(10-20 flowers per inflorescence)', which should be the annotation (flower, amount 10-20, container inflorescence, in male, pattern 12). A negated indefinite count says nothing that the number does not.",
+  "reason": "The explicit count follows in the same sentence; the negated vague count adds no information.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00462",
+  "decision": "existing_pattern",
+  "target": "docs/odp/04-state-of-the-bearer.md",
+  "fix": "'Broken off' is a state of the leaf apex at the stage the specimen was collected: leaf apex PO:0020137 with broken PATO:0001444 (EXACT synonym fragmented), the loss of the awn/tip as the state, and 'often' as frequency_qualifier. PATO ruptured (PATO:0040044) is damage to a surface and would be wrong here. Alternatively the apex is absent, but 'often broken off' describes the specimens and not every leaf.",
+  "reason": "A state quality, not a process; the term exists and the frequency is a qualifier.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00463",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "'Similar to bracts' names the second term, so pattern 09 applies where the pattern's own table now has a row: bracteole PO:0009043 with the quality the object of comparison supports — but 'similar' gives no quality, so the previous review's rejection (C245) stands for the quality. What can be annotated is the relation of the bracteole to the bracts through the same clause: keep 'similar to bracts' as comparison_text with towards bract PO:0009055 only if a curator accepts the weak class; otherwise leave it and annotate 'blue-purple, 4-8.5 mm' on the bracteole.",
+  "reason": "The second term is named, but 'similar' still names no quality in which they agree, as the earlier decisions found.",
+  "confidence": "low"
+ },
+ {
+  "id": "P00464",
+  "decision": "existing_pattern",
+  "target": "docs/odp/05-range-with-extremes.md",
+  "fix": "As P00453/P00084: the row is a thickness measurement of the valve. Bearer valve PO:0025222 (the fruit valve, PO:0000033 in the fruit sense), quality thickness PATO:0000915, 2.0-5.0 mm. The transcription put the attribute word 'espessamento' in the quality slot; that is the attribute, not the value.",
+  "reason": "An ordinary measurement of thickness; only the attribute grounding is off.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00465",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'4-5 cells thick' is a thickness counted in cells, not a count of leaf margin cells: the counted-parts table and config/flora_rejected_bearer_words.tsv ('cells thick', 'cell layer', 'stratose') already say so. The bearer is the limbidium (the marginal band of the moss leaf; FLOPO_LOCAL:limbidium, FLOPO_0986075) and its thickness is 4-5 cell layers (unit 'cell layer', a unit of measure, not a part). 'mostly' as frequency. No count record with 'leaf margin cell' as bearer.",
+  "reason": "The rejected-bearer list already resolves 'cells thick'; the row was held as a count at a position.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00466",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "This is 'flowers 1-3 per node' with Cuadra 9-15: branch PO:0025073, count 9-15, unit count, count_position kind per_node, landmark shoot axis node PO:0005004 ('Nudos con 1 yema central y 9-15 ramas subsidiarias'). The container is the culm/branch bearing the nodes. 'subsidiarias' (subsidiary, i.e. smaller) is a size note and does not change the count.",
+  "reason": "A count per place; the per-node kind and the landmark node exist in the pattern.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00467",
+  "decision": "new_pattern",
+  "target": "bound on the maximum (open-ended)",
+  "fix": "Slots: bearer (whole plant PO:0000003), attribute (height), a lower bound on the largest observed value ('to over 2 m' = maximum > 2 m) and the cue. This is the 'bound on the maximum' proposed by the second-model review (P00038, P00075) and still open: store value_max_extreme 2 m with a strict flag in RDF only, and no data range in OWL, because it says nothing about every plant of the taxon. Pattern 02 must not read it as an upper bound.",
+  "reason": "One-sided bound on the maximum, which the bounded-measurement pattern deliberately refuses.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00468",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'3-lobed' has a PATO term (trilobed PATO:0002241), so no count is split. The bearer is the hypogynium (the lobed disc at the base of the Scleria achene), which PO lacks — 'margin obscurely undulately 3-lobed, entire, densely white-ciliate' are qualities of that structure, not of the achene. Once the hypogynium grounds (see the missing-term note), annotate trilobed with 'obscurely' as a degree cue and 'undulately' as the sinuate margin value.",
+  "reason": "The value is trilobed on a disc-like structure; the count does not apply, the value class does.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00469",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave 'similar' unannotated as in the earlier decisions (C245, P00025, P00066); the grass character that follows ('or rarely coriaceous, 3-5-nerved') is the real content and can be read as two statements: lemma texture (coriaceous in the rare case, pattern 08) and lemma 3-5-nerved (count, 'nerved' row).",
+  "reason": "'Similar' names no quality in which the lower lemma resembles something; the useful values are in the same clause.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00470",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'Several' is one of the three amounts of pattern 13 (already in INDEFINITE_AMOUNTS): the part is the capitulum ('head', PO:0030121) present with count_word several, container the whole plant or the shoot; 'peduncles 1-3 cm' is a separate measurement. The row was held as a numeric count because 'several' was transcribed as 'number'.",
+  "reason": "An indefinite count word, held on the numeric-count path.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00471",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'The chambers many-ovuled' is an indefinite count in a compound word: 'ovuled' -> ovule is already in config/flora_counted_parts.tsv. Ovule PO:0009070 present, count_word many, container plant ovary locule PO:0025266 (the 'chamber' of the ovary in Oxalis). The transcription 'present' should be the count_word many with the quality present (as pattern 13 requires).",
+  "reason": "The counted part is in the table and the word is an indefinite amount; only the split was missed.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00472",
+  "decision": "existing_pattern",
+  "target": "docs/odp/05-range-with-extremes.md",
+  "fix": "As P00449/P00084: 'thick' with a number is thickness PATO:0000915 on the rhizome PO:0004542, 0.1-1.75 mm. Do not use the value increased thickness. 'slender to stout' is a separate description of the same measurement (the wide range) and can be dropped as a value.",
+  "reason": "An ordinary measurement whose attribute word was taken as a value.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00473",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (negation)",
+  "fix": "As P00024 and P00169: the privative prefix in 'eciliate' (also 'ebracteate', 'eglandular', 'exstipulate') is a negation cue inside the word, and the gate must accept it in the source span. Then ligule PO:0020105 with ciliated PATO:0001408 negated; 'an eciliate membrane' is the same statement with the texture (membranous FLOPO:0991046, or 'membrane' rejected as a generic part) and 'erose' (PATO:0001368) and '3 mm long' as separate statements.",
+  "reason": "Negation exists; only the cue form (a prefix inside the word) is not read.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00474",
+  "decision": "new_pattern",
+  "target": "part present as a named line or stripe",
+  "fix": "Slots: bearer (anther PO:0009066), the kind of marking (a line of hairs, 'líneas pilósulas'), and the number of markings (2), with the region if named. OWL: anther has part some (trichome and has_characteristic some linear spatial pattern) — the hairs are present on the anther in two lines. RDF keeps the count 2 and the cue. It is the same construction as '2 rows of hairs' and 'gland-dotted' (FLOPO:0991174), which shows the pattern can be stated as a value when one exists.",
+  "reason": "A part present in a counted arrangement on another part; the count-of-parts slots do not hold the 'line' and the reject list bars 'line' as a bearer.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00475",
+  "decision": "existing_pattern",
+  "target": "docs/odp/08-alternative-with-frequency.md",
+  "fix": "'Subappressed pubescent in upper part, more sparsely so or glabrous in lower part' is two alternatives of one hairiness character with their own degree/frequency: style upper part = pubescent PATO:0000455 (the inferior of the two, pattern 12 not needed), lower part glabrous PATO:0000453 or sparsely pubescent, as one_of with the region slot 1 (upper/lower part rows exist in config/flora_context_words.tsv). 'more sparsely so' refers to the same hairs, so the second operand is 'sparsely pubescent'. This is a union of two values, not a 'disjunction' to be left open.",
+  "reason": "Alternatives of one attribute across two regions of the same bearer; the union and frequency patterns exist.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P00476",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "As the previous review's P00652 for the identical wording ('Roots several', Corydalis): 'several' is one of the three amounts of pattern 13. Root PO:0009005 present, count_word several, container whole plant. The earlier not_annotatable decision held it as a number without a value; the pattern (2026-11-14) now covers it and INDEFINITE_AMOUNTS lists 'several'.",
+  "reason": "Indefinite count with a listed word; the row was held before the pattern's word list was complete.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00477",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, surface); config/flora_context_words.tsv",
+  "fix": "'Adaxially dark green' with 'abaxially green' in the same clause is the adaxial surface of the leaf lamina (leaf lamina adaxial epidermis PO:0000050) with dark green. There is no developmental stage in the clause: the 'when dry' in a neighbouring statement must not scope over the colour (as P00111). The failed reason is a stage word that is not in the statement.",
+  "reason": "A colour on a named surface of the bearer; the surface rows exist, and the qualifier is spurious.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00478",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "This sentence has two statements: 'extrastaminal disc-glands 0' and 'interstaminal disc-glands minute ... rarely 0'. Read 0 as absence (as P00071/P00191/P00987): interstaminal disc-gland FLOPO_0986045 present, negated, with frequency rarely, in an alternative with the usual 'minute, erect, pubescent' (pattern 08). The first clause (extrastaminal 0) is a plain absence. No negation word stands in the span, so the gate failed.",
+  "reason": "Absence written as '0', which the negation pattern already reads; the cue is the digit.",
+  "confidence": "high"
+ },
+ {
+  "id": "P00479",
+  "decision": "new_pattern",
+  "target": "fraction of the bearer's own dimension",
+  "fix": "Slots: bearer (petiole PO:0020038), attribute (length), and the value as a fraction of the bearer's own total length ('to not quite ½ their length' = petiole length up to just under half the blade length, unit ratio). The reference dimension is the blade ('their' = the radical leaves, i.e. the blade), so it can be towards leaf lamina PO:0020039 as in pattern 10 with a ratio below 1 — but here the ratio bounds the petiole against the blade, not one dimension against the same dimension of another part, so pattern 10 needs the check that the compared dimensions differ. OWL: petiole has characteristic some (length and towards some leaf lamina), no data range; RDF: ratioLow 0.5, ratioHigh 1.0, inclusive flags false.",
+  "reason": "A one-sided bound on a fraction of another dimension; the bound reader refuses it and the ratio pattern requires both parts' dimensions to be comparable.",
+  "confidence": "medium"
+ }
+]

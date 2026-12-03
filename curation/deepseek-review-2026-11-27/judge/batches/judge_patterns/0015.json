@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00229",
+  "item": {
+   "flora": "eflora-fom",
+   "taxon": "Rosa palustris",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "eglandular",
+   "transcribed_entity": "rachis",
+   "transcribed_quality": "eglandular",
+   "context": " petiolule 5–10 mm, blade ovate-lanceolate, rarely broadly lanceolate or narrowly elliptic, 23–45 × 10–18 mm, membranous, base cuneate, margins 1–2-serrulate, ˂eglandular˃, teeth 20–30 per side, acute to ± obtuse, eglandular, apex acute to subacute, abaxial surfaces pale green, glabrous or",
+   "id": "P00229"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "bearer: margin teeth of the leaflet, not rachis",
+   "fix": "In 'teeth 20–30 per side, acute to ± obtuse, eglandular' the bearer is the leaflet margin tooth. Then apply pattern 15: absence of gland on the tooth, privative 'eglandular'.",
+   "reason": "The word follows the teeth in a leaflet-blade clause. The rachis is not mentioned there."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "'eglandular' is not a phenotype statement here",
+   "fix": "The word 'eglandular' is in the source and the negation 'less' is inside it; if it is kept, the bearer is the leaflet margin (PO_0020128) with rule C239/R0013-style absent gland. But the clause 'margins 1–2-serrulate, eglandular' mostly repeats the absence of glands on the teeth, already stated by the 'eglandular' before it.",
+   "reason": "The transcribed pair (rachis, eglandular) is wrong: the word belongs to the margin, and the rachis is not in the clause; nothing about the rachis is stated."
+  }
+ },
+ {
+  "key": "patterns:P00317",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Thelypteris palustris var. pubescens",
+   "reason": "process_or_event",
+   "statement": "dying back in winter",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "dying back",
+   "context": " Gray var. pubescens (Lawson) Weatherby; Thelypteris palustris var. haleana FernaldStems long-creeping, 1--3 mm diam. Leaves monomorphic or slightly dimorphic, dying back in winter, often 1--3 cm apart, fertile leaves more erect, narrower, and with somewhat contracted pinnae and segments, 20--90 cm.",
+   "id": "P00317"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "dying back (of leaves or fronds): a seasonal senescence quality inhering in a leaf by virtue of its withering at the end of the growing season and being replaced in the next",
+   "fix": "Add it as a child of PATO:0001487 senescent (sibling of marcescent FLOPO:0991181, which keeps the dead leaf attached), bearer vascular leaf PO:0000025, with 'in winter' kept in RDF as the season cue. Not deciduous (PATO:0001731 is shedding, and a dying-back frond may persist for a time) and not a specimen condition.",
+   "reason": "The bearer and the stage machinery are fine; what is missing is a value for the seasonal withering, which no PATO or FLOPO class names."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add a rule \"dying back in winter\" → leaf deciduous (plant) PATO:0001731. \"in winter\" is kept in RDF.",
+   "reason": "Fronds dying back seasonally is the deciduous habit, a quality named as a process."
+  }
+ },
+ {
+  "key": "patterns:P00040",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Eugenia sp. nº  1.",
+   "reason": "process_or_event",
+   "statement": "écorce se desquamant en fines plaques",
+   "transcribed_entity": "bark",
+   "transcribed_quality": "exfoliating in thin plates",
+   "context": "Arbuste: de 1,50 m de haut, glabre; jeunes rameaux rougeâtres; écorce se desquamant en fines plaques. Feuilles: opposées; pétiole de 3–6 mm de long, grêle; limbe elliptique, aigu à cunéé à la base, atténué vers le sommet",
+   "id": "P00040"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add the French verb form 'se desquamant' / 'desquamant' as a synonym of FLOPO:0991021 exfoliating (its definition already covers peeling in plates). Bearer: bark PO:0004518. 'en fines plaques' stays in the source text.",
+   "reason": "This is a texture quality written as a verb, not a process. The value class already exists and only the French wording is missing."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "config/flopo_flora_value_terms.tsv FLOPO:0991021 exfoliating (with docs/odp/00-part-and-quality.md)",
+   "fix": "The value exists: FLOPO:0991021 exfoliating, 'outer layers peeling or shedding in sheets, strips, plates or flakes', whose bearers already include bark PO:0004518. Add the French wording 'se desquamant', 'se détachant en plaques' and English 'flaking/peeling in plates' to its source_words so the verb phrase grounds as a quality instead of being read as a process. The record is bark PO:0004518 with exfoliating FLOPO:0991021; 'en fines plaques' is a degree/shape cue kept as fb:text.",
+   "reason": "Bark exfoliating is exactly the defined value FLOPO:0991021; only the lexical route from the French participle to that value is missing, and the process reading ('exfoliating') wrongly sent it to process_or_event."
+  }
+ },
+ {
+  "key": "patterns:P00026",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Dioscorea longicuspis R. Knuth",
+   "reason": "count_per_position",
+   "statement": "Male up to 6(–12) per leaf-axil",
+   "transcribed_entity": "per leaf-axil",
+   "transcribed_quality": "amount",
+   "context": "e hairs, especially on the nerves, sometimes glabrescent beneath, subglabrous or with a few scattered stellate hairs above. Inflorescences descending, spicate. Male up to 6(–12) per leaf-axil, up to 7(–11) cm. long; flowers sessile, directed away from the axis; perianth ultimately curving outwards in flower, ±",
+   "id": "P00026"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The counted part is the male inflorescence (inflorescence with bearer state male, pattern 04), not 'per leaf-axil'. Then pattern 14 count at a position (kind per_axil, landmark leaf axil PO:0009023), up to 6 with extreme 12 (patterns 02/05).",
+   "reason": "'per leaf-axil' is the position, not the entity. The transcription put the landmark in the bearer slot."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/14-count-at-a-position.md",
+   "fix": "This is the pattern's own example ('1-3 fruits per leaf axil'): count_position kind per_axil with landmark leaf axil PO:0009023, the counted part being the male spike (spike inflorescence PO:0030117) of the inflorescence, 'up to 6(-12)' an upper bound 6 with the extreme 12 (patterns 02 and 05). Add 'per leaf-axil' and 'per axil' to the position cue table.",
+   "reason": "A count per axil is exactly what pattern 14 was written for."
+  }
+ },
+ {
+  "key": "patterns:P00009",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Entodon concinnus",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "alar cells colored, usually consisting of 2 layers of cells",
+   "transcribed_entity": "leaf cell",
+   "transcribed_quality": "colored",
+   "context": " concave, rounded or mucronate at apex; margins entire, often incurved near the apex; costae indistinct or absent; median leaf cells linear, 45–65 µm × 5–6 µm; alar cells colored, usually consisting of 2 layers of cells.Dioicous.Setae13–20 mm long, reddish brown; capsules cylindrical; opercula shortly conic-rostrate; annuli well develope",
+   "id": "P00009"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "alar cell is a PO class (PO:0030057) and colored is PATO:0000336: 'alar cells colored' is a plain record, and 'usually' belongs to the following clause, not to the colour. 'consisting of 2 layers of cells' is a separate count of cell layers (pattern 03), with the alar region as container; it is not a union or a continuum.",
+   "reason": "Both terms exist and the clause is two simple statements; the reason mis-read the sentence."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is alar cell (PO:0030057), not leaf cell. 'consisting of 2 layers of cells' is then bistratose FLOPO:0991281 with frequency 'usually' (pattern 00). 'colored' alone is too vague and should be dropped.",
+   "reason": "The text speaks of the alar cells of a moss leaf, which PO has as its own class. The transcription chose the general leaf cell."
+  }
+ },
+ {
+  "key": "patterns:P00381",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Schoenoplectus lateriflorus",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "Perianth bristles 0",
+   "transcribed_entity": "perianth bristle",
+   "transcribed_quality": "present",
+   "context": "rm, apex rounded, mid-nerve area green, smooth, slightly keeled, mucro up to 0.5 mm, sides obscurely nerved, yellowish brown or brown, margins widely scarious. Perianth bristles 0; stamens 3, anther c. 2 mm; stigmas 3. Nut 1.3-1.4 x 1.1 mm, obovoid, shallowly apiculate, trigonous, plano-convex, tra",
+   "id": "P00381"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/15-absence-of-a-part.md",
+   "fix": "Pattern 15 lists 'stipules 0' as wording, so accept '0' as the absence cue. The bearer is perianth bristle FLOPO_0986044 (reviewed rules R2835 and R3145), present, negated, negation_scope absence.",
+   "reason": "A count of 0 means the part is absent. The annotator did not see '0' as a negation cue."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "perianth bristle (Cyperaceae): one of the bristle-like members of the perianth in a cyperaceous flower; FLOPO anatomy class part of perianth PO:0009058",
+   "fix": "PO has no perianth bristle: 'bristle' grounds only to awn PO:0025349 and trichome PO:0000282, neither of which is a perianth member. With the class, 'Perianth bristles 0' is the existing absence record: perianth bristle with present PATO:0000467, negated, negation_scope absence (pattern 15), bearer the flower.",
+   "reason": "The construction is a plain zero count, which pattern 15 covers; the part that is counted does not exist in PO."
+  }
+ },
+ {
+  "key": "patterns:P00591",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pavonia heterotricha",
+   "reason": "measurement_missing_unit",
+   "statement": "scabridulous",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "texture",
+   "context": "idis; fructibus ignotis. Shrubs 1.5 m tall, the stems covered with stellate hairs of two size classes (heterotrichous), the larger 0.6-0.9 mm diam., yellowish, scabridulous, scattered, the smaller 0.2-0.3 mm diam., whitish, densely overlapping. Leaf blades hastately 3-lobed, up to 9 x 7 cm (",
+   "id": "P00591"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "config/flopo_flora_value_terms.tsv (FLOPO:0991058 scabrous)",
+   "fix": "'scabridulous' is already a related synonym of FLOPO:0991058 scabrous, so the term grounds and the row failed because the label has no rule word: add 'scabridulous' (with 'scaberulous') to the source_words of FLOPO:0991058 as 'glabrate → glabrescent' was added. Bearer and bearer reading are the botanical question here: in 'the larger 0.6-0.9 mm diam., yellowish, scabridulous, scattered' the adjectives belong to the larger stellate hairs, so the honest reading is trichome PO:0000282 part of the stem with stellate PATO:0002065, scabridulous and yellowish, the stem being only its bearer.",
+   "reason": "The quality is a reviewed FLOPO value with this exact synonym; the missing piece is the lexicon rule, with the hairs rather than the stem as the strict bearer."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the larger stellate hairs (trichome PO:0000282 of the stem), not the stem. Value: scabrous FLOPO:0991058, approximately ('-ulous').",
+   "reason": "In the text, 'scabridulous' describes the hairs of one size class, not the stem surface."
+  }
+ },
+ {
+  "key": "patterns:P00014",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Taraxacum palustre",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "hornless",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "hornless",
+   "context": "eading, pale to dark purplish green, ovate to elliptic bracklets in 2 series, 6–8.5 × 2–5 mm, margins ± purplish, widely scarious. apices acuminate to caudate, hornless. Involucres green to grayish green, campanulate, 12–16 mm. Phyllaries 14–16 in 2 series, lanceolate to lance-linear, 1.",
+   "id": "P00014"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the apex of the outer phyllaries ('bracklets', involucral bract PO:0009045), not sepal. 'hornless' is then horned FLOPO:0991029 negated (negation_scope quality), with the privative read as in pattern 15.",
+   "reason": "In Taraxacum the 'bracklets' are outer involucral bracts. A capitulum has no sepals here."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "involucral bract PO:0009045 (phyllary), not sepal",
+   "fix": "The bearer is the involucral bract of the two series of 'bracklets', not a sepal; re-transcribe with involucral bract PO:0009045. 'hornless' is then read by pattern 15 as horn absent (present PATO:0000467, negated) on the bract apex, the horn being a part with no PO class (rejected as a generic part) — that absence record needs a FLOPO 'horn' class or stays in review.",
+   "reason": "The entity does not match the text: sepals are not what carries 'apices acuminate to caudate, hornless' in this description."
+  }
+ },
+ {
+  "key": "patterns:P00221",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Begonia lyman-smithii",
+   "reason": "developmental_stage_context",
+   "statement": "5.5-9 x 6-10 mm",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "length",
+   "context": "irregularly glandular; sparingly glandular puberulous. Flowers [male]: pedicels 5-10 mm long; sepals 2, ovate to suborbicular or broadly transversely elliptic, 5.5-9 x 6-10 mm, dark pink without, lighter within, externally sparingly glandular puberulous; petals wanting; stamens (16) 25-31; fila",
+   "id": "P00221"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/12-part-of-qualified-whole.md",
+   "fix": "Read the heading 'Flowers [male]' as the qualified whole (sepal part of a male flower), not a stage. Split 'a-b x c-d mm' into length 5.5-9 mm and width 6-10 mm.",
+   "reason": "These are male-flower sepal dimensions. The patterns for a part of a sexed flower and for L × W exist."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "sepal length is stated, but the statement says nothing beyond the flower's own geometry",
+   "fix": "Record sepal PO_0009031 length 5.5-9 mm and width 6-10 mm (patterns 02/05, no unit problem: mm is given). The 'male flowers' heading is the qualifier (kind B, pattern 12) and is what was missing, not a stage.",
+   "reason": "The numbers are ordinary measurements of length and width in mm; the only missing piece is the sex of the flower, taken from the heading."
+  }
+ },
+ {
+  "key": "patterns:P00173",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Stenodesmus tenuicuspis",
+   "reason": "count_container_not_grounded",
+   "statement": "3–6-celled",
+   "transcribed_entity": "locule",
+   "transcribed_quality": "amount",
+   "context": "eck well developed; exothecial cells reddish, quadrate to oblate in 2–3 rows at mouth, those below oblong to rectangular, collenchymatous; stomata rudimentary, 3–6-celled, on neck; opercula long-conic, 1–2 mm long; annuli rudimentary, of a few hyaline, thin-walled cells; peristome diplolep",
+   "id": "P00173"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The counted part is a cell of the stoma, not a locule: stomata (in the capsule neck) made of 3-6 cells. Restrict the 'celled → locule' row of config/flora_counted_parts.tsv to ovaries, fruits and anthers. For stomata, hairs, annuli and other cellular structures, count plant cells. 'Rudimentary' and 'on neck' are separate records.",
+   "reason": "A moss stoma has no locules. The table row for 'celled' was applied without regard to the bearer."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "The 'celled' -> locule row is the mistake here: in 'stomata 3-6-celled' the cell is a cell of the stomatal complex, on stoma PO:0002000, not a locule. Make the 'celled' row conditional on the container named in the sentence (capsule/fruit -> locule, stoma -> guard cell PO:0000293), and keep 'on neck' as the container of the stomata (the neck of the capsule).",
+   "reason": "Count in a compound word with a container that grounds wrongly, not a missing pattern."
+  }
+ },
+ {
+  "key": "patterns:P00130",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Corydalis mayae",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "ultimate lobes narrowly to broadly lanceolate",
+   "transcribed_entity": "lobe",
+   "transcribed_quality": "lanceolate",
+   "context": "adly lanceolate, closely spaced, acute. Cauline leaves shortly stalked; blade 1.5-4(-6) × 1.5-4(-6) cm, pinnate; pinnae 2 or 3 pairs, entire or deeply 2-cleft; ultimate lobes narrowly to broadly lanceolate, 1-2(-3) × 0.2-0.5(-1.2) cm, abaxially with 3(-5) parallel raised veins. Raceme 2-6(-10) cm, 4-10-flowered; bracts elli",
+   "id": "P00130"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "degree range on a value",
+   "fix": "Slots: bearer (lobe), the value lanceolate (PATO:0001877), and degree_low 'narrowly' / degree_high 'broadly' with their cues, both RDF only. OWL: 'has part' some (lobe and has characteristic some lanceolate); the modifiers do not enter the class, since a narrowly and a broadly lanceolate lobe are both lanceolate, and the data range of pattern 17 is 3 to below 10 either way. The record says that the taxon's lobes span the narrow to broad reading of the same value.",
+   "reason": "Both endpoints name the same value class with a width of degree in front of it, so neither the continuum (two different values) nor the union of pattern 07 applies."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (continuum)",
+   "fix": "'narrowly to broadly X' with the same head value collapses to X: lanceolate PATO:0001877, with the modifiers kept as cue text in RDF. The bearer 'ultimate lobes' of the cauline leaf blade is leaf lamina lobe PO:0025517; the organ is in the sentence, so the rejection of bare 'ultimate segment' does not apply.",
+   "reason": "Both ends of the continuum are lanceolate, so a single value is all that is stated."
+  }
+ },
+ {
+  "key": "patterns:P00502",
+  "item": {
+   "flora": "powo-ftea",
+   "taxon": "Helinus integrifolius (Lam.) Kuntze",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "Herbage usually only slightly if at all pubescent",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "pubescent",
+   "context": "ed, above the base on each side of midrib with 3–6 secondary nerves; petioles filiform, (3–) 7–28 mm. long. Calyx: Sepals ± 2 mm. long, glabrous. Cup glabrous. Herbage usually only slightly if at all pubescent, sparsely appressed pilose especially on the younger shoots and thenerves of the young blades.",
+   "id": "P00502"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "whole plant: sparsely pubescent or glabrous; not a negation",
+   "fix": "\"Only slightly if at all pubescent\" is sparse pubescence, or glabrous, with frequency usually. It is not a negated pubescent. The clause that follows (\"sparsely appressed pilose especially on the younger shoots\") is the annotatable statement.",
+   "reason": "The negation is not in the text; \"if at all\" is a hedge."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "upper bound on a degree",
+   "fix": "As P00046 ('not or very sparsely prickly'): 'only slightly if at all pubescent' is at most slightly pubescent, a ceiling on the degree, not a negation. Slots: bearer (whole plant PO:0000003, 'herbage'), quality pubescent hair PATO:0001320, degree ceiling 'slightly', cue 'only slightly if at all', frequency 'usually'. OWL: whole plant and has characteristic some pubescent hair (a plant that is at most slightly hairy); RDF: fb:degreeCeiling 'slightly', fb:frequency 'usually', no negated flag — the union of hairy and not hairy says nothing.",
+   "reason": "'if at all' hedges a degree; the negation reader took it as a negation cue, which OWL cannot represent as a ceiling."
+  }
+ }
+]

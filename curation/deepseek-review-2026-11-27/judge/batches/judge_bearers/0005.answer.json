@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:lip claw",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "petal base (PO_0025146) part of orchid labellum (FLOPO_0980978), bearer_container FLOPO_0980978",
+  "reason": "The examples (paired calli on the claw, keeled, semiterete) are orchid labellum claws, and B correctly grounds both the part to petal base (PO_0025146) and the container to orchid labellum (FLOPO_0980978). Answer A fails to look up FLOPO_0980978 (citing cyathium FLOPO_0985029 instead), misses petal base (PO_0025146), and confuses sympetalous corolla lips (FLOPO_0985017, which have no claw) with the orchid labellum.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:utricle margin",
+  "verdict": "both",
+  "decision": "rule:bearer_part",
+  "target": "plant organ margin (PO_0025005) part of perigynium (PO_0009044)",
+  "reason": "Both answers correctly identify the Carex utricle as perigynium (PO_0009044), note the lexical collision with utricle capsule fruit (PO_0030097), and use rule:bearer_part for its margin. The difference between post-composing plant organ margin (PO_0025005) with perigynium (PO_0009044) as container (A) and applying the margin region pattern to perigynium (PO_0009044) (B) is only which mechanism of the pipeline expresses the margin of an organ that has no dedicated PO margin class.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:filament lobe",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "A stamen filament (PO_0009067) is a stalk rather than a phyllome, so phyllome lamina lobe (PO_0025514) does not apply, PO has no generic lobe class, and 16 statements in 2 floras are too few for a new class. Answer B misreads length measurements ('0.1-0.7 mm'), shapes ('recurved', 'acute', 'blunt') and colours ('brownish', 'stramineous') as counts under pattern 03 and leaves 'lobe' without a valid PO or FLOPO anatomy class.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:spine shield",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "spine shield (FLOPO_0986078)",
+  "reason": "The anatomy class spine shield (FLOPO_0986078) already exists in config/flopo_anatomy_support_id_registry.tsv, so rule:bearer to the existing class is required rather than new_class. In addition, B misidentifies spine shields as a Cactaceae structure part of areole bud (PO_0025353), whereas spine shields are the horny stipular-spine pads on the stem ribs of succulent Euphorbia.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:pistillate scale apex",
+  "verdict": "both",
+  "decision": "rule:bearer_part",
+  "target": "bract apex (PO_0025154) of the flower bract (PO_0009034) of a female flower (bearer state pistillate -> PATO_0000383, pattern 04/12)",
+  "reason": "Both answers choose rule:bearer_part with bract apex (PO_0025154) as the bearer and a female/pistillate flower (PATO_0000383) as the qualified whole under pattern 12. Whether the Carex pistillate scale is explained in prose via flower bract (PO_0009034) or its parent bract (PO_0009055, which has 'scale' as a narrow synonym) does not affect the annotation record because bract apex (PO_0025154) already entails the bract.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:spine sheath",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Answer B models the papery spine sheath of Cylindropuntia as phyllome epidermis (PO_0025157) part_of spine leaf (PO_0025173), but PO's phyllome epidermis is a histological tissue layer that cannot carry macroscopic organ-sheath traits such as diameter, papery texture, or persistent/deciduous shedability. Answer A rightly rejects the term because PO lacks a cactus spine-sheath class, leaf sheath (PO_0020104) does not apply, and 10 statements in 2 floras do not justify a new class.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:keel claw",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "petal base (PO_0025146) part of keel (PO_0025327), bearer_container PO_0025327",
+  "reason": "Answer A maps the claw to the specific PO class petal base (PO_0025146) with keel (PO_0025327) as bearer_container, following the rule that PO's specific organ-base class is used where one exists and allowing length measurements to attach directly to petal base. Answer B leaves the part as an ungrounded basal region of keel (PO_0025327) without citing petal base (PO_0025146).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:wing claw",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "petal base (PO_0025146) part of wing petal (PO_0025325), bearer_container PO_0025325",
+  "reason": "Answer A looks up both specific PO classes, petal base (PO_0025146) and wing petal (PO_0025325), and joins them with bearer_container PO_0025325. Answer B fails to find wing petal (PO_0025325) and petal base (PO_0025146) in PO, falling back on generic petal (PO:0009032) and plant organ base (FLOPO_0985024).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:staminate pedicel",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "pedicel (PO_0030112) with the whole flower (PO_0009046) qualified male (PATO_0000384), pattern 12",
+  "reason": "Answer B directly matches pattern 12 and config/flora_context_words.tsv ('staminate' -> male PATO_0000384 on whole flower PO_0009046) while using pedicel (PO_0030112), the bearer on which FLOPO's pedicel length, pilosity and posture classes are defined. Answer A redundantly combines the pre-composed staminate flower (PO_0025600) with the quality male (PATO_0000384) in pattern 12.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:lamina cell wall",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100); the wall as its part, cell wall (GO:0005618), or the quality stated of the laminal cell where GO parts are not used",
+  "reason": "Answer B grounds the cell to the existing FLOPO anatomy class laminal cell (FLOPO_0986100) and notes the fallback to stating the quality on laminal cell when GO cellular components (GO:0005618) are not admitted as bearers (as in config/valid_combinations.tsv). Answer A misses laminal cell (FLOPO_0986100) and proposes a two-hop part_of chain (GO_0009505 part of PO_0009002 part of PO_0020039) that the single-whole annotation schema cannot represent.",
+  "confidence": "medium"
+ },
+ {
+  "key": "bearers:pedicellate spikelet",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "spikelet (PO_0009051) with bearer state pedicellate (PATO_0001438), pattern 04",
+  "reason": "In these statements 'pedicellate spikelet' is the bearer being described as 3.3-7 mm long, reduced, neutral, rudimentary, aborted or staminate (the pedicelled member of an Andropogoneae spikelet pair), which pattern 04 expresses as spikelet (PO_0009051) with bearer state pedicellate (PATO_0001438). Answer B misclassifies the noun phrase as not_a_part, treating pedicellate as the asserted primary quality and losing the bearer state that distinguishes the pedicellate spikelet from the fertile sessile spikelet.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:false stipule",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Like 'pseudostipule' (already rejected in config/flora_rejected_bearer_words.tsv), 'false stipule' refers to non-homologous stipule-like structures across families (axillary-bud prophylls in Bignoniaceae, supra-axillary serial-bud structures in Passifloraceae, or basal leaflets in Sapindaceae and Fabaceae). Answer A's unconditional rule mapping all occurrences to prophyll (PO_0009042) is too narrow and wrong outside the prophyll cases.",
+  "confidence": "high"
+ }
+]

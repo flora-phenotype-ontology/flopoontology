@@ -1,0 +1,50 @@
+[
+ {
+  "key": "values:nearly flat",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/odp/01-approximate-value.md (nearly + flat PATO_0000407)",
+  "reason": "The base quality is flat (PATO:0000407, rule C228 for 'plane') modified by the approximation qualifier 'nearly' ('presque'), which belongs to the approximate-value pattern (docs/odp/01-approximate-value.md) so the qualifier is kept in RDF and no strict taxon axiom is asserted. Mapping 'nearly flat' directly via rule:pato to flat (PATO:0000407) would drop the approximation qualifier.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:longitudinal dehiscence",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Longitudinal (rimose) dehiscence—opening by slits along the length of an anther or fruit—is a distinct mode of dehiscence coordinate with poricidal (FLOPO:0991153) and circumscissile (FLOPO:0991150) under dehiscent (FLOPO:0991149). Mapping it to the parent class dehiscent (FLOPO:0991149) loses the taxonomic contrast with poricidal or valvular anthers and conflates a specific state with its superclass.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:uninervate",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "reason": "Both answers choose the count-of-parts pattern (docs/odp/03-count-of-parts.md) for a count of 1 vein (vascular bundle PO:0005020, via 'nerved' in config/flora_counted_parts.tsv); B merely writes the resolved part and count in the target string.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:joined at base",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "connate (FLOPO:0991067)",
+  "reason": "In all the examples ('sepal: joined at base or free', 'style: joined at base'), like structures of the same whorl are united with one another rather than with a different organ, which is connate (FLOPO:0991067, a child of fused with PATO:0000642 and the set quality paired with free FLOPO:0991068 in docs/odp/16-quality-of-a-whole-towards-its-parts.md), while 'at base' is the region context word from config/flora_context_words.tsv.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:midrib visible",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (part of the bearer: leaf midvein PO_0020139 + conspicuous PATO_0000463)",
+  "reason": "The statement bearers are whole organs (leaf PO:0025034, leaf lamina PO:0020039, inflorescence bract PO:0009054) while the phrase names a sub-part (leaf midvein PO:0020139, broad synonym midrib) and its quality (conspicuous PATO:0000463). A plain rule:pato mapping to conspicuous (A) would leave the organ as bearer and falsely assert that the leaf or bract itself is conspicuous.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:seta",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Seta is a plant part rather than a quality and is ambiguous across the bearers listed: it is the primary label of the bryophyte sporophyte stalk (seta PO:0030032, seen here with sporangium PO:0025094), a related synonym of trichome (PO:0000282) and awn (PO:0025349), and used for pappus bristles. This matches the previous review's rejection of both 'setae' and 'bristle' as context-dependent generic parts.",
+  "confidence": "high"
+ }
+]

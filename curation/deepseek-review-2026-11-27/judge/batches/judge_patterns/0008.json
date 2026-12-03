@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00464",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Ormosia fastigiata",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "2.0 - 5.0 mm",
+   "transcribed_entity": "valve",
+   "transcribed_quality": "thickening",
+   "context": "o(s) compresso(s); tamanho geralmente 2.0 - 4.0 cm larg.; indumento densamente tomentoso(s); consistência das valva(s) lenhosa(s); espessamento(s) das valva(s) 2.0 - 5.0 mm. Semente: cor bicolor(es) vermelho e preto; número geralmente 1/até 3; formato globosa(s); tamanho 10 - 15 mm compr. e ",
+   "id": "P00464"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "'Espessamento das valvas 2.0–5.0 mm' is the thickness of the fruit valve. Use bearer fruit valve PO:0000033, quality thickness PATO:0000915, 2–5 mm.",
+   "reason": "'Thickening' (a process) mistranslates the template character 'thickness of the valves'."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/05-range-with-extremes.md",
+   "fix": "As P00453/P00084: the row is a thickness measurement of the valve. Bearer valve PO:0025222 (the fruit valve, PO:0000033 in the fruit sense), quality thickness PATO:0000915, 2.0-5.0 mm. The transcription put the attribute word 'espessamento' in the quality slot; that is the attribute, not the value.",
+   "reason": "An ordinary measurement of thickness; only the attribute grounding is off."
+  }
+ },
+ {
+  "key": "patterns:P00277",
+  "item": {
+   "flora": "powo-neotropical",
+   "taxon": "Trichostigma octandrum (L.) H.Walter",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liana",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Habit: Shrub, Liana.",
+   "id": "P00277"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liana → whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348",
+   "fix": "Nothing anatomical is missing: the FLOPO class 'whole plant lianescent' (FLOPO_0900035) and 'whole plant vine phenotype' exist, but with no entity-quality signature, and the normalization row Q14 sends 'liana' to the unsigned class. Give the liana reading the EQ signature (whole plant + climbing + ligneous) and read the POWO 'Habit: Shrub, Liana' list as an alternative (pattern 07) of habit operands.",
+   "reason": "A one-word habit noun with no entity-quality signature behind the FLOPO class it maps to; the structure of the annotation is fine once the signature is given."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "As P00253: define whole plant lianescent FLOPO_0900035 as climbing FLOPO:0991108 and ligneous. 'Shrub, Liana' is then an alternative of two habit classes (pattern 07).",
+   "reason": "Liana maps to a FLOPO class without an EQ signature, so it is held."
+  }
+ },
+ {
+  "key": "patterns:P00377",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Vicia tetrasperma",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "sagittate",
+   "transcribed_entity": "stipule",
+   "transcribed_quality": "sagittate",
+   "context": "traspermum Linnaeus, Sp. Pl. 2: 738. 1753.Herbs annual, 20-60 cm tall. Stem climbing, much branched, slender, puberulent. Leaves paripinnate, 2-4 cm; stip­ules sagittate or semitriangular, 2-3 mm; leaflets 2-6-paired, oblong or linear, 6-7 × ca. 3 mm; tendril present. Raceme ca. 3 cm, 1- ",
+   "id": "P00377"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "semitriangular: a 2-D shape whose outline is like one half of a triangle, cut along its axis (asymmetric, with one basal angle), as in Vicia stipules",
+   "fix": "Add a FLOPO value under 2-D shape PATO:0002006, a sibling of semisagittate FLOPO:0991352. 'Sagittate or semitriangular' then goes through the union (pattern 07).",
+   "reason": "Sagittate has a term. 'Semitriangular' has no term and no rule, so the union cannot be built. It is a common stipule shape in Vicia and Lathyrus."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "'sagittate or semitriangular' is a union of two values of one attribute: sagittate is PATO:0001881 arrow-shaped (exact synonym in config/pato_lexicon.tsv) and 'semitriangular' of a stipule is the reviewed FLOPO:0991352 semisagittate ('one half of an arrowhead'). Both are 2-D shape, so 07a applies: stipule PO:0020041, one_of [PATO:0001881, FLOPO:0991352]. Add the two groundings (arrow-shaped, and semitriangular/semi-sagittate for stipules) to the lexicon.",
+   "reason": "The taxon-level alternative was left unresolved only because one value had no rule; a union of one attribute needs no new reviewed pair."
+  }
+ },
+ {
+  "key": "patterns:P00311",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Fargesia papyrifera",
+   "reason": "count_container_not_grounded",
+   "statement": "Leaves 3–5 per ultimate branch",
+   "transcribed_entity": "per ultimate branch",
+   "transcribed_quality": "amount",
+   "context": "; ligule dark purple, level or convex, 2–3 mm, margins gray-brown ciliate; blade reflexed, linear-lanceolate, glabrous, margins serrulate, apex long acuminate. Leaves 3–5 per ultimate branch; sheath glabrous, longitudinal ribs prominent; auricles absent; oral setae sparse, yellow-brown, ca. 2 mm; ligule trunc",
+   "id": "P00311"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "bearer leaf PO:0025034, container branch (ultimate)",
+   "fix": "Entity should be leaf with amount 3-5, container the ultimate branch: a stem branch with position terminal or ultimate (pattern 03 \"per\", pattern 18).",
+   "reason": "The transcribed entity is the phrase \"per ultimate branch\", not the counted part."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "leaf PO:0025034, count 3-5, container branch PO:0025073",
+   "fix": "The container phrase 'per ultimate branch' was transcribed as the entity. Annotate leaf PO:0025034, amount PATO:0000070, 3-5, container branch PO:0025073 ('ultimate' kept as cue), exactly as the previous review resolved the same bamboo wording.",
+   "reason": "The entity is a place, not a part: the leaves are the counted parts and the branch is their container."
+  }
+ },
+ {
+  "key": "patterns:P00240",
+  "item": {
+   "flora": "powo-tong",
+   "taxon": "Ixonanthes Jack",
+   "reason": "process_or_event",
+   "statement": "anthers versatile, 2-celled, dehiscent by longitudinal slits",
+   "transcribed_entity": "anther",
+   "transcribed_quality": "dehiscent by longitudinal slits",
+   "context": "e, persistent; stamens 10 (in New Guinea) or 20, subpersistent, filaments inserted outside and against disk, irregularly coiled in bud, elongating at anthesis, anthers versatile, 2-celled, dehiscent by longitudinal slits; disk present, bowl-shaped, entire or slightly lobed, free from ovary; ovary superior, 5-locular, placentation axile, w",
+   "id": "P00240"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "longitudinally dehiscent",
+   "fix": "The structure is fine: anther PO:0009066 (versatile already has FLOPO:0991136) dehiscent by lengthwise slits. 'Dehiscent by longitudinal slits' recurs in hundreds of anther and capsule statements and has no value class; add 'longitudinally dehiscent' as a child of dehiscent FLOPO:0991149 (opening at maturity by one or more slits running lengthwise). '2-celled' is the existing 'celled → locule' count; 'versatile' is FLOPO:0991136.",
+   "reason": "The dehiscence term exists (FLOPO:0991149) but the kind of dehiscence named here, by longitudinal slits, has no class. Only circumscissile, septicidal, loculicidal, poricidal and septifragal are covered, so the quality cannot be grounded."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "longitudinally dehiscent (rimose): dehiscent by a slit or slits running along the length of the bearer; child of dehiscent FLOPO:0991149, beside septicidal/loculicidal/poricidal",
+   "fix": "Add the value class with synonyms 'dehiscent by longitudinal slits', 'longitudinally dehiscent', 'opening by longitudinal slits', 'déhiscent par une fente longitudinale'. Rule R0099 already says the mode 'longitudinally' maps to a child of dehiscent, but no such child exists. 'versatile' (FLOPO:0991136) and '2-celled' (count of locules, pattern 03) are separate statements.",
+   "reason": "Dehiscence by slits is a structural quality, not a process. Its parent exists, and the candidate files show 63+ anther statements in eflora-foc alone with this wording."
+  }
+ },
+ {
+  "key": "patterns:P00111",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Ranunculus repens",
+   "reason": "explicit_disjunction",
+   "statement": "glabrous or adaxially appressed puberulent",
+   "transcribed_entity": "leaflet",
+   "transcribed_quality": "glabrous",
+   "context": "puberulent, branched above. Basal leaves with petiole 7--20 cm; blade ternate, 3-partite, rarely 3-sect, central leaflet broadly rhombic, 2--4.2 × 1.8--3.8 cm, glabrous or adaxially appressed puberulent, base broadly cuneate, secondary lobes lobed or more deeply divided; lateral leaflets oblique, unequally 2- or 3-lobed ",
+   "id": "P00111"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "alternative with its own place",
+   "fix": "one_of operands on the same bearer (central = terminal leaflet), each with its own bearer_scope: glabrous, or the adaxial surface (leaf lamina adaxial epidermis by slot 1) appressed-puberulent. In OWL, a union of the two defining properties (has characteristic some glabrous, or has part some (adaxial epidermis and has characteristic some puberulent)). In RDF, per-operand scope and cue.",
+   "reason": "Pattern 07 unions values of one bearer, and the doc leaves a place cue inside an alternative alone. This is analogous to pattern 08 (an alternative with its own frequency)."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Leaflet PO:0020049 with the union of glabrous PATO:0000453 and puberulent (pilosity) — 07b if the two sit under different attributes, and then the pair must be accepted in config/flora_union_pairs.tsv (rows for glabrous with other indumentum values are already accepted there). The surface cue 'adaxially' scopes only the second operand: allow a surface scope on one operand of a union instead of holding the row.",
+   "reason": "Two alternative states of the same indumentum with a surface on one of them; the pattern and its pair table exist, the per-operand surface scope is what blocked the row."
+  }
+ },
+ {
+  "key": "patterns:P00006",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Horsfieldia pulverulenta Warb.",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "often to 2(-3, in sapling shoots) cm caudate",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "caudate",
+   "context": "usually present. Leaves: Leaves coriaceous, elliptic to oblong-lanceolate, 14-35(-40) by 4—10.5(—13) cm, base rounded or short-attenuate, apex acute-acuminate, often to 2(-3, in sapling shoots) cm caudate; upper surface drying dull olivaceous-brown, minutely rugose-pustulate, lower surface late glabrescent or with persiste",
+   "id": "P00006"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "length of a shape feature",
+   "fix": "Leaf apex caudate (PATO:0001880) goes into OWL. The length of the tail (≤ 2 cm, extreme 3 cm in sapling shoots, frequency 'often') goes into the record as a measurement of the feature the shape word names. PO has no acumen/cauda class, so the length cannot be put on a part.",
+   "reason": "The number measures the tail that 'caudate' implies, not the leaf. No pattern attaches a measurement to a shape feature."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/05-range-with-extremes.md",
+   "fix": "Read 'to 2(-3) cm' as an upper bound (pattern 02) with the extreme 3 in parentheses (pattern 05) applied to the caudate leaf apex PO:0020137, not to the leaf, while caudate PATO:0001880 stays the shape value of the apex (pattern 00). 'in sapling shoots' is a condition on the statement: it needs a new row of kind stage in config/flora_context_words.tsv and stays in RDF as a condition until then.",
+   "reason": "A bounded measurement with an extreme on a value word; the number belongs to the apex named by the value."
+  }
+ },
+ {
+  "key": "patterns:P00238",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Rhynchosia minima",
+   "reason": "explicit_disjunction",
+   "statement": "as long as or longer than the tube, together 4–5 mm. long",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "length",
+   "context": "Stems mostly creeping, velvety silvery-grey hairy. Leaflets rounded at the apex, densely grey pubescent or velvety on both surfaces. Calyx-teeth lanceolate, as long as or longer than the tube, together 4–5 mm. long. Standard ± 5–6 mm. long, 3 mm. wide. Pods ± 1·2 cm. long, 4 mm. wide, puberulous and also with a dense covering of lon",
+   "id": "P00238"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "bearer of the length: calyx, not sepal",
+   "fix": "'together 4–5 mm long' is the length of the whole calyx (tube + teeth). 'as long as or longer than the tube' is a separate statement on the calyx lobes: pattern 10 equality united with pattern 09 'longer than', towards the calyx tube.",
+   "reason": "'together' makes the measurement apply to tube plus teeth, not to a sepal."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/10-ratio-to-another-part.md",
+   "fix": "Read 'as long as or longer than the tube' as a ratio spanning 1 (>= 1), which pattern 10 makes length PATO_0000122 with 'towards' the calyx tube PO_0009060 (the calyx is the organ of the sentence), 'together 4–5 mm' as the combined sepal length. The quality is not a disjunction: the ratio table already says a range that spans 1 is the plain dimension.",
+   "reason": "The two alternatives are ratio values around equality, which the ratio pattern covers; the annotator read it as a value disjunction."
+  }
+ },
+ {
+  "key": "patterns:P00047",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pimenta oligantha",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "essentially glabrous except for very young growth, disk, and inner surface of the Calyx-lobes",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "glabrous",
+   "context": "Small tree, essentially glabrous except for very young growth, disk, and inner surface of the Calyx-lobes; hairs whitish, apparently simple, ca. 0.1 mm long; young twigs yellowish-brown, with longitudinal ridges, becoming smo",
+   "id": "P00047"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: whole plant, glabrous, approximately ('essentially'). The exceptions are positive statements: hairs on the very young shoots, on the disk, and on the adaxial surface of the calyx lobes. They are not 'sepal glabrous'.",
+   "reason": "The calyx lobes are named as an exception to 'glabrous', so 'sepal glabrous' contradicts the text."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "whole plant PO:0000003, glabrous, with the named exceptions",
+   "fix": "The sentence is about the plant ('essentially glabrous except for ...'), and the calyx lobes are named as the exception, not as a bearer of glabrous. Annotate whole plant PO:0000003 with glabrous PATO:0000453 and value_qualifier approximately for 'essentially'; keep the exclusion list ('very young growth, disk, and inner surface of the calyx-lobes') as a qualifier text in RDF and give no glabrous record to the sepal. The inner sepal surface is the part that is hairy and is annotated separately.",
+   "reason": "The transcribed bearer was taken from the phrase that states the exception, so entity and text do not match."
+  }
+ },
+ {
+  "key": "patterns:P00402",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Juncus hemiendytus",
+   "reason": "measurement_missing_unit",
+   "statement": "Culms to 5",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "height",
+   "context": "Herbs, annual, cespitose, 0.03--0.36 dm. Culms to 5. Leaves to 1.8 cm, 1/2--1 1/3 height of plant. Inflorescences solitary flowers. Flowers 2-merous; : tepals 4(--6), erec",
+   "id": "P00402"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "stem (culm) amount, upper bound 5",
+   "fix": "Transcribe as a count: culm (stem PO:0009047), amount PATO:0000070, value_high 5, cue 'to' (patterns 03 + 02). Do not transcribe it as a height without a unit.",
+   "reason": "The whole plant is only 0.3–3.6 cm tall, so 'Culms to 5' cannot be a culm length. It is the number of culms per plant."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave the row held and make sure 'to N' without a unit never takes a default unit. If a curator can show that the flora's unit for culm measures in this work is cm, the value can be restored by hand as culm length at most that value.",
+   "reason": "A bound with no unit: the only unit in the sentence is dm, which would make the culms taller than the whole plant (0.03-0.36 dm), so any number chosen here invents a value. This is the reading given to '3-4 in diam.' in the previous review, where a missing unit was likewise held."
+  }
+ },
+ {
+  "key": "patterns:P00288",
+  "item": {
+   "flora": "flora-zimbabwe",
+   "taxon": "Geophila obvallata (Schumach.) Didr.<br /> subsp. ioides (K. Schum.) Verdc.",
+   "reason": "process_or_event",
+   "statement": "rooting at the nodes",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "rooting at the nodes",
+   "context": "Carpet forming, prostrate creeping herb, rooting at the nodes. Stems, up to 60 cm long, sometimes underground. Leaves up to c. 4 × 6 cm, broadly ovate to kidney-shaped, dark green t",
+   "id": "P00288"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (section 5, processes read as presence of a part at a place; slot 1)",
+   "fix": "Read 'rooting at the nodes' as the presence of roots at a place: whole plant PO:0000003 (or stem PO:0009047) has part shoot-borne root PO:0000042, with 'at the nodes' as the place (stem node PO:0020141, the per_node place of pattern 14) and 'rooting' as the cue. The quality is present PATO:0000467; no process class is needed.",
+   "reason": "The context document states this reading for exactly this example ('adventitious roots at the nodes: presence with slot 1'), and the place slot is implemented; the annotator treated the verb as an event."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "part present at a position",
+   "fix": "Read the fixed phrase \"rooting at the nodes\" as presence of roots at the stem nodes. OWL: has part some (root PO:0009005 and attached to some 'shoot axis node' PO:0005004). The record keeps the process wording as its cue.",
+   "reason": "The process states a part (adventitious roots) at a place (the nodes). No pattern states presence at a position."
+  }
+ },
+ {
+  "key": "patterns:P00318",
+  "item": {
+   "flora": "eflora-fop",
+   "taxon": "Lotus compactus",
+   "reason": "process_or_event",
+   "statement": "curling spirally after dehiscence",
+   "transcribed_entity": "valve",
+   "transcribed_quality": "curling spirally",
+   "context": "3-4 mm long, pubescent, teeth subequal, c. 1.5 mm long. Vexillum c. 4-4.5 mm long. Fruit 9-12 mm long, c. 2 mm broad, glabrous, 8-12-seeded; valves persistent, curling spirally after dehiscence. Lectotype: ‘In planitie deserti prope Dscheddam, 14 et 28.1.1837, W. Schimper 844 (G-not seen; Iso, K). Distribution: ",
+   "id": "P00318"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "before or after a stage",
+   "fix": "Valve PO:0025228 coiled PATO:0000404 (synonym spiral), with a stage relation 'after' fruit dehiscence. The model has present_during only, so add an 'after' relation to a PO stage. \"persistent\" is a separate statement.",
+   "reason": "The value exists; \"after dehiscence\" is the open before/after-a-stage construction."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Bearer fruit valve PO:0000033, quality coiled PATO:0000404 (spiral), 'persistent' as non-deciduous PATO:0001732 (the rule of the previous review's 'persisting through anthesis'), and the phrases 'after dehiscence' and 'curling' as timing cues in RDF only (the 'timing of a change' slot proposed in the 2026-11-14 review, still RDF-side).",
+   "reason": "The quality word has a class and the bearer has a PO class; only the timing phrase stopped the row, and timing belongs in RDF, not in a new term."
+  }
+ }
+]

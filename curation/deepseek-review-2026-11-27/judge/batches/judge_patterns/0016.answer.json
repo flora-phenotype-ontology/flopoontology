@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00512",
+  "verdict": "A",
+  "decision": "not_annotatable",
+  "target": "",
+  "reason": "\"Márgenes ciliados o eciliados\" (ciliate or not ciliate) is a tautological union that only says the character varies. Answer B wrongly equates eciliate (negated ciliated PATO:0001408 in rule R0020) and eglandular (secretory tissue PO:0005656 absent in rule R0003) with glabrous PATO:0000453.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00479",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/10-ratio-to-another-part.md",
+  "reason": "The petiole length is stated as a fraction (< 0.5) of the radical leaf's length ('their' = the radical leaves), which is pattern 10 once the '½' glyph and upper-bound cue are recognized. Answer A confuses the leaf's length with the petiole's own dimension, claims the compared dimensions differ when both are length, and writes inverted ratio bounds 0.5–1.0.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00195",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "flower PO:0009046, length PATO:0000122, 2.4-3.2 mm (the transcription cut '2.4-3.2 mm in both directions' to '2.4-3.')",
+  "reason": "Both answers rightly identify that the transcription truncated '2.4–3.2 mm in both directions' at '3.' and lost the unit 'mm', and that 'square' (PATO:0000413) is a separate shape statement; they differ only in whether target repeats the corrected reading from fix.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00142",
+  "verdict": "B",
+  "decision": "transcription_error",
+  "target": "tepal PO:0009033, colour",
+  "reason": "The statement was held as measurement_missing_unit because the transcriber recorded the attribute 'color' as an un-united measurement and mis-transcribed 'tepals' as 'petal' instead of tepal PO:0009033. Answer A is wrong because ISCC-NBS has no 'violet-pink' backbone class and colour_words.py already grounds 'clear violet-pink' to pink (FLOPO:0988000) via its head-final compound rule.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00249",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "rostellum lobe FLOPO:0986102 + antrorse PATO:0002238",
+  "reason": "The transcriber left 'lobes' inside the quality phrase instead of transcribing rostellum lobe FLOPO:0986102 (rules R3551–R3553) with directed forward mapped to antrorse PATO:0002238 (rule R0781). Answer B wrongly invokes pattern 09 towards flower PO:0009046, which is not named in the clause.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00588",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "mutual relation of like parts",
+  "reason": "The statement relates veins of one lobe to veins of adjacent lobes (separated from PATO:0001505), which pattern 09 rejects because the target has the bearer's own class (relation_target_is_not_the_bearer). Answer A misstates the hold reason as a fused negation cue and places the target in comparison_text without a towards slot.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00535",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "disarticulating (breaking up at maturity): a structural quality of a spikelet or inflorescence by virtue of its separating into its units at maturity at the named place",
+  "reason": "Spikelet disarticulation at maturity is a structural quality lacking a FLOPO value term (distinct from dehiscent FLOPO:0991149, which opens a wall or pore, with 'below each fertile floret' kept in RDF). Answer A turns a quality into the anatomical presence of an abscission zone PO:0000146 with an undefined positional OWL restriction.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00324",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/flora-annotation-playbook.md (growth-form rows Q09–Q15 of flopo2/ingest/ncvc_normalization.tsv)",
+  "reason": "The needed terms already exist (whole plant PO:0000003, climbing FLOPO:0991108, ligneous PATO:0002348), so only the grounding rule and EQ signature in ncvc_normalization.tsv are missing. Answer B contradicts itself by choosing missing_term while stating that the term exists, omits ligneous for liana, and misreads a comma-separated POWO habit list as a pattern 07 union.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00234",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "reason": "'Rarely reach more than 18 inches (46 cm)' states an upper bound of 46 cm on short shoot PO:0004701 length, just like 'rarely exceeding' and 'rarely more than' already accepted in gates.UPPER_BOUND_EVIDENCE. Answer B confuses 'rarely reach more than' (an upper bound) with negated lower-bound cues like 'rarely less than 7 mm' that pattern 02 holds.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00196",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "",
+  "reason": "The source states 'Hojas ... ovadas o lanceoladas', an alternative of leaf shapes (pattern 07, using 2-D ovate FLOPO:0991024 rather than 3-D PATO:0001891), but the transcriber dropped 'o lanceoladas' and recorded 'shape' as a measurement without a unit. Answer B misses the disjunction in the source and invents a parser bug sending Spanish '-ada' adjectives to the measurement path.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00108",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "",
+  "reason": "From the OCR-glued 'Lianeou petitarbuste' ('Liane ou petit arbuste'), the transcriber extracted only 'liana' and dropped the alternative 'ou petit arbuste' ('or small shrub'). Answer B falsely claims 'Lianeou' failed to ground (the transcribed English quality 'liana' did ground to rule Q14, which is why flopo_phenotype_class_without_eq_signature fired), and updating Q14 without fixing the transcription would lose the disjunction.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00278",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "flower + sessile (sensu botany) PATO:0001436",
+  "reason": "'Fls. sésiles' states that the flowers are sessile (PATO:0001436), whereas the transcriber recorded 'pedicel' as a measurement without a unit. Answer B describes an unrelated French statement about stamens adnate to the corolla.",
+  "confidence": "high"
+ }
+]

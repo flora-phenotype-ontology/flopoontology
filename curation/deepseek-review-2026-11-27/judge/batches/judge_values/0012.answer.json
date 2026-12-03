@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:red-lineolate",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "new: coloured marking (streaked FLOPO:0991206 + colour of the lines red PATO_0000322)",
+  "reason": "Red-lineolate petals are marked with fine red lines, combining the colour-pattern value streaked (FLOPO:0991206) with red (PATO_0000322) as the colour of the lines. Answer B maps the compound to the shape quality striated (PATO:0001410, narrow lines or grooves), which drops the colour and would misread 'not red-lineolate' as lacking any striation.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:subcostular",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Soral position terms (marginal FLOPO:0991208, intramarginal FLOPO:0991328, medial FLOPO:0991299) are modelled as unary positional value classes under position (PATO:0000140) inhering in a sorus (PO:0025359). Pattern 09 (Answer B) requires a separate verbatim target-part span in the clause and cannot ground a single adjective where the costule or costa is not named separately.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:subequal in size",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/odp/01-approximate-value.md (equal FLOPO:0991102, approximately)",
+  "reason": "The prefix 'sub-' expresses approximation (pattern 01, value_qualifier: approximately) on equal (FLOPO:0991102), while 'subequal to ...' in the third example uses the comparison ratio pattern 10. A direct rule:flopo_value rule to FLOPO:0991102 (Answer B) would ground the phrase as exact 'equal' in the annotator and bypass the 'sub-' approximation pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:heliophilous",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Heliophilous (sun-loving) describes an ecological habitat preference for open light rather than a morphological quality or physical substrate placement of the plant, and should be rejected like xerophytic and hygrophytic.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:obtuse-acute",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (continuum: obtuse PATO_0001935 + acute (sensu botany) FLOPO:0991095)",
+  "reason": "Both answers give the pattern decision and resolve obtuse-acute to a continuum between obtuse (PATO_0001935) and acute (sensu botany) (FLOPO:0991095). They differ only in whether target cites docs/annotation-context-patterns.md (where the continuum pattern is documented) or 'new: continuum between two shape values' (since it has no numbered file under docs/odp/).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:loosely matted",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "matted (PATO_0001607)",
+  "reason": "FLOPO already grounds whole-plant and stem/caudex 'matted' (including 'loosely matted') to PATO_0001607 in config/valid_combinations.tsv and config/flora_union_pairs.tsv, with 'loosely' as a degree modifier. Answer B's mat-forming (FLOPO:0991010) is defined as forming a dense, flat mat and is not an allowed value for stem/caudex (PO_0009047).",
+  "confidence": "medium"
+ },
+ {
+  "key": "values:short-rhizomatous",
+  "verdict": "A",
+  "decision": "rule:entity_presence",
+  "target": "rhizome (PO_0004542) present",
+  "reason": "Like stout-rhizomatous (R1801) and short-caulescent (R1372), short-rhizomatous primarily asserts the presence of a rhizome (PO_0004542) on a whole plant or bulb. Pattern 00 (Answer B) attaches a quality to the stated bearer and has no mechanism to extract rhizome from the adjective when the stated bearer is whole plant or bulb.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:midrib color",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1: leaf midvein PO_0020139 as substituted bearer, with the stated colour)",
+  "reason": "In the values queue, 'midrib color' is a part-plus-attribute phrase from clauses such as 'with green midrib', which requires substituting the midrib (leaf midvein PO_0020139 on leaves) as the part of the bearer (slot 1) carrying the stated colour quality. A rule:bearer rule on a quality phrase (Answer B) is rejected by apply_candidate_review.py because it would emit 'leaf midvein present' and discard the colour.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:farinose-ceriferous",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "new: two values of one part (A-B compound)",
+  "reason": "Farinose-ceriferous combines two existing surface qualities that both hold of the bearer—mealy (PATO_0104364, rule C223 for farinose) and waxy (PATO_0002384, rule R1059 for ceriferous)—which under the task instructions requires the 'pattern' decision rather than 'rejected'.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:spike length",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Like 'length' and 'leaf length' in the 2026-11-13 review, 'spike length' is a transcriber measurement heading where the numeric measurement pattern already records length (PATO:0000122) on the inflorescence. A rule:bearer rule on a quality word (Answer A) is blocked for measurement words and would turn the quality into presence or overwrite specific bearers such as staminate inflorescence (PO_0025601) and pistillate inflorescence (PO_0025598).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:brown pubescent",
+  "verdict": "neither",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md slot 1 (part of the bearer): bearer pubescent hair (PATO_0001320) + its trichome (PO_0000282) brown (PATO_0000952)",
+  "reason": "Answer A has the right pattern structure—the organ is pubescent while brown (PATO_0000952) inheres in its trichome (PO_0000282), whereas B wrongly attaches brown to the organ itself—but both answers cite PATO_0000455 (the sexual puberty maturity quality in ont/quality.obo) instead of PATO_0001320 (pubescent hair).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:brown-punctulate",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: coloured marking (punctate PATO_0001512 + colour of the dots brown PATO_0000952)",
+  "reason": "Brown-punctulate combines a dotted surface pattern (punctate PATO_0001512) with the colour of the dots (brown PATO_0000952), matching the coloured-marking pattern used for red-lineolate and brown-punctate. Mapping the compound to uncoloured punctate via rule:pato with brown-dotted as a synonym (Answer A) loses the colour of the markings.",
+  "confidence": "high"
+ }
+]

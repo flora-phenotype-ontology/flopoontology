@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:ultimate segment margin",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": null,
+  "reason": "Both 'segment' and 'ultimate segment' were rejected on 2026-11-13 as generic parts that need their organ, and 'margin'/'margins' is already handled as a region context word in config/flora_context_words.tsv. Answer A has to guess between pinnule (FLOPO_0985028) and phyllome lamina lobe (PO_0025514) (omitting leaflet margin PO_0006034 and leaf lamina margin PO_0025009) and relies on a 'last-order' series position that the position vocabulary does not have.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:apical segment",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "generic part: 'segment' needs its organ; where a pinna is named, leaflet (PO_0020049) with terminal position (PATO_0002476) applies",
+  "reason": "Like 'segment' and 'terminal segment' (rejected on 2026-11-13 as generic parts needing the organ they belong to), 'apical segment' does not name its whole in most examples ('apical segment linear', 'segmento apical cuneado basalmente'). Answer A splits its target between terminal leaflet (FLOPO_0996015) and terminal pinna (FLOPO_0985027), which cannot be applied safely as a rule on the bare phrase.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:fruit-stalk",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "fruit pedicel (PO_0030114)",
+  "reason": "PO has the exact class fruit pedicel (PO_0030114, 'A pedicel that bears a fruit'), which PO's comment on pedicel (PO_0030112) directs annotators to use and to which rules R2615/R2616 already map unhyphenated 'fruit stalk(s)'. Answer B maps to the broader pedicel (PO_0030112) and loses the fruiting restriction because no separate stage cue stands outside the bearer noun.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:papillae per cell",
+  "verdict": "neither",
+  "decision": "not_a_part",
+  "target": "count phrase ('per cell' rejected 2026-11-13); subcellular cell-wall papillae are GO:0090395 (not whole papilla cell PO_0025166) and 'cell' is a generic part needing its organ",
+  "reason": "Like 'per cell' and 'seeds per locule' (rejected on 2026-11-13) and 'pores per cell', 'papillae per cell' is a count phrase rather than a plant part, and 'cell' is a generic part without its organ (the examples include Mentzelia seed-coat cells as well as moss cells). Answer A absurdly counts 11–31 whole epidermal pavement cells (papilla cell PO_0025166) inside a single plant cell (PO_0009002), whereas Answer B mints a new anatomy class for a count phrase that duplicates GO's subcellular plant cell papilla (GO:0090395, noted on PO_0025166 as outside PO) and hardcodes moss laminal cell (FLOPO_0986100) as container.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:calyx rim",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "calyx limb (FLOPO_0986093)",
+  "reason": "In gamosepalous calyces (such as Rubiaceae), the 'calyx rim' ('rebord de 0,6-1 mm', truncate, entire, or lobed) is the short free distal collar above the ovary or calyx tube, which is a narrower synonym of the existing FLOPO class calyx limb (FLOPO_0986093). Answer B uses plant organ margin (PO_0025005) part of calyx (PO_0009060), but PO defines plant organ margin for flattened laminar organs rather than a collective phyllome structure whose free collar has a 0.6–1 mm width and lobes.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:outer cell",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Like 'cell' (rejected on 2026-11-13), 'terminal cell', and 'central cell', 'outer cell' is a generic part whose organ (seta, wall, tuber) is missing from the bearer name and from most of the example clauses. Answer A maps it to plant cell (PO_0009002) with outer position (FLOPO_0991379) without a container organ, which is also disallowed by the bearer constraints on 'outer' in config/flora_context_words.tsv.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:tertiary leaflet",
+  "verdict": "B",
+  "decision": "rule:bearer",
+  "target": "leaflet (PO_0020049)",
+  "reason": "A tertiary leaflet is a third-order leaflet of a tripinnate leaf and maps as a narrower synonym directly to leaflet (PO_0020049, 'one of the ultimate segments of a compound leaf'). Answer A uses rule:bearer_part with a third-order series position that does not exist in config/bearer_positions.tsv and redundantly specifies leaf (PO_0025034) as the whole of a leaflet.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:fascicle sheath",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "scale leaf (PO_0006003) part of short shoot (PO_0004701)",
+  "reason": "The statements ('Fascicle sheaths ca. 15 mm long', persistent, light/orange/dark brown) describe Pinus fascicle sheaths, which are cataphylls (scale leaf PO_0006003) enclosing the base of a needle fascicle (short shoot PO_0004701). Answer B misidentifies them as monocot leaf sheaths (PO_0020104, the tubular base of a single leaf) and proposes 'part of some leaf fascicle', which has no PO or FLOPO identifier.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:scale base",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": null,
+  "reason": "'Scale' was rejected on 2026-11-13 as a sense-split generic part (covering trichome PO_0000282, bud scale leaf PO_0020054, scale leaf PO_0006003, bract PO_0009055, megasporophyll PO_0009027, and pappus element PO_0025394), and 'base' is already a region context word once the organ is named. Answer A forces all occurrences to plant organ base (FLOPO_0985024) part of trichome (PO_0000282), even though a trichome is not a plant organ and the example clauses lack the fern context words it requires.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:per fertile pinna",
+  "verdict": "both",
+  "decision": "not_a_part",
+  "target": "pattern 03, count of parts, with pinna (FLOPO_0985027) in state fertile (pattern 04) as the whole",
+  "reason": "Both answers rightly classify 'per fertile pinna' as not_a_part—the per-unit container phrase of a count of sori (PO_0025359) on a fertile (PATO_0000955) pinna (FLOPO_0985027), parallel to 'per pinna' rejected on 2026-11-13. Because the decision is not_a_part, no bearer term or rule is created and the minor wording difference in the target explanation does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:leaf medial cell",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100), has position median (FLOPO:0991381)",
+  "reason": "FLOPO already has the dedicated moss class laminal cell (FLOPO_0986100, 'A native plant cell that is part of the lamina of a non-vascular leaf'), which was explicitly created to take series positions such as median (FLOPO_0991381) via pattern 18. Answer A instead pairs generic plant cell (PO_0009002) with vascular-oriented leaf lamina (PO_0020039) and wrongly states that 'leaf lamina' appears in the word.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:male flower pedicel",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "flower pedicel (PO_0030113) part of staminate flower (PO_0025600), pattern 12",
+  "reason": "Answer B uses the existing PO classes flower pedicel (PO_0030113) and staminate flower (PO_0025600, which has PO synonym 'male flower'), giving a direct bearer-and-container rule even when 'male flower' does not stand verbatim in the clause ('de 5–8 mm de long'). Answer A cites a wrong parent identifier in its reason (PO_0009053 is peduncle, whereas flower pedicel PO_0030113 is a child of pedicel PO_0030112) and relies on a qualified-whole expression that requires a verbatim clause cue.",
+  "confidence": "high"
+ }
+]

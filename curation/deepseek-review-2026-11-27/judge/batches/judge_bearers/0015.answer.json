@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:seed tail",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "A seed tail is an appendage (often paired at both ends of a seed, as in Gesneriaceae, Ericaceae or orchids) or a misattached persistent plumose style of an achene ('the longest tail 25-27 mm', crimped, filiform), not the apical region of the seed (FLOPO_0985023, which is also a cardinal organ part whereas a seed is not a plant organ in PO). Because the structure varies across families and cannot be grounded without the taxon, it must be rejected.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:per dichasium",
+  "verdict": "B",
+  "decision": "not_a_part",
+  "target": "",
+  "reason": "Like 'per node', 'per side' and 'per head', 'per dichasium' is a counting frame (the denominator of a flower count) rather than a plant structure, and a bearer_part rule on the phrase would lack the counted flower bearer. The container word 'dichasium' is already a narrow synonym of cyme inflorescence (PO_0030126) with its own bearer rule (R2232).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:branch order",
+  "verdict": "both",
+  "decision": "not_a_part",
+  "target": "",
+  "reason": "Both answers rightly reject 'branch order' as not_a_part (a degree of branching of the axis, branched PATO_0000402, following 'order' and 'branching order'). For not_a_part decisions the pipeline ignores the target field and records only the rejected phrase and reason.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:involucral collar",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "involucre (PO_0009100)",
+  "reason": "A rule to the existing class involucre (PO_0009100) as a narrower term is preferable to adding a single-genus (Gnetum) class for 15 statements. Answer B also places its proposed class as part_of spike inflorescence (PO_0030117) subtending whorls of flowers, whereas in PO Gnetum is a gymnosperm whose reproductive axis is a strobilus (PO_0025083), not an angiosperm inflorescence.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:anther crest",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "connective appendage (FLOPO_0986073)",
+  "reason": "Anther crest is a narrower name for an apical crest-like connective appendage (FLOPO_0986073, matching R2257 for 'anther appendage'). Answer B names two different classes split by family in a single rule:bearer target, which cannot be applied as a deterministic bearer rule.",
+  "confidence": "medium"
+ },
+ {
+  "key": "bearers:lateral tooth",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Tooth' is a generic part whose whole is not named in the phrase (the examples include subtending bract, lemma or calyx teeth as well as leaf teeth, and plural 'lateral teeth' was already rejected for the same reason). Mapping it to leaf lamina tooth (PO_0025518) as in A would misground floral and bract teeth, whereas 'lateral' (FLOPO_0991380) is already handled by pattern 18 once the organ is known.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:flower tube hair",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "trichome (PO_0000282) with container hypanthium (PO_0009065)",
+  "reason": "In the statements ('flower tube hairs 1-2 mm', e.g. Echinocereus), the whole is named inside the bearer phrase rather than elsewhere in the clause, so it requires rule:bearer_part with trichome (PO_0000282) and container hypanthium (PO_0009065, following R2246 for floral/flower tube and R3761/R3782 for organ hairs). Answer A uses rule:bearer with three identifiers in target, which cannot be applied and would drop the flower-tube container.",
+  "confidence": "medium"
+ },
+ {
+  "key": "bearers:synsepal",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "In PO, fused sepal (PO_0025584) is a subclass of sepal (PO_0009031) representing a single sepal that belongs to a fused calyx, whereas an orchid synsepal is the composite structure formed by two connate lateral sepals whose width and shape belong to the fused pair as a whole. Answer A rightly models synsepal as a new collective phyllome structure (PO_0025023) part of calyx (PO_0009060), parallel to keel (PO_0025327).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:corolla claw",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "petal base (PO_0025146)",
+  "reason": "PO already has the pre-composed class petal base (PO_0025146, which is part of petal PO_0009032 and thus of corolla PO_0009059), and rule R2347 already maps 'petal claw' to petal base (PO_0025146). Answer A uses this existing PO class directly as a rule:bearer target, whereas B proposes an unparseable multi-class post-composition.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:tepal claw",
+  "verdict": "neither",
+  "decision": "rule:bearer",
+  "target": "tepal base (PO_0025148)",
+  "reason": "PO already has the pre-composed class tepal base (PO_0025148), so 'tepal claw' requires a direct rule:bearer mapping to tepal base (PO_0025148), parallel to 'petal claw' and 'corolla claw' -> petal base (PO_0025146, R2347). Answer A misses PO_0025148 and post-composes plant organ base (FLOPO_0985024) part of tepal (PO_0009033), while Answer B finds PO_0025148 but wrongly uses decision rule:bearer_part with explanatory text in target.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:ultimate branch",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "branch (PO_0025073)",
+  "reason": "FLOPO has no 'ultimate' or 'last' position class in config/bearer_positions.tsv, and PO already treats higher-order branches such as 'branchlet' and 'tertiary axis' as narrow synonyms of branch (PO_0025073). Answer A rightly maps 'ultimate branch' to branch (PO_0025073) via rule:bearer, whereas Answer B uses rule:bearer_part with an unmodelled series position.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:culm wall",
+  "verdict": "both",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Both answers rightly propose a new class for the wall of a hollow stem/culm internode as part_of stem internode (PO_0020142), with 'culm wall' as the label or exact synonym. Because stem internode is part of stem (PO_0009047), a plant organ (PO_0009008), Answer A's genus cardinal part of multi-tissue plant structure (PO_0025498) and Answer B's genus cardinal organ part (PO_0025001) classify equivalently.",
+  "confidence": "high"
+ }
+]

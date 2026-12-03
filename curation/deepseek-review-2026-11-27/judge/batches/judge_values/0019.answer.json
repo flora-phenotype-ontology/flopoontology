@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:glandular-scabrid",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: conjunction of two values (glandular PATO_0002117 and scabrous FLOPO:0991058)",
+  "reason": "A rule:flopo_value mapping to scabrous (FLOPO:0991058) alone would drop the glandular (PATO_0002117) quality rather than recording both. Because both component values exist and 10 statements across 2 floras do not warrant a pre-composed class, a conjunction pattern is the right choice.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:narrower than perigynia",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "reason": "Both answers choose pattern 09 (docs/odp/09-relation-to-another-part.md) with decreased width (PATO:0000599) towards perigynium (PO_0009044, plural synonym perigynia). They differ only in whether the grounded terms are written in target or in reason.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:margins ciliate",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md slot 1 (part of the bearer): margin of the stated organ (leaf margin PO_0020128 for leaves) + ciliated (PATO_0001408, the pipeline's current grounding of 'ciliate')",
+  "reason": "In 'margins ciliate', 'margins' is the region of the bearer (config/flora_context_words.tsv, slot 1, mapping to leaf margin PO_0020128 on leaves) rather than part of a lexical quality synonym as B treats it. Answer A also rightly notes that PATO_0001408 is defined in PATO as a cellular quality.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:forklike pubescent",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: indumentum with hair type (pubescent PATO:0001320 + forked hairs)",
+  "reason": "The stated bearer in the flora is the leaf lamina (PO_0020039), which is pubescent (PATO:0001320) with trichomes (PO:0000282) that are bifurcated (PATO:0001784). Plain pattern 00 (A) takes a single bearer and quality and cannot link the forked trichomes to the pubescent leaf blade.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:purple stripes",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: colour of a surface marking",
+  "reason": "A rule:pato to banded (PATO_0001946) alone drops the colour purple (PATO_0000951), and asserting purple of the whole organ would misstate what is purple. A pattern is needed to join the colour to the surface marking.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:teeth length",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/odp/00-part-and-quality.md (measurement of a tooth of the bearer)",
+  "reason": "The string 'teeth length' is a measurement of length (PATO:0000122) on the teeth of the stated organ, not a part name for rule:bearer. Answer A also overlooks that PO has phyllome lamina tooth (PO:0025515) and leaf lamina tooth (PO:0025518) in addition to calyx lobe (FLOPO:0986005).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:compressed globose",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "oblate (PATO_0000409)",
+  "reason": "A sphere flattened along one axis is an oblate spheroid (PATO_0000409), matching rule C170 for depressed-globose and allowing the continua in the examples ('compressed globose to...') to resolve. Asserting spherical (PATO_0001499, equal diameters) and flattened (PATO_0002254) as two separate rows in A is geometrically inconsistent and breaks continua.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:dichotomously cymose",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "cyme-like (FLOPO:0991255)",
+  "reason": "In the examples, 'dichotomously cymose' is an adjectival quality modifying an inflorescence (PO_0009049), which maps to the existing FLOPO value cyme-like (FLOPO:0991255, synonym cymose). Answer B misuses rule:bearer for an adjectival phrase and calls dichasium an exact synonym of PO_0030126 when it is a NARROW synonym in plant_ontology.obo.",
+  "confidence": "medium"
+ },
+ {
+  "key": "values:fixed",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "relation stated without its second term",
+  "reason": "Unlike 'narrower than perigynia', the candidate word here is bare 'fixed' without its second term (and in 'fixed all round' no second part is named). Following the previous review's decisions for bare 'covered', 'contiguous' and 'perpendicular' (C240, C246, C368), the bare word is rejected while full attachment phrases are read by pattern 09.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:fused to halfway",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "connate (FLOPO:0991067)",
+  "reason": "Styles or filaments 'fused to halfway' are like parts united with one another, which is connate (FLOPO:0991067, related synonym fused), with the verbatim extent preserved in the record text. Preferring an existing FLOPO value rule over a new RDF-only pattern follows the curation guidelines, and B's target 'towards a part' confuses connation of like parts with adnation.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:glandular trichome length",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/odp/02-bounded-measurement.md (glandular trichome PO_0004509 as substituted bearer, length PATO_0000122)",
+  "reason": "'Glandular trichome length' is a measurement of length (PATO_0000122) on the glandular trichomes (PO_0004509) of the stated organ, not a part name itself (rule C396 is for 'glandular hair'). A rule:bearer decision on a '<part> length' quality candidate drops the length measurement.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:ciliate-lacerate",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: compound-margin-value",
+  "reason": "'Ciliate-lacerate' conjoins two existing qualities—ciliated (PATO:0001408) and lacerate (FLOPO:0991115)—and therefore belongs to a compound-value pattern. Mapping it to fringed (PATO_0040008) in A replaces two specific terms with a sibling class of lacerate and loses both the torn margin and the cilia.",
+  "confidence": "high"
+ }
+]

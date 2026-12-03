@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:unequal width",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "unequal (FLOPO:0991101)",
+  "reason": "FLOPO:0991101 (unequal) is already defined as a size quality inhering in a set of like structures differing from one another in size, which covers involucral bracts of unequal width without adding a separate dimension-specific class for 12 statements.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:liver-colored",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "red brown (PATO:0001287)",
+  "reason": "Although both PATO:0001287 (red brown) and its child PATO_0001288 (dark red brown) exist in PATO, config/botanical_colour_synonyms.tsv already maps 'liver' (ISCC-NBS block 46, grayish reddish brown) as a NARROW synonym of the level-2 class red brown (PATO:0001287), so B keeps 'liver-colored' consistent with the colour registry.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:throat width",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Throat width' is a transcription fragment combining a rejected generic part ('throat') and a dimension attribute ('width', PATO_0000921) rather than a quality value, and the source statements ('4–5 mm broad', '8 x 10 mm at throat', '34.5 mm across throat') are range or point measurements rather than one-sided bounded measurements (pattern 02).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:fimbriate-glandular",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: conjunction of two values of one bearer (fimbriated PATO_0002311, with the fringe glandular PATO_0002117)",
+  "reason": "A uses rule:flopo_value pointing to a non-existent class ('glandular-fimbriate') with no FLOPO identifier, whereas B rightly treats the compound word as a conjunction pattern of two existing PATO qualities, fimbriated (PATO_0002311) and glandular (PATO_0002117).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:hypostomic",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "Mapping 'hypostomic' to 'stomatal complex (PO:0002000) present' as in B would merely record that the leaf has stomata (since the source text 'blades hypostomic' has no surface context cue) and would lose both their confinement to the abaxial surface and their absence from the adaxial surface; a new spatial pattern class under PATO:0000060 is needed.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:antrorsely barbellate",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "FLOPO:0991087 (barbellate) is explicitly defined in config/flopo_flora_value_terms.tsv as bearing minute, backward-pointing barbs, and PATO:0002238 (antrorse) is a curvature quality of the bearer itself rather than the direction of its surface barbs, so B's conjunction is contradictory and A's new texture class under PATO:0000150 is needed.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:disarticulate",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "jointed (FLOPO_0991154)",
+  "reason": "FLOPO:0991154 (jointed, synonyms articulate/articulated) is defined as having one or more joints at which the bearer readily separates and already includes flower (PO:0009046) in its bearer scope (matching existing rule R0655 'not disarticulating' -> not jointed), whereas PATO_0001730 (deciduous (generic)) is a whole's disposition to shed body parts and loses separation at a joint.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:without a scale",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Scale' was rejected in the 2026-11-13 review as an ungroundable generic part and neither PO nor FLOPO has a class for a nectary scale, so its absence cannot be grounded (and part absence uses rule:entity_absence when a part class exists, not 'pattern' pointing to docs/odp/15-absence-of-a-part.md).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:decaying",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "decayed (PATO_0001432)",
+  "reason": "PATO_0001432 (decayed, decomposition into component parts) covers both basal sheaths decaying into fibres and bracts soon decaying in place, whereas B's fugacious (FLOPO:0991231) means falling off early rather than decomposing and cannot handle the sheath examples.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:tinged with green",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "new: colour tinge (part of the bearer coloured, the rest not)",
+  "reason": "Mapping 'tinged with green' to plain green (PATO_0000320) as in B is too broad because it asserts that the entire organ is green, whereas a tinge is a faint or partial secondary coloration that needs a pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:not cespitose",
+  "verdict": "both",
+  "decision": "rule:negated_value",
+  "target": "not caespitose (FLOPO:0991007)",
+  "reason": "Both answers make the same decision (rule:negated_value) negating the existing value class caespitose (FLOPO:0991007, synonym cespitose); they differ only in whether FLOPO:0991007 is included in the target string (A) or cited in the reason (B, matching the 'not lobed' target style of the 2026-11-13 review TSV).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:cuff-like",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Cuff-like' is a grass-specific term for a lower glume clasping the base of a spikelet like a collar or cuff (already rejected under 'cufflike' in the earlier review), and B's ring shaped (PATO_0002539, a 2-D circular ring shape under elliptic) is inaccurate for an ovate, clasping glume.",
+  "confidence": "high"
+ }
+]

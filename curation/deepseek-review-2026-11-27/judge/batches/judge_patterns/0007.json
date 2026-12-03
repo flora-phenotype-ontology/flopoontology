@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00185",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Aniba panurensis",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "apex shortly (to 1 cm) acuminate",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "length",
+   "context": ", tomentellous. Leaves evenly distributed along branchlets, blade chartaceous, elliptical or lanceolate, ca. 12(-35) x 4(-8) cm, base obtuse, acute or cuneate, apex shortly (to 1 cm) acuminate, glabrous above, densely and microscopically papillose and slightly pubescent, midrib excepted glabrescent, margin flat",
+   "id": "P00185"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "length of a shape feature",
+   "fix": "Two records. (1) Leaf apex acuminate (pattern 00), 'shortly' as a qualifier. (2) The length of the acumen at most 1 cm: bearer acumen (the drawn-out tip, part of the leaf apex), length with an inclusive upper bound of 1 cm (pattern 02 on that bearer). The acumen needs a FLOPO anatomy class or a pinned region.",
+   "reason": "The 1 cm measures the acumen, not the blade. The same construction was named in this review before."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "'shortly (to 1 cm) acuminate' is acuminate of the leaf apex PO:0020137 with an upper bound of 1 cm on the acumen length: bearer leaf apex, quality length PATO:0000122, value_high 1.0 cm ('to' gives the inclusive bound), and 'shortly' as a degree cue in RDF. The apex, not the blade, bears the measurement.",
+   "reason": "A 'to N' bound with a cue the reader knows; the bearer of the measurement (the acumen of the apex) is the only thing that moved it off path."
+  }
+ },
+ {
+  "key": "patterns:P00236",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Bactris hirta",
+   "reason": "measurement_missing_unit",
+   "statement": "rarely glabrous",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "frequency",
+   "context": "uits 5-8 mm diam., rarely to 1 cm long, globose to broadly obovoid, orange-red or red, afterwards becoming black, covered with fine, brown, deciduous spinules, rarely glabrous; mesocarp starchy; endocarp turbinate, the sterile pores slightly displaced longitudinally or equally spaced; endocarp ",
+   "id": "P00236"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/13-indefinite-count.md",
+   "fix": "The quality is hairy (pubescent hair PATO:0001320) on the fruit PO_0009001 with frequency 'rarely'; 'rarely glabrous' is glabrous PATO:0000453, rarely. Not a measurement and not a frequency of a missing unit.",
+   "reason": "The transcribed quality 'frequency' hides an ordinary value (glabrous) with a frequency qualifier; the pattern for 'rarely X' exists."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "quality: glabrous with frequency rarely, not 'frequency'",
+   "fix": "Transcribe as fruit glabrous, frequency rarely. Together with 'covered with ... spinules' this is pattern 08: alternative with its own frequency.",
+   "reason": "The attribute 'frequency' was put in the quality slot. The source value is glabrous."
+  }
+ },
+ {
+  "key": "patterns:P00280",
+  "item": {
+   "flora": "eflora-fop",
+   "taxon": "Aeluropus littoralis",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "narrower than the upper",
+   "transcribed_entity": "glume",
+   "transcribed_quality": "narrower",
+   "context": "10 cm long, 0.5-1.5 cm wide, Spikelets 6-9-flowered, elliptic, 3-3.5 mm long, 2-2.5 mm wide. Glumes subequal, 1.25-1.5 mm long, glabrous, the lower 1-3-nerved, narrower than the upper, the upper 5-nerved; lemmas broadly elliptic, apiculate, 9-nerved, 1.7-2.5 mm long, glabrous or sparsely hairy; anthers",
+   "id": "P00280"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The second term is written, elliptically: 'the upper' is the other member of the pair of glumes named earlier ('Glumes subequal'), i.e. upper glume PO:0006004. Add a grounding rule that resolves an elliptical ordinal after 'than' to the kind last named in the clause with that position (upper/lower glume PO:0006004/PO:0006002, upper/lower lemma, outer/inner tepal). Record: lower glume PO:0006002 with decreased width PATO:0000599 towards upper glume PO:0006004, comparison_text 'narrower than the upper'.",
+   "reason": "comparison() already reads 'narrower than X'; only an anaphoric target with the kind elided stopped the target from grounding, so the row is pattern 09, not the rejected word 'narrower' (C244) which lacked any second term."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "comparison within a series",
+   "fix": "Read \"the upper\" as the bearer's own noun (glume) with position upper FLOPO:0991376; the bearer gets position lower FLOPO:0991377 (pattern 18). OWL: has part some (glume and has position some lower and has characteristic some ('decreased width' PATO:0000599 and towards some (glume and has position some upper))). Relax relation_target_is_not_the_bearer when the two positions differ.",
+   "reason": "The second term is in the text (\"the upper\" glume). Pattern 09 rejects a target of the same class as the bearer, so a comparison between members of one series needs its own rule."
+  }
+ },
+ {
+  "key": "patterns:P00386",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Sagina maxima subsp. maxima",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "Seeds pebbled or, less frequently, smooth",
+   "transcribed_entity": "seed",
+   "transcribed_quality": "pebbled",
+   "context": "bescent; sepals ovate to orbiculate, (2-)2.5-3.5 mm; petals elliptic to nearly orbiculate, 2-2.5(-3) mm, slightly shorter than sepals. Capsules (3-)3.5-4.5 mm. Seeds pebbled or, less frequently, smooth. 2n = 44.Flowering early-late summer. Coastal, rocky or sandy bluffs, rocky shores, gravelly beaches; 0 m; B.C.; Alaska",
+   "id": "P00386"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "pebbled: a seed surface covered with low, rounded, closely set convexities like pebbles (FNA Caryophyllaceae usage)",
+   "fix": "Add a FLOPO surface value. 'Pebbled or, less frequently, smooth' then follows pattern 08 (alternative with its own frequency), with smooth PATO:0000701.",
+   "reason": "The structure is covered. No term or rule exists for 'pebbled', and it is not the same as tuberculate."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/08-alternative-with-frequency.md",
+   "fix": "'pebbled or, less frequently, smooth' is an alternative whose second operand has its own frequency: seed PO:0009010, one_of [pebbled, smooth PATO:0000701], the second operand carrying frequency_qualifier rarely with the cue 'less frequently'. 'pebbled' itself needs a rule: add 'pebbled' -> granular PATO:0001759 (surface of small rounded elevations) or, if the reviewers prefer the sharper reading, a FLOPO value for a seed coat of small rounded knobs.",
+   "reason": "The phrase is the reviewed 'X or rarely Y' construction, not an unresolved continuum; only the value word of the first operand lacks a grounding."
+  }
+ },
+ {
+  "key": "patterns:P00531",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Bassia hirsuta",
+   "reason": "process_or_event",
+   "statement": "Flowering late summer-fall.",
+   "transcribed_entity": "flower",
+   "transcribed_quality": "flowering",
+   "context": "ed axes, flexuous. Perianth segments: (2-) 3(-4) with short, conic, non-hooked appendage adaxially at maturity, others normally unappendaged adaxially. 2n = 18.Flowering late summer-fall. Seashores, coastal dunes, salt marshes, other saline and alkaline habitats; 0-50 m; introduced; Md., Mass., N.J., N.Y.,",
+   "id": "P00531"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "flowering season",
+   "fix": "Leave it out of FLOPO. If phenology is wanted, it needs a separate record type with month ranges, tied to the region of the flora.",
+   "reason": "The flowering period is a regional phenological observation, not a morphological entity-quality phenotype. No pattern or term in docs/odp covers it."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "phenological period of a process",
+   "fix": "Slots: the process (flowering, PO flowering stage PO:0007616), the bearer (flower PO:0009046 or whole plant), and a period value 'late summer-fall' with its offsets and months. RDF keeps fb:process and fb:season 'late summer-fall' with start and end months; OWL states only the presence of the organ ('has part' some (flower and 'has characteristic' some present)), as for a specimen condition, since a season is not a quality of a structure. No data range and no taxon axiom beyond presence.",
+   "reason": "Flowering season is a real character of the taxon, but PATO has no season quality and PO stages say where in the life cycle, not in which part of the year."
+  }
+ },
+ {
+  "key": "patterns:P00164",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Symphyotrichum puniceum",
+   "reason": "process_or_event",
+   "statement": "proximal cauline withering by flowering",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "withering by flowering",
+   "context": " or lanceolate, 30–10+ × 3–20+ mm, bases attenuate to cuneate, margins remotely crenate-serrate to denticulate or entire, apices acute or acuminate to rounded; proximal cauline withering by flowering, petiolate to subpetiolate (petioles widely winged, bases auriculate, clasping), blades lanceolate or oblanceolate to o",
+   "id": "P00164"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "before or after a stage",
+   "fix": "Bearer: cauline leaf with the position lower ('proximal', pattern 18). Quality: senescent PATO:0001487 (withered). Stage relation: by the flowering stage PO:0007616. OWL holds the quality only; RDF holds fb:byStage.",
+   "reason": "'Withering by flowering' means 'no later than a stage', the same construction as P00052. The model has only present_during."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/04-state-of-the-bearer.md",
+   "fix": "'Withering' is a state of the bearer: add a row 'withering' -> senescent PATO:0001487 (kind bearer_quality) to config/flora_context_words.tsv, and 'by flowering' as a stage cue for flowering stage PO:0007616. The bearer is the cauline leaf (FLOPO:0991117 position) with a proximal region restriction; the 'by' (before/at a stage) relation stays the open part noted in docs/annotation-context-patterns.md.",
+   "reason": "A process word for a state of the leaf at a stage, which kinds A and D of the context table already model; only the two table rows are missing."
+  }
+ },
+ {
+  "key": "patterns:P00529",
+  "item": {
+   "flora": "flora-gabon",
+   "taxon": "Ficus leonensis Hutchinson",
+   "reason": "count_or_non_length_measurement",
+   "statement": "3 tépales ± inégaux",
+   "transcribed_entity": "female flower",
+   "transcribed_quality": "tepals",
+   "context": "obuleux déprimé, d'un diamètre de 0,5-0,6 cm environ sur le sec, éparsement très petitement pubérulent, ostiole bilabié. Female flowers: Fleurs pistillées avec 3 tépales ± inégaux, longs jusqu'à 1 mm, libres; fleurs à graines sessiles, style long de 0,7 mm environ; fleurs à galles subsessiles à péd",
+   "id": "P00529"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "tepal count in pistillate flower",
+   "fix": "Bearer: tepal PO:0009033. Quality: amount 3. Container: pistillate flower (patterns 03 and 12). '± inégaux' is a separate statement (unequal FLOPO:0991101, approximately). 'Libres' is free FLOPO:0991068.",
+   "reason": "The counted part was transcribed as the quality, and the flower as the entity."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Split off '3 tepales' as a count: tepal PO:0009033, amount PATO:0000070, 3, unit count, with the pistillate flower as container (pattern 12: flower PO:0009046 with female PATO:0000383). '+- inegaux' is unequal FLOPO:0991101 of the perianth set (pattern 16) with '+-' as approximate; 'longs jusqu'a 1 mm' is a separate measurement.",
+   "reason": "The number belongs to a count of parts, not to a non-length measurement of the flower, and every term is in the catalogues."
+  }
+ },
+ {
+  "key": "patterns:P00335",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Athyrium bomicola",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "upward glabrate",
+   "transcribed_entity": "stipe",
+   "transcribed_quality": "pubescent",
+   "context": "Fertile fronds 36-40 cm; stipe blackish brown at base, upward brown-stramineous, 17-20 cm, 1.5-3.5 mm in diam. at base, upward glabrate; lamina bipinnatipartite, oblong-lanceolate, up to 20 × ca. 10 cm at middle, base not narrowed and subtruncate, apex sh",
+   "id": "P00335"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "glabrescent FLOPO:0991052 on the upper part of the stipe",
+   "fix": "The source says 'upward glabrate', not pubescent: annotate the stipe (stalk PO:0025066, rule C264) glabrescent FLOPO:0991052 (rule C230) in its distal region ('upward', region row of the context table). No negation is needed; the quality itself was mis-transcribed.",
+   "reason": "The transcribed quality says the opposite of the source, so the negation gate had nothing to find."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "upward glabrate",
+   "fix": "The quality is glabrescent FLOPO:0991052 (glabrate), not negated pubescent. 'Upward' is the distal-region cue (slot 1) on the stipe.",
+   "reason": "'Glabrate' is a positive term with its own value. Recording it as negated pubescent invents a negation and explains the missing cue."
+  }
+ },
+ {
+  "key": "patterns:P00062",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Hevea benthamiana",
+   "reason": "developmental_stage_context",
+   "statement": "cor na(s) do cálice(s) da flor(es) estaminada(s) neutra(s)",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "neutral",
+   "context": " folíolo(s) pilosidade pubescente(s); folíolo(s) posição horizontal. Inflorescência: posição terminal(ais)/axilar(es). Flor: botão-floral estaminado obtuso(s); cor na(s) do cálice(s) da flor(es) estaminada(s) neutra(s); tamanho do cálice(s) da flor(es) estaminada(s) longo(s) estreito(s) retorcido(s); pilosidade do cálice(s) da flor(es) ",
+   "id": "P00062"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "",
+   "reason": "'Neutra' as the colour of the calyx of staminate flowers is a matrix state that has no clear colour meaning. 'Calyx of male flowers' would be pattern 12, but the value is too vague to ground."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/12-part-of-qualified-whole.md",
+   "fix": "The calyx of staminate flowers is exactly the pattern's wording ('calyx hairy in male flowers'). Add the Portuguese matrix phrasing 'flor(es) estaminada(s)' to the male row of config/flora_context_words.tsv and the matrix form 'cor ... do cálice ... da flor estaminada' as a phrase cue. The record is calyx PO:0009060 with bearer_whole flower PO:0009046 and whole quality male PATO:0000384. The value 'neutra' has no colour class and stays in review as a separate candidate; it is not what holds this row.",
+   "reason": "The bearer and its qualifier are covered by pattern 12; the row was held for a stage qualifier although the context is the sex of the whole flower."
+  }
+ },
+ {
+  "key": "patterns:P00540",
+  "item": {
+   "flora": "feis-plants",
+   "taxon": "Agrostis scabra",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "often reaches 50 inches (130 cm) in height",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "nd erect, and the basal leaves are often scabrous. The panicle is large and diffuse at maturity . Tickle grass is typically 6 to 39 inches (15-100 cm) tall but often reaches 50 inches (130 cm) in height . The plant has a fibrous root system but is not rhizomatous . Tickle grass is often confused with winter bentgrass (A.",
+   "id": "P00540"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/05-range-with-extremes.md",
+   "fix": "Read 'typically X-Y but often reaches Z' as a usual height of 15-100 cm with value_max_extreme 130 cm. Keep 'often' as a frequency in RDF. Add 'reaches' beside 'reaching' and use the SI value, not the inches.",
+   "reason": "The 130 cm is the extreme of a stated usual range, not a standalone bound."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "As in the reviewed bristlecone-pine case, 'often reaches 50 inches (130 cm)' is a maximum seen, not a bound of every plant: store value_max_extreme 130 cm (converted from inches with source_unit and unit_conversion_factor) in RDF only, keep 'often' as a frequency_qualifier, and take the usual range from the preceding '15-100 cm' (patterns 02 and 05). No data range in OWL.",
+   "reason": "Pattern 02 would make 'height >= 130 cm' true of every plant of the taxon from a sentence that reports the tallest individuals."
+  }
+ },
+ {
+  "key": "patterns:P00163",
+  "item": {
+   "flora": "flora-gabon",
+   "taxon": "Combretum esteriense Jongkind",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Grande Liane",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Grande Liane. Juvenile shoots: Jeunes rameaux couverts de nombreux petits poils et d'écailles. Leaves: Feuilles 2 ou 3-4-verticillée",
+   "id": "P00163"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liana ('Grande Liane', grande liane): a woody climbing plant supported by other plants and reaching the canopy; a habit noun, not an anatomy class",
+   "fix": "Add a lexicon rule like the reviewed 'lianescent' rule (C354): liana / liane / vine (woody) -> climbing FLOPO:0991108 on whole plant PO:0000003, which is already the bearer constraint of that value. 'Grande' is a size cue in RDF only. Then the record has an EQ signature and no longer hits the phenotype class without one.",
+   "reason": "The meaning is climbing, the term exists, but only the noun 'liana' lacks a rule; the same gap as the 2026-11-14 review found for 'liane' and 'climber'."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (row Q14 liana)",
+   "fix": "Give 'liane'/'liana' its entity + quality reading instead of the primitive FLOPO_0900035: whole plant PO:0000003, climbing FLOPO:0991108 and ligneous PATO:0002348. Drop 'Grande' as vague.",
+   "reason": "The fix is the same as P00096 of this review: the values exist, and liana is still a class without an EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00293",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Myristica cagayanensis Merr.",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "(obovate-)oblong",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "oblong",
+   "context": "brescent, hairs greyish, 0.1 mm or less; older twigs coarsely striate, tending to crack, often with scattered conspicuous lenticels. Leaves: Leaves coriaceous, (obovate-)oblong, 9-20 by 3.5-7.5 cm, base (short-)cuneate, apex acute or ± blunt; upper surface olivaceous brown, lower surface glabres",
+   "id": "P00293"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "usual value with a parenthesised extreme",
+   "fix": "The parenthesised value is a rarely reached state, the qualitative counterpart of '(2-)3-8(-11) cm': value oblong PATO:0000946 is the asserted quality in OWL; obovate PATO:0001936 goes to RDF only as value_extreme with the source span and a cue ('(obovate-)'), exactly as pattern 05 keeps numeric extremes out of the class. Elongate the same name for '(-lanceolate)linear', '(obovate-)elliptic' and the like.",
+   "reason": "Neither alternatives (the two values are not offered as equal states) nor range-with-extremes (numbers only) covers a parenthesised rare value; the parentheses are the flora's way of saying 'rarely'."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/08-alternative-with-frequency.md",
+   "fix": "Read a parenthesised prefix \"(X-)Y\" as the usual value Y (oblong PATO:0000?, via lexicon) with a less frequent operand X-Y (obovate-oblong as the continuum obovate–oblong). The parenthesis is the frequency cue, as \"(-11)\" is for ranges in pattern 05.",
+   "reason": "This is the qualitative form of an extreme in parentheses. Both shapes have terms; only the reading of the parenthesis is missing."
+  }
+ }
+]

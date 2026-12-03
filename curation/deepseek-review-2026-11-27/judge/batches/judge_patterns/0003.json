@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00053",
+  "item": {
+   "flora": "usda-plants",
+   "taxon": "Solanum elaeagnifolium Cav.",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "rarely reaches a height of more than 3 feet",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "General : Nightshade Family (Solanaceae). Solanum elaeagnifolium, is a deep-rooted, native perennial, which rarely reaches a height of more than 3 feet. Silver-leaf nightshade gets its name from the short, white or silvery pubescence (hairs or fuzz) on the leaves and ste",
+   "id": "P00053"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Change the rule that a negated cue is never a bound: 'rarely/seldom reaches more than 3 ft' is an inclusive upper bound of the height of the whole plant (value_high 0.9144 m, source_unit ft, factor 0.3048 per the SI conversion) with frequency rare in RDF. Add 'reaches a height of more than', 'rarely more than', 'rarely less than' to the cue list, the frequency word being a qualifier of the record and not part of the class.",
+   "reason": "Pattern 02 documents this wording as the one case it refuses; the flora's 'rarely reaches more than' is a bound with a frequency, so the pattern needs a cue row rather than a new construction."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "usual bound with rare exceedance",
+   "fix": "Whole plant height: usual maximum 3 ft, converted to 0.91 m (source_unit kept), with the frequency 'rarely' attached to exceeding it. RDF: fb:high 0.91 m, fb:exceedFrequency 'rarely'. OWL: no strict bound, because some plants exceed it.",
+   "reason": "Pattern 02 explicitly leaves negated or rare cues unread. This is neither a strict bound nor a range extreme."
+  }
+ },
+ {
+  "key": "patterns:P00404",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Ilex venulosa",
+   "reason": "developmental_stage_context",
+   "statement": "rudimentary ovary",
+   "transcribed_entity": "ovary",
+   "transcribed_quality": "rudimentary",
+   "context": "rotate, ca. 6 mm in diam., petals oblong, ca. 2.5 × 1.5 mm, basally slightly connate, apex rounded; stamens slightly shorter than petals, anthers oblong-ovoid; rudimentary ovary subglobose, apex obtuse. Female inflorescences: cymes of order 3, or compound cymes with cymules of order 2; peduncles ",
+   "id": "P00404"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/12-part-of-qualified-whole.md",
+   "fix": "Bearer pistillode PO:0009078, part of a flower with male PATO:0000384 (the 'Male flowers'/'rudimentary ovary' section), quality vestigial PATO:0000588 by the existing rule for 'rudimentary'; 'subglobose' is a separate shape record of the same pistillode.",
+   "reason": "This is sex of the flower on a part (kind B), which the qualified-whole pattern covers, and 'rudimentary' already has a lexicon rule. The hold came from reading it as a developmental stage."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "'rudimentary ovary' = pistillode PO:0009078 (the sterile vestigial gynoecium of a male flower); add as a PO lexicon synonym",
+   "fix": "Ground 'rudimentary ovary' to pistillode PO:0009078 in the male flower (pattern 12). The qualities 'subglobose' and 'apex obtuse' then follow pattern 00. Do not read 'rudimentary' as a stage qualifier.",
+   "reason": "It is a male flower of a dioecious Ilex. 'Rudimentary ovary' is the standard flora wording for a pistillode, not a developmental stage of an ovary."
+  }
+ },
+ {
+  "key": "patterns:P00463",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Delphinium maackianum",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "similar to bracts",
+   "transcribed_entity": "bracteole",
+   "transcribed_quality": "similar",
+   "context": "cm, 16--25-flowered, yellow glandular puberulent; proximal bracts leaflike, distal ones navicular-oblong or obovate. Pedicels 1.3--3.8 cm; bracteoles proximal, similar to bracts, blue-purple, 4--8.5 mm. Sepals blue-purple, rarely white, abaxially glabrous; spur subulate, 1.6--1.7 cm, base 3--3.5 ",
+   "id": "P00463"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "description by reference to another part",
+   "fix": "Record only: bearer bracteole PO:0009043, fb:towards bract, cue 'similar to'. No OWL class. The explicit colour and length that follow are annotated by pattern 00.",
+   "reason": "Similarity to another part has no PATO term or checkable content."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "'Similar to bracts' names the second term, so pattern 09 applies where the pattern's own table now has a row: bracteole PO:0009043 with the quality the object of comparison supports — but 'similar' gives no quality, so the previous review's rejection (C245) stands for the quality. What can be annotated is the relation of the bracteole to the bracts through the same clause: keep 'similar to bracts' as comparison_text with towards bract PO:0009055 only if a curator accepts the weak class; otherwise leave it and annotate 'blue-purple, 4-8.5 mm' on the bracteole.",
+   "reason": "The second term is named, but 'similar' still names no quality in which they agree, as the earlier decisions found."
+  }
+ },
+ {
+  "key": "patterns:P00336",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Physaria didymocarpa",
+   "reason": "process_or_event",
+   "statement": "base ± abruptly narrowing to petiole",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "base",
+   "context": "veral from base, decumbent, (unbranched, leafy for the genus), ca. 1 dm. Basal leaves (forming a strong rosette; long-petiolate); blade obovate, 1.5-4(-8) cm, (base ± abruptly narrowing to petiole), margins usually repand or dentate, rarely entire, (apex usually angular, surfaces silvery). Cauline leaves: blade obl",
+   "id": "P00336"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1, region base)",
+   "fix": "'base' is a region row (base), 'narrowing' is tapered PATO:0001500 (rule C173) and '±' an approximation (pattern 01): annotate the leaf base PO:0020040 as tapered, with 'abruptly' as a degree in RDF. This is the shape of the base, not a process.",
+   "reason": "A shape of a region of the bearer with an approximation cue; it was misread as a process or event."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "abruptly narrowing (to petiole) → abruptly narrowed FLOPO:0991316",
+   "fix": "Add the verb form 'abruptly narrowing (to petiole)' as a synonym rule. Bearer: base of the leaf blade (region slot). '±' is pattern 01.",
+   "reason": "The value exists. The participle was read as a process."
+  }
+ },
+ {
+  "key": "patterns:P00050",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pitcairnia foliacea",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "some reduced to dark pectinate-serrate spines",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "reduced",
+   "context": "Plant short-caulescent, flowering 4 dm high. Leaves subbulbous-rosulate; sheaths broadly ovate, ca 2 cm long, dark castaneous; blades dimorphic, some reduced to dark pectinate-serrate spines, others foliaceous, deciduous, linear, attenuate, slightly narrowed toward base, about equaling the inflorescence, 14 m",
+   "id": "P00050"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "dimorphic - a morphology quality inhering in a set of structures of the same kind by virtue of its members occurring in two distinct forms",
+   "fix": "Propose it as a FLOPO value class under PATO:0000051 morphology quality, modelled on the set qualities unequal FLOPO:0991101 and equal FLOPO:0991102, with bearer leaf lamina PO:0020039 (and leaf). The two forms are then the ordinary basic pattern as separate records: spine leaf PO:0025173 present (blades reduced to spines, 'reduced' as vestigial PATO:0000588) and leaf lamina with leaf-like PATO:0002457 (the foliaceous ones); 'dark' and 'pectinate-serrate' are qualities of the spines.",
+   "reason": "The word the statement turns on, 'dimorphic', is a quality of a set of like parts that FLOPO has no class for, although its sibling set qualities exist; the two forms themselves need no new term."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "dimorphic parts",
+   "fix": "Two leaf forms coexist on one plant, so this is not an alternative at taxon level. OWL: two existential restrictions, has part some (leaf lamina and has characteristic some spine-like/reduced) and has part some (leaf lamina and has characteristic some foliaceous). This stays in EL. RDF: a shared 'dimorphic' cue links the two records and 'some'/'others' are kept as words.",
+   "reason": "'Some ... others ...' describes two kinds of the same part on one plant, not a choice between values."
+  }
+ },
+ {
+  "key": "patterns:P00368",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Ormocarpum sennoides hispidum (Willd.) DC.",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "lianiforme",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Arbuste: dressé ou sarmenteux, parfois buissonnant ou lianiforme, de 1–6 m de haut; ramilles, pétioles et rachis foliaires, rachis de l'inflorescence et pédicelles glabres à ± pubescen",
+   "id": "P00368"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add the French 'lianiforme' as a rule to FLOPO:0991108 climbing on whole plant, as R1297 liana-like and R2016 liane-like do. Change normalization row Q14 'liana' from FLOPO_0900035 to the same value. The clause 'parfois buissonnant ou lianiforme' is an alternative with its own frequency (pattern 08).",
+   "reason": "There is a reviewed value for this. The French spelling and the old normalization row are what is missing."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "lianiform / lianiforme: of the habit of a liana, climbing on other plants; rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "The word is the French adjective of the reviewed 'lianescent' rule (C354) and the noun 'liane' rule. Add 'lianiforme/lianiform' as a French synonym of climbing, bearer whole plant (PO:0000003 has 'liana' as a synonym, so the bearer grounds). The source offers three alternatives - dressé, sarmenteux, lianiforme - so the record should also carry 'sarmenteux' (climbing, C354) and 'buissonnant' as separate values of a pattern 07 union.",
+   "reason": "The word is a habit adjective, not a plant structure: it needs a lexicon rule mapping it to the existing climbing quality, not a new value class."
+  }
+ },
+ {
+  "key": "patterns:P00178",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Pleurospermum album",
+   "reason": "count_container_not_grounded",
+   "statement": "ultimate segments 2–3-toothed",
+   "transcribed_entity": "tooth",
+   "transcribed_quality": "amount",
+   "context": "margined; blades broadly rhomboid, 3–4-ternate/pinnate; pinnae 6–8 pairs remote, proximal pinnae long-petiolulate; leaflets broadly ovate, 8–10 mm, pinnatifid; ultimate segments 2–3-toothed. Stem leaves reduced upwards, sheaths greatly inflated, broadly white-margined. Umbels 3.5–13 cm across; bracts 5–6, br",
+   "id": "P00178"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "ultimate segment: the division of the last order of a dissected (pinnatifid or compound) leaf",
+   "fix": "Add a bearer grounding: 'ultimate segment(s)' → a FLOPO anatomy class (leaf lobe of the last order, part of the leaf), or a reviewed rule to PO leaf lobe if that is accepted. Then pattern 03: teeth 2-3, container the ultimate segment.",
+   "reason": "The count is ordinary, but 'ultimate segment' has no PO or FLOPO class. It is frequent in Apiaceae and fern descriptions."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "'2-3-toothed' splits with the existing toothed -> tooth row: tooth count 2-3 on the ultimate segment, which must ground as the container (leaflet PO:0020049, or leaf lamina lobe PO:0025517 where the blade is merely lobed); 'ultimate' is a cue in RDF. The earlier review read 'N-cleft' and 'N-toothed' the same way.",
+   "reason": "A count in a compound word whose ending is already in the table; only the container phrase 'ultimate segments' was not grounded."
+  }
+ },
+ {
+  "key": "patterns:P00424",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Philodendron alliodorum",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Bejuco ramificado",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Bejuco ramificado, arbustivo, sobre troncos hasta por lo menos 10 m arriba del suelo. Catafilos ausentes.Pecíolos ca. 5.6–13.6 cm, involu",
+   "id": "P00424"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+   "fix": "Add Spanish 'bejuco' as a synonym of liana and map it to whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, instead of the primitive growth-form class. 'ramificado' is a separate record (branched PATO:0000402) and 'arbustivo, sobre troncos' is the climbing/climbing-scandent part of the same record.",
+   "reason": "The same growth-form rule the previous review gave to 'Liane', 'Climber', 'vines' and 'climbing shrub'; the value classes exist and only the Spanish word is missing from the rows."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "Use a table of habit nouns (es 'bejuco' = liana) mapping each to an EQ signature: whole plant PO:0000003 climbing FLOPO:0991108, together with woody stem. OWL: the intersection of the two defining properties. 'ramificado' (branched) and 'arbustivo' (frutescent habit FLOPO:0987002) are separate statements.",
+   "reason": "A liana is a woody climber. The FLOPO habit class has no EQ signature, and habit nouns have no pattern. The 2026-11-15 review used the same name for 'trepadora'."
+  }
+ },
+ {
+  "key": "patterns:P00430",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Paullinia costaricensis",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Bejucos",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Paullinia costaricensisRadlk., Abh. Math.-Phys. Cl. Königl. Bayer. Akad. Wiss. 16: 157. 1886.Bejucos; tallos teretes, en general densamente pubescentes o a veces glabros; madera simple. Hojas biternadas, pecíolo desnudo,",
+   "id": "P00430"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+   "fix": "Map the plural Spanish 'bejucos' (as for P00424) to whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, replacing the primitive growth-form class; 'tallos teretes ... pubescentes o a veces glabros' is a separate record of the stem.",
+   "reason": "Same growth-form rule as 'Liane' and 'Climber' in the previous review; the value classes exist and only the Spanish synonym is missing."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "Same as P00424: 'bejucos' → whole plant PO:0000003 climbing FLOPO:0991108 plus woody stem, from the habit-noun table.",
+   "reason": "This is the same habit noun with no EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00344",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Dioscorea menglaensis",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Stem twining to left",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "twining",
+   "context": "hizome usually 3--10-branched, to 20 cm, each end enlarged into a globose or ellipsoid tuber ca. 5 cm in diam.; cork yellowish white; transverse section white. Stem twining to left, brown or white puberulent, glabrescent except at nodes, sparsely prickly. Leaves alternate, palmately 3-foliolate, sim",
+   "id": "P00344"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "sinistrorse (twining to the left): the direction in which a twining stem or branch coils round its support, seen from the base of the plant",
+   "fix": "Add a FLOPO value class sinistrorse (coiling anticlockwise from the base, 'twining to the left') with its opposite dextrorse, under orientation (PATO:0000133) or as a child of climbing FLOPO:0991108; stem PO:0009047 then takes 'twining to the left' as sinistrorse, while 'twining' itself is the climbing rule of P00342. PATO has nothing usable: left handedness PATO:0002202 is a human disposition and would be misread.",
+   "reason": "A direction of coiling, which neither PATO nor FLOPO names; the twining quality itself is covered by climbing."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining → climbing FLOPO:0991108; direction value sinistrorse (left-twining) as a possible later class",
+   "fix": "Same fix as P00342. Rule R1215 'left-twining' already maps to climbing, and the transcription has to keep 'to left' as part of the value. Bearer: stem.",
+   "reason": "The value exists. The twining direction (a real Dioscorea character) is lost until a sinistrorse/dextrorse value is added."
+  }
+ },
+ {
+  "key": "patterns:P00204",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Agelanthus kraussianus",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "Leaves subopposite-alternate, mostly lanceolate to ovate-rounded, (30-)50-70 x 15-25 mm, penninerved; petioles 5-10 mm long.",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "lanceolate",
+   "context": "Shrubs up to 1 m high, glabrous. Branches relatively thin, usually less than 5 mm thick. Leaves subopposite-alternate, mostly lanceolate to ovate-rounded, (30-)50-70 x 15-25 mm, penninerved; petioles 5-10 mm long. Inflorescence: umbels solitary, axillary on leafy shoots mostly (4-)6-8-flowered; peduncles 3-5 mm long, approximately ",
+   "id": "P00204"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "The shape is the documented continuum 'lanceolate to ovate-rounded': lanceolate PATO:0001877 to ovate PATO:0001891, with 'rounded' as approximately. If the pair is judged under different attributes, add it to config/flora_union_pairs.tsv. 'subopposite-alternate' is a separate record on leaf arrangement: add the pair alternate placement PATO:0001932 / subopposite to the pair table (independently in that table is the recorded work-around) and drop it from the shape statement.",
+   "reason": "Both alternatives have terms; the annotator did not use the continuum and did not split the arrangement word off the shape statement."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "statement span",
+   "fix": "Split the sentence into: arrangement (subopposite-alternate); shape continuum lanceolate to ovate-rounded (ovate, broadly), frequency 'mostly'; length 30-50-70 mm with extreme; width 15-25 mm; pinnate venation; petiole length 5-10 mm.",
+   "reason": "The whole sentence was transcribed as one statement with one quality. Every part of it fits an existing pattern once it is split."
+  }
+ },
+ {
+  "key": "patterns:P00154",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Myristica millepunctata W.J. de Wilde",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "hairs fine, brown, mealy, 0.1 mm",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "hairs",
+   "context": "d with some old flower scars at apex. Fruits: Fruits solitary, rather stout, broadly ovoid or subglobose, 5.5-6 by 4.5-5 cm, shortly narrowed at apex and base, hairs fine, brown, mealy, 0.1 mm; pericarp hard, woody, 10-12 mm thick, outer layer with scattered stone-cell-like concretions visible on section; seeds",
+   "id": "P00154"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 part of fruit, length PATO:0000122",
+   "fix": "Bearer trichome part_of fruit PO:0009001: length 0.1 mm, brown, and mealy/fine as hair qualities. 'hairs' is the part, not the quality of the fruit.",
+   "reason": "The measurement belongs to the hairs (same case as the earlier P00010)."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 on fruit PO:0009001",
+   "fix": "The measurement, colour and texture belong to the hairs: bearer trichome (PO:0000282), part_of the fruit (PO:0009001), with length (PATO:0000122) 0.1 mm, brown (PATO:0000952) and mealy (PATO:0104364). The fruit's own characters in the clause (shape, 5.5-6 by 4.5-5 cm, pericarp 10-12 mm thick) are separate statements.",
+   "reason": "'hairs' is a part, not a quality of the fruit; as at the earlier review, the record must be re-transcribed with the trichome as bearer."
+  }
+ }
+]

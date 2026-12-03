@@ -1,0 +1,322 @@
+[
+ {
+  "id": "P02880",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "Surface restriction (slot 1) exists and the cue 'abaxially' is already a row of config/flora_context_words.tsv (surface, abaxial, lower side); the bearer constraint list of that row must accept calyx/sepal and the substituted bearer is sepal abaxial epidermis PO:0006054 (PO_0000049 is the leaf analogue), so the record is calyx abaxial surface glabrous.",
+  "reason": "The annotator read 'abaxially' as a stage qualifier, but it is a place on the bearer: the quality holds of one surface of the calyx, which slot 1 of the context patterns covers.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02881",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "A region cue, not a relation: the table has 'near the base'/'at the base' as region base, but the Spanish form 'cerca de la base' is missing; add it (region, base) and let revolute PATO:0001963 hold of the basal region of the leaf margin through part_restrictions, the organ staying the bearer.",
+  "reason": "The statement is revolute over a region of the margin, which the region rows of the context table are for; nothing is compared with another part.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02882",
+  "decision": "existing_pattern",
+  "target": "docs/odp/18-position-of-the-bearer.md",
+  "fix": "The bearer is a member of the series of leaves in the lower part of the stem: position lower FLOPO:0991377, as the table already reads 'lower half'/'in lower part'; add the French cue 'dans la moitié inférieure' to the bearer_quality rows and read 'la plupart' as frequency_qualifier, the alternative with 'basales' (FLOPO:0991002) collapsing into the same position.",
+  "reason": "Both operands name the position of the leaves on the stem, which is pattern 18; the position words are there in English only.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02883",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Upper bound with a cue the gate does not list: add 'may reach' (and 'can reach') to the inclusive upper-bound cues beside 'to', 'up to', 'at most', 'reaching', giving stem diameter PATO:0001334, value_high 50 mm, value_high_inclusive true.",
+  "reason": "'may reach 50 mm' is 'up to 50 mm thick'; the bound is stated, only the cue word is unknown to the parser.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02884",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "A count of zero is the absence record: 'Petals 0' is petal PO:0009032 with present PATO:0000467, negated, negation_scope absence. Add the digit '0' (and 'nuls/nulles') to the negation cues the annotator accepts when it follows the part.",
+  "reason": "The presence pattern covers 'petals absent' and 'pétales nuls'; '0' as the count is the same statement, and the negation cue list lacks it.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02885",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "The pattern reads 'Lianas to 12 m' exactly: whole plant PO:0000003 with lianescent FLOPO:0991412, and the length 'to 5 m' as a separate bounded measurement (pattern 02). Nothing is missing but the rule Q14 firing on 'Lianas' in this flora.",
+  "reason": "The growth-form noun and its EQ signature were added in 2026-11-24, after the annotator held these rows; the example in the pattern file is this very construction.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02886",
+  "decision": "transcription_error",
+  "target": "trichome as bearer with length as quality",
+  "fix": "Re-transcribe: the hairs are the bearer (trichome PO:0000282), the rhachis is the organ that bears them (bearer_container, the slot pattern 03 uses), and the quality is length PATO:0000122 about 1 mm with value_qualifier approximately ('c.'); 'pale' is a separate colour record on the same trichome.",
+  "reason": "The quality transcribed, 'hairs', is not a quality at all: the number measures the hairs, and the rhachis only bears them.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02887",
+  "decision": "missing_term",
+  "target": "explosive (dehiscence)",
+  "fix": "The structure is fine: fruit PO:0009001 with dehiscent FLOPO:0991149. What is missing is the kind of dehiscence: a FLOPO value 'explosive' under dehiscent, by virtue of the fruit opening suddenly by elastic tension of the valves, as in Corydalis and Impatiens; the manner word 'explosively' is then grounded and not free text.",
+  "reason": "Dehiscent exists and its kinds (septicidal, loculicidal, circumscissile, poricidal) were added by the same review; explosive dehiscence is a further kind of the same quality, not a process outside the model.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02888",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Add 'or less' (and 'and less') to the inclusive upper-bound cues beside 'less than'/'under'; then inflorescence length PATO:0000122 gets value_high 25 cm with source_unit 'dm' and unit_conversion_factor 10, as the decimetre conversion of 2026-11-15 requires.",
+  "reason": "The transcriber took 'or' as a disjunction, but '2.5 dm. long or less' is a single open upper bound, which pattern 02 covers.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02889",
+  "decision": "existing_pattern",
+  "target": "docs/odp/19-lower-bound-on-the-maximum.md",
+  "fix": "The cue 'to over' is the pattern's own wording: record inner leaf (leaf PO:0025034 with position inner FLOPO:0991378, pattern 18) with length and maximum_at_least 1 m, inclusive false, cue 'to over'; no value range, no phenotype class.",
+  "reason": "'to over 1 m long' bounds the largest leaves only, which is lower bound on the maximum, not an upper bound.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02890",
+  "decision": "missing_term",
+  "target": "eccentric (of a vein or axis)",
+  "fix": "A positional quality inhering in a vein or axis by virtue of its running nearer one side of the organ than the other, so that it is not on the midline; a sibling opposite to centered PATO:0002268, with the side left in RDF. The bearer is the leaf midvein, not the lamina.",
+  "reason": "PATO has centered PATO:0002268 but no value for a structure lying off centre, and the annotator's negation reason does not apply (there is no 'not' in the phrase).",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02891",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "A union of values of one attribute on one bearer: leaf apex (pattern 18 for 'apex') with value_operator one_of over acute PATO:0000389 and acuminate PATO:0002228, each with its own cue ('acute', 'acuminate to long acuminate'); 'long' is a qualifier on the second operand, not a fourth value.",
+  "reason": "The alternatives pattern already writes a union over values of the same attribute; only the multi-word operand 'acuminate to long acuminate' is not split by the annotator.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02892",
+  "decision": "existing_pattern",
+  "target": "docs/odp/16-quality-of-a-whole-towards-its-parts.md",
+  "fix": "'styles 2, fused at base' is connate FLOPO:0991067 among the two styles, a set quality whose carrier is the gynoecium (PO:0009062) and whose target is style PO:0009074; the basal region is the region filler of slot 1 ('at the base' is already a region row), and the count '2' is pattern 03.",
+  "reason": "The annotator read 'at base' as a stage; it is a region of the quality, and the fused quality is the set pattern, not a process.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02893",
+  "decision": "missing_term",
+  "target": "twining as a quality of an organ (FLOPO:0991411, bearer scope)",
+  "fix": "The quality twining exists but is defined for a plant or its stem only; widen its bearer scope to the organs that coil round a support (petiole, leaf rachis, tendril), as was done for unisexual, so that 'pétiole volubile' is petiole PO:0020038 with twining FLOPO:0991411; the thickening at the base is a separate measurement.",
+  "reason": "Nothing is wrong with the structure; the value term exists, and only its stated bearers exclude the petiole.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02894",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "The count is at a place: teeth (tooth from the reviewed table) 1-2 with count_position kind each_side and the cue 'on one or both sides' (the table needs this wording beside 'on each side'); 'obscure' grounds to inconspicuous (rule C174) and the alternative 'entire or' is pattern 07.",
+  "reason": "A count per side of the margin is exactly the pattern; the cue as written ('on one or both sides') is not in the kind list.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02895",
+  "decision": "missing_term",
+  "target": "4-merous (tetramerous)",
+  "fix": "A FLOPO value inhering in a flower by virtue of each of its whorls having four members, with the fraction '4' kept as the merosity and the whorl count as evidence; the parallel candidates for other merosities follow the same definition. Pattern 03 explicitly does not split 'merous'.",
+  "reason": "The bearer and the quality slot are right, but no term expresses merosity, and a bare count cannot say that the number is per whorl rather than of one part.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02896",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'3-lobed' is not split: it is the quality trilobed PATO:0002241 on the lateral segment (the table keeps lobed only when the word has no term). What failed is the bearer: 'lateral segment' is a segment of the leaf lamina, so the bearer is leaf lamina PO:0020039 with position lateral FLOPO:0991380 (pattern 18), not an ungrounded 'segment'.",
+  "reason": "The count pattern and the trilobed quality both exist; the container could not be grounded because 'segment' was left generic.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02897",
+  "decision": "transcription_error",
+  "target": "trichome as bearer with length as quality",
+  "fix": "Re-transcribe: the twig hairs are the bearer (trichome PO:0000282), the twig is bearer_container, and the quality is length PATO:0000122 with value_low 0.1 mm, value_high 0.1 mm; 'early glabrescent' is a separate pilosity record.",
+  "reason": "As in the other hair measurements, 'hairs' was put in the quality slot, so the number had nothing to measure; the entity should be the trichome, not the stem.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02898",
+  "decision": "existing_pattern",
+  "target": "docs/odp/24-before-or-after-a-stage.md",
+  "fix": "'Shedding' grounds to deciduous PATO:0001730 (the same reading as 'basal leaves usually shed by anthesis'), and 'at anthesis' is the stage cue PO:0007616 with temporal_relation present_during, not before/after. The pattern's table needs the row 'shed / shedding -> deciduous'.",
+  "reason": "A part that falls at a stage is a quality of the part plus a stage, which the stage pattern and the before/after pattern cover; the process reading was wrong.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02899",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Two qualities of one bearer (pattern 04): stem PO:0009047 with twining FLOPO:0991411 ('Twining shrubs' is the pattern's wording) and left handedness PATO:0002202 for 'to left'; add 'to left'/'turning to the left' as a bearer_quality row with the bearer stem so the slot is accepted.",
+  "reason": "Twining is the growth-form value and the direction of the coil is a PATO handedness quality of the same stem; the annotator held the whole phrase for want of the noun rule.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02900",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Add 'as much as' (and 'to as much as') to the inclusive upper-bound cues; the inflorescence (raceme) length then gets value_high 30 cm from 3 dm with source_unit 'dm' and unit_conversion_factor 10, and 'elongating' is left as a stage word in RDF.",
+  "reason": "One open upper bound with an unknown cue word, which is pattern 02 with the decimetre conversion of 2026-11-15.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02901",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Habit noun as phenotype: whole plant PO:0000003 with lianescent FLOPO:0991412 ('Grande liane' is the pattern's 'Lianes'); 'grande' is a size qualifier kept in RDF, and the diameter in the same clause ('atteindre 7 cm de diam.') is a separate bounded measurement.",
+  "reason": "The French wording of the growth-form noun is the pattern's own example; the value class and its EQ signature exist.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02902",
+  "decision": "transcription_error",
+  "target": "trichome as bearer with length as quality",
+  "fix": "Re-transcribe: trichome PO:0000282 as bearer, the twig as bearer_container, length PATO:0000122 with value_low 0.3 mm and value_high 0.6 mm; 'early to late glabrescent' is a separate pilosity record of the twig.",
+  "reason": "The range measures the hairs, not the stem, so the quality transcribed ('hairs') does not match the text.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02903",
+  "decision": "transcription_error",
+  "target": "trichome (simple, non-glandular) with length",
+  "fix": "Re-transcribe with the hair as bearer (trichome PO:0000282, simple/non-glandular: PO:0025537 has 'simple trichome' as a synonym) and length PATO:0000122, value_low 1.2 mm, value_high 3 mm; 'on both surfaces of the lamina and on margin' is a region/surface restriction of that record, and the catenate hairs are a second record.",
+  "reason": "'eglandular' is a kind of hair, not a quality, and the number in the phrase is the length of the hairs; the annotator's negation reading is spurious.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02904",
+  "decision": "missing_term",
+  "target": "vitta (oil duct of the fruit)",
+  "fix": "A schizogenous oil canal in the pericarp of an Apiaceae mericarp, beside resin canal PO:0005665, which is the wrong sense; the count is then the ordinary count at a position (pattern 14): vitta amount 3, count_position at_region with landmark the furrow/vallecula of the mericarp.",
+  "reason": "The structure is a count of parts in a place, but neither the counted part nor the place has a term, so the container cannot be grounded.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02905",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "A region of the bearer, not a stage: 'lower portion' is already a region row (proximal, lower part) but its bearer list must accept staminodium PO:0009077; the staminodium keeps the bearer and the colour value (pale = low saturation PATO:0000328 or white) is stated of its basal region through part_restrictions.",
+  "reason": "The colour holds of the lower part of the staminodium, which slot 1 covers; the annotator mistook 'lower' for a developmental stage word.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02906",
+  "decision": "existing_pattern",
+  "target": "docs/odp/20-measured-extent-of-a-state.md",
+  "fix": "Exserted is a quality of the extent table: style PO:0009074 with exserted PATO:0000623 goes in OWL, and 2-5 mm is the extent (fb:extentLow/High), not a filament or style length. 'in long-styled flowers' is the heterostylous condition (FLOPO:0991137) kept as a bearer qualifier of the flower (pattern 12).",
+  "reason": "The number measures how far the style stands out, which is the measured extent of a state; the long-styled morph is a state of the flower, not a new part.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02907",
+  "decision": "existing_pattern",
+  "target": "docs/odp/16-quality-of-a-whole-towards-its-parts.md",
+  "fix": "Free FLOPO:0991068 is already the set value for 'libres' (rules C177/C178 read 'distinct'/'separate'; add the French 'libre/libres'). The bearer named is the two anterior sepals; the carrier is the calyx PO:0009060 and 'entièrement' is a degree qualifier in RDF, since OWL has no 'entirely'.",
+  "reason": "Sepals free from one another is the set-quality pattern; the French cue is missing from the grounding rules and was read as a negation.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02908",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "A count of parts: vein (PO:0005020 vascular bundle, the rule C211 bearer) amount 10, unit count, with the container grounded to the labellum mid-lobe that bears them (the table's 'count_container_not_grounded' rule is what failed); 'elevados' is a second record, prominent PATO:0001482 by rule C320.",
+  "reason": "The number counts veins of the lobe, which is the count pattern; only the container and the value 'elevated' were left ungrounded.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02909",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "A negated indefinite count: gland PO:0005656 with present PATO:0000467, count_word amount 'many', fb:negated true ('not numerous' = few), and frequency_qualifier 'usually'; add to the pattern a rule that a count word may be negated (the record keeps the word 'not numerous' with its cue). 'large' and 'crowded' are separate records.",
+  "reason": "The indefinite count pattern covers 'numerous'; the negation and the frequency are record-level qualifiers, not reasons to hold the row.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02910",
+  "decision": "existing_pattern",
+  "target": "docs/odp/20-measured-extent-of-a-state.md",
+  "fix": "The ovary is raised 2 mm above the receptacle: add a row to config/extent_qualities.tsv for elevated (prominent PATO:0001482 by rule C320) whose number is the length of the raised portion; then ovary with elevated goes in OWL and 2 mm is the extent in RDF, 'gradatim' being a manner word.",
+  "reason": "A state with a number is the measured extent pattern; the table of extent qualities simply has no row for a raised ovary.",
+  "confidence": "low"
+ },
+ {
+  "id": "P02911",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "Add the band 'several hundred'/'hundreds' to the indefinite amounts as amount 'many' (with the source words kept), on capitulum PO:0030121 with the corymb as container, and 'frecuentemente' as frequency_qualifier.",
+  "reason": "A count given as a word band is the indefinite count pattern; only the Spanish band and its mapping to an amount are missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02912",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'2-3-dentada' is the reviewed compound: the table has dentate -> tooth, so the row needs the Spanish/Portuguese forms (dentada, denteada, dentata). The bear is the seed, teeth amount 2-3, unit count, with 'at the base' as the region of the seed (slot 1).",
+  "reason": "A count inside a word with a suffix of the reviewed table, which the count pattern splits; only the inflected form is unrecognised.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02913",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "The parenthetical gives the bound: calyx PO:0009060 length PATO:0000122 with value_high 1.5 cm inclusive and cue 'to 1.5 cm'. 'in the lower range' is a comparison with the other subspecies, kept as a record qualifier (pattern 25 style) and not as a value.",
+  "reason": "'to 1.5 cm' is an ordinary inclusive upper bound; the annotator was distracted by the comparative wording around it.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02914",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Stem diameter PATO:0001334 with value_high 6 mm inclusive and the cue 'diam. to 6 mm'; the annotator needs the abbreviation 'diam.' read as the diameter attribute and 'to' as the inclusive bound.",
+  "reason": "'diam. to 6 mm' is 'up to 6 mm in diameter', an upper bound with a cue the annotator knows, attached to an attribute it did not recognise through the abbreviation.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02915",
+  "decision": "existing_pattern",
+  "target": "docs/odp/20-measured-extent-of-a-state.md",
+  "fix": "Stamen filament PO:0009067 with exserted PATO:0000623, and 5-6 mm as the extent of that state (fb:extentLow 5, extentHigh 6, mm), with 'from the perianth tube' as the anchored second part of pattern 09 ('from' is the cue). The 10-12 mm filament length is a separate record.",
+  "reason": "The pattern's own example is 'filaments exserted 5.5-6.5 mm'; the number is the extent of exsertion, not a dimension of the filament.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02916",
+  "decision": "existing_pattern",
+  "target": "docs/odp/17-value-defined-by-a-measure.md",
+  "fix": "A value defined by a measure: the fraction of the ovary's length that is free of the receptacle. Define the class by that fraction (2/3 free, between half-inferior FLOPO:0991133 and superior FLOPO:0991131) and add the grounding rule for 'N-thirds/N-quarters superior' so the number reaches the record instead of being read as an unmeasurable value.",
+  "reason": "The three named values (superior, half-inferior, inferior) cover only the extremes and the half; the graded case is a value defined by a measure, which pattern 17 exists for but no record yet uses.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02917",
+  "decision": "existing_pattern",
+  "target": "docs/odp/01-approximate-value.md",
+  "fix": "'greyish' is a colour word of the approximation pattern (the pattern names 'greenish'): colour grey PATO:0000950 with value_qualifier approximately and the whole word as cue, said of the trichome (the hair is the bearer of the colour, the twig its container). 0.3 mm is the length, a separate record; no unit is missing.",
+  "reason": "The -ish suffix is the approximate-value cue, not a missing unit; the bearer and quality were already right.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02918",
+  "decision": "missing_term",
+  "target": "triseriate (3-seriate)",
+  "fix": "A FLOPO value parallel to uniseriate FLOPO:0991090 and biseriate FLOPO:0991089: a spatial-pattern quality inhering in a set of like parts by virtue of their being arranged in three rows or series, with 'environ' as the approximation qualifier. Pattern 03 explicitly does not split 'seriate', so a value class is the way.",
+  "reason": "The structure (involucral bracts, arrangement in series) is right, but FLOPO has values only for one, two and more than two rows.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02919",
+  "decision": "missing_term",
+  "target": "stellate (indumentum)",
+  "fix": "A hairy quality (under PATO:0000454) inhering in a bearer by virtue of its hairs being star-shaped, branched from a common base, modelled beside stellate-lepidote FLOPO:0991304 for scales and with the trichome shape star shaped PATO:0002065 as the parent; 'finely' and 'white' are qualifiers of the same record.",
+  "reason": "Fine white stellate hairs is a hair kind, and FLOPO names the scaly analogue but not the hairy one; the annotator's unit reading is spurious.",
+  "confidence": "medium"
+ }
+]

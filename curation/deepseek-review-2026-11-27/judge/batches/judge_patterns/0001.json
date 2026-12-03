@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00458",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Oxalis tetraphylla",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "2 lateral thinner nerves",
+   "transcribed_entity": "nervure",
+   "transcribed_quality": "thinner",
+   "context": "e, 12-30 mm long, 4-13 mm wide, auriculate at the apex, 1-2 mm long, rarely acute, (5-)10-12- nerved, 5-7 nerves more salient, alternate with the other 5-7 and 2 lateral thinner nerves that do not reach the apex and are sometimes absent; in both bracts and stipules the nerves joining at different levels",
+   "id": "P00458"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "comparison with an implied second term",
+   "fix": "Bearer: the two lateral veins of the bract/stipule (position lateral FLOPO:0991380, count 2). Quality: decreased thickness PATO:0000592 towards the other veins of the same organ, taken from the clause ('more salient' nerves). OWL uses 'towards' some vein; the record keeps the cue 'thinner'.",
+   "reason": "'Thinner' has no 'than X'. The second term is the other veins of the series."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "'Thinner' with its second term in the clause ('alternate with the other 5-7'): nerve (vascular bundle PO:0005020, or leaf vein) decreased thickness PATO:0000592 towards the other (more salient) nerves, comparison_text '2 lateral thinner nerves that do not reach the apex'. The earlier C364 rejection of 'thinner' applies only when no second term is named; here the compared set is the 5-7 salient nerves. 'that do not reach the apex' is a separate statement (percurrent/excurrent values).",
+   "reason": "A comparison of thickness with its second term in the source, which pattern 09 covers."
+  }
+ },
+ {
+  "key": "patterns:P00159",
+  "item": {
+   "flora": "eflora-mfoc",
+   "taxon": "Sphagnum acutifolium var. flavicomans",
+   "reason": "measurement_missing_unit",
+   "statement": "0--1-septate",
+   "transcribed_entity": "hyaline cell",
+   "transcribed_quality": "septate",
+   "context": "lingulate, 1.5--2 mm, apex right-angled to apiculate, border moderately strong and greatly broadened at the base (more than 0.25 width); hyaline cells rhombic, 0--1-septate, normally fibrillose near apex. Branches not 5-ranked, terete, long and tapering. Branch fascicles with 2 spreading and",
+   "id": "P00159"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Add 'septate' → septum (PO:0000030) to config/flora_counted_parts.tsv, then '0-1-septate' is a count of 0-1 septa of the hyaline cell (amount PATO:0000070, unit count); a count of 0 is the absence of a septum where the range is closed at 0, as 0 is read for 'pétales 0'. The hyaline cell of Sphagnum has no PO class and needs a FLOPO anatomy class part_of the non-vascular leaf.",
+   "reason": "The ending is the 'N-xed' count of pattern 03 with a suffix the reviewed table lacks, not a measurement; the row was sent to the measurement parser and found no unit."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "septum of a cell (cross-wall dividing a cell or hair) and Sphagnum hyaline cell",
+   "fix": "Add the row 'septate -> cross-wall' to config/flora_counted_parts.tsv. Do not use PO septum PO:0000030, which is the ovary dissepiment. Count 0-1 with container the hyaline cell of the branch leaf; both classes are missing (FLOPO anatomy). Normalize '--' as in P00158.",
+   "reason": "The count construction is pattern 03, as the earlier review noted for 'septate'. Neither the counted part nor its container has a term."
+  }
+ },
+ {
+  "key": "patterns:P00339",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Carex atrofusca",
+   "reason": "measurement_missing_unit",
+   "statement": "black distally",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "color",
+   "context": "ck with pale midvein, oblong-obovate, 3–5 × 1.2–1.8 mm, margins scarious, apex acute or obtuse. Anthers 1.9–2.6 mm. Perigynia ascending, pale brown proximally, black distally, indistinctly veined, ovate, 3–4.8(–5.5) × 0.9–1.6 mm, papillose at least on margins; beak distinct, 0.3–0.5 mm. Achene",
+   "id": "P00339"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "Perigynia ... black distally",
+   "fix": "The bearer is perigynium PO:0009044, not fruit. The quality is the value black, not the attribute 'color' read as a measurement. 'Distally' is the distal-region cue (slot 1). 'Pale brown proximally' is the matching record.",
+   "reason": "A colour value was transcribed as an attribute with no unit. The Carex perigynium has its own PO term."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1 region)",
+   "fix": "'proximally' and 'distally' are region rows of config/flora_context_words.tsv, so 'pale brown proximally, black distally' is two records on the perigynium PO:0009044: pale brown (approximate) in the proximal region and black FLOPO:0988011 in the distal region. No unit is missing; the reason 'measurement_missing_unit' is the wrong path.",
+   "reason": "A colour at a named region of the part; the region cues exist and were read as a measurement or stage problem."
+  }
+ },
+ {
+  "key": "patterns:P00369",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Mallotus barbatus",
+   "reason": "developmental_stage_context",
+   "statement": "spines linear",
+   "transcribed_entity": "spine",
+   "transcribed_quality": "linear",
+   "context": " mm, plumose. Fruiting pedicel 5-30 mm; capsule subglobose, 12-20 mm in diam., densely stellate-tomentose and softly spiny, forming a continuous uniform layer, spines linear, 6-7 mm. Seeds ovoid, ca. 5 mm, black, verruculose. Fl. Apr-May, fr. Sep-Oct. The concept of Mallotus barbatus is somet",
+   "id": "P00369"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "fruit spine (emergence): a hard or firm, pointed outgrowth of the fruit wall; FLOPO anatomy class part of fruit PO:0009001",
+   "fix": "PO's spine classes are spine leaf PO:0025173, spine stipule PO:0025174 and spine petiole PO:0025613 - all leaf parts, none of them the emergences of a Mallotus capsule, so the generic word 'spine' could not ground. With the class, the statement is spine linear PATO:0001199 and 6-7 mm long, on the capsule of the fruiting stage; 'forming a continuous uniform layer' and 'softly spiny' stay cue text of the capsule.",
+   "reason": "The quality (linear) is fine; the bearer is what is missing. A generic 'spine' bearer was rejected in the 2026-11-13 review as a part needing its organ, so the class must fix the whole."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Drop the stage qualifier. The capsule is where the spines are, not a stage. Ground the bearer as spine part of fruit, using bearer_container fruit PO:0009001 (PO's spine classes are leaf, stipule and root spines and do not apply). The quality is linear, with the length 6-7 mm as a second record.",
+   "reason": "The spines on the capsule wall are linear. The 'fruiting' context leaked in from the neighbouring 'Fruiting pedicel'."
+  }
+ },
+ {
+  "key": "patterns:P00313",
+  "item": {
+   "flora": "plazi",
+   "taxon": "Abrahamia minutifolia Randrian. & Lowry",
+   "reason": "relation_to_another_part",
+   "statement": "subapically to apically inserted",
+   "transcribed_entity": "style",
+   "transcribed_quality": "subapically inserted",
+   "context": "yellow, glabrous; disk c. 1.5 mm in diam., glabrous; ovary widely to very widely ovoid, c. 1.5 3 1 mm, pubescent, placentation subapical; style shortly trifid, subapically to apically inserted, 0.5 mm long, partly pubescent, stigmas capitate. Fruits 1-1.5 3 0.5-0.8 cm, ellipsoid, slightly asymmetrical, surface ",
+   "id": "P00313"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The second term is in the clause: the style is inserted on the ovary described immediately before ('ovary widely to very widely ovoid ... placentation subapical'). Read 'inserted' as inserted into PATO:0000624 towards plant ovary PO:0009072, bearer style PO:0009074, with 'subapically to apically' as the region of insertion kept in comparison_text (region words are not read, per the pattern's limits).",
+   "reason": "An attachment relation with a nameable target is pattern 09; the annotator recorded the phrase as relation_to_another_part but never took the ovary as the target."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "region of insertion",
+   "fix": "Style inserted into PATO:0000624 towards ovary, with the region of the ovary as a filler: towards some (ovary and part of ... apical region). The subapical-to-apical continuum is in RDF. Pattern 09 now keeps the region only in comparison_text, and the target (ovary) is implied.",
+   "reason": "The character is the place of insertion on another part. Pattern 09 drops the region and needs the target in the clause."
+  }
+ },
+ {
+  "key": "patterns:P00461",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Horsfieldia triandra WJ. de Wilde",
+   "reason": "no_ontology_term:count",
+   "statement": "not many-flowered",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "many-flowered",
+   "context": "hairs 0.3-0.7 mm long. Inflorescences: Inflorescences with dense rusty hairs 0.3-0.4 mm; in male: 1 or 2 times branched, 3-5 by 1-2 cm, peduncle 0.3-1 cm long, not many-flowered, (10-20 flowers per inflorescence and in different stages of development), solitary or in loose clusters of 2-4; in fem",
+   "id": "P00461"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave unannotated (as the previous review's P00246, the same sentence): 'not many-flowered' is redundant against the parenthesis '(10-20 flowers per inflorescence)', which should be the annotation (flower, amount 10-20, container inflorescence, in male, pattern 12). A negated indefinite count says nothing that the number does not.",
+   "reason": "The explicit count follows in the same sentence; the negated vague count adds no information."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Annotate the count given in the source: flower 10–20 per inflorescence (container inflorescence, bearer state male: pattern 04). Drop 'not many-flowered': negation of an indefinite count has no class.",
+   "reason": "The parentheses give the number. 'Not many' is neither absence nor a count."
+  }
+ },
+ {
+  "key": "patterns:P00020",
+  "item": {
+   "flora": "flora-zimbabwe",
+   "taxon": "Dichondra micrantha Urb.",
+   "reason": "process_or_event",
+   "statement": "rooting at the nodes",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "rooting at the nodes",
+   "context": "Prostrate herb, with\\nslender stems rooting at the nodes . Leaves: petiole 8-70 mm;\\n lamina 6-29 × 7-36 mm, reniform to\\ncircular , glabrescent above, appressed-hairy beneath;",
+   "id": "P00020"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "part present at a position",
+   "fix": "Adventitious roots present on the stem at the nodes. OWL: has part some (root and attached to some (stem node PO:0020141 and part of some stem)). The record keeps 'rooting at the nodes' as its cue.",
+   "reason": "'stems rooting at the nodes' is the presence of a part at a landmark. The design note mentions this (presence with slot 1), but nothing implements it."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (§5 Processes)",
+   "fix": "'rooting at the nodes' is the presence of a part at a place: shoot-borne root PO:0000042 (adventitious root) present at the shoot axis node PO:0005004, bearer stem PO:0009047. Add the cue 'rooting at' → root present to the lexicon; the pattern already lists this exact phrase as an example.",
+   "reason": "The pattern file names 'rooting at the nodes' as a presence at a place, not a process."
+  }
+ },
+ {
+  "key": "patterns:P00374",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Pedicularis alaschanica",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "to more than 2 cm",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "length",
+   "context": " ovate-oblong, 2.5--3 X 1--1.5 cm, glabrescent on both surfaces, pinnatipartite; segments 7--9 pairs, widely spaced, linear, serrulate. Inflorescences spicate, to more than 2 cm, usually interrupted basally; bracts leaflike, proximal ones longer than flowers. Calyx oblong, to 1.3 cm, membranous, ",
+   "id": "P00374"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "'to more than 2 cm' does not bound the inflorescence from above; it says the largest inflorescences exceed 2 cm. Store it in RDF only: fb:low 2.0 with a strict lower mark (or value_min_extreme 2) on inflorescence length PATO:0000122, unit cm, cue 'to more than' kept, and no data range in the OWL class, because the class would then claim every inflorescence is over 2 cm. Bearer: the spike (spike inflorescence) that 'spicate' names.",
+   "reason": "Pattern 02 reads 'to N' as an upper bound, which is the wrong direction here; the same construction as 'to at least 100 cm' in the second-model review."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Read 'to more than 2 cm' as a strict lower bound (>2 cm) on inflorescence length, not an upper bound. Add 'to more than' and 'reaching more than' to the cue list for lower bounds.",
+   "reason": "The phrase reaches past 2 cm. The annotator took 'to' as an upper bound and then found that 'more than' contradicted it."
+  }
+ },
+ {
+  "key": "patterns:P00405",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Schefflera volkensii (Engl.) Harms",
+   "reason": "count_or_non_length_measurement",
+   "statement": "± 5-ribbed",
+   "transcribed_entity": "rib",
+   "transcribed_quality": "amount",
+   "context": "e in the axils of ovate to oblate bracts up to 4 mm. long. Flowers sessile, up to 12–20 together. Fruits ± urceolate, up to 5.5 mm. long by 4(–5) mm. diameter, ± 5-ribbed, minutely puberulous or glabrous; stylopodium up to 7 mm. long; styles 5, free and spreading for up to 0.5 mm. terminal",
+   "id": "P00405"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'rib': a longitudinal raised ridge on the surface of an organ (fruit, stem); not a vein",
+   "fix": "flora_counted_parts.tsv already maps 'ribbed' to 'rib', but 'rib' has no grounding (botanical_terminology marks it unmapped; PO has only costa and rib zone). Add a FLOPO anatomy class or bearer rule for 'rib'. Then '± 5-ribbed' is a count of 5 ribs with container fruit PO:0009001 (pattern 03), approximately (pattern 01).",
+   "reason": "The count pattern and the suffix row exist. The counted part does not ground."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Split '5-ribbed' with the existing 'ribbed' -> rib row of config/flora_counted_parts.tsv: rib count 5, bearer_container fruit PO:0009001. Read the leading '±' as value_qualifier approximately (pattern 01), not as part of the number.",
+   "reason": "'N-ribbed' is the count-in-a-word form the pattern covers; the transcribed quality 'amount' was right, so only the split and the '±' qualifier were missing."
+  }
+ },
+ {
+  "key": "patterns:P00200",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Fimbristylis stauntonii",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "basally slightly inflated",
+   "transcribed_entity": "style",
+   "transcribed_quality": "inflated",
+   "context": "ate, membranous, 1-veined forming an abaxial green keel, apex with a straight mucro. Stamen 1; anther ca. 0.4 mm, apex apiculate. Style subcylindric, glabrous, basally slightly inflated to spherical; stigmas 2 or 3. Nutlet yellowish white, oblong, ca. 1 mm, subterete, with transverse oblong reticulation.",
+   "id": "P00200"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Ground 'inflated' on a solid organ to swollen PATO:0001851, not PATO:0002376 inflated, which means air-filled. 'basally' is already a region word (base). Read 'slightly inflated to spherical' as the secondary union swollen | spherical (PATO:0001499) of the basal region of the style. These two are different attributes, so this is a union, not a continuum.",
+   "reason": "The Fimbristylis style base is swollen to globose. The values are an alternative across attributes, not a continuum between comparable values."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "'inflated to spherical' -> a FLOPO value 'inflated (botany)': a shape quality inhering in a basal or distal portion of an organ by virtue of that portion being swollen and rounded, like a vesicle",
+   "fix": "PATO:0002376 inflated is defined as air-filled and is not this swelling; FLOPO:0991219 turgid is explicitly 'not PATO:0002376 inflated'. Add a reviewed FLOPO value under PATO:0000052 shape, with style, filament, sheath and pedicel base as bearers, then annotate the style's basal region (kind C, 'basally' in flora_context_words.tsv) as approximately inflated ('slightly') and 'to spherical' as a continuum to PATO:0001499 spherical. The ratio pattern 10-11 must not hold it.",
+   "reason": "The quality is a genuine botanical swelling, not the air-filled PATO term, and 'to spherical' is a continuum end. Neither can be written until the value exists."
+  }
+ },
+ {
+  "key": "patterns:P00355",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Millettia stipellatissima",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liane",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liane'à tige de 3-4 cm de diam.; rameaux glabrescents, à ± 8 légères crêtes longitudinales et toutes petites lenticelles.'Feu",
+   "id": "P00355"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows)",
+   "fix": "Add French 'liane' (and 'lianeux') to the habit rule: whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, giving FLOPO_0900035 and FLOPO_0985031 an EQ signature. 'à tige de 3-4 cm de diam.' is a separate diameter record on the stem PO:0009047.",
+   "reason": "Existing value classes; only the French habit rule and the EQ signature are missing."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liane/liana → climbing FLOPO:0991108 on whole plant (EQ signature for FLOPO_0985031)",
+   "fix": "Same fix as P00324. Also fix rule R0234 'liane': its bearer restriction (hair|trichome|...|lip) was merged in from a 'curly hairs' check, so the rule never fires on a whole plant.",
+   "reason": "The term exists. The class has no signature, and the rule for the source word is broken."
+  }
+ },
+ {
+  "key": "patterns:P00558",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Amomum longipetiolatum",
+   "reason": "measurement_missing_unit",
+   "statement": "pubescent",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "pubescence",
+   "context": "yellowish sericeous, base acute, apex acuminate. Spikes ellipsoid; peduncle short or absent; bracts 2--3 cm, submembranous. Flowers ca. 9 cm. Calyx ca. 3.5 cm, pubescent, apex 3-toothed; teeth oblong, ca. 3 mm. Corolla tube ca. 5.5 cm; lobes linear, ca. 2.5 cm × 4 mm, punctate. Lateral st",
+   "id": "P00558"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Split the clause. Calyx PO:0009060 pubescent (from the PATO lexicon) is a plain statement. 'Ca. 3.5 cm' is a separate length with value_qualifier approximately.",
+   "reason": "Misrouted to measurement_missing_unit. The quality is plain."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "pubescent PATO:0000455 on calyx PO:0009060",
+   "fix": "The quality is the value pubescent, not the attribute 'pubescence'; 'ca. 3.5 cm' is a separate length statement (pattern 00) and must not be merged with the hairiness. A record whose quality is only the attribute should never reach the measurement parser.",
+   "reason": "The text reads 'Calyx ca. 3.5 cm, pubescent' - a length and an ordinary quality, joined by the transcription into one row with the attribute as the quality, which is why a unit was reported missing."
+  }
+ }
+]

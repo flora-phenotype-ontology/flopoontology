@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00340",
+  "item": {
+   "flora": "powo-fz",
+   "taxon": "Cordia myxa L.",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "Corolla cream-coloured, glabrous",
+   "transcribed_entity": "corolla",
+   "transcribed_quality": "pubescent",
+   "context": "Corolla cream-coloured, glabrous; tube 3.5–6.5 mm. long, cylindrical; lobes 4–6, 5–7 x 2.0–3.5 mm., elliptic to obovate, obtuse at apex, reflexed and ± ",
+   "id": "P00340"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "glabrous PATO:0000453 on the corolla",
+   "fix": "The source says 'glabrous': annotate corolla PO:0009059 glabrous PATO:0000453 with no negation, and 'cream-coloured' as a separate colour record. Do not turn the absence of a negation cue into a negated pubescent record.",
+   "reason": "The transcribed quality contradicts the source, so there was no negation cue to find."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "Corolla ... glabrous",
+   "fix": "The quality is glabrous PATO:0000453, not negated pubescent. 'Cream-coloured' is a separate colour record.",
+   "reason": "'Glabrous' is a positive term, and no negation is in the text."
+  }
+ },
+ {
+  "key": "patterns:P00312",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Glycine tomentella",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "twining or climbing",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "twining",
+   "context": "Herbs annual. Stems robust, twining or climbing, base many branched, yellowish brown villous. Leaves pinnately 3-foliolate; stipules ovate-lanceolate, 2.5-3 mm, yellow",
+   "id": "P00312"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+   "fix": "Give 'twining' the EQ signature stem PO:0009047 + climbing FLOPO:0991108 instead of the primitive FLOPO_0985034 (the same change as rule R0321 already makes for 'twiner'). 'twining or climbing' then collapses to one value, since the definition of climbing includes twining, and the two words remain as cue text.",
+   "reason": "The value class exists and its definition covers both words; only the primitive growth-form class lacks an EQ signature."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining: a climbing quality of a plant or stem by virtue of its winding spirally around its support; child of climbing FLOPO:0991108",
+   "fix": "Same term as P00283. \"twining or climbing\" on stem then collapses to climbing, since twining is a kind of climbing.",
+   "reason": "Twining has no value class; FLOPO_0985034 has no part and quality behind it."
+  }
+ },
+ {
+  "key": "patterns:P00448",
+  "item": {
+   "flora": "silvics-na",
+   "taxon": "Sequoia sempervirens (D. Don) Endl.",
+   "reason": "process_or_event",
+   "statement": "Redwood seed germination is epigeal",
+   "transcribed_entity": "seed",
+   "transcribed_quality": "germination",
+   "context": "ll\\n germinate readily in duff, on logs, in debris, or under other vegetation,\\n and in either shade or full sunlight if adequate soil moisture is\\n available. Redwood seed germination is epigeal. \\n \\n New redwood seedlings require a greater supply of soil moisture for\\n survival than that needed by seedlings of ",
+   "id": "P00448"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "epigeal: germination in which hypocotyl elongation carries the cotyledons above the soil surface (sibling: hypogeal)",
+   "fix": "",
+   "reason": "A real, diagnostic seedling trait of the taxon. PATO has neither epigeal nor hypogeal. The bearer is the seedling or its cotyledons, not 'seed germination' as a process."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "germination type",
+   "fix": "Slots: bearer seed PO:0009010 (or the seedling PO:0008037), stage seed germination stage PO:0007057, and the type value epigeal (cotyledons raised above ground) or hypogeal. OWL: seed has characteristic some (epigeal, a FLOPO value under the aerial position FLOPO:0991036) present_during seed germination stage; RDF keeps the stage and the source words. The value class epigeal is missing (only subterranean FLOPO:0991035 and aerial FLOPO:0991036 exist as positions).",
+   "reason": "A germination type, stated as a process; no pattern holds a stage with a value of that stage."
+  }
+ },
+ {
+  "key": "patterns:P00330",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Phymatidium vogelii",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "pétala(s) perpendicular(es)",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "perpendicular",
+   "context": "ente(s); coluna(s) aurícula(s) ornamentação não; coluna(s) tábula infraestigmática presente(s); labelo forma ovado(s) lanceolado(s); labelo margem(ns) inteira; pétala(s) perpendicular(es); sépala(s) dorsal(ais) perpendicular(es); sépala(s) lateral(ais) perpendicular(es). Raiz: superficie(s) glabra(s). Tall",
+   "id": "P00330"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "perpendicular(es) without an object, on perianth members → spreading PATO:0104356",
+   "fix": "Add a rule mapping bare 'perpendicular' on petals and sepals to spreading (patent, held at a right angle to the floral axis). Keep PATO 'perpendicular to' for statements that name the second part.",
+   "reason": "This flora is a character matrix: 'perpendicular' states the petal orientation against the floral axis, which is the patent/spreading state. Read that way, no second term is needed."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "'perpendicular to' PATO:0002434 is already in the cue table. Take the column (gynostemium FLOPO:0986015), which the same description names, as the target when the phrase names no axis, and keep it in comparison_text; where no axis is named anywhere in the entry, hold the row. 'perpendicular' is not a unary shape.",
+   "reason": "The quality is relational and the axis is described in the same entry; the missing explicit 'to X' was read as an unreadable relation."
+  }
+ },
+ {
+  "key": "patterns:P00193",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Eulalia quadrinervis",
+   "reason": "count_container_not_grounded",
+   "statement": "callus hairs 1/3 spikelet length",
+   "transcribed_entity": "spikelet length",
+   "transcribed_quality": "amount",
+   "context": "bdigitate, 10–18 cm, hairs white or pale mauve; rachis internodes and pedicels 1/2–2/3 spikelet length, silky villous. Sessile spikelet 5–6.5 mm, golden brown; callus hairs 1/3 spikelet length, white; lower glume narrowly elliptic, back slightly concave and villous below middle, flat and glabrous above, 2–4 gre",
+   "id": "P00193"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/10-ratio-to-another-part.md",
+   "fix": "Read 'callus hairs 1/3 spikelet length' as a fraction ratio 0.33 on the callus hairs, quality decreased length PATO:0000574, towards spikelet PO:0009051 (the second part, stated once in the clause). Add the fraction cue ('N/M X length') beside 'N times as long as', as the earlier review asked for '1/6-1/4 the leaf base width'.",
+   "reason": "Fraction of the dimension of another part, which pattern 10 covers; only the fraction wording blocked it."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: hairs of the callus (trichome, part of the spikelet callus), not 'spikelet length'. Quality: length 1/3 of the spikelet length, as pattern 10 (ratio to another part, towards the spikelet). 'White' is a separate record.",
+   "reason": "The transcription made 'spikelet length' the entity and read it as a count. The text gives a length ratio of the callus hairs."
+  }
+ },
+ {
+  "key": "patterns:P00013",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Arisaema smitinandii",
+   "reason": "measurement_missing_unit",
+   "statement": "cylindric",
+   "transcribed_entity": "peduncle",
+   "transcribed_quality": "shape",
+   "context": "e ca. 15 × 5 cm, lateral veins numerous, base cuneate; lateral leaflets with petiolule to 5 mm, blade 12-15 × 3-4 cm, base obliquely cuneate. Peduncle whitish, cylindric, much shorter than petioles, ca. 2 × 0.5 cm, surrounded by 3 cataphylls; cataphylls light brown, oblong, ca. 2, 4, and ",
+   "id": "P00013"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "cylindrical PATO:0001873 on peduncle PO:0009053",
+   "fix": "The text says the peduncle is 'cylindric', a shape value, not a measured shape: replace the placeholder quality 'shape' with cylindrical PATO:0001873. 'ca. 2 × 0.5 cm' is a separate bounded measurement (length and diameter, pattern 02) and 'whitish' a separate colour.",
+   "reason": "The transcribed quality is a placeholder for the attribute, not the value the text gives."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Ground the value word 'cylindric' to cylindrical PATO:0001873, adding 'cylindric' as a synonym, instead of the attribute 'shape'. The bearer peduncle PO:0009053 is right.",
+   "reason": "'Peduncle whitish, cylindric' is a plain part and shape. It was held as a measurement only because the quality was transcribed as the attribute."
+  }
+ },
+ {
+  "key": "patterns:P00559",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Mimosa scaberrima",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "exserted ±2 mm",
+   "transcribed_entity": "stamen",
+   "transcribed_quality": "exserted",
+   "context": "narrowly turbinate ±2.2 mm, the narrowly ovate, prominently 1-nerved, concave lobes ±1.2 x 0.65 mm, thinly pilosulous externally; filaments pink, free to base, exserted ±2 mm. Pods 1-few per capitulum, subsessile, in profile undulately linear, straight or almost so, 30-35 x 5.5-6.5 mm, 6-9-see",
+   "id": "P00559"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "measured extent of a state",
+   "fix": "The filament (stamen PO:0009029) is exserted PATO:0000623, towards the corolla or perianth. The length of the exserted portion is about 2 mm, kept as magnitude and unit on the record. OWL: exserted only; the 2 mm stays in RDF until a 'projecting length' attribute exists.",
+   "reason": "This is a measurement of how far the part projects. PATO exserted has no measure."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Read 'exserted' as exserted PATO:0000623, a positional value of the stamen PO:0009029 that needs no second term, and keep '+-2 mm' as the extent of projection in RDF (comparison_text 'exserted +-2 mm', '+-' as approximate); it is not an attribute of 'exserted' and must not go to the measurement parser. Where the flora names the structure exceeded, pattern 09 adds it as the target (the corolla PO:0009059 here).",
+   "reason": "An existing positional value plus the extent of the relation; no PATO attribute is missing, the number was simply attached to the wrong side of the record."
+  }
+ },
+ {
+  "key": "patterns:P00468",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Scleria sprucei",
+   "reason": "count_per_position",
+   "statement": "obscurely undulately 3-lobed",
+   "transcribed_entity": "lobe",
+   "transcribed_quality": "amount",
+   "context": "onspicuous; spikelets solitary, brown, ovoid-ellipsoid, 4 mm. long; scales ovate, stramineous-ferruginous, streaked with purple; hypogynium dark-purple, margin obscurely undulately 3-lobed, entire, densely white-ciliate; achene 2—3 mm. long, equaling the scales, white or stramineous, globose, obtuse, smooth",
+   "id": "P00468"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "'3-lobed' has a PATO term (trilobed PATO:0002241), so no count is split. The bearer is the hypogynium (the lobed disc at the base of the Scleria achene), which PO lacks — 'margin obscurely undulately 3-lobed, entire, densely white-ciliate' are qualities of that structure, not of the achene. Once the hypogynium grounds (see the missing-term note), annotate trilobed with 'obscurely' as a degree cue and 'undulately' as the sinuate margin value.",
+   "reason": "The value is trilobed on a disc-like structure; the count does not apply, the value class does."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "hypogynium: the persistent disc or cup-like structure below the achene in Scleria (Cyperaceae), a FLOPO anatomy class part of the flower",
+   "fix": "",
+   "reason": "With the bearer, '3-lobed' is a pattern-03 count of lobes at its margin. 'Obscurely undulately' should stay in the record."
+  }
+ },
+ {
+  "key": "patterns:P00175",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Prestonia mexicana",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Fruticose or suffruticose liana",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "icea Mart. & Gal, Bull. Acad. Brux. lli; 360. [My?] 1844. Mitozus mexicanus Miers, Apoc. S. Am. 225. 1878. Exothostemon sericeum Miers, Apoc. S. Am. 241. 1878. Fruticose or suffruticose liana, ferruginous-pubescent throughout; leaves firmly membranaceous, broadly ovate to oval or ob ovate-elliptic, 7-23 cm. lo",
+   "id": "P00175"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liana (as in 'fruticose or suffruticose liana'): a woody climbing plant; the habit noun needs the climbing rule",
+   "fix": "Add the rule liana -> climbing FLOPO:0991108 on whole plant PO:0000003 (as for 'lianescent', rule C354). Fruticose and suffruticose are already classes (frutescent habit FLOPO:0987002, suffrutescent habit FLOPO:0987003); the 'or' between a habit and a growth position is a union across attributes and must go into config/flora_union_pairs.tsv before pattern 07b accepts it.",
+   "reason": "The blocking gap is the noun 'liana', which reaches a FLOPO phenotype class with no EQ signature; the second issue is a pair review, not a term."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (row Q14 liana)",
+   "fix": "Liana → whole plant climbing FLOPO:0991108 + ligneous PATO:0002348 (as for P00163). 'Fruticose or suffruticose' is a union (pattern 07): woody throughout or woody at the base, on the whole plant. 'Ferruginous-pubescent throughout' is separate.",
+   "reason": "Liana is still the primitive FLOPO_0900035 class, and the alternative is an ordinary union."
+  }
+ },
+ {
+  "key": "patterns:P00227",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Viola chaerophylloides",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "to more than 30 cm tall at fruiting",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "Herbs perennial, acaulescent, dwarf at anthesis, 4-20 cm tall, to more than 30 cm tall at fruiting. Rhizome erect, short, 3-10 mm, stout, surrounded by remains of stipules, with 3-6 robust yellowish or white roots. Bas",
+   "id": "P00227"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "'to more than 30 cm' is the pattern-02 case 'more than' (a strict lower bound) applied to the extreme of a range: whole plant height 4-20 cm at anthesis, with RDF min/max extreme 'more than 30 cm' at fruiting (the stage row 'at fruiting' exists).",
+   "reason": "The cue 'to more than' combines two cues the pattern already knows ('to' and 'more than'); it is a lower bound on the maximum."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "Slots: dimension, bound on the largest value (lower bound 30 cm, strict), stage (at fruiting, in the table). RDF only: fb:maxLow 30, fb:maxLowExclusive true. No OWL class, because not every plant is over 30 cm.",
+   "reason": "'to more than 30 cm' bounds the maximum from below. That is not a range for the taxon."
+  }
+ },
+ {
+  "key": "patterns:P00427",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Holmskioldia sanguinea",
+   "reason": "measurement_missing_unit",
+   "statement": "rojo",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "color",
+   "context": "s; pedicelos 5-7 mm;brácteas foliáceas a veces presentes en las inflorescencias terminales;bractéolas diminutas. Cáliz 20-27 mm de diámetro, discoidal, entero, rojo.Corola c. 25 mm, infundibuliforme y marcadamente curvada, amarilla, anaranjadao roja, 2-labiada, el tubo c. 22 mm, 5-lo",
+   "id": "P00427"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'rojo/roja/rojos/rojas' (es) = red PATO:0000322; a row in botanical_colour_synonyms.tsv",
+   "fix": "Add the Spanish colour synonyms and transcribe the value instead of the attribute 'color'. 'Cáliz ... rojo' is then calyx PO:0009060 red (pattern 00).",
+   "reason": "The Spanish colour word does not ground; it is absent from the colour synonym table. The structure is basic."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Spanish 'rojo' is red PATO:0000322 on the calyx PO:0009060; a colour word never takes a unit. Route colour words away from the measurement check, which held the row, and keep the alternative 'amarilla, anaranjada o roja' of the corolla as a union (pattern 07).",
+   "reason": "A plain quality of the basic pattern; the only fault was the annotator's reading of a colour word as a measurement missing its unit."
+  }
+ },
+ {
+  "key": "patterns:P00356",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Corydalis aurea",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "to 1-3 mm",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "length",
+   "context": "ns often denticulate toward apex, distal bracts usually much reduced. Flowers at first erect, later reflexed; pedicel 5-10 mm; sepals ovate to attenuate-ovate, to 1-3 mm, margins often sinuate or dentate; petals pale to bright yellow; spurred petal 13-16 mm, spur straight or slightly incu",
+   "id": "P00356"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "Slots: an uncertain maximum given as a range (1-3 mm), with no lower bound. RDF: fb:maxLow 1, fb:maxHigh 3, unit mm. OWL: only the safe bound, length some float[<= 3] mm.",
+   "reason": "'to 1-3 mm' gives a range for the maximum. 'A bound on the maximum' is listed as open; this is not an alternative."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Read 'to 1-3 mm' as an upper bound on the sepal PO:0009031 length: value_high 3 mm inclusive, with 1 mm as the other number printed (or value_low 1, value_high 3 if the flora means a range at most 3 mm). A 'to' before a number is a bound cue, not a continuum connector; 'ovate to attenuate-ovate' is a separate shape continuum.",
+   "reason": "A bound cue in front of a number; the row was held as an alternative between two shapes."
+  }
+ }
+]

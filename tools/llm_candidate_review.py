@@ -162,6 +162,24 @@ Fields per item: flopo_id, label, decision, definition, parent, target, reason, 
 }
 
 
+JUDGE = """
+JUDGING TWO REVIEWS. Two reviewers already answered each item below with the task above; their
+answers are answer_A and answer_B (in random order; you do not know who wrote which). Look the
+terms up yourself and decide which answer a careful curator should take:
+
+- "A" or "B": that answer is right and the other is wrong or clearly worse
+- "both": both are acceptable (say why the difference does not matter)
+- "neither": both are wrong; give the right decision and target in your own fields
+
+Judge the decision first, then the target: a right decision with a wrong or non-existent
+identifier is wrong. Check every identifier either answer cites.
+
+Fields per item: key, verdict ("A" | "B" | "both" | "neither"), decision, target (yours, when
+"neither"; else copy the chosen answer's), reason (one or two sentences), confidence.
+"""
+for _queue in ("values", "bearers", "patterns"):
+    PROMPTS[f"judge_{_queue}"] = PROMPTS[_queue] + JUDGE
+
 PROMPTS["combinations"] = COMMON + """
 TASK: pairs of a plant part and a quality that the annotator produced and that are not yet in
 config/valid_combinations.tsv (po_id, pato_id, status). Statements with such a pair wait in

@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00114",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pedistylis galpinii",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "Large shrubs perhaps exceeding 2 m high",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "rolla tube glabrous, 35-40 x 3-5 mm. Filaments curving gently outward to 90 following anthesis. Style broadly recurved, 180 near apex. Flowers greenish yellow. Large shrubs perhaps exceeding 2 m high, glabrous, older plants forming much enlarged (up to 1 m across!) haustorial connections with host. Younger branches of",
+   "id": "P00114"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "Slots: bearer, attribute, the value of the largest individual seen and the uncertainty cue ('perhaps', 'may reach', 'to at least'). RDF only: fb:valueMaxExtreme 2 with fb:unit m and the cue, plus fb:valueQualifier 'uncertain'; OWL carries no data range, because the statement says nothing about every plant of the taxon. The habitual height, if given elsewhere, is the ordinary measurement (pattern 02).",
+   "reason": "'perhaps exceeding 2 m' bounds the largest shrub, not each shrub, so pattern 02's one-sided range misreads it. The same construction recurs as 'may reach' and 'to at least' in the reviewed statements."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave the height held. Annotate the shrub habit separately from 'Large shrubs'.",
+   "reason": "'perhaps exceeding 2 m' is the author's guess about the maximum: neither a bound nor a range. It is too doubtful to annotate."
+  }
+ },
+ {
+  "key": "patterns:P00222",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Cucurbita ficifolia",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "usually broader than long or equally so",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "broader than long",
+   "context": "irsute, without pustulate-based hairs; blade <sometimes mottled with silvery green>, suborbiculate to ovate or reniform, palmately 3–5-lobed, 11–16 × 15–26 cm, usually broader than long or equally so, base cordate, sometimes shallowly and irregularly toothed, lobes <with sinuses shallow or ± 1/2 to petiole>, obovate t",
+   "id": "P00222"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "no term for the ratio of two dimensions stated in words",
+   "fix": "'Usually broader than long or equally so' is a length:width ratio below or equal to 1, and pattern 11 requires numbers. Either extend pattern 11 to the word forms ('longer/broader than long', 'as long as broad' -> ratio below, above or equal to 1), or leave held.",
+   "reason": "The comparison is between the blade's own length and width; the existing ratio pattern only reads numbers, and the phrase does not give a measurement the bounded-measurement pattern can take."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/11-ratio-of-two-dimensions.md",
+   "fix": "'broader than long or equally so' is the width:length ratio with low bound 1.0, inclusive because of 'or equally so', with frequency 'usually'. Add 'or equally so' as the inclusive cue.",
+   "reason": "Pattern 11 already reads 'wider than long'. Only the inclusive tail is new."
+  }
+ },
+ {
+  "key": "patterns:P00218",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Senna trachypus",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "glandless at base",
+   "transcribed_entity": "pedicel",
+   "transcribed_quality": "glandless",
+   "context": " axis becoming (0.2-)l-6(-8) cm; bracts obovate cymbiform ±1.5-2 mm, early dry and caducous from below young fl-buds as pedicels elongate; pedicels 2.3-3.7 cm, glandless at base; buds obovoid obtuse glabrous or almost so; sepals brownish pale-margined, faintly several-nerved from base, strongly g",
+   "id": "P00218"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "pedicel: glandless (negated gland presence)",
+   "fix": "The text reads 'pedicels ... glandless at base'; the transcription wrote 'pubescent', which is not in the source. Correct the quality to glandless, read with rule R0013 (portion of secretory tissue PO_0005656 absent) at the basal region, and let the word-internal negation 'less' be the cue.",
+   "reason": "The transcribed quality does not match the text."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/15-absence-of-a-part.md",
+   "fix": "Add 'glandless' and 'eglandular' as privative words: absence of gland PO:0005656 (portion of secretory tissue) with container pedicel and region base (at base).",
+   "reason": "The privative suffix is the negation cue. Pattern 15 covers privative words and containers."
+  }
+ },
+ {
+  "key": "patterns:P00494",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Solanum maternum",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "exserted up to 2 mm beyond anthers",
+   "transcribed_entity": "style",
+   "transcribed_quality": "exserted",
+   "context": "what shorter than the thecae at apex, slightly shorter than them at base, absent adaxially, lemon yellow to light orange. Ovary glabrous; style 6-8 x 0.5-1 mm, exserted up to 2 mm beyond anthers, cylindrical, glabrous; stigma truncate.Fruits 3-8.5 x 2-5 cm, ellipsoidal, acute or apiculate at apex, yellow to orang",
+   "id": "P00494"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "relational_quality_with_magnitude",
+   "fix": "A relational quality with a measured extent: exserted (PATO:0000623) towards anther, with the distance by which it projects as an upper bound of 2 mm. OWL: `has part some (style and has characteristic some (exserted and towards some anther))`. RDF: the record adds fb:high 2, unit mm and a property marking it as the extent of the relation.",
+   "reason": "Pattern 09 gives the relation and pattern 02 the bound, but no pattern attaches a magnitude to a relation."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Read 'exserted N mm beyond X' as exserted PATO:0000623 (or increased length PATO:0000573) towards anther PO:0009066: style PO:0009074, towards the anthers, comparison_text 'exserted up to 2 mm beyond', with the 2 mm kept as an RDF magnitude (fb:high 2, unit mm). 'beyond' must be added to the relation cues next to 'exceeding/overtopping'.",
+   "reason": "Attachment/comparison to a named part is pattern 09; the phrase names its second term (the anthers), only the 'beyond' cue is missing."
+  }
+ },
+ {
+  "key": "patterns:P00547",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Crateva palmeri",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "caducas",
+   "transcribed_entity": "bract",
+   "transcribed_quality": "persistent",
+   "context": "a la agrupación de 2 o 3 corimbos con frecuencia floreciendo al mismo tiempo, los pedúnculos 1-6 cm × 3-5 mm, puberulentos a subglabros, con diminutas brácteas caducas; pedicelos 21-35 mm; sépalos oblanceolados a oblongos, la parte libre del limbo 5-6 × 1.5-2 mm; pétalos 10-20 × 1-3 mm,",
+   "id": "P00547"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "caducas / caducous (falling early) -> rule to fugacious FLOPO:0991231",
+   "fix": "FLOPO:0991231 fugacious already carries 'caducous' among its synonyms: add the Spanish/Portuguese adjective 'caduco/caduca' as a lexicon rule to it, so 'bracteas caducas' is bract PO:0009055 fugacious. 'diminutas' is a separate size statement and 'los pedunculos ... puberulentos' another record.",
+   "reason": "The value exists but the word's rule does not, so 'caducas' was read as a negated 'persistent' - the opposite of what the flora says."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "bract caducous",
+   "fix": "Transcribe as bract (on the peduncle) with fugacious FLOPO:0991231, whose synonym is caducous. Add the Spanish 'caduca(s)' as a synonym. This is not negated 'persistent'.",
+   "reason": "'Caducas' is a positive value, not a negation of persistent."
+  }
+ },
+ {
+  "key": "patterns:P00024",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Mentzelia leucophylla",
+   "reason": "explicit_disjunction",
+   "statement": "slightly antrorse or perpendicular to leaf axis",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "antrorse",
+   "context": "28.5 mm, widest intersinus distance 6–23.8 mm; proximal obovate, ovate, or broadly elliptic, margins usually dentate to serrate, rarely entire, teeth (0–)6–20, slightly antrorse or perpendicular to leaf axis, 0.4–4 mm; distal deltate to cordate, base clasping, margins usually dentate, rarely entire, teeth (0–)6–12, perpendicu",
+   "id": "P00024"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the marginal teeth of the proximal leaves, not the leaf blade. Then: union of antrorse PATO:0002238 and perpendicular to (PATO:0002434, towards the leaf axis, pattern 09) under pattern 07, with 'slightly' as degree.",
+   "reason": "The orientation words describe the teeth ('teeth (0–)6–20, slightly antrorse or perpendicular'), not the blade."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "tooth of the leaf margin (bearer) with antrorse PATO:0002238",
+   "fix": "The teeth, not the leaf blade, are 'slightly antrorse or perpendicular to leaf axis': re-transcribe with the margin tooth as bearer. Then antrorse PATO:0002238 and 'perpendicular to the leaf axis' (perpendicular to PATO:0002434 towards the midvein, pattern 09) are an alternative (pattern 07b, pair to be reviewed), and the counts 6–20 and 0.4–4 mm belong to the teeth as well.",
+   "reason": "The quality is said of the teeth, so the transcribed entity is wrong."
+  }
+ },
+ {
+  "key": "patterns:P00139",
+  "item": {
+   "flora": "flora-gabon",
+   "taxon": "Uvaria mocoli De Wildeman et Th. Durand",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Grande liane",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Grande liane atteignant 7 cm de diamètre; rameaux lenticellés, pubérulents, à poils étoilés-fasciculés, courts, ou glabres; ramilles",
+   "id": "P00139"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Ground the habit noun 'liane/liana' to whole plant PO:0000003 + climbing FLOPO:0991108 ('liana' is already among its context words), with a second record whole plant ligneous (woody). Do not route it to FLOPO_0985031, which has no EQ signature. 'Grande' is too vague; the 7 cm diameter is a separate stem measurement.",
+   "reason": "The value class exists and fits. Only the normalization rule sends it to a class without a signature."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liane / liana (habit noun) → rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "Add the lexicon rule for the French noun 'liane' (as the earlier review added it for 'liane' in fdac), so that whole plant (PO:0000003) is climbing (FLOPO:0991108). 'Grande' is a size cue to keep in RDF, and the diameter of 7 cm is a separate thickness statement on the stem.",
+   "reason": "The term exists and covers lianas, but no lexical rule connects the habit noun to it, so the record hit a FLOPO class without an EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00296",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Gaultheria buxifolia",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "longer (to 1.5 mm long)",
+   "transcribed_entity": "pedicel",
+   "transcribed_quality": "length",
+   "context": "sely puberulent or short-pilose (or puberulence lacking) and also weakly to densely strigose with hairs short (ca. 0.3 mm long), straight, and gland-tipped, or longer (to 1.5 mm long) and then straight to crisped and eglandular, the indumentum in nearly any combination or with one or more types lacking",
+   "id": "P00296"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282, length PATO:0000122",
+   "fix": "The clause is about the indumentum: 'hairs short (ca. 0.3 mm long) ... or longer (to 1.5 mm long)'. The bearer is the trichome, not the pedicel, and the number is its length with an inclusive upper bound 1.5 mm (pattern 02). 'straight to crisped' and 'eglandular' are further qualities of the same hairs.",
+   "reason": "The transcribed entity does not occur in the span (there is no pedicel in the clause); the length belongs to the hairs."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 length, not pedicel",
+   "fix": "Bearer should be the trichomes of the pedicel (hairs \"longer (to 1.5 mm long)\"). The quality is length with upper bound 1.5 mm, as one operand of the hair-type alternatives.",
+   "reason": "The 1.5 mm refers to the second kind of hair in the indumentum, not to the pedicel."
+  }
+ },
+ {
+  "key": "patterns:P00347",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Tristellateia africana S. Moore",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Woody climber",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "climber",
+   "context": "Woody climber up to 5 m. or more in length; younger stems usually greyish-pubescent, older ones glabrous, densely lenticellate. Leaf-",
+   "id": "P00347"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows)",
+   "fix": "Add the habit rule 'woody climber' -> whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, which also gives FLOPO_0985031 'whole plant climbing phenotype' an EQ signature instead of a held class. 'up to 5 m' is an inclusive upper bound (pattern 02) on length, not height.",
+   "reason": "Both component values exist; the habit-noun rule and the EQ signature of the growth-form class are what is missing."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "climber → climbing FLOPO:0991108 on whole plant (EQ signature for FLOPO_0985031)",
+   "fix": "Same fix as P00324. Rule R1890 'woody climber' exists, but the transcription split the phrase and kept only 'climber', so a rule for the bare noun or the class's EQ signature is needed.",
+   "reason": "The term exists. The grounding reaches a class without an EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00054",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Astragalus ningxiaensis",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "hairs up to 1.2 mm",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "hairs",
+   "context": "d; bracts 10-11 mm, covered with ± spreading, basifixed hairs 0.5-0.8 mm. Calyx 10-12 mm, densely covered with subbasi­fixed to basifixed, tangled, ± spreading hairs up to 1.2 mm; teeth 3.5-4 mm. Petals purple in life, yellowish when dry; stan­dard narrowly obovate, 23-27 mm, apex emarginate; wing",
+   "id": "P00054"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: trichome (hairs) on the calyx (container calyx). Quality: length with an upper bound of 1.2 mm (pattern 02, 'up to'). Same as the earlier P00036.",
+   "reason": "The noun 'hairs' sits in the quality slot and the calyx is not the part being measured."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 on calyx PO:0009060, length PATO:0000122",
+   "fix": "Hairs are a part, not a quality. The bearer is trichome PO:0000282, part of the calyx PO:0009060, with length PATO:0000122 up to 1.2 mm (pattern 02, upper bound), and 'subbasifixed to basifixed, tangled, ± spreading' are qualities of the same hairs; the calyx's own cover ('densely covered') is a separate pubescence record.",
+   "reason": "The transcribed quality 'hairs' names a structure; the measurement belongs to that structure, so entity and quality are both wrong."
+  }
+ },
+ {
+  "key": "patterns:P00290",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Lygodesmia grandiflora",
+   "reason": "count_or_non_length_measurement",
+   "statement": "obscurely 4–5-angled",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "obscurely 4–5-angled",
+   "context": "appendaged (faces glabrous or scabrous). Florets 5–12; corollas 20–40 mm, lavender, pink, purple, rose, or white, ligules 5–10 mm wide. Cypselae (subcylindric, obscurely 4–5-angled) 10–18 mm (faces smooth or rugose, sometimes sulcate); pappi 10–13 mm. 2n = 18.Varieties 5 (5 in the flora): sw, w Unit",
+   "id": "P00290"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "Split '4-5-angled' by the existing 'angled' -> angle row in config/flora_counted_parts.tsv: angle count 4-5, container cypsela (fruit PO:0009001). 'obscurely' is the value qualifier inconspicuous PATO:0000464 (rule C174 obscure) on the angles, not a count, and is kept in RDF.",
+   "reason": "The counted part is in the reviewed table; the row went to the measurement parser because of the adjective 'obscurely', which is a reviewed value word."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "angle: a longitudinal edge of an organ (fruit, stem) where two faces meet; FLOPO anatomy class needed to ground flora_counted_parts.tsv 'angled → angle'",
+   "fix": "Once grounded, \"4–5-angled\" is a count of angles 4-5 in the cypsela (pattern 03). \"obscurely\" is a degree cue in RDF (value_qualifier, like \"slightly\").",
+   "reason": "The suffix is in the table, but \"angle\" has no PO or FLOPO part class (only PATO:0002326 angle, an attribute), so the counted part never grounds."
+  }
+ },
+ {
+  "key": "patterns:P00455",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Oncidium aurarium",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "lateral(ais) lobo(s) ápice(s)/margem(ns)/perpendicular(es)/no plano(s) do disco",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "perpendicular",
+   "context": "s)/a(s) coluna(s)/livre(s); labelo base/patente(s)/a(s) coluna(s)/livre(s)/séssil(eis)/fortemente trilobado(s); distância entre lateral(ais) lobo(s) ápice(s) ; lateral(ais) lobo(s) ápice(s)/margem(ns)/perpendicular(es)/no plano(s) do disco; lobo mediano istmo/distal(ais) parte/ápice(s)/margem(ns); calo ; coluna(s) margem(ns)/antera(s)/subapical(ais)/clinând",
+   "id": "P00455"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "labellum lobe; perpendicular to PATO:0002434 towards the disc",
+   "fix": "The transcribed entity 'sepal' does not occur in this list-style character string: the bearer is the lateral lobe of the labellum (FLOPO labellum lobe FLOPO_0986028; the labellum itself is FLOPO:0980978), and the target is the disc (the callus/disc of the lip). Re-transcribe as labellum lateral lobe perpendicular to the disc, comparison_text 'perpendicular(es) no plano(s) do disco'. 'perpendicular' without its second term was rejected before (C368); here the second term is named, so pattern 09 applies.",
+   "reason": "The entity is wrong for the text, and the relation has both terms so it is not the rejected bare 'perpendicular'."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the lateral lobe of the labellum (FLOPO_0986028 labellum lobe, position lateral), not the sepal. If a re-read gives 'apex/margins perpendicular to the plane of the disc', it is pattern 09 towards the callus/disc. Otherwise reject: it is a slash-separated character template, not a statement.",
+   "reason": "The transcribed entity contradicts the text, and the source fragment is a garbled template."
+  }
+ }
+]

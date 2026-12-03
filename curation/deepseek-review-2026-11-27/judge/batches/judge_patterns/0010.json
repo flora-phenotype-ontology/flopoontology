@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00524",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Epinetrum villosum (Exell) Troupin",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liane",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liane: volubile à port retombant, de ± 2 m de long; rameaux de ± 1 cm de diam., densément couverts de poils minces et roux de",
+   "id": "P00524"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liane / liana (habit noun) -> rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "Add a lexicon rule for the noun 'liane', like the reviewed 'lianescent' rule (C354): whole plant PO:0000003 with climbing FLOPO:0991108. 'volubile a port retombant' is the same quality with its related synonym, and 'de +- 2 m de long' is a separate length statement.",
+   "reason": "The value and the bearer exist; only the noun has no rule, so the row hit a phenotype class with no EQ signature (the decision taken for 'liane' in Ficus ardisioides and Pisonia aculeata)."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add the habit nouns 'liana'/'liane' as a rule: whole plant PO:0000003 has characteristic climbing FLOPO:0991108. This matches the reviewed rule 'lianescent = climbing'. Give FLOPO_0900035 'whole plant lianescent' that EQ signature so it is no longer OTHER. 'Volubile' (twining) can refine this later.",
+   "reason": "The class exists but has no EQ signature. A reviewed rule already maps the same meaning to an existing value."
+  }
+ },
+ {
+  "key": "patterns:P00441",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Corallorhiza odontorhiza var. pringlei",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "lip similar to petals",
+   "transcribed_entity": "lip",
+   "transcribed_quality": "similar",
+   "context": "Flowers: perianth open; lip similar to petals (narrowly obovate-spatulate), 2.7–4.6 × 2–3.7 mm; column 1.8–2.4 × 0.8–1.7 mm, base with 2 prominent auricles on adaxia",
+   "id": "P00441"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "description by reference to another part",
+   "fix": "Record only: bearer lip, fb:towards petal, and the cue 'similar to'. No OWL class, because similarity says nothing that can be checked. The shapes in parentheses ('narrowly obovate-spatulate') should be annotated on the lip by pattern 00/07, and that carries the content.",
+   "reason": "PATO has no 'similar to'. The statement takes its content from another part."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave unannotated, as the previous review left 'similar' (C245, P00025, P00066): it names no quality in which the lip and the petals agree. The measurable content of the same clause (lip 2.7-4.6 × 2-3.7 mm, narrowly obovate-spatulate) can be annotated on its own, but a shape statement 'petals' cannot be attached without saying in what respect.",
+   "reason": "'Similar' does not say in what respect; the earlier decisions rejected 'similar' even where the second term is named."
+  }
+ },
+ {
+  "key": "patterns:P00452",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Carex flexuosa",
+   "reason": "relation_to_another_part",
+   "statement": "concave at mouth",
+   "transcribed_entity": "sheath",
+   "transcribed_quality": "concave",
+   "context": "apex, long-acuminate, the blades of the shoots up to 4.5 dm. long, 2.5-4 mm. wide; sheaths thin, yellowish-brown-tinged and reddish-dotted ventrally, glabrous, concave at mouth, the ligule longer than wide; staminate spike solitary, slender-peduncled, narrowly linear, 1.5-5 cm. long, 1 mm. wide,",
+   "id": "P00452"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md",
+   "fix": "Add a region row 'at (the) mouth' for sheath|tube|calyx|corolla, meaning the apical (orifice) region of the bearer (pinned BSPO apical region). The sheath is concave PATO:0001857 there.",
+   "reason": "'At mouth' names a region of the same leaf sheath, not another part, so this is the kind-C region slot, not a relation."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "shape of a region of the bearer (region with its own quality)",
+   "fix": "Slots: bearer (leaf sheath PO:0020104), a region of it named by a landmark that PO does not class ('at mouth', 'at the orifice', 'at the throat'), and the quality of that region (concave PATO:0001857). OWL: leaf sheath has characteristic some (concave and towards some BSPO distal region) — or simply the sheath with the modal value if no region can be pinned. RDF keeps the region words with offsets. Partial in effect with slot 1, but slot 1 only accepts the reviewed region rows (apex, base, margin), and a sheath mouth is none of them.",
+   "reason": "A shape value holding at a named place on the part that is not one of the region classes the context table knows."
+  }
+ },
+ {
+  "key": "patterns:P00051",
+  "item": {
+   "flora": "eflora-fop",
+   "taxon": "Rhamnus pentapomica",
+   "reason": "measurement_missing_unit",
+   "statement": "deeply 4-lobed",
+   "transcribed_entity": "stigma",
+   "transcribed_quality": "lobed",
+   "context": "long, lobes 3 x 2 mm longer than tube, acute, keeled, hairy outside, persisting in fruit. Petals absent or very minute, ovate. Ovary 4-celled, style c. 1.5 mm, deeply 4-lobed, lobes 0.5 mm long. Fruit 4-5 mm long, obovoid, light brown, 3-4 grooved. Seeds 2-4.Type: Baluchistan. La e 3690 (K). D",
+   "id": "P00051"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: style PO:0009074, not stigma. Count of lobes 4 (pattern 03, 'lobed' becomes lobe, container style). Lobes 0.5 mm long. 'Deeply' records the depth of division as a qualifier.",
+   "reason": "The text reads 'style c. 1.5 mm, deeply 4-lobed'."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "'4-lobed' is the compound count the table already splits ('lobed' -> lobe). The record is a count of stigma lobe FLOPO:0986009 (or of lobe with the stigma as container) in container stigma PO:0009073, amount PATO:0000070 = 4, unit count; there is no measurement and therefore no missing unit. 'deeply' is the depth of division and stays as cue text, and 'lobes 0.5 mm long' is a separate length record.",
+   "reason": "A count inside a word was mis-routed to the measurement parser, which then demanded a unit; pattern 03 covers it."
+  }
+ },
+ {
+  "key": "patterns:P00465",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Fissidens rigidulus",
+   "reason": "count_per_position",
+   "statement": "mostly 4–5 cells thick",
+   "transcribed_entity": "leaf margin cell",
+   "transcribed_quality": "amount",
+   "context": "eyermark 36576(FH).Plants to 6.5 cm × to 5 mm. Leaves 1.8–4.6 mm ×0.4–1.0 mm; apex acute to broadly acute; margins more or less entire, limbate on all laminae, mostly 4–5 cells thick; vaginant laminae equal, acute, ½–⅔ the leaf length; costa percurrent or nearly so; cells 5–10 µm, bulging to smooth, r",
+   "id": "P00465"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "'4-5 cells thick' is a thickness counted in cells, not a count of leaf margin cells: the counted-parts table and config/flora_rejected_bearer_words.tsv ('cells thick', 'cell layer', 'stratose') already say so. The bearer is the limbidium (the marginal band of the moss leaf; FLOPO_LOCAL:limbidium, FLOPO_0986075) and its thickness is 4-5 cell layers (unit 'cell layer', a unit of measure, not a part). 'mostly' as frequency. No count record with 'leaf margin cell' as bearer.",
+   "reason": "The rejected-bearer list already resolves 'cells thick'; the row was held as a count at a position."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "dimension in cells",
+   "fix": "Bearer: leaf margin (limbidium), quality thickness PATO:0000915, 4–5 with unit 'cell layers' and frequency 'mostly'. OWL is a data range on thickness with a FLOPO unit 'cell' (not UO). Alternatively a count of cell layers that are part of the margin.",
+   "reason": "A thickness counted in cells is neither a length nor a count of parts."
+  }
+ },
+ {
+  "key": "patterns:P00451",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Govenia quadriplicata",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "Cormo hasta ca. 5 × 3 cm",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "corm",
+   "context": "Cormo hasta ca. 5 × 3 cm, oblongo u ovoide. Hojas 25–30 × 5.5–6.5 cm, elípticas; vaina 15–20 cm. Infl.ca. 30 cm, no envuelta por vainas. Fls. am",
+   "id": "P00451"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "corm PO:0025355; length PATO:0000122 and width PATO:0000921",
+   "fix": "'Cormo' is a part of the plant, not a quality of the whole plant. Re-transcribe: bearer corm PO:0025355 (in a fern flora the underground stem, 'cormo'), length up to ca. 5 cm and width up to ca. 3 cm ('hasta ca.' is an inclusive upper bound, pattern 02; 'hasta' belongs to the range of both dimensions). 'oblongo o ovoide' is a separate shape statement on the corm.",
+   "reason": "The entity slot holds the whole plant and the quality slot a part name; the part and its dimensions are plain."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: corm PO:0025355. Qualities: length up to approximately 5 cm and width up to approximately 3 cm ('hasta ca.': pattern 02 with the approximate qualifier). Then oblong or ovoid (pattern 07).",
+   "reason": "'Cormo' is the bearer, not a quality of the whole plant."
+  }
+ },
+ {
+  "key": "patterns:P00387",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Isopterygium piliferum",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "cilia usually lacking, or 1--2 rudimentary, fragile cilia present",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "lacking",
+   "context": "ned, straight, 1--4 × 0.5--1 mm, smooth or slightly wrinkled when dry, strongly wrinkled at neck, usually contracted below mouth; operculum conic, 0.4--0.7 mm; cilia usually lacking, or 1--2 rudimentary, fragile cilia present. Spores 9--13 μm. Capsules mature spring--summer. Common in coniferous or alder-maple woods, trees (usually alder, rare",
+   "id": "P00387"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "peristome cilia: absent, or 1-2 rudimentary",
+   "fix": "The bearer is the cilia of the endostome, part of the peristome PO:0030042. The statement is an absence that is usually true, or 1-2 rudimentary cilia present (pattern 08 with a count).",
+   "reason": "The context is the moss capsule. 'Leaf' is wrong."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "peristome cilium (the intermediate, unpaired exostome segment of a moss peristome; part of peristome PO:0030042)",
+   "fix": "The clause is about the peristome, not the leaf: after 'operculum conic ... contracted below mouth', 'cilia usually lacking, or 1--2 rudimentary' counts the peristome cilia. Re-transcribe with the peristome PO:0030042 (or its cilia) as the bearer: 'usually lacking' is the absence record with frequency usually, and 'or 1--2 rudimentary, fragile cilia present' an alternative count (amount 1-2) of cilia, fragile PATO:0001362 as a separate quality.",
+   "reason": "The bearer was taken from the surrounding leaf description, but the measured object is a part of the spore capsule's peristome; with the bearer corrected both records are ordinary absence and count records."
+  }
+ },
+ {
+  "key": "patterns:P00046",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Arthromeris himalayensis",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "adaxially glabrous",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "pubescent",
+   "context": "base rounded or subcordate, margin entire, broadly cartilaginous, apex caudate; lamina herbaceous or papery, both surfaces pubescent or abaxially tomentose and adaxially glabrous. Sori orbicular, small, mostly in 3 or 4 rows along costa, nearer costa, in 2 series between lateral veins, pairs somet",
+   "id": "P00046"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "glabrous PATO:0000453 on leaf lamina adaxial epidermis PO:0000050",
+   "fix": "The text says the adaxial surface is glabrous, not pubescent. Annotate leaf lamina PO:0020039 with the adaxial surface substituted (leaf lamina adaxial epidermis PO:0000050, the surface rule) and glabrous PATO:0000453. The pubescence of the same clause belongs to 'both surfaces' (an unscoped statement) or to the abaxial surface alone ('abaxially tomentose').",
+   "reason": "The transcribed quality 'pubescent' contradicts the words 'adaxially glabrous'; no negation is involved."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Quality: glabrous PATO:0000453 on the leaf lamina adaxial epidermis ('adaxially'). The whole clause is an alternative of combined values: both surfaces pubescent, OR abaxially tomentose and adaxially glabrous.",
+   "reason": "The statement says 'adaxially glabrous' but the transcribed quality is 'pubescent'."
+  }
+ },
+ {
+  "key": "patterns:P00048",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Pseudocyclosorus furcatovenulosus",
+   "reason": "relation_to_another_part",
+   "statement": "basal acroscopic veinlet reaching bottom of sinus",
+   "transcribed_entity": "veinlet",
+   "transcribed_quality": "reaching bottom of sinus",
+   "context": "ments more than 30 pairs, lanceolate, to ca. 16 × 7 mm, shallowly pinnatifid. Veins evident abaxially, 11-13 pairs of veinlets per segment and usually furcate, basal acroscopic veinlet reaching bottom of sinus, basiscopic one reaching margin above sinus. Laminae dark green when dry, papery; abaxially subglabrous along rachises ",
+   "id": "P00048"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "extent to a landmark",
+   "fix": "Bearer: the basal acroscopic veinlet of the segment (position basal plus a side word 'acroscopic'). Quality: the end of the vein lies at a landmark of the same organ (the base of the sinus between segments): position towards the landmark. The basiscopic veinlet, which reaches the margin above the sinus, is the same construction. This needs a sinus class, so keep it in RDF until one is added.",
+   "reason": "This is a fern venation character: where a vein ends relative to a landmark. No pattern covers it, and PO has no sinus."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Add 'reaching', 'extending to' to the cue table as extends to PATO:0002463 (relational_slim) with the target leaf sinus PO:0025384 (its deepest point). The record is leaf lamina vein PO:0020138 with extends to towards leaf sinus PO:0025384, 'basal acroscopic' kept as the position cue. The value class for acroscopic (and basiscopic) is still missing and is the separate candidate raised by the previous review.",
+   "reason": "The construction is a relational quality with its second term stated, which pattern 09 covers; the cue word and the acroscopic position value are the missing pieces."
+  }
+ },
+ {
+  "key": "patterns:P00148",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Bambusa basihirsuta",
+   "reason": "measurement_missing_unit",
+   "statement": "initially thickly white powdery",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "color",
+   "context": "Culms 7–12 m, 4–9 cm in diam.; internodes 22–35 cm, initially thickly white powdery, sparsely hispid; nodes flat. Branches many from mid-culm up, 3 dominant. Culm sheaths deciduous, leathery, initially b",
+   "id": "P00148"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "stem internode PO:0020142, glaucous PATO:0104277",
+   "fix": "'thickly white powdery' on bamboo internodes is a waxy bloom: glaucous PATO:0104277 (precedent: 'stem glaucous' for pruinose in valid_combinations, 2026-11-15), not a colour. 'initially' is young PATO:0000309 (context table) and 'thickly' a degree cue in RDF.",
+   "reason": "The transcribed quality 'color' does not match the meaning of the text, and the bearer is the internode."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "The quality must be a value, not the attribute: 'thickly white powdery' is the pruina of the culm, glaucous (PATO:0104277, a waxy whitish bloom often removable by rubbing), on the stem internode (PO:0020142) of the culm. 'initially' is already a row (young, PATO:0000309) and 'thickly' is a degree cue in RDF; do not leave 'colour' as the quality of the record.",
+   "reason": "The value class exists and the statement is the basic part-and-quality pattern; the miss is a grounding rule that sends a bloom word to the colour attribute instead of to its value."
+  }
+ },
+ {
+  "key": "patterns:P00027",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Entosthodon attenuatus",
+   "reason": "count_per_position",
+   "statement": "1-2-celled apiculus",
+   "transcribed_entity": "leaf cell",
+   "transcribed_quality": "amount",
+   "context": "ns crenulate-serrulate by inflated narrow thin-walled cells that often form a orangish border; apices narrowed to an acute tip terminating abruptly in a sharp, 1-2-celled apiculus; costa ending 3-5 cells before the tip; basal laminal cells rectangular (75-105 × 20-32 µm), distal cells irregularly h",
+   "id": "P00027"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md and config/flora_counted_parts.tsv",
+   "fix": "The 'celled → locule' row is wrong for a moss: '1-2-celled apiculus' counts plant cells PO:0009002 in the apiculus. Restrict celled/locular/loculed to ovaries and anthers and add a gametophyte reading 'celled → plant cell' for the cells of a hair, apiculus or leaf, giving amount 1–2 with the apiculus of the moss leaf as container.",
+   "reason": "The compound-word table routes 'celled' to the wrong part; the count itself is an ordinary pattern 03 count."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "dimension in cells",
+   "fix": "Bearer: the apiculus of the moss leaf apex. Attribute: length measured in cells, 1–2, with unit 'cell'. OWL as length with magnitude and a cell-count unit, or record only until a unit exists. A FLOPO anatomy class for the leaf apiculus may be needed (PO has only palea apiculus).",
+   "reason": "'1-2-celled apiculus' gives the size of the apiculus as a number of cells. It does not count leaf cells."
+  }
+ },
+ {
+  "key": "patterns:P00445",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Calochone redingii",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liane à extrémités velues",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liane à extrémités velues; entrenoeuds de 10-12 x 0,3 cm, à poils fauves dressés ou réfractés atteignant 2 mm. Stipules triangulaires atténuées a",
+   "id": "P00445"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "Add a reviewed table from habit noun to whole plant PO:0000003 plus values: liane/liana → climbing FLOPO:0991108 and woody. OWL is the intersection of the value restrictions on the whole plant, and the record keeps the noun as cue. 'À extrémités velues' is a separate record (shoot tips hairy).",
+   "reason": "'Liane' names the habit, not a part or a quality. The values exist; only the mapping is missing."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+   "fix": "Give 'liane' the EQ signature already decided for liana/liane (P00117, P00136, P00020): whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, replacing the primitive class FLOPO_0900035. Add 'liane' as the French synonym of row Q14. 'à extrémités velues' is a separate statement: the young shoot tips ('extrémités') hairy.",
+   "reason": "The habit noun is in the growth-form table and the value classes exist; only the rule and the EQ signature were not applied to the French word."
+  }
+ }
+]

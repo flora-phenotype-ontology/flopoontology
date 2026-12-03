@@ -1,0 +1,277 @@
+[
+ {
+  "key": "patterns:P00403",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Eleocharis bonariensis",
+   "reason": "count_per_position",
+   "statement": "one-third as wide as the achene",
+   "transcribed_entity": "achene width",
+   "transcribed_quality": "amount",
+   "context": "ene elliptic to narrowly obovate, 1-1.3 mm. long, with many longitudinal ribs and about 50-60 trabeculae in each longitudinal series ; style-base small, conic, one-third as wide as the achene; bristles 3 or 4, white, sharply toothed, equaling the achene or somewhat shorter. Type locality : Argentina. Distribut",
+   "id": "P00403"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "style base width, ratio 1/3 towards achene",
+   "fix": "The bearer is the style base (Eleocharis tubercle), not 'achene width'. Annotate with pattern 10: decreased width towards the achene, ratio_low = ratio_high = 0.333, comparison_text 'one-third as wide as'. The style base needs a grounding: PO has only style PO:0009074, so use a bearer rule or a FLOPO anatomy class.",
+   "reason": "The text says the style base is one-third as wide as the achene. The transcribed entity names the wrong structure, and the quality is a ratio, not an amount."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/10-ratio-to-another-part.md",
+   "fix": "Read 'one-third as wide as the achene' as a width ratio of 1/3 towards achene fruit PO:0030107, quality decreased width (ratio below 1); the bearer is the style base, not 'achene width' — the achene is the target. Add the fraction form 'one-third as ... as' and the ratio 0.33 to the fraction reading of the pattern.",
+   "reason": "A ratio given as a fraction to a stated second part is the pattern the previous review used for '± equaling (2/3-11/4) spathe length'. The transcribed entity inverted bearer and target; that is corrected in the fix, not by rejecting the statement."
+  }
+ },
+ {
+  "key": "patterns:P00483",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Myristica koordersii Warb.",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "hairs ± widely spaced, appressed, of mixed sizes, 0.1 (-0.3) mm",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "hairs",
+   "context": "g or lanceolate, 13-20 by 3-5(-6) cm, apex acute or shortly acute-acuminate, base attenuate, upper surface olivaceous, lower surface pale greyish, glabrescent, hairs ± widely spaced, appressed, of mixed sizes, 0.1 (-0.3) mm, the stouter ones leaving dark points; papillae not obvious but possibly present (causing the whitish surface); dots ab",
+   "id": "P00483"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282, appressed FLOPO:0991064, distant FLOPO:0991189, length PATO:0000122",
+   "fix": "As P00004 and P00091: 'hairs ... of mixed sizes, 0.1 (-0.3) mm' gives the bearer trichome PO:0000282 (part of the abaxial leaf lamina), not the leaf blade with 'hairs' as its quality. Length 0.1 mm with value_max_extreme 0.3 mm (patterns 02 and 05), '± widely spaced' = distant FLOPO:0991189, 'appressed' = FLOPO:0991064. The glabrescence of the lamina is a separate statement.",
+   "reason": "The transcribed quality 'hairs' is a part, not a quality, and the measurement belongs to the hairs, not to the leaf blade."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 on the abaxial leaf surface; length PATO:0000122",
+   "fix": "The bearer is the hairs (trichome) of the lower surface of the blade, not the leaf blade. The numbers are their length: 0.1(-0.3) mm, a range with an extreme (pattern 05). \"Appressed\" is a separate record; \"widely spaced\" and \"of mixed sizes\" are not annotated.",
+   "reason": "\"Hairs\" is not a quality. The number measures the hairs, not the blade."
+  }
+ },
+ {
+  "key": "patterns:P00285",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Hypericum ludlowii",
+   "reason": "explicit_disjunction",
+   "statement": "0.03-0.25(-0.4) m tall or long",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "滇藏遍地金 dian zang bian di jin Herbs, perennial, 0.03-0.25(-0.4) m tall or long, erect or ascending from creeping and rooting base; stems solitary, slender, growing through other vegetation, unbranch",
+   "id": "P00285"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "alternative dimensions of one measurement",
+   "fix": "One range whose attribute is the union of height PATO:0000119 and length PATO:0000122, both 1-D extent PATO:0001708. OWL: has characteristic some ((height or length) and has magnitude some xsd:decimal[>=0.03, <=0.25]), with the extreme 0.4 in RDF (pattern 05). The bearer is the whole plant (erect or creeping shoot).",
+   "reason": "\"tall or long\" puts one number range on two attributes, because the plant is erect or creeping. Unions over values or statements exist, but not over the attribute of a measurement."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Two attributes of one bearer: height PATO:0000119 and length PATO:0000122, so 07b with the root PATO:0000001 and value_operands for 'tall' and 'long'. Add the reviewed pair height/length to config/flora_union_pairs.tsv (a creeping-ascending herb is measured as either). The number itself is pattern 05: usual range 0.03-0.25 m, value_max_extreme 0.4, unit m.",
+   "reason": "The 'or' joins two attributes, which is the secondary alternatives pattern, not a free disjunction; without the reviewed pair 07b refuses the row, which is why it was held as explicit_disjunction."
+  }
+ },
+ {
+  "key": "patterns:P00004",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Horsfieldia majuscula Warb.",
+   "reason": "no_ontology_term:count",
+   "statement": "not very many-flowered",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "many-flowered",
+   "context": "15 by 2-3 mm, with grey brown hairs 0.1 (-0.2) mm. Inflorescences: Inflorescences with rather dense stellate hairs 0.1 mm long; in male: 2 or 3 times branched, not very many-flowered, 8 by 4-5 cm, peduncle 1-1.5 cm; flowers in clusters of 2-5; in female: 2-5 cm long, twice branched, fewer-flowered; br",
+   "id": "P00004"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "",
+   "reason": "'not very many-flowered' (male inflorescences) fits none of the amounts few, several or many. The only firm content, that the inflorescence has flowers, is trivial. It is too vague to annotate."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/13-indefinite-count.md",
+   "fix": "'many-flowered' is the pattern's own wording and the flowered → flower row exists (container: the male inflorescence, PO:0009049). Add the hedged phrases 'not very many', 'not very numerous', 'pas très nombreux' to INDEFINITE_AMOUNTS as `several`, and make sure the 'not' is not read as a negation of presence — the flowers are there. 'in male' is a bearer state (pattern 04).",
+   "reason": "A count word with the compound ending already in the table; only a hedged variant is missing from the word list."
+  }
+ },
+ {
+  "key": "patterns:P00485",
+  "item": {
+   "flora": "feis-plants",
+   "taxon": "Andropogon gerardii",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "common to a depth of 4 inches",
+   "transcribed_entity": "rhizome",
+   "transcribed_quality": "depth",
+   "context": " . Big bluestem stands display a variety of colors from steel gray to wine red . Rhizomes are generally 1 to 2 inches (2.5-5 cm) below the soil surface but are common to a depth of 4 inches . They are coarse, 0.1 to 0.2 inch (3-6 mm) thick, excessively branched, and are frequently continuous for 6 to 10 inch",
+   "id": "P00485"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "As P00142 ('may reach a depth of 5 ft'): add 'common to a depth of' (and 'to a depth of') to the upper-bound cues with depth PATO:0001595, and convert inches to cm (4 in = 10.16 cm) per the units section. Rhizome PO:0004542, value_high 10.16, unit cm, source_unit in, unit_conversion_factor 2.54, frequency absent. The 'generally 1 to 2 inches' of the same sentence is a separate range (pattern 05).",
+   "reason": "An inclusive upper bound with a cue the parser does not know; the pattern and the unit conversion already exist."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "distance_from_landmark",
+   "fix": "Depth of the rhizome below the soil surface: PATO depth (PATO:0001595) or distance (PATO:0000040), measured from a landmark that is not a plant part (the soil surface), with the usual range 2.5-5 cm and the extreme 'common to 10 cm' in RDF. OWL: `has part some (rhizome and has characteristic some (depth and towards some 'soil surface'))` once an ENVO landmark is allowed; until then a record only.",
+   "reason": "This is not a dimension of the rhizome but its position relative to the soil surface, which no pattern covers. \"Common to\" also carries a frequency."
+  }
+ },
+ {
+  "key": "patterns:P00351",
+  "item": {
+   "flora": "eflora-fop",
+   "taxon": "Anchusa asperrima",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "with small (up to 0.6 mm long) weaker hairs",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "hairs",
+   "context": " vestitum Wall. Annual or perennial branched herb; stem prostrate to decumbent or suberect. Root exuding a purplish dye. Stem (-s), branches and leaves hispid, with small (up to 0.6 mm long) weaker hairs. Basal leaves 15-35 x 3-4 mm (cauline shorter), lanceolate, entire, ± revolute, tapering towards the base. Inflorescenc",
+   "id": "P00351"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "with small (up to 0.6 mm long) weaker hairs",
+   "fix": "Bearer: trichome, part of the stem (also of branches and leaves). Quality: length ≤ 0.6 mm (pattern 02, cue 'up to'). 'Weaker' compares these hairs with the hispid hairs and is left unannotated.",
+   "reason": "'hairs' was put in the quality slot. The measurable statement is the length of the hairs."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trichome PO:0000282 as bearer, length PATO:0000122",
+   "fix": "'hairs' is a part, not a quality: the bearer is the trichome (PO:0000282) on the stem PO:0009047, with length up to 0.6 mm (pattern 02, upper bound) and 'weaker' as a degree cue; the stem itself is hispid PATO:0002339 as a separate record.",
+   "reason": "The measurement belongs to the hairs, which were transcribed as the quality of the stem."
+  }
+ },
+ {
+  "key": "patterns:P00498",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Billbergia violacea",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "to over 60 cm long",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "length",
+   "context": "Plants 50-60 cm tall, forming a tubular rosette, mostly dark olive-green, banded or spotted. Leaves coriaceous, to over 60 cm long, inconspicuously but densely lepidote; sheath 15-20 cm long, entire; blade strap-shaped, 3-7 cm wide, sparsely serrate,",
+   "id": "P00498"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "lower_bound_on_maximum",
+   "fix": "\"To over 60 cm\": the largest leaves exceed 60 cm. RDF: fb:maxAtLeast 60, strict, with the cue \"to over\". OWL: only `has part some (leaf and has characteristic some (length and has magnitude some xsd:decimal[> 60]))`, never a bound on all leaves.",
+   "reason": "Same construction as \"to at least\": a bound on the maximum, not a lower bound of the range."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "As P00095 ('elongating to more than 25 cm'): read 'to over 60 cm' as a strict lower bound (> 60 cm), ignoring the 'to' in front of 'over'. Leaf PO:0025034, length PATO:0000122, value_low 60, value_low_inclusive false, unit cm. The 'Plants 50-60 cm tall' of the same description is the separate whole-plant range.",
+   "reason": "'over' is a supported lower-bound cue; only the preceding 'to' made the parser look for an upper bound."
+  }
+ },
+ {
+  "key": "patterns:P00201",
+  "item": {
+   "flora": "powo-fz",
+   "taxon": "Solanum aculeastrum Dunal",
+   "reason": "relation_to_another_part",
+   "statement": "usually leaf-remote",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "leaf-remote",
+   "context": "leaving raised scars after abscission, in fruit elongated to 5 cm, strongly thickened distally and stout, ± recurved or deflexed. Inflorescence: Cymes lateral, usually leaf-remote or occasionally leaf-opposed, at first sometimes appearing terminal, unbranched or occasionally forked, sub-umbelliform",
+   "id": "P00201"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Add a table row 'leaf-remote / remote from the leaves' -> PATO:0002233 far from towards leaf PO:0025034, bearer inflorescence. The second term is in the compound itself ('leaf-'), so the target is read from the quality word, not from the clause.",
+   "reason": "The relation and its second part are both stated; only the row is missing. 'leaf-opposed' is the already-covered PATO:0001933 opposite."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "leaf-remote: an inflorescence arising on the internode away from any leaf (internodal), not in a leaf axil and not opposite a leaf",
+   "fix": "Add 'leaf-remote' and 'internodal' as narrow synonyms of extra-axillary FLOPO:0991074 instead of a new class. 'or occasionally leaf-opposed' is then pattern 08 with leaf-opposed FLOPO:0991001.",
+   "reason": "This is a real positional character of Solanum cymes. The existing extra-axillary value covers it at a slightly coarser level."
+  }
+ },
+ {
+  "key": "patterns:P00338",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Tabernaemontana inconspicua",
+   "reason": "relation_to_another_part",
+   "statement": "insérées à 0,3–0,7 de la longueur du tube",
+   "transcribed_entity": "stamen",
+   "transcribed_quality": "insertion position",
+   "context": "rgi au niveau des anthères, non tordu, à lobes infléchis, de 0,7–1,1 fois la longueur du tube, 1,8–3,3 fois aussi longs que larges, de 8–11 × 3–6 mm ; étamines insérées à 0,3–0,7 de la longueur du tube, filet de 0,3–0,7 mm, anthère longue de 3–4 mm dont le sommet à 1–5 mm sous la gorge ; pistil long de 3,5–6 mm, glabre ",
+   "id": "P00338"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "fraction of a reference extent",
+   "fix": "OWL: stamen inserted into (PATO:0000624) towards corolla tube (pattern 09). RDF only: the insertion point as 0.3-0.7 of the tube length from the base, as fb:low/fb:high with unit 'ratio' and fb:reference corolla tube length.",
+   "reason": "The insertion level is given as a fraction of another part's length. No pattern measures a position relative to a reference extent."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Add French 'inséré(e)(s) à/en' -> inserted into PATO:0000624 (as the FDAC review asked for 'inséré en son milieu'); bearer stamen PO:0009029, target corolla tube FLOPO:0985018. The fractional position 'à 0,3-0,7 de la longueur du tube' stays in comparison_text, which pattern 09 keeps for the region of an insertion, with ratio_low 0.3 / ratio_high 0.7 in RDF if wanted.",
+   "reason": "An insertion with the second part named, which pattern 09 covers; only the French cue and the fractional region were unread."
+  }
+ },
+ {
+  "key": "patterns:P00254",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Salvia grandifolia",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "Petiole 7 cm to obsolete",
+   "transcribed_entity": "petiole",
+   "transcribed_quality": "length",
+   "context": "Plants perennial. Stems erect, ca. 1.5 m, robust, densely glandular hispid, much branched. Petiole 7 cm to obsolete, densely rusty tomentose-villous; leaf blade obovate, to 35 × 25 cm, papery, sparsely villous, base rounded to broadly ",
+   "id": "P00254"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Add the cue 'N unit to obsolete / to 0 / to nearly absent' as a range with the lower end 0 (petiole nearly absent, recorded as an approximately-absent extreme) and upper bound N = 7 cm. OWL: length ≤ 7 cm.",
+   "reason": "This is a measurement range whose lower end is the vanishing of the part. Upper bounds are pattern 02, and only the cue is unknown."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "range down to absence",
+   "fix": "One record with two operands held as one_of: petiole PO:0020038 with length PATO:0000122 up to 7 cm (pattern 02, inclusive), or petiole absent (presence negated, cue 'obsolete'). OWL can state only the bounded measurement; the absence operand stays in RDF. The cue words 'to obsolete' are kept verbatim.",
+   "reason": "'7 cm to obsolete' is a measurement whose other end is the disappearance of the part, i.e. a range from a value down to absence. The bound reader reads upper bounds only, and a union of a measurement and an absence is outside pattern 07 (absence never joins the pair table)."
+  }
+ },
+ {
+  "key": "patterns:P00286",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Persicaria arifolia",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "surface glabrous",
+   "transcribed_entity": "stipule",
+   "transcribed_quality": "glabrous",
+   "context": "0.5-1 mm.Leaves:ocrea tan or brownish, cylindric, 8-15 mm, chartaceous, base inflated or not, with prickles, margins oblique, ciliate with bristles 0.5-2.5 mm, surface glabrous or appressed- to spreading-pubescent; petiole 1-7 cm; blade broadly hastate to hastate-cordate or triangular, (2-)6.5-1",
+   "id": "P00286"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "continuum inside an alternative",
+   "fix": "The ocrea surface (bearer stipule PO:0020041; \"surface\" unscoped) is glabrous PATO:0000451 or a continuum from appressed-pubescent to spreading-pubescent. OWL: union of glabrous and pubescent. The appressed-to-spreading continuum is a reified qualitative_value_relation in RDF only.",
+   "reason": "One operand of the alternative is itself a continuum (\"appressed- to spreading-pubescent\"), which the union pattern does not take."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "The bearer is the ocrea (ochrea FLOPO:0986040, already in the anatomy support registry), not a stipule. 'glabrous or ... pubescent' is 07a: glabrous PATO:0000453 and pubescent are both pilosity values (PATO:0000066), so no pair table is needed; 'appressed- to spreading-pubescent' inside the second operand is the continuum between two hair postures and stays as the operand's text.",
+   "reason": "Both operands sit under one attribute, which the primary alternatives pattern joins without review; the annotator's reason taxon_level_alternatives_or_continuum is the row's shape, not a real obstacle."
+  }
+ }
+]

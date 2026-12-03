@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00550",
+  "item": {
+   "flora": "powo-kew",
+   "taxon": "Glyceria elata (Nash) M.E.Jones",
+   "reason": "process_or_event",
+   "statement": "breaking up at maturity",
+   "transcribed_entity": "spikelet",
+   "transcribed_quality": "breaking up",
+   "context": "af-blade surface glabrous. Spikelets comprising 4-7 fertile florets; with diminished florets at the apex. Spikelets ovate; laterally compressed; 3.5-5 mm long; breaking up at maturity; disarticulating below each fertile floret.",
+   "id": "P00550"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "part present at a position",
+   "fix": "'Breaking up at maturity' means the spikelet disarticulates within itself, as opposed to falling entire. Spikelet PO:0009051 has part an abscission zone PO:0000146 in the spikelet rachilla PO:0009080. The stage 'at maturity' is the bearer state mature (kind A).",
+   "reason": "The same construction as P00535: a process stated as the presence of a part at a place."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "disarticulating (breaking up at maturity): a structural quality of a spikelet by virtue of its separating into its units at maturity",
+   "fix": "The same value as P00535: a FLOPO class under PATO:0000141, sibling of dehiscent FLOPO:0991149 and jointed FLOPO:0991154, with the bearer spikelet PO:0009051. 'below each fertile floret' and 'at maturity' stay in RDF as the place and the stage, and both wordings ('breaking up', 'disarticulating') go into the lexicon rule.",
+   "reason": "Bearer, stage and the form of the statement are fine; only the quality itself has no term."
+  }
+ },
+ {
+  "key": "patterns:P00156",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Corallocarpus schimperi (Naud.) Hook. f.",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Climber",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "climber",
+   "context": "Climber; young stems herbaceous, minutely velutinous, sometimes with scattered longer crisped hairs or rarely practically glabr",
+   "id": "P00156"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "climber (habit noun) → rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "Add the lexicon rule for 'climber' (the same rule as for 'climber', 'liane' and 'twining' in the earlier review) so that whole plant (PO:0000003) is climbing (FLOPO:0991108). The rest of the clause (young stems herbaceous, velutinous) is a separate statement on the stem, with 'young' as bearer state.",
+   "reason": "The quality exists and its bearer list includes the whole plant; the word has no rule, which is why the record hit a FLOPO class without an EQ signature."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Ground the habit noun 'climber' to whole plant PO:0000003 + climbing FLOPO:0991108 instead of FLOPO_0985031 (no EQ signature).",
+   "reason": "The value class exists."
+  }
+ },
+ {
+  "key": "patterns:P00283",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Merremia vitifolia",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Herbs twining or prostrate",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "twining",
+   "context": "folius N. L. Burman, Fl. Indica 45. 1768; C. angularis N. L. Burman; Ipomoea vitifolia (N. L. Burman) Blume; I. vitifolia var. angularis (N. L. Burman) Choisy. Herbs twining or prostrate; axial parts spreading hirsute with yellowish hairs, or glabrous. Stems purplish, terete, striate when old, to 4 m. Pet",
+   "id": "P00283"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+   "fix": "Give 'twining' the EQ signature whole plant PO:0000003 + climbing FLOPO:0991108 instead of the primitive class FLOPO_0985034, as the quality rules R0321 (twiner), R0614 (voluble) and V209 already do for the English and French words. Then 'twining or prostrate' is an alternative of two growth positions: add the reviewed pair climbing FLOPO:0991108 / prostrate PATO:0000631 to config/flora_union_pairs.tsv so 07a (same attribute PATO:0000140) joins them.",
+   "reason": "The value class exists and its definition already includes twining; only the primitive growth-form class has no EQ signature, which is exactly the 'phenotype class without EQ signature' reason. Twinning and prostrate are both children of PATO:0000140, so the union needs a reviewed pair, not a new pattern."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining: a climbing quality of a plant or stem by virtue of its winding spirally around its support; child of climbing FLOPO:0991108, sibling of root-climbing FLOPO:0991319",
+   "fix": "Add the value class and give FLOPO_0985034 'twining climbing phenotype' the signature whole plant PO:0000003 + twining. \"twining or prostrate\" then becomes a pattern 07 union with prostrate PATO:0000631.",
+   "reason": "FLOPO_0985034 is a phenotype class with no part and quality behind it, and no value class \"twining\" exists. climbing has only the synonyms scandent and scrambling."
+  }
+ },
+ {
+  "key": "patterns:P00064",
+  "item": {
+   "flora": "kew-african",
+   "taxon": "Uapaca sansibarica Pax",
+   "reason": "relation_to_another_part",
+   "statement": "widest in the upper 1/3",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "widest in the upper 1/3",
+   "context": "ally 1–2 cm. long, rarely up to 5.5 cm. long, fairly slender; leaf-blades oblanceolate or obovate-oblanceolate, (5–)10–15(–20) cm. long, (2–)4–7(–11) cm. wide, widest in the upper 1/3, rounded or rarely obtuse at apex, attenuate to a ± symmetrically cuneate or narrowly rounded-cuneate base, thinly cori",
+   "id": "P00064"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "position of greatest width",
+   "fix": "Bearer: leaf lamina PO:0020039. RDF: fb:widestAt with the cue 'upper 1/3' as the relative interval 0.67-1.0 of the length from the base. OWL: no new value. A class such as 'widest above the middle' could be added later as a parent of obovate and oblanceolate.",
+   "reason": "The position of the widest part along the length is a named open construction from the 2026-11-14 review."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/17-value-defined-by-a-measure.md",
+   "fix": "The attribute exists: relative position of the widest point FLOPO:0995011 (Ellis character 10), a position quality of a flat bearer. Let a record carry it, as for any measurement: leaf lamina PO:0020039 with FLOPO:0995011, has magnitude some xsd:decimal[>= 0.67, <= 1.0] ('upper 1/3' measured from the base as a fraction of length), no unit, cue 'widest in the upper 1/3'. Pattern 17 form B then classifies the blade with its shape word (oblanceolate/obovate).",
+   "reason": "The position of greatest width is named by 'widest in the upper 1/3', and the value-space pattern already defines the attribute class; only a record form for it is missing."
+  }
+ },
+ {
+  "key": "patterns:P00244",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Dryopteris subimpressa",
+   "reason": "developmental_stage_context",
+   "statement": "Upper part of lamina fertile",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "fertile",
+   "context": "thery; rachis and costa glabrous or sparsely scaly; scales pale brown, lanceolate and nodose, moniliform; veins pinnate, impressed adaxially, raised abaxially. Upper part of lamina fertile, sori in 1 regular row on each side of costule and close to costule; indusia ferruginous, orbicular-reniform, thick, pe",
+   "id": "P00244"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1, kind C region)",
+   "fix": "'upper part' is in config/flora_context_words.tsv (region, distal) but is only read as a qualifier after the organ. Also read the prefix form 'upper part of <organ>' (and 'lower part of', 'apical part of') with the organ as the bearer. Here: leaf lamina, a distal region with fertile PATO:0000955.",
+   "reason": "This is a quality of a region of the lamina (fern frond fertile distally), not a developmental stage."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "part present at a place",
+   "fix": "The bearer is the distal region of the leaf lamina, and what it says is that a part (the sorus PO:0025359) is present there: lamina has part some (sorus and part of some (leaf lamina and has part some (distal region))). The region comes from the existing 'upper part' row of config/flora_context_words.tsv; RDF keeps 'Upper part of lamina' as the cue. This is the open 'a part present at a place' item of docs/annotation-context-patterns.md, not a state of the lamina.",
+   "reason": "'Fertile' here is not a PATO fertility quality of the blade: it says that sori are borne in the upper part. Neither pattern 04 (a context quality of the bearer) nor slot 1 (a quality stated of a region) states the presence of a part at a place."
+  }
+ },
+ {
+  "key": "patterns:P00553",
+  "item": {
+   "flora": "powo-kew",
+   "taxon": "Anthurium consobrinum Schott",
+   "reason": "relation_to_another_part",
+   "statement": "broadest above the middle",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "broadest above the middle",
+   "context": "des subcoriaceous, oblanceolate to broadly oblanceolate, long-acuminate at apex, attenuate to acute to narrowly rounded at base, 19-84 cm long, 3.5-21 cm wide, broadest above the middle, the margins broadly undulate; upper surface matte to semiglossy, medium green, lower surface semiglossy to glossy, sli",
+   "id": "P00553"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/17-value-defined-by-a-measure.md",
+   "fix": "'broadest above the middle' is Ellis character 10, the relative position of the widest point FLOPO:0995011: record the leaf lamina PO:0020039 with that attribute and a magnitude above 0.5 (a share of the length) in RDF, and form B of pattern 17 then entails obovate where the length:width ratio is below 10. No second part is compared, so pattern 09 does not apply. 'broadest' alone was rightly rejected, but here the set it ranks in (the positions along the blade) is named.",
+   "reason": "The superlative is about positions along the blade, an attribute of the same bearer that pattern 17 already defines; it was routed to the relation reader instead."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "position of greatest width",
+   "fix": "The leaf lamina has a widest point located in the distal half. Record: position text, plus a FLOPO value 'widest above the middle' defined by a measure (pattern 17 style). OWL: has characteristic some that value.",
+   "reason": "This is the position of the maximum width, and no pattern or value covers it."
+  }
+ },
+ {
+  "key": "patterns:P00327",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Solanum stenophyllidium",
+   "reason": "count_container_not_grounded",
+   "statement": "Sympodial units typically 3-6-foliate",
+   "transcribed_entity": "leaflet",
+   "transcribed_quality": "amount",
+   "context": "Herbaceous tuber-bearing perennials 0.25-0.8 m tall. Stems 2-5 mm in diameter at base of plant.Sympodial units typically 3-6-foliate.Pseudostipules to 6-23 mm long, lunate. Leaves odd-pinnate, (4-) 7-25 cm long, 5-12.5 cm wide, subglabrous to deeply pu",
+   "id": "P00327"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "sympodial unit (shoot segment of a sympodium, from one axillary bud to its terminal inflorescence); count container",
+   "fix": "Add a FLOPO anatomy class 'sympodial unit' (part of the shoot system) and the counted-parts row 'foliate → leaf'. Record: leaf, count 3-6, part of sympodial unit (pattern 03), 'typically' as frequency. The transcribed 'leaflet' is wrong: -foliate counts leaves, -foliolate counts leaflets.",
+   "reason": "This is a standard Solanum character. The container has no term, and 'foliate' is not in config/flora_counted_parts.tsv."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/03-count-of-parts.md",
+   "fix": "'foliolate' is already in config/flora_counted_parts.tsv (leaflet, PO:0020049), so read leaflet amount 3-6 with the leaf PO:0025034 that the sympodial unit bears as bearer_container. 'Sympodial unit' is a shoot unit (sympodium), not the container, and stays as cue text; 'typically' is a frequency qualifier in RDF.",
+   "reason": "'N-foliolate' is a numbered compound the count pattern splits; only the container phrase failed to ground, and the leaf of that unit is the container."
+  }
+ },
+ {
+  "key": "patterns:P00350",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Embelia libeniana Taton",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "lianeux",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Arbuste: lianeux atteignant 8–10 m de haut; tiges rougeâtres, lenticellées, glabrescentes; jeunes tiges et rameaux densément pubescents ",
+   "id": "P00350"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "liana → climbing FLOPO:0991108 on whole plant (EQ signature for FLOPO_0985031)",
+   "fix": "Same fix as P00324. Rule R1674 'lianeux' → climbing already exists, but the transcription normalised the word to English 'liana' and that went to the class without a signature.",
+   "reason": "The term and the source-word rule exist. The English normalisation hits the unsigned class."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows)",
+   "fix": "Add French 'lianeux' as a synonym of 'liane' in the habit rule: whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348, which also gives FLOPO_0900035 'whole plant lianescent' its EQ signature. 'atteignant 8-10 m de haut' is a separate length record (pattern 02).",
+   "reason": "The same construction as 'liane'; only the adjective form is missing from the rule, so no new term is warranted."
+  }
+ },
+ {
+  "key": "patterns:P00233",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Nepeta ucranica",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "abaxially paler",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "paler",
+   "context": "ade ovate to lanceolate or narrowly lanceolate, 1.5-3.5 × 1-1.8 cm, largest on mid stem, adaxially tinged gray-blue, glabrous or sparsely appressed puberulent, abaxially paler, puberulent, yellowish glandular, veins and margin pubescent, base shallowly cordate to broadly cuneate, margin dentate",
+   "id": "P00233"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "comparison with an implied second term ('adaxially')",
+   "fix": "As P00232: the adaxial surface is the implied target. Leaf blade abaxial epidermis paler towards the adaxial epidermis, with the clause's 'adaxially tinged gray-blue' as the stated reference. Additional statements in the same clause (puberulent, yellowish glandular, pubescent veins) are ordinary pattern 00 records.",
+   "reason": "A comparative colour between the two sides of the blade whose second term is implied."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "comparison with an implied second term",
+   "fix": "As P00232: abaxial epidermis with increased lightness towards the adaxial epidermis. The adaxial colour (tinged gray-blue) is stated in the previous clause.",
+   "reason": "Same construction: paler below than above."
+  }
+ },
+ {
+  "key": "patterns:P00390",
+  "item": {
+   "flora": "fdac-genera",
+   "taxon": "Dialium L.",
+   "reason": "process_or_event",
+   "statement": "anthères déhiscentes par fentes latérales",
+   "transcribed_entity": "anther",
+   "transcribed_quality": "dehiscent by lateral slits",
+   "context": " de ± 2 mm de long; disque présent 1; étamines généralement 2, parfois 5, rarement 10, insérées sur le bord du disque, à filet droit ou géniculé; staminodes 0; anthères déhiscentes par fentes latérales; ovaire sessile et central ou stipité et généralement excentrique, densément velouté, 1-loculaire, 2-ovulé; style dress",
+   "id": "P00390"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "dehiscent by lateral slits -> rule to latrorse FLOPO:0991373 (exact synonym 'laterally dehiscent', 'déhiscence latérale')",
+   "fix": "The quality class exists (FLOPO:0991373 latrorse, sibling of introrse/extrorse) but no phrase rule reads 'déhiscent(e) par fentes latérales'. Add it for anther PO:0009066 (and theca): anther latrorse. 'déhiscentes' alone remains dehiscent FLOPO:0991149, and 'par fentes' is not a new quality.",
+   "reason": "As with 'dehiscent by terminal pores', the phrase names an existing kind of dehiscence; only the phrase rule is missing, so no new class is needed."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Add the rule 'déhiscentes par fentes latérales' / 'dehiscing by lateral slits' → latrorse FLOPO:0991373 on anther PO:0009066. Fall back to dehiscent FLOPO:0991149, as rule R0099 does.",
+   "reason": "This is a mode of dehiscence, which is a quality, not a process. A reviewed value exists for it."
+  }
+ },
+ {
+  "key": "patterns:P00415",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Orthostichella pandurifolia",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "branches that frequently exceed 50 mm",
+   "transcribed_entity": "branch",
+   "transcribed_quality": "length",
+   "context": "and unbranched. These plants quickly develop into an erect dendroid stage, somewhat like Porothamnium. In later stages the stems elongate up to 150 mm and have branches that frequently exceed 50 mm. This last stage results in the more typical habit, e.g. long-pendent stems hanging from boulders and tree trunks. Spor",
+   "id": "P00415"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "Bearer branch PO:0025073, quality length PATO:0000122, with RDF only: fb:maxAtLeast 50 mm (cue 'exceed 50 mm') and frequency 'frequently'. No OWL lower bound, which would claim that every branch is longer than 50 mm. Same construction as 'to more than 1 m' and 'may spread ... or more' in the previous review.",
+   "reason": "The statement bounds the largest branches from below, which is neither the upper bound of pattern 02 nor a comparison between two parts; the previous review named this construction 'bound on the maximum'."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Add 'exceed(ing)' as a strict lower-bound cue (like 'more than'): branch PO:0025073, length > 50 mm, frequency_qualifier 'frequently' in RDF. Read 'In later stages' as the stage mature.",
+   "reason": "This is a lower bound with a frequency. The cue word is missing from the bound list."
+  }
+ },
+ {
+  "key": "patterns:P00291",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Ceropegia perdita",
+   "reason": "explicit_disjunction",
+   "statement": "with or without long, stiff hairs near sinuses",
+   "transcribed_entity": "corolla lobe",
+   "transcribed_quality": "hairy",
+   "context": "5 mm long, brown-mottled, with campanulate base; tube 3-4.5 mm deep; lobes ovate-lanceolate with upper part replicate, finely rugose and very finely papillate, with or without long, stiff hairs near sinuses. Corona maroon, arising slightly above base of staminal column, with spreading base, ±5 mm diam., united for ±1 mm, for",
+   "id": "P00291"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "optional part",
+   "fix": "Record trichomes (long, stiff) near the sinuses of the corolla lobes as present with frequency 'sometimes', in RDF only. In OWL, present-or-absent is trivial, so no class (or only the class for the 'with' alternative, flagged non-universal).",
+   "reason": "\"with or without\" says the part is variable within the taxon. No pattern exists for a part whose presence varies."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave unannotated. The informative content of the clause is the rugose/papillate surface, which is a separate statement; 'with or without hairs' adds nothing.",
+   "reason": "'With or without long, stiff hairs' is the union of a value and its negation, true of every plant, so no class can be written. Same decision as the previous review's 'imbricate or not'."
+  }
+ }
+]

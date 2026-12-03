@@ -127,7 +127,10 @@ def load(path: Path = CACHE) -> dict[tuple[str, int], dict]:
     out: dict[tuple[str, int], dict] = {}
     if path.exists():
         for line in path.open(encoding="utf-8"):
-            row = json.loads(line)
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:  # a line cut off when the run was killed: asked again
+                continue
             if "error" not in row:
                 out[(row["source_id"], int(row["row"]))] = row
     return out

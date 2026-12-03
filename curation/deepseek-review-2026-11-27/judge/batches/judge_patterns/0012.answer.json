@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00031",
+  "verdict": "both",
+  "decision": "missing_term",
+  "target": "liana (habit noun): whole plant PO:0000003 + climbing FLOPO:0991108 (and woody); no new class",
+  "reason": "Both answers propose the same remedy: map the habit noun 'liana' to whole plant (PO:0000003) with climbing (FLOPO:0991108) and woody rather than a primitive phenotype class without an EQ signature, and annotate 'to 12 m' separately as a pattern-02 bounded measurement. They differ only in whether a multi-quality habit-noun rule is filed as a lexicon rule or a habit-noun pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00384",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "comparison within a series",
+  "reason": "Pattern 09 requires a target class different from the bearer (rule relation_target_is_not_the_bearer), so A's record of petal (PO:0009032) towards petal (PO:0009032) is invalid and loses which petal is compared. B rightly models this as comparing a positioned member of a series (the anterior petal) with the other members of the same kind.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00171",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "reason": "The Plant Ontology already has the target class sporangium theca (PO:0030041, exact synonym 'sporangium urn'), so no new anatomy term is needed and pattern 09 applies once bare 'urn(s)' grounds to PO:0030041 and coordinated comparatives share their target. Note that in B's fix 'narrower' must use decreased width (PATO:0000599) rather than the attribute width (PATO:0000921).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00322",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/flora-annotation-playbook.md (rule 8, merge_compound_habits)",
+  "reason": "B is right that 'woody herb' already has a reviewed compound-habit rule (C119, mapping to suffrutescent habit FLOPO:0987003 on whole plant PO:0000003); the row was held because 'Annual or perennial herb or woody herb' mixes life-span alternatives with habit alternatives (herbaceous PATO:0002352 or suffrutescent FLOPO:0987003) in one disjunction.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00549",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "liane / liana (habit noun) -> rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+  "reason": "A wrongly collapses 'Liana or scandent shrub' into climbing alone and drops the shrub habit. B keeps the disjunction between climbing (FLOPO:0991108) and frutescent habit (FLOPO:0987002) on whole plant (PO:0000003) under pattern 07b once the habit noun 'liana' is given an EQ rule.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00367",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "comparison within a series",
+  "reason": "In pattern 18 a positioned bearer still has po_id leaflet (PO:0020049) with terminal (PATO:0002476) in bearer_context_qualities, and pattern 09's towards slot takes only a bare anatomy class ID distinct from the bearer with no target-position slot. B rightly treats comparing the terminal leaflet with the lateral leaflets as a comparison within a series.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00523",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "rhizome PO:0004542, present PATO:0000467 negated (pattern 15)",
+  "reason": "Both answers identify the same transcription error: the source states 'Rhizomes absent' (while 'present' comes from the later clause on glands) and must be annotated as rhizome (PO:0004542) absent via pattern 15 (present PATO:0000467 negated).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00021",
+  "verdict": "B",
+  "decision": "missing_term",
+  "target": "petal claw (uña): the narrow, stalk-like basal part of a petal, part_of petal PO:0009032",
+  "reason": "A overlooks that neither PO nor FLOPO has an anatomy class for the petal claw ('uña'; bare 'claw' was rejected in the candidate review as needing its organ). B rightly notes that once a petal claw class (part of petal PO:0009032) is added, pattern 10 covers the 1/3 to 1 ratio (decreased length PATO:0000574 towards calyx PO:0009060).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00525",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (stage, kind A)",
+  "reason": "Both answers re-ground the bearer to fruit valve (PO:0000033) and split the length and width measurements, but A follows the curation principle of preferring a table rule with an existing term (mapping 'at dehiscence' in config/flora_context_words.tsv to fruit ripening stage PO:0025502 or bearer state mature PATO:0001701) over minting a new stage class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00527",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "reason": "Order of pinnation takes discrete integer values that already exist under pinnate (PATO:0000410)—bipinnate (FLOPO:0991014) and tripinnate (FLOPO:0991159, exact synonym '3-pinnate')—so '2-3-pinnate' is a pattern-07a union of those two values rather than a continuous numeric range or an OWL axiom asserting only bipinnate.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00065",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "reason": "In WFO's Flora do Brasil matrix descriptions for Goyazia petraea, the slash denotes alternatives ('2 or 3', i.e. 2–3 teeth) and 'margen(es) número diente(s)' states a count of leaf lamina teeth (PO:0025518) on the leaf margin (PO:0020128) of the leaf lamina (PO:0020039), which pattern 14 records in RDF with count_position at_region and no OWL phenotype class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00596",
+  "verdict": "both",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "reason": "Both answers specify the exact same annotation—culm (stem PO:0009047), length (PATO:0000122), inclusive upper bound 6 m from the field-label unit '(m)' and cue 'to' under pattern 02—with A naming the wrong transcribed bearer/attribute (whole plant height) and B naming the upper-bound gate that held the row after '(m)'.",
+  "confidence": "high"
+ }
+]

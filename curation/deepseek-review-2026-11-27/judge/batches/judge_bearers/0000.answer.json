@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:calyx tooth margin",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "plant organ margin (PO_0025005) part of calyx lobe (FLOPO_0986005), bearer_container FLOPO_0986005",
+  "reason": "A calyx tooth is a calyx lobe (FLOPO_0986005), and its margin is best expressed as plant organ margin (PO_0025005) with bearer_container FLOPO_0986005 following the fixed-whole container pattern. Answer B leaves the margin class ungrounded, adds an unnecessary sepal fallback, and relies on region context cues that do not apply to FLOPO anatomy bearers.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:achene surface",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "achene fruit (PO_0030107)",
+  "reason": "Unscoped surface qualities of an achene (smooth, glossy, papillose, reticulate, tuberculate) are stated directly of achene fruit (PO_0030107), matching existing FLOPO classes and the unscoped 'surfaces' rule. Mapping to exocarp (PO_0009085) in B loses the achene bearer entirely and misapplies the dorsiventral epidermis substitution rule.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:glume keel",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "glume (PO_0009039), median ridge (keel) as a region",
+  "reason": "The keel of a grass glume is its longitudinal folded dorsal or lateral ridge, a region of glume (PO_0009039) rather than the papilionaceous corolla keel (PO_0025327). Answer B wrongly maps the keel to phyllome lamina vein (PO_0025348), an internal vascular bundle to which external ridge qualities such as obtuse, winged and scabrous do not belong.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:adaxial central spine",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "spine leaf (PO_0025173) part of areole bud (PO_0025353), position median (FLOPO_0991381) (pattern 18)",
+  "reason": "Following rule R3682 for central spine, a cactus central spine is a spine leaf (PO_0025173) with container areole bud (PO_0025353) and series position median (FLOPO_0991381, which covers 'central' under pattern 18). Answer A omits areole bud (PO_0025353) and treats 'adaxial' as a series position, whereas 'adaxial' is only a dorsiventral surface cue and is not in config/bearer_positions.tsv.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:serrature",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "phyllome lamina tooth (PO_0025515)",
+  "reason": "A serrature is one tooth of a serrate margin; because the bare word does not specify whether the organ is a leaf, leaflet, bract or perianth part, phyllome lamina tooth (PO_0025515) is the safe target, matching the reviewed rule for 'serration' (R2418). Answer B over-restricts an unqualified term to leaf lamina tooth (PO_0025518) and lists overly broad synonyms ('tooth', 'teeth').",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:rachis margin",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "Bare 'rachis' was rejected as a generic part because it is ambiguous between leaf rachis (PO_0020055, ferns and compound leaves) and inflorescence axis (PO_0020122, grass spikes and racemes), and adding 'margin' does not settle which rachis is meant. Answer A acknowledges both readings and therefore cannot ground the phrase to a single target without context.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:false indusium",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "A false indusium (pseudoindusium) is a distinct modified, reflexed marginal structure covering the sori in ferns that floras describe as present or absent, continuous, small, membranous or fimbriate, matching the reviewed new_class proposal for 'pseudo-indusium'. Mapping it to leaf margin (PO_0020128) as in B would turn 'false indusium absent' into 'leaf margin absent'.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:upper leaf",
+  "verdict": "B",
+  "decision": "rule:bearer",
+  "target": "upper leaf (FLOPO_0996003)",
+  "reason": "FLOPO already has the named positioned part upper leaf (FLOPO_0996003) in config/flopo_positioned_parts.tsv and config/flopo_id_registry.tsv, defined as leaf (PO_0025034) with position upper (FLOPO_0991376) under pattern 18. Answer A ignores the existing class and unnecessarily narrows the bearer to vascular leaf (PO_0009025).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:secondary veins on each side of midvein",
+  "verdict": "B",
+  "decision": "rule:bearer",
+  "target": "secondary leaf vein (PO_0020140)",
+  "reason": "The counted anatomical part is secondary leaf vein (PO_0020140), while 'on each side of midvein' is the count-position scope (pattern 14, with leaf midvein PO_0020139 as landmark) rather than a sub-part of the vein. Grounding the bearer to PO_0020140 via rule:bearer matches the reviewed rule R2833 ('secondary veins per side') and lets the annotator attach the pattern 14 scope from the source span.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:style-appendage",
+  "verdict": "A",
+  "decision": "rule:bearer_part",
+  "target": "style branch (FLOPO_0986008), apex region via slot 1",
+  "reason": "A style appendage is the sterile distal extension of a style branch (as in Asteraceae, including Amauria, and matching the reviewed rules for 'style appendage' and 'style branch appendage' R3743), not the whole style branch itself. Answer B conflates the appendage with style branch (FLOPO_0986008) and misassigns Asteraceae taxa such as Amauria to Eriocaulaceae.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:staminate peduncle",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "peduncle (PO_0009053) part of staminate inflorescence (PO_0025601), container rule",
+  "reason": "PO already provides staminate inflorescence (PO_0025601), so 'staminate peduncle' is directly expressible as peduncle (PO_0009053) part of staminate inflorescence (PO_0025601) via a fixed-whole container rule. Answer A omits the PO identifier for the inflorescence and cites pattern 04 (which would wrongly make the peduncle itself male) alongside pattern 12 (which requires a verbatim whole phrase in the clause).",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:medial and distal cell",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100) with has position median (FLOPO:0991381), and laminal cell with has position upper (FLOPO:0991376): one record for each position",
+  "reason": "FLOPO has the dedicated moss leaf blade cell class laminal cell (FLOPO_0986100), and pattern 18 flags two joined positions on a single record as bearer_position_not_modelled, so splitting into two records with median (FLOPO_0991381) and upper (FLOPO_0991376) on FLOPO_0986100 is required. Answer A uses generic plant cell (PO_0009002) and joins both positions on one record.",
+  "confidence": "high"
+ }
+]

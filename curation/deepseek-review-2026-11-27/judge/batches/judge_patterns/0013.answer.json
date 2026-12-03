@@ -1,0 +1,90 @@
+[
+ {
+  "key": "patterns:P00340",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "glabrous PATO:0000453 on the corolla",
+  "reason": "Both answers identify that 'glabrous' was wrongly transcribed as negated 'pubescent' and should be annotated directly as corolla (PO:0009059) glabrous (PATO:0000453), with 'cream-coloured' as a separate colour record; their target phrasings differ only cosmetically.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00312",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form rows Q09-Q14)",
+  "reason": "FLOPO:0991108 (climbing) already covers twining by definition (and rule R0321 already maps 'twiner' to it), so preferring an existing term and rule over a new term means updating row Q12 in ncvc_normalization.tsv rather than minting a child class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00448",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "epigeal: germination in which hypocotyl elongation carries the cotyledons above the soil surface (sibling: hypogeal)",
+  "reason": "Epigeal (versus hypogeal) germination is a standard diagnostic seedling/cotyledon quality that lacks a value term in PATO and FLOPO; B unnecessarily proposes a new stage pattern while admitting that the epigeal value class itself is missing.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00330",
+  "verdict": "A",
+  "decision": "missing_term",
+  "target": "perpendicular(es) without an object, on perianth members → spreading PATO:0104356",
+  "reason": "In a character-matrix description, bare 'perpendicular(es)' on perianth members means spreading at right angles (patent, PATO:0104356). B violates pattern 09's verbatim-in-clause target rule by pulling 'coluna(s)' from a different clause as a relational target.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00193",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/10-ratio-to-another-part.md",
+  "reason": "The statement is a length ratio covered by pattern 10 (decreased length PATO:0000574 on the callus hairs towards spikelet PO:0009051, ratio 0.33), which failed because the annotator's count normalizer treated the unit 'spikelet length' as a counted part and pattern 10 lacks the 'N/M X length' cue; B leaves the target empty.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00013",
+  "verdict": "both",
+  "decision": "transcription_error",
+  "target": "cylindrical PATO:0001873 on peduncle PO:0009053",
+  "reason": "Both answers give the right annotation (peduncle PO:0009053 + cylindrical PATO:0001873 under pattern 00) and complementary parts of the fix: replacing the transcribed attribute placeholder 'shape' with the value word (A) and grounding 'cylindric' as a synonym of cylindrical PATO:0001873 (B).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00559",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "measured extent of a state",
+  "reason": "Pattern 00 has no comparison_text slot for a measurement on a non-attribute value class (and pattern 09 explicitly excludes measurements on relations and requires a verbatim target in the clause), so recording the 2 mm extent of exsertion (PATO:0000623) on stamen (PO:0009029) requires a new pattern as in A.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00468",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "reason": "As docs/odp/03-count-of-parts.md and config/flora_counted_parts.tsv specify, '3-lobed' maps to the quality trilobed (PATO:0002241) and should not be split into a count of lobes as B proposes (and 'hypogynium' is already an exact synonym of gynophore PO:0006330 in config/po_lexicon.tsv).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00175",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "flopo2/ingest/ncvc_normalization.tsv (row Q14 liana)",
+  "reason": "Row Q14 in ncvc_normalization.tsv already covers 'liana' and only needs an EQ signature (whole plant PO:0000003 + climbing FLOPO:0991108 + ligneous PATO:0002348) in place of primitive FLOPO_0900035; 'fruticose or suffruticose' is a same-attribute union (FLOPO:0987002 or FLOPO:0987003) modifying 'liana', not a cross-attribute union with climbing as A claims.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00227",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "bound on the maximum",
+  "reason": "'To more than 30 cm' places a strict lower bound on the maximum height at fruiting rather than a bound on every plant, which is the open 'bound on the maximum' pattern in docs/annotation-context-patterns.md; pattern 02 has no extreme slots and cannot combine two different stage qualifiers in one range.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00356",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "bound on the maximum",
+  "reason": "'To 1-3 mm' gives a 1-3 mm range for the maximum sepal length with no lower bound, fitting the open 'bound on the maximum' pattern (with <= 3 mm in OWL and both maximum bounds in RDF), whereas pattern 02 (BoundedMeasurement) permits only a single number (fb:high alone) and would discard the 1 mm bound.",
+  "confidence": "high"
+ }
+]

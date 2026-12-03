@@ -1,0 +1,437 @@
+[
+ {
+  "word": "areole wall",
+  "decision": "rule:bearer_part",
+  "target": "leaf lamina areole (PO_0025392); its wall is the bounding leaf lamina vein (PO_0020138), as a part of the areole (pattern 12)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "areole walls",
+   "areola wall",
+   "aréole (paroi)"
+  ],
+  "reason": "In the eflora-foc examples (Haplopteris) the areoles are the leaf lamina areoles PO:0025392 (a phyllome lamina areole PO:0025391, the smallest part of the lamina surrounded by veins), and their wall is simply the vein that bounds them, which the part-of pattern expresses without a new class. Bare 'areole' stays rejected (2026-11-13: generic part). The rule must be restricted to fern leaf descriptions: in Fabaceae floras 'areole' is the seed areole of the hilum, a different structure.",
+  "confidence": "medium"
+ },
+ {
+  "word": "bladeless sheath",
+  "decision": "rule:bearer",
+  "target": "leaf sheath (PO_0020104)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "bladeless sheaths",
+   "gaine sans limbe"
+  ],
+  "reason": "Narrower: a bladeless sheath is a leaf sheath (PO:0020104) of a leaf whose lamina is absent or reduced, so the bearer is the sheath and 'bladeless' is the value of rule C350 (leaf lamina absent, PO:0020039 + absent) already in the pipeline; the statements ('clothed at base with 3 or 4 bladeless sheaths', 'bearing 1-2 bladeless sheaths') are counts of these sheaths. At the base of a culm the same organs are also read as scale leaves (PO:0006003), so the rule should prefer leaf sheath when the sentence also mentions blades.",
+  "confidence": "medium"
+ },
+ {
+  "word": "per tuft",
+  "decision": "not_a_part",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [],
+  "reason": "A count container, not a structure: '4-7 per tuft' counts the organs of the clause per tuft, exactly like 'per plant', 'per node' and 'per whorl', rejected as not a plant structure in 2026-11-13. 'Tuft' itself was rejected there as a generic part (the tufted habit is the value FLOPO caespitose). The number belongs to the bearer of the sentence with 'per tuft' kept as the container text in the record.",
+  "confidence": "high"
+ },
+ {
+  "word": "lower glume apex",
+  "decision": "rule:bearer_part",
+  "target": "lower glume (PO_0006002), apex region (pinned BSPO apical region as part_restrictions filler)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "apex of the lower glume",
+   "lower glume tip",
+   "sommet de la glume inférieure"
+  ],
+  "reason": "A region of an existing class: PO has lower glume (PO:0006002, a named positioned part in config/flopo_positioned_parts.tsv) but no lower glume apex, so the region pattern applies, as it did for calyx lobe apex in the 2026-11-14 review. All the examples (erose-denticulate, ciliolate, caudate, acute, pallid) are qualities of that apex.",
+  "confidence": "high"
+ },
+ {
+  "word": "nutlet length",
+  "decision": "not_a_part",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "nutlet",
+   "nucule"
+  ],
+  "reason": "Not a structure: length is a dimension quality (a length quality of the nutlet), and the phrases are ratios to another part ('1/4-1/2 as long as nutlet', 'ca. 2 x as long as nutlet'), which is pattern 10. The nutlet itself is the nut fruit PO:0030102 (PO lists 'nutlet' as a synonym), i.e. the second term of the comparison, not a part name.",
+  "confidence": "high"
+ },
+ {
+  "word": "central leaflet",
+  "decision": "rule:bearer",
+  "target": "median leaflet (FLOPO_0996025)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "middle leaflet",
+   "central leaflet"
+  ],
+  "reason": "Exact: config/flopo_positioned_parts.tsv gives FLOPO:0996025 median leaflet (leaflet PO:0020049 with median position FLOPO:0991381) and lists 'central leaflet' and 'middle leaflet' as its exact synonyms. The statements (length, width, rhombic, base broadly cuneate) are of that leaflet; 'base broadly cuneate' applies the base region to it.",
+  "confidence": "high"
+ },
+ {
+  "word": "volva",
+  "decision": "rejected",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [],
+  "reason": "Ambiguous without context. A volva is properly the membranous remnant of the universal veil of a fungal fruiting body, which is not a plant structure at all; the single plant record in the corpus (Mitrastemon) uses the word for a cup-shaped structure at the base of the flower, derived from the receptacle, and neither reading has a class in PO. One dubious record per flora is not enough to name a class.",
+  "confidence": "low"
+ },
+ {
+  "word": "limb lamina cell",
+  "decision": "new_class",
+  "target": "",
+  "label": "leaf lamina cell",
+  "parent": "is_a PO_0009002 (plant cell); part_of PO_0025396 (phyllome lamina)",
+  "definition": "A plant cell (PO:0009002) that is part of the lamina of a leaf (PO:0025396 phyllome lamina), including the one-layered lamina of a bryophyte leaf (phyllid), described by its size, shape, wall thickening, papillae or transparency.",
+  "synonyms": [
+   "limb lamina cell",
+   "limb lamina cells",
+   "laminal cell",
+   "cellules du limbe"
+  ],
+  "reason": "The moss floras describe the cells of the limb (Timmia: 8-14 x 8-13 um, smooth, papillose, thick-walled) and PO has plant cell and phyllome lamina but no class joining them. This is the same class proposed as 'leaf lamina cell' in the 2026-11-14 bearer review (is_a PO:0009002, part_of PO:0025396); if that proposal is accepted, this word becomes rule:bearer to it. Should be proposed to PO upstream with a bryophyte example.",
+  "confidence": "medium"
+ },
+ {
+  "word": "ligule cilia",
+  "decision": "rule:bearer",
+  "target": "trichome (PO_0000282)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "ligule cilia",
+   "cilia of the ligule",
+   "cilios"
+  ],
+  "reason": "Exact: PO:0000282 trichome lists 'cilia' and 'cilium' among its synonyms, and rule C390 already takes bare 'cilia' there. Here the trichomes are the marginal ones of the ligule (PO:0020105), which the word supplies as the whole, so no separate class is needed; the statements are their length ('ca. 1.5 cm', '0.2-0.5 mm') and their persistence (PATO shedability).",
+  "confidence": "medium"
+ },
+ {
+  "word": "male flower gland",
+  "decision": "rule:bearer_part",
+  "target": "portion of secretory tissue (PO_0005656) as part of a male flower (PO_0009046 with PATO_0000384 male) — pattern 12",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "glands of the male flower",
+   "male flower glands",
+   "glandes"
+  ],
+  "reason": "'Gland' is PO:0005656 by rule C265 (RELATED synonym), and the whole that qualifies it is in the phrase: a flower (PO:0009046) with the sex quality male (PATO:0000384), which is the qualified-whole pattern with 'male' already a reviewed context word. The examples are counts ('glandes 5', '(5)7') of these glands, which are free, glabrous and yellow. Where the flora means the nectarial disc of a Euphorbiaceae male flower, flower nectary (PO:0009056) or disc gland (FLOPO:0986045) is the narrower reading.",
+  "confidence": "medium"
+ },
+ {
+  "word": "internal bract",
+  "decision": "rule:bearer",
+  "target": "inner bract (FLOPO_0996016)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "internal bracts",
+   "bractées internes",
+   "innermost bract"
+  ],
+  "reason": "Narrower name used for an existing class: config/flopo_positioned_parts.tsv has FLOPO:0996016 inner bract (bract PO:0009055 with inner position FLOPO:0991378), whose listed related synonym is 'innermost bract'. The French examples ('5 bractées internes', 'les internes 2(-4)', '8 bractées internes') are exactly the members of the inner bract series, and their count and hairiness are of those bracts.",
+  "confidence": "medium"
+ },
+ {
+  "word": "ovule mass",
+  "decision": "rejected",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [],
+  "reason": "Ambiguous without context. The French 'masse (multi)ovulaire' names the ovule-bearing mass of the ovary (the placenta together with its ovules) in Rubiaceae, not a distinct organ; the readings ('elliptic', 'ovoid', '0.7 mm high', 'étroites') describe that mass. It would need the ovary (PO:0009072 region) as whole and a placenta class to be a part, and the words give neither.",
+  "confidence": "low"
+ },
+ {
+  "word": "mucron",
+  "decision": "rejected",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "mucro",
+   "mucronate tip"
+  ],
+  "reason": "The same word as 'mucro', rejected in the 2026-11-13 review (143 statements) as a generic part: it needs the organ it terminates. A mucron is a short, sudden point at the apex of a leaflet, tooth or fruit, so 'mucron glabre, 0,2 mm, 0,5-2 mm long' is said of that apex, and 'mucronate' is already the value of the organ. Without the bearer in the clue no single class fits.",
+  "confidence": "medium"
+ },
+ {
+  "word": "staminal phalanx",
+  "decision": "rule:bearer_part",
+  "target": "stamen (PO_0009029) in an androecium (PO_0009061), fused (PATO_0000642) — the phalanx as a bundle of united stamens, part of the androecium",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "staminal phalanges",
+   "phalanges staminales",
+   "stamen bundle",
+   "fascicle of stamens"
+  ],
+  "reason": "A phalanx is a bundle of united stamens (Garcinia, Allanblackia), not a tube: the class for fused filaments is staminal tube (FLOPO:0986013), which a phalanx is not. It is expressed as the stamens of an androecium that are fused with one another, and the bundle is then described by its length, height, reduction, spatulate shape and 'fused'. Kept at the pattern rather than a class because only two floras use the word and the boundaries with staminal tube are not yet reviewed.",
+  "confidence": "low"
+ },
+ {
+  "word": "flowering stalk",
+  "decision": "rule:bearer",
+  "target": "peduncle (PO_0009053)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "flowering stalks",
+   "flower stalks",
+   "flowering stem"
+  ],
+  "reason": "Narrower name for an existing class: a stalk that bears a flower or a flower head is the peduncle (PO:0009053; PO's synonym 'inflorescence stem'), as the review took 'scape' there. The Orobanche examples ('producing 1-5 erect flowering stalks', 'flowering stalks tomentose', '2-5 mm long') are of these stalks. Where a stalk bears a single terminal flower, pedicel is the narrower reading, which the wording does not settle.",
+  "confidence": "medium"
+ },
+ {
+  "word": "blade gland",
+  "decision": "rule:bearer_part",
+  "target": "portion of secretory tissue (PO_0005656) as part of leaf lamina (PO_0020039) — pattern 12; lateral/marginal as position (pattern 18)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "blade glands",
+   "blade-glands",
+   "glandes du limbe",
+   "foliar gland",
+   "lamina gland"
+  ],
+  "reason": "'Gland' is PO:0005656 by rule C265, and the whole is in the phrase: the blade, i.e. leaf lamina (PO:0020039). PO has no blade gland class, and the part-of pattern expresses it; the preference for extrafloral nectary (PO:0009057) is too narrow, since a blade gland is not always nectariferous. 'Absent' is an absence (pattern 15), '0-6' and '5' are counts, and 'lateral'/'marginal'/'peltate' select and describe the gland.",
+  "confidence": "medium"
+ },
+ {
+  "word": "capitulum stalk",
+  "decision": "rule:bearer",
+  "target": "peduncle (PO_0009053)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "capitulum stalks",
+   "stalks of individual capitula",
+   "head stalk",
+   "peduncle of the capitulum"
+  ],
+  "reason": "Exact in use: the stalk of a capitulum inflorescence (PO:0030121) is its peduncle (PO:0009053). All the examples are its own qualities: 'densely ascending-pubescent', 'glabrous or with...', 'thinly to densely glandular-hairy', 'slender', and its length (the 'long' value with a measurement). 'Stalks of individual capitula' shows the same bearer in the plural.",
+  "confidence": "high"
+ },
+ {
+  "word": "marginal nerve",
+  "decision": "rule:bearer_part",
+  "target": "leaf lamina vein (PO_0020138) with 'has position' some marginal (FLOPO_0991208) — the pattern-18 expression, no name",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "marginal nerves",
+   "marginal vein",
+   "nervure marginale"
+  ],
+  "reason": "A nerve running along the margin is a leaf lamina vein (PO:0020138) selected by its position, which pattern 18 expresses as a class expression. FLOPO names only the lateral one (lateral vascular bundle FLOPO:0996001, with 'lateral nerve' as an exact synonym), so the marginal vein stays unnamed, as 'lowest bract' and 'median pinna' do. The examples are of the vein itself: 'with 2 marginal nerves', '0.05 mm wide', 'joining to form a distinct margin'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "sterile appendix",
+  "decision": "rule:bearer",
+  "target": "spadix appendix (FLOPO_0986049)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "sterile appendices",
+   "appendix",
+   "spadix appendix"
+  ],
+  "reason": "Exact: the class added on 2026-11-13, FLOPO:0986049, is a plant structure that is the sterile terminal portion of a spadix inflorescence (PO:0030120), above the flower-bearing zones, as in Typhonium. The examples ('dark reddish purple', 'truncate', 'stipitate at base', 'cylindric', 'conic') are its colour, shape and attachment, so 'sterile' is part of the class rather than a separate quality to be negated.",
+  "confidence": "high"
+ },
+ {
+  "word": "style-appendage",
+  "decision": "rule:bearer",
+  "target": "style branch (FLOPO_0986008)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "style appendage",
+   "style-appendages",
+   "style lobes",
+   "appendices du style"
+  ],
+  "reason": "Narrower name used for an existing class: the 3 subulate or columnar-oblong style-appendages of the Eriocaulaceae (Lachnocaulon, Amauria) are the distal divisions of the style, which is FLOPO:0986008 style branch (a cardinal organ part, one of the distal divisions of a style PO:0009074), exactly as rule C437 took 'style lobe'. The examples are its count ('style-appendages 3'), length (about 1.5 mm) and shape.",
+  "confidence": "medium"
+ },
+ {
+  "word": "involucral bractlet",
+  "decision": "rule:bearer",
+  "target": "involucral bract (PO_0009045)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "involucral bractlets",
+   "involucral bracteoles",
+   "bractlets of the involucre"
+  ],
+  "reason": "Narrower: a bractlet of an involucre is one of the involucral bracts (PO:0009045, with phyllary and perigynium as synonyms), and 'bractlet' is itself a synonym of bract (PO:0009055), so PO's involucral bract is the right narrower class rather than the general bract. The examples ('Involucral bractlets 3', 'glabrate', 'linear', 'minute', 'white-villose at the summit') are of these bracts.",
+  "confidence": "medium"
+ },
+ {
+  "word": "corolla-tube",
+  "decision": "rule:bearer",
+  "target": "corolla tube (FLOPO_0985018)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "corolla tube",
+   "tube of the corolla",
+   "corolla-tubes"
+  ],
+  "reason": "Exact: FLOPO:0985018 corolla tube is the collective organ part structure composed of the proximal fused portions of the petals of a corolla (PO:0009059), made in the 2026-11-13 review and in the PO request. The examples are its own qualities: 'ampliate above', 'obtusely quadrangular', 'yellowish-green', 'short', and the length '8.85-11.25 mm'. Only the hyphenated spelling kept it from grounding.",
+  "confidence": "high"
+ },
+ {
+  "word": "lobule margin",
+  "decision": "rejected",
+  "target": "",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [],
+  "reason": "Ambiguous without context. 'Lobule' was rejected in the 2026-11-13 review as a generic part that needs the organ it belongs to, and here it is the lobule of a liverwort leaf (Radula), whose free margin is described as plane, inflexed, incurved or ampliate. PO has no lobule class, so the margin has no whole to be a region of; the reading would need the leaf and a lobule class first.",
+  "confidence": "medium"
+ },
+ {
+  "word": "leaf sheath mouth",
+  "decision": "rule:bearer_part",
+  "target": "leaf sheath margin (PO_0025619), its distal portion (apex region) — the mouth of the sheath",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "sheath mouth",
+   "mouth of the leaf sheath",
+   "gorge"
+  ],
+  "reason": "A region of an existing class: PO has leaf sheath (PO:0020104) and its margin (PO:0025619) but no mouth, so the region pattern applies to the distal margin of the sheath, where the blade emerges. 'Mouth margin straight' shows the two words are the same region, 'obliquely truncate' is its shape, and the tuft of woolly hairs is the indumentum of that region.",
+  "confidence": "medium"
+ },
+ {
+  "word": "trichome stalk",
+  "decision": "rule:bearer_part",
+  "target": "stalk (PO_0025066) as part of trichome (PO_0000282) — the part-with-a-fixed-whole form of pattern 12 (bearer_container)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "trichome stalks",
+   "stalks",
+   "stipe of the trichome"
+  ],
+  "reason": "The stalk of a stellate or glandular trichome (Solanum) is the general stalk class PO:0025066 with the trichome as its whole, the case pattern 12 provides for with a reviewed bearer rule and a container ('stipular colleter'). Only its length is said of it ('stalks to 1 mm', 'to 0.1 mm long'), so no class of its own is needed.",
+  "confidence": "medium"
+ },
+ {
+  "word": "style segment",
+  "decision": "rule:bearer",
+  "target": "style branch (FLOPO_0986008)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "style segments",
+   "segments of the style",
+   "segmentos del estilo"
+  ],
+  "reason": "Narrower name for an existing class: the Croton styles that are divided nearly to the base into segments are divided into style branches, FLOPO:0986008 (a cardinal organ part, one of the distal divisions of a style PO:0009074), the class rule C437 already uses for 'style lobe'. The examples are of the segments: their count ('30-40 segmentos'), 'filiform-linear', 'minutely puberulous', 'more or less branched'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "palisade cell",
+  "decision": "rule:bearer",
+  "target": "palisade mesophyll cell (PO_0006206)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "palisade cells",
+   "palisade parenchyma cell"
+  ],
+  "reason": "Exact: PO:0006206 palisade mesophyll cell (PO lists 'palisade parenchyma cell' as a synonym) is the cell of the palisade mesophyll (PO:0005648), and the Vellozia examples are leaf anatomy: 'two layers of palisade cells arranged radially', 'a layer of short but broad palisade cells', 'distinctly translucent', 'large'. The layer number is a count of the cells, their shape and translucency are their qualities.",
+  "confidence": "high"
+ },
+ {
+  "word": "sexine",
+  "decision": "rule:bearer_part",
+  "target": "pollen (PO_0025281), outer wall layer (surface)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "sexine",
+   "outer exine",
+   "sexine layer"
+  ],
+  "reason": "The sexine is the outer layer of the exine of the pollen grain, and its sculpture ('finely reticulate', 'entire', 'blunt spinelike processes', 'spiny') is the surface sculpture of the pollen, which the surface pattern expresses; this follows the 2026-11-14 decision that took the exine as pollen (PO:0025281), outer surface. PO has no pollen wall layers, so a class of its own is not warranted for two floras.",
+  "confidence": "medium"
+ },
+ {
+  "word": "leaf margin fiber",
+  "decision": "rule:bearer_part",
+  "target": "plant fiber cell (PO_0025407) at the leaf margin (PO_0020128) — part of the margin (pattern 12), marginal position (pattern 18)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "leaf margin fibers",
+   "marginal fibers",
+   "fibers of the leaf margin"
+  ],
+  "reason": "The marginal fibers of an Agave leaf are fiber cells: PO:0025407 plant fiber cell has 'fiber' and 'fiber cell' among its synonyms, and the whole is the leaf margin (PO:0020128, already the target of rule C385 for 'leaf blade margin'). The statements are of the fibers themselves ('fibers erect', 'sparse', 'white', 'filiform', 'brittle'), not of the leaf. No new class for one flora.",
+  "confidence": "medium"
+ },
+ {
+  "word": "stylar sheath",
+  "decision": "rule:bearer_part",
+  "target": "style (PO_0009074), its persistent basal portion (basal region)",
+  "label": "",
+  "parent": "",
+  "definition": "",
+  "synonyms": [
+   "stylar sheaths",
+   "style sheath",
+   "style base"
+  ],
+  "reason": "In Soliva the stylar sheath is the hardened, persistent lower part of the style that invests the achene: a region of the style (PO:0009074), not a new organ, and not stylopodium (FLOPO:0986022), which is an enlarged disc- or cone-shaped style base as in Apiaceae. The examples ('persistent stylar sheaths indurate', 'spinelike', 'erect or slightly inflexed') are the texture, shape and orientation of that region.",
+  "confidence": "medium"
+ }
+]

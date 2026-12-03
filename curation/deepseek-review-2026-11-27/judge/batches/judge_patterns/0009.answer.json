@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00223",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "comparison with an implied second term",
+  "reason": "The statement is a phenotype of the taxon comparing the stem leaves (cauline, FLOPO:0991117) with the basal leaves described in the preceding clause, which is the open pattern 'comparison with an implied second term' listed in docs/annotation-context-patterns.md. Answer B wrongly marks it not_annotatable by conflating the candidate-term rejection of bare 'smaller' with whether the comparative construction is a taxon phenotype.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00081",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (continuum)",
+  "reason": "PO:0009006 (shoot system) already has the synonym 'tree crown' (and FLOPO_0985030 'tree crown' also exists), so no anatomy term is missing as B claims. The statement was held under taxon_level_alternatives_or_continuum only because the noun 'crown' splits 'rounded crown to pyramidal', preventing the existing continuum reader from joining the two 3-D shapes (rounded to pyramidal PATO:0002336).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00140",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The value class climbing FLOPO:0991108 already exists in config/flopo_flora_value_terms.tsv (and rule V209 already maps 'climbing' to it), so this is not a missing_term as B says. The row was held with flopo_phenotype_class_without_eq_signature because ncvc_normalization.tsv maps quality 'liana' to a legacy whole-plant phenotype class instead of a flopo_value rule under pattern 00.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00207",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "bearer: sheath scar (culm node), not stem",
+  "reason": "In the source clause 'sheath scar weakly prominent, initially brown setulose', the bearer is the sheath scar (not the stem, which is described as glabrous earlier), and the transcriber attached a spurious measurement to 'pubescence' causing measurement_missing_unit. Answer A rightly flags the transcription error on the bearer and notes setose PATO:0002289, whereas B ignores the wrong bearer and the mistranscribed quality.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00363",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The row was held with flopo_phenotype_class_without_eq_signature specifically because ncvc_normalization.tsv row Q11 maps 'climbing shrub' to the held phenotype class FLOPO_0985031 rather than to flopo_value FLOPO:0991108 (climbing) on whole plant PO:0000003. Answer B names the pattern file in docs/odp as required and identifies the exact normalization rule Q11 that held the statement.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00174",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "bound on the maximum",
+  "reason": "'To more than 1.5 m high' states a lower bound on the maximum height rather than a lower bound on every individual plant (which A's strict lower bound in pattern 02 would falsely assert in OWL). Answer B accurately identifies the open pattern 'bound on the maximum' listed in docs/annotation-context-patterns.md.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00487",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "reason": "A count of bracts 'in each series' is a count at each place/series of an organ (pattern 14, which omits an OWL phenotype class because the per-series number is not the total for the involucre) that failed only because 'series' is not yet among the position kinds of count_position. Answer B invents an unnecessary new pattern and proposes an OWL data range on involucral bract part of involucre that would wrongly state the per-series count as the total.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00420",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The transcriber took 'thick' and the range 7-10 mm directly from '7-10 mm. thick', and the row failed with numeric_quality_not_pato_attribute because the annotator mapped bare 'thick' to the value PATO:0000591 (increased thickness) instead of converting the dimension word to the attribute thickness PATO:0000915 when numbers and a unit are present. Answer B rightly classifies this under existing pattern 00 rather than a transcription error.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00437",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "The ontology already has red PATO:0000322 and petal PO:0009032 (and the FLOPO colour backbone), so no ontology term is missing as B claims. The statement is a plain part-and-quality colour assertion (pattern 00) that was misrouted to the measurement check alongside the adjacent '7-8 cm' petal length.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00076",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "reason": "Answer A identifies the existing pattern docs/odp/14-count-at-a-position.md (combined with pattern 05 for the extreme 22) and the verified terms secondary leaf vein PO:0020140, leaf lamina PO:0020039, and leaf midvein PO:0020139, explaining why 'per side' with an extreme was not parsed by the count normalizer. Answer B leaves target empty and misses that the pipeline's count normalizer is designed to extract counted parts from the quality field.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00198",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "position of greatest width",
+  "reason": "'Broader at midleaf' states where along the leaf the costa (PO:0030072) reaches its greatest width, which is explicitly listed as the open pattern 'position of greatest width' in docs/annotation-context-patterns.md. Answer A's proposal to use slot 1 region scope fails because 'broader' is a comparative held before scope planning, region scope in plan_bearer_scope does not support size/width qualities, and no 'centre' region row exists in flora_context_words.tsv.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00375",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "depth of division",
+  "reason": "Pattern 02 (bounded measurement) can only attach a length to the bearer itself (bracteole PO:0009043, which is 1-1.3 cm long), not to the depth of a split quality (PATO:0001786). Answer B rightly identifies the open pattern 'depth of division' from docs/annotation-context-patterns.md.",
+  "confidence": "high"
+ }
+]

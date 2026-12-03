@@ -1,0 +1,274 @@
+[
+ {
+  "id": "P03080",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "Slot 1 (region) already has 'at the base' as a reviewed cue (config/flora_context_words.tsv, kind region, target base) and pattern 18's rule C267 gives the organ base; what is missing is a grounding rule for the comparative 'wider' -> increased width PATO:0000600 (as rule C182 'widened'), so that the capsule stays the bearer and the value is stated of its basal region (part_restrictions filler).",
+  "reason": "'Wider at the base' is a width quality of the basal region of the capsule: a region cue plus a value, both of which the model has; the annotator had no rule for 'wider' and lost the region.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03081",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "The table row exists (fid -> lobe in config/flora_counted_parts.tsv), but the container is the pronoun 'these', whose antecedent (the 4-6 narrow triangular segments, themselves lobes of the appendage) stands in the previous clause; add a container-resolution rule that takes the container from the last stated part of the same sentence, or read '2-fid' as bifurcated PATO:0001784 on that segment (the fid row says 'lobed' is a quality when the word has a term of its own).",
+  "reason": "'2-fid' is a count in a word whose counted part is in the table; the row was held only because 'these' did not ground to a container.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03082",
+  "decision": "existing_pattern",
+  "target": "docs/odp/16-quality-of-a-whole-towards-its-parts.md",
+  "fix": "Add the grounding rule 'congregated/aggregated/clustered' -> crowded PATO:0000619 or aggregated PATO:0001629 (kind arrangement, as the table already has crowded and approximate), with the culm/shoot axis as carrier and spike as the target part; the region cue 'at top of culm' is slot 1 (distal region).",
+  "reason": "The spikes are crowded together at the top of the culm: an arrangement quality of the axis towards the spikes, which pattern 16 represents; no rule grounded 'congregated'.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03083",
+  "decision": "missing_term",
+  "target": "connective appendix",
+  "fix": "Add a FLOPO anatomy class 'connective appendix': an outgrowth or appendage of the anther connective (PO:0009068), part of the connective, as in Melastomataceae; then '2 lobe(s) ventral' is a count (pattern 03) of its lobes with the appendix as container.",
+  "reason": "The structure is a count of lobes of a named structure, but the structure ('appendix of the connective') has no PO or FLOPO class, so the container cannot be grounded.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03084",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "This is a count of bracts with the pedicel as bearer_container (PO:0009052); what is missing is the reading of 'subtended by ... N + part' as that container relation ('each [pedicel] subtended by 2 minute bracts'), which pattern 09 lists as not read ('subtended by'). Add it as a container cue rather than as a relational quality.",
+  "reason": "Count 2 of bracts per pedicel: the counted part and the number are there, only the container phrase 'subtended by' is unrecognised.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03085",
+  "decision": "existing_pattern",
+  "target": "docs/odp/01-approximate-value.md",
+  "fix": "Add the spelling/word rule 'suborbiculate' and 'orbiculate' -> orbicular PATO:0001934 (orbiculatus/orbiculate are its synonyms; the lexicon lists only 'orbicular') with the 'sub-' cue giving value_qualifier approximately; the second value 'ovate' then makes the statement a continuum 'suborbiculate to ovate' with the reviewed pair.",
+  "reason": "'Suborbiculate' is orbicular, approximately: exactly the pattern's wording ('sub-'), but neither the word nor its prefix form ground to a class.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03086",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "Read the position word that precedes the count ('apex 2-toothed', 'apex 3-5-toothed') as count_position kind at_region with the apex as landmark; the toothed -> tooth row of config/flora_counted_parts.tsv and the count itself are already read.",
+  "reason": "A count of teeth at the apex is the pattern's own example ('teeth 30-75 per side'); here only the cue 'apex' before the number was not taken as the position.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03087",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "Attenuate is in config/pato_lexicon.tsv (PATO:0001982) and needs no unit; the row was held because '25 mm long' of the same clause was taken as the value of the shape. A unit is required only when the quality is an attribute of the catalogue (length, width, diameter) - add that guard, and ground 'attenuate' to PATO:0001982 for the sepal.",
+  "reason": "A shape quality beside a length of another attribute is not a measurement without a unit; the quality exists and the statement is annotatable as it stands.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03088",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Add '±' and '+/-' (with or without 'c./ca.') to the upper-bound cue alternation of gates.UPPER_BOUND_EVIDENCE, which currently lists only 'to c.|ca.|about|approximately|nearly|almost'; 'shrubby to ± 1.5 m' then reads as value_high 1.5 m with the cue stored.",
+  "reason": "'To ± 1.5 m' is an upper bound with an approximation mark, the same construction as 'to c. 2 m' that the pattern reads.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03089",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Same cue gap as P03088: add 'to ±' to UPPER_BOUND_EVIDENCE; the first number of '4 × 3 cm' is the length and the second the width (pattern 11 is not needed here, the flora gives both), so the record is value_high 4 cm on length and value_high 3 cm on width, both no phenotype range of the usual kind.",
+  "reason": "'To ± 4 × 3 cm' is a bounded measurement with the approximation mark after 'to'; only the cue list is missing the mark.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03090",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "The continuum ('elliptic to oblong', 'elípticas a oblongas') is implemented as a reified qualitative_value_relation; what is missing is the Spanish/Portuguese connector 'a' as a continuum cue (only 'to' and the dash are read) and reviewed value pairs for elliptic PATO:0000947 - oblong PATO:0000946.",
+  "reason": "Both values ground (PATO:0000947, PATO:0000946) and the construction is the continuum the context document records; the connector between them is not recognised.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03091",
+  "decision": "existing_pattern",
+  "target": "docs/odp/20-measured-extent-of-a-state.md",
+  "fix": "PATO:0000623 exserted is already a row of config/extent_qualities.tsv; what is missing is the grounding rule filament/stamen 'exserted' -> PATO:0000623, without which the quality does not reach the extent table and the number is judged 'not a PATO attribute'. Record: po_id filament PO:0009067, extent 3-4 mm.",
+  "reason": "'Filaments exserted 3-4 mm' is the pattern's own example; the state was not grounded, so the extent was never looked up.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03092",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Add 'to ±' to the upper-bound cues as for P03088/P03089; 'Subshrub to ± 2 m' is value_high 2 m on the whole plant's height, and 'subshrub' is a growth-form value of pattern 21 in the same phrase.",
+  "reason": "A one-sided height with the approximation mark after 'to': the bound pattern covers it, the cue is unknown.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03093",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "Extend count_position with the named-region kind ('in distal half', at_region with a BSPO distal region filler), which the pattern's Limits still hold; the counted part (lobe) and the 'lobed' row are already read, the container being the leaflet segment.",
+  "reason": "'6-23-lobed in distal half' is a count of lobes at a place; the place is a fraction of the part, which the count-at-a-position pattern has as an open case, not as a missing structure.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03094",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "As P03086: take the word 'apex' before the count as count_position kind at_region with the pinna apex as landmark, using the toothed -> tooth row; no model change.",
+  "reason": "'Apex 3-5-toothed' is a count of teeth at the apex, the pattern's construction.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03095",
+  "decision": "existing_pattern",
+  "target": "docs/odp/25-comparison-with-an-implied-counterpart.md",
+  "fix": "The table maps 'paler' to low saturation PATO:0000328, but only the implied-counterpart branch is implemented; here the counterpart is named in the clause ('patterned similar to petiole but in much paler shades'), so add the same reading to pattern 09's comparison table with petiole PO:0009053 (or the rachis' petiole) as towards-target, or make 09 accept 'paler than X' with a named X.",
+  "reason": "A comparative colour whose second term is stated (the petiole) fits pattern 09 with the value of pattern 25's table; the reader only knows 'paler' without a target.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03096",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Add a reviewed bearer/quality rule for the abbreviation: 'd.b.h.' -> stem (trunk) PO:0009047 with diameter PATO:0001334, so that the bearer is not the whole plant and the quality is a member of PATO's attribute list; 'to 80 cm' is then the ordinary upper bound.",
+  "reason": "Diameter is a PATO attribute and 'to' is a supported cue; the row was lost because d.b.h. was transcribed as a diameter of the whole plant, which is not an attribute of the catalogue.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03097",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "Ground 'apically' (already in config/flora_context_words.tsv as kind region, apex) as the count_position landmark of the lobe count instead of dropping it; the lobed -> lobe row and the count are read.",
+  "reason": "'Margins apically 3-lobed' is a count of lobes at the apex; the region adverb is a reviewed cue that the count-at-a-position reader does not consult.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03098",
+  "decision": "existing_pattern",
+  "target": "docs/odp/04-state-of-the-bearer.md",
+  "fix": "Glabrescent is a FLOPO value class already added (FLOPO:0991052, with 'glabrate' as its synonym); its definition names development, but the statement needs no stage context, and 'young' is a reviewed bearer_quality (PATO:0000309) valid for a shoot. Add the grounding rule glabrescent -> FLOPO:0991052 and require a stage cue only when the source has one.",
+  "reason": "Two annotatable statements ('young shoots' state, 'glabrescent' pilosity) were held because the value's definition mentions a stage that the source does not state.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03099",
+  "decision": "new_pattern",
+  "target": "comparison_with_the_rest_of_the_set",
+  "fix": "Record: po_id glume, quality PATO:0000587 decreased size, towards the same class glume marked implied with a set cue ('others'/'the rest') instead of a counterpart position. OWL: has part some (glume and has characteristic some (decreased size and towards some glume)); RDF: fb:towards obo:PO_0006025 ; fb:towardsImplied true ; fb:setText 'than others'. It is pattern 25 without counterpart_position, so its SPARQL rule (bearer and target may coincide) needs the set mark.",
+  "reason": "The basal glumes are compared with the other glumes of the same spikelet; pattern 25 reads an implied counterpart only when it has an opposite position, and the ranks here are basal vs the rest of the series.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03100",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Twining FLOPO:0991411 exists with stem PO:0009047 among its bearers and growth-form rule Q12; what is missing is the adjective+part form ('Twining stems', not a habit noun): add 'twining/climbing <part>' as a rule that puts the value on the stem rather than holding for a class without EQ signature.",
+  "reason": "The statement is the pattern's construction with the part written after the adjective; the old reason (class without EQ signature) no longer applies since pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03101",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "The cue 'to' is supported, but the lookbehind of the bare-'to' branch of gates.UPPER_BOUND_EVIDENCE allows only a letter, comma, semicolon or '(' before the space, so 'bract(s) to 10 mm' fails; allow ')' and ']' in the lookbehind.",
+  "reason": "A plain upper bound ('to 10 mm long') whose cue is invisible only because the preceding character is a closing parenthesis.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03102",
+  "decision": "existing_pattern",
+  "target": "docs/odp/20-measured-extent-of-a-state.md",
+  "fix": "Add a row to config/extent_qualities.tsv: torsioned PATO:0002445 (rule C192 contorted = twisted) - 'the number of turns', counted in 'times'; the record keeps extent 1.5-2 with unit 'times' and no phenotype class, as for every extent.",
+  "reason": "'Twisted 1.5-2 times' is a state with a number that measures the state, which is what the extent pattern exists for; only the table row is missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03103",
+  "decision": "existing_pattern",
+  "target": "docs/odp/12-part-of-qualified-whole.md",
+  "fix": "The transcribed quality is a part word: ground 'hairs' to trichome PO:0000282 as the bearer with the fruit PO:0009001 as bearer_container (the fixed-whole rule of pattern 12) and length PATO:0000122 as the quality, so 'hairs 0.1-0.2 mm' is a measurement of the trichomes of the fruit.",
+  "reason": "The measurement is of the indumentum, not of the fruit; a part as measurement bearer inside its whole is a rule the annotator has, but 'hairs' was left as the quality and could not ground.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03104",
+  "decision": "missing_term",
+  "target": "oral seta",
+  "fix": "Add a FLOPO anatomy class 'oral seta': one of the bristles borne at the mouth (oral side) of a bamboo leaf sheath, part of the leaf sheath (PO:0020104/leaf sheath); PO has no class for it and 'setae' was rejected as a generic part. With the bearer, 'several' is pattern 13 (count_word several).",
+  "reason": "The count word 'several' is read (pattern 13), but the counted part itself has no PO or FLOPO class, so the row is held for a non-length 'number'.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03105",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "Subpercurrent FLOPO:0991394 ('extending through most of the structure but ending below its apex') is already in config/flopo_flora_value_terms.tsv; add a grounding rule 'ending (shortly) below X' -> FLOPO:0991394 with the named X (leaf apex PO:0020137) as the towards-target, as pattern 09 does for other relational values.",
+  "reason": "The wording is a relation to the leaf apex whose value class exists; only the reading is missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03106",
+  "decision": "existing_pattern",
+  "target": "docs/odp/18-position-of-the-bearer.md",
+  "fix": "Add 'proximal' and 'distal' as position words of a series (proximal -> lower FLOPO:0991377, distal -> upper FLOPO:0991376, as the table has basal/lower and upper); the bracts are then 'lower bracts ... divided to base', and 'to base' is the depth of the division kept as the extent of the split (pattern 20).",
+  "reason": "'Proximal divided to base' picks out the lower members of a bract series; 'proximal' is a reviewed region cue but not a position value, so the statement had no bearer.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03107",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Add the synonym rule 'oval' -> ovate PATO:0001891 (oval is listed as its synonym in config/pato_lexicon.tsv) and read 'broadly' as a degree word that does not change the value; then 'broadly oval or suborbicular' is 07a on shape once 'suborbiculate' also grounds (see P03085), or 07b with a reviewed pair (ovate, orbicular) in config/flora_union_pairs.tsv.",
+  "reason": "Both alternatives are shape values that the lexicon holds; one (oval) had no rule and the pair was not reviewed, so the row stayed a taxon-level alternative.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03108",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "Add a reviewed rule of kind negated_value: 'ecarinate/ecarinada/ecarinate' -> not keeled (negation of PATO:0002522 keel-shaped, as rule C239 'unlobed' negates lobed) with negation_scope quality, and add the Spanish/Portuguese privative prefix 'e-' to gates.NEGATION_EVIDENCE.",
+  "reason": "The privative 'e-' states the absence of a quality of the bract, which pattern 15 covers (negation_scope quality); only the word is unknown to the cue list.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03109",
+  "decision": "existing_pattern",
+  "target": "docs/odp/12-part-of-qualified-whole.md",
+  "fix": "The count itself is read ('tepals 6'); the stage phrase 'Female flowers' names the whole of which the tepals are parts, so it belongs in bearer_whole with PATO:0000383 female. The data-model rule whole_with_bearer_container forbids a container beside a whole, which stops exactly this case: allow the whole's class as the container of a count.",
+  "reason": "A part count under a qualified whole is pattern 03 inside pattern 12; the annotator had no reading for a count with a whole, so it fell back to the stage context.",
+  "confidence": "high"
+ },
+ {
+  "id": "P03110",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "Both values ground (erect PATO:0000622, semi erect PATO:0002260 in config/pato_lexicon.tsv); what is missing is the Portuguese/Spanish connector 'a(s)' as a continuum cue ('erecta(s) a(s) suberecta(s)' = erect to suberect) and a reviewed pair row for erect - semi erect.",
+  "reason": "The construction is the continuum between two values of one attribute, which the context document records; only the connector and the pair are unknown.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03111",
+  "decision": "new_pattern",
+  "target": "synchrony_of_a_process",
+  "fix": "Reify the process and state the synchrony of it: record bearer inflorescence PO:0009049, quality synchronous PATO:0000695, process cue 'opening' with the part process 'flower opening'; RDF fb:quality obo:PATO_0000695 ; fb:process 'flower opening' ; fb:processPart obo:PO_0009046. OWL: has part some (inflorescence and has characteristic some (synchronous and towards some (flower opening and has part some flower))), so that 'flowers all opening at once' is not confused with 'flowers open'.",
+  "reason": "A synchrony among the processes of many parts: no pattern covers a process, and PATO's synchronous is a quality of a process, not of a part.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03112",
+  "decision": "transcription_error",
+  "target": "puberulent",
+  "fix": "Transcribe 'puberulent' and ground it to FLOPO:0991049 puberulent (its exact synonym, already a reviewed flora value) instead of pubescent PATO:0001320; the quality covers the fine short hairs of the capsule and needs no alternative or union.",
+  "reason": "The source says 'puberulent', the transcription says 'pubescent'; the specific class exists, so the value must be corrected rather than held.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P03113",
+  "decision": "existing_pattern",
+  "target": "docs/odp/19-lower-bound-on-the-maximum.md",
+  "fix": "Read 'to over' / 'to above' as the cue of maximum_at_least (strict), including when a qualitative lower end precedes it ('very short to over 15 cm'); the record keeps no value range, and 'very short' is a separate indefinite statement (pattern 13/00) if it is kept at all.",
+  "reason": "'To over 15 cm' is the pattern's own wording ('to over 2 m'); the leading 'very short' defeated the cue, which is a cue-word gap, not a new structure.",
+  "confidence": "medium"
+ }
+]

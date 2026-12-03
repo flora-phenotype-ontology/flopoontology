@@ -1,0 +1,322 @@
+[
+ {
+  "id": "P02800",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "The shape is an ordinary value, not a measurement: annotate fruit PO:0009001 shape PATO:0000052 with globose as spherical PATO:0001499 (rule C130 of flopo2/ingest/collenette_normalization.tsv already reads globose = spherical). Only the diameter 'up to 5.5 cm' in the same clause is pattern 02, on fruit with diameter and an inclusive upper bound; drop the 'missing unit' hold for a record whose value has no number.",
+  "reason": "globose is a shape value already grounded to spherical PATO:0001499; nothing in the statement needs a unit.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02801",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "The whole phrase 'climbing shrub' is already a row of flopo2/ingest/ncvc_normalization.tsv (Q11, climbing shrub → whole plant climbing FLOPO:0991108). The annotator sent it to the primitive FLOPO:0985031 class instead; route it to the Q11 rule. 'large' and 'deciduous' are separate statements (size, and deciduous PATO:0001731).",
+  "reason": "Growth-form nouns are pattern 21 and 'climbing shrub' has a reviewed rule of its own.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02802",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Split '1-lobado' with the counted-parts table: add the Spanish ending 'lobado/lobada' (and French '-lobé(e)', '-lobée') → lobe to config/flora_counted_parts.tsv next to 'lobed'. Bearer: lobe of the calyx limb (the calyx limb, FLOPO:0986093, of the Aristolochia calyx), count 1, container the limb of the perianth. '20-30 cm or more long' on the same structure is pattern 05 with pattern 19 for 'or more'.",
+  "reason": "This is the 'N-xed' count construction, only in Spanish; the ending is missing from the table, not the pattern.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02803",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "The phrase is the fixed moss-template absence of propagules: annotate gemma PO:0025614 present (PATO:0000467), negated, negation_scope absence, exactly as the previous review's P00008 in curation/opus-review-2026-11-14/patterns.tsv decided ('specialized asexual reproduction lacking'). Add the wording to a rule so that 'Specialized asexual reproduction absent' is read as the absence, not as a process.",
+  "reason": "Absence is pattern 15; the part (gemma PO:0025614) exists and the previous review already ruled on this phrase.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02804",
+  "decision": "missing_term",
+  "target": "bilobed",
+  "fix": "'usually slightly 2-lobed' is the whole word bilobed PATO:0002214 (slightly 2-lobed, not a count at a position). Add a rule reading '2-lobed' / 'two-lobed' as PATO:0002214 on the leaf apex PO:0020137, and keep 'usually' and 'slightly' as frequency and degree cues in RDF. A count at a position (pattern 14) is wrong here, so no per-position slot.",
+  "reason": "The transcribed 'lobe amount' misreads a compound shape word that has its own PATO term; the lexicon entry for the word '2-lobed' is what is missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02805",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave unannotated. There is no stage or condition word in the statement, so developmental_stage_context is the wrong reason; the filament length is an ordinary pattern-00 measurement (filament PO:0009067 length PATO:0000122 1.2-1.3 mm) if the row is re-queued, and the stamen and staminal tube lengths in the same clause are separate records.",
+  "reason": "The statement itself is a plain measurement with nothing stage-like about it: the hold was raised for the wrong reason and should not become a new pattern.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02806",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Add the pair elliptic PATO:0000947 / ovate (ovoid) PATO:0001891 to config/flora_union_pairs.tsv as an accept (07a union of two shape values on petal PO:0009032), since both are shapes and a reviewed pair is what 'explicit_disjunction' lacks. Keep 'ou' as the cue and the petal length 1.5 mm and the pubescence as separate statements.",
+  "reason": "Two values of one attribute joined by 'ou' is a plain 07a union; only the reviewed pair row is missing.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02807",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'few to many' is an indefinite count: branch PO:0025073 with amount PATO:0000070 present, count_word amount one of few/several/many (the range few-to-many stays in RDF as two words), container whole plant. Add 'few to many' / 'few or many' as a recognised sequence of two INDEFINITE_AMOUNTS words and 'branches' to the counted nouns of the indefinite rule. The alternative-pair table is not the right place.",
+  "reason": "Counts in words are pattern 13; 'few to many' is the same construction as 'seeds numerous' with a range of count words.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02808",
+  "decision": "transcription_error",
+  "target": "trichome PO:0000282, length PATO:0000122",
+  "fix": "The bearer is the hair (trichome PO:0000282) on the lower (abaxial) surface of the leaf lamina, with length less than 0.1 mm (pattern 02, strict upper bound) and the sparse density as a separate qualifier. 'hairs' is a part, not a quality of the leaf; 'less than 0.1 mm' is the length of the hairs.",
+  "reason": "As the previous review's P00004 and P00102: the measurement belongs to the hairs, which were transcribed as the quality of the leaf.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02809",
+  "decision": "not_annotatable",
+  "target": "",
+  "fix": "Leave unannotated. 'not seen' says the spores were not observed in the material, so neither presence nor absence may be asserted (as P00786, P01017, P01048 of the 2026-11-14 review). The run-together 'Sporesnot' should be split as a tokenisation fix so the phrase is recognised as 'not seen' rather than a negation cue.",
+  "reason": "'not seen' is a statement of what the authors observed, not a phenotype of the taxon.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02810",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "'Liana.' is a habit noun with a reviewed rule: quality 'liana' → whole plant lianescent FLOPO:0991412 (rule Q14 of flopo2/ingest/ncvc_normalization.tsv, pattern 21). The annotator still emitted the primitive FLOPO:0900035 / phenotype class without an EQ signature; route the word through the Q14 rule.",
+  "reason": "Pattern 21 covers habit nouns and 'liana' already has its rule to FLOPO:0991412.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02811",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "glandular PATO:0002117 and eglandular (glandular with negation_scope quality) are two states of one hair character; read 'eglandular' as the privative negation (the 'e-' prefix, as rule C206/P00024 in the 2026-11-14 review did for eglandular stems), then form a 07b union over habitedness. Add the pair to config/flora_union_pairs.tsv (PATO:0002117 vs the negated glandular) and add the English 'eglandular' rule; bearer bract PO:0009055 with the hairs as the quality.",
+  "reason": "Alternatives is an existing pattern and 'eglandular' is a negation already handled in a previous review.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02812",
+  "decision": "new_pattern",
+  "target": "extent of a state measured beyond another part",
+  "fix": "Slots: bearer filament PO:0009067 (or the filament tube), the state exserted PATO:0000623, the measurement 4-8(-12) mm of the projecting portion, and the landmark beyond which it projects (the corolla tube, PO:0009059 with a tube region). OWL: has part some (filament and has characteristic some (exserted and towards some corolla tube)); RDF: fb:extentLow/High (with the extreme in parentheses) and fb:landmark the corolla tube, the cue 'exserted ... from' kept. This is pattern 20 with a named landmark, which pattern 20 explicitly drops.",
+  "reason": "Pattern 20 records an exsertion length but its limits say the part beyond which the part projects is dropped, so the construction needs its own pattern.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02813",
+  "decision": "missing_term",
+  "target": "tridentate",
+  "fix": "'3-denté' is the compound word tridentate, a tooth-bearing shape quality like dentated PATO:0001205, not a count at a position. Add tridentate as a FLOPO flora value under PATO:0001205 dentated (bearers: corolla, corolla tube, PO:0009059/PO:0009046), then annotate the corolla tube tridentate at the apex (region apex) with 'très courtement' as a degree cue in RDF.",
+  "reason": "The structure is a value of the corolla tube; the word 'tridentate' has no term, so it fell to the count reader.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02814",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "The reason is wrong: 'lisses' is not a measurement needing a unit. Add the French rule 'lisse(s)' → smooth PATO:0000701 (the same reading as the French 'glabre' and 'lisse' in the branch texture clauses) and annotate branch PO:0025073 texture smooth. The diameter 'de 1,5-2 mm' in the same clause is a separate pattern-00 measurement.",
+  "reason": "A texture value in a word; the lexicon rule for French 'lisse' is missing, not a unit.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02815",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Read 'verticils N-flowered': flower count 3-6 with extreme 8 (pattern 05) and container the verticil, which is PO:0025023 collective phyllome structure ('verticil', 'whorl'). The container failed to ground only because 'verticil' was not taken as the whorl class; add the word to the container rules. '10-15 mm apart' is separate (spacing).",
+  "reason": "A '-flowered' count with a PO container exists; only the container word 'verticil' did not ground.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02816",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "asymmetric is a value already in the lexicon (PATO:0000616 asymmetrical, synonyms asymmetric/asymmetry), as rule C236 inequilateral → asymmetrical shows. Annotate sepal PO:0009031 shape asymmetrical; there is no measurement and no unit, so the 'missing unit' hold does not apply. The sepal length, connation and colour in the same clause are separate records.",
+  "reason": "A shape value that the lexicon already carries.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02817",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "'Vines' is a habit noun with the reviewed rule Q13 (vine → whole plant climbing FLOPO:0991108; the previous review's P00253/P00077 make the same call), and 'woody' is a second statement (ligneous PATO:0002348) on the whole plant. The annotator missed the rule and sent the phrase to the primitive FLOPO:0985032 class.",
+  "reason": "Pattern 21 and the Q13 rule of flopo2/ingest/ncvc_normalization.tsv already cover 'Vines'.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02818",
+  "decision": "missing_term",
+  "target": "trifid",
+  "fix": "'3-fida' is the compound word trifid (a quality, cf. PATO:0001784 bifid/bifurcated). Add 'fid' as a quality reading to the lexicon ('N-fid' → trifid for 3, quadrifid for 4) and annotate the upper glume (PO:0006004, 'gluma superior') trifid at the apex, region apex. The count reader must not split 'trifid' into a lobe count.",
+  "reason": "The ending 'fid' is a shape value (trifid), and no trifid term exists; the counted-parts table's 'fid' → lobe row sends it to a count instead.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02819",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "seeds numerous is exactly the wording of pattern 13: seed PO:0009010 present, count_word amount many (INDEFINITE_AMOUNTS already lists 'numerous'), container berry (fruit PO:0009001). The annotator missed the indefinite rule and hit count_or_non_length_measurement; send it to the count-word reader.",
+  "reason": "The pattern's own example; no new term or pattern is needed.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02820",
+  "decision": "existing_pattern",
+  "target": "docs/odp/24-before-or-after-a-stage.md",
+  "fix": "Read 'lors de la fructification' as the fruit development stage PO:0001002 with present_during, so the flowering part (inflorescence axis, PO:0009049 or its axis) has length up to 15 cm during fruiting; add 'lors de la fructification' and 'à la fructification' to config/flora_context_words.tsv as French stage rows beside 'at fruiting'. This is the fixed phrase for stage timing, not a process.",
+  "reason": "The stage wording is the reviewed stage table's job; the French row for fruiting is what is missing.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02821",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "entire PATO:0001412 and serrulate FLOPO:0991081 are already an accepted pair in config/flora_union_pairs.tsv ('entire or serrulate'), and the margin is the leaf margin PO:0020128 at the apex (pattern 18 region). Build the 07a union; 'usually' and 'only ... at apex' stay in RDF as frequency and region cues.",
+  "reason": "The exact pair is in the reviewed union table; the annotator missed the union and left a taxon-level alternative.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02822",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, surface/region)",
+  "fix": "'prominent' is a reviewed value (PATO:0001482 prominent; rule C320-C322), and 'beneath' is a row of config/flora_context_words.tsv giving the leaf lamina abaxial epidermis PO:0000049 (or the midvein of the abaxial side). Annotate midrib (leaf midvein PO:0020139) prominent on the abaxial surface; the 'developmental_stage_context' reason is wrong and 'prominent' is not a stage. The impressed/prominent contrast of the same clause are two records.",
+  "reason": "Surface scoping and the prominent value already exist; the statement is a plain part-and-quality.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02823",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "The part is 'loge pollinique', which is PO:0025277 pollen sac (theca, PO:0009069 anther theca); the container is the anther branch ('chaque branche' of the bifid filament). Annotate pollen sac count 1 with container the filament branch, i.e. the stamen filament PO:0009067. The only gap is the French container phrase 'chaque branche'; it grounds to the filament from the clause.",
+  "reason": "'une seule loge pollinique' is a count of one with a container named in the same clause; pattern 03 only failed to ground the container.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02824",
+  "decision": "missing_term",
+  "target": "obliquely bilobed (of a leaf apex)",
+  "fix": "'oblicuamente 2-lobado' is bilobed PATO:0002214 on the leaf apex with the lobes oblique (the apex asymmetrically divided); add the rule '2-lobado / 2-lobed' → bilobed and annotate the leaf apex PO:0020137 with oblique orientation PATO:0002481 as the second quality, or a FLOPO value 'obliquely bilobed'. It is not a count at a position.",
+  "reason": "The word is a shape value (bilobed) with a manner word; no term covers the oblique bilobed apex, so it fell to the count reader.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02825",
+  "decision": "new_pattern",
+  "target": "behaviour of a part at dehiscence",
+  "fix": "Slots: bearer the fruit valve PO:0025228, the state coiled (PATO:0000404, and its kind torsioned), and the stage after dehiscence (PO stage, present_after via pattern 24, which here has no PO stage of its own). OWL: has part some (valve and has characteristic some coiled) and present after the fruit-dehiscence stage; RDF keeps 'the valves coiling' as the cue. The previous review's P00318 ('curling spirally after dehiscence') accepted the same reading for valves, so the missing piece is a reusable name for the valve-behaviour-at-dehiscence construction rather than a term.",
+  "reason": "A part's behaviour written as a verb with a stage; pattern 20/24 cover the pieces but not the construction as such.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02826",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "The reason is right but the pattern exists: count of female spikes (spike inflorescence PO:0030117 with the bearer state female) 1-3 per leaf axil, count_position kind per_axil with the leaf axil PO:0009023 as landmark; the transcription put the place in the entity slot (as the previous review's P00026, which called this a transcription error). Re-transcribe with the inflorescence as bearer and the axil as position.",
+  "reason": "Counts at a position are pattern 14, and the earlier review already handled this exact wording.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02827",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, region)",
+  "fix": "'à la base' is a region row of config/flora_context_words.tsv (kind region, base), so the petiole PO:0020038 purple FLOPO colour at its basal region; add the French cue 'à la base' and keep the colour 'violacé' in the lexicon ('violaceous' → purple FLOPO:0988008). The stage reason is wrong: 'à la base' is a place, not a stage.",
+  "reason": "The place-on-the-part slot already exists and the French region cue is the only gap.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02828",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "'rudimentaires' is vestigial PATO:0000588 (rule C234, and the previous review's P02125, which warns that 'rudimentary' must not be read as a negation). Annotate carpel PO:0009030 vestigial, in the male flower (pattern 12 with the flower state male); the negation_cue reason is a misreading.",
+  "reason": "Vestigial is an existing value with an existing rule; the clause affirms the carpels rather than negating them.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02829",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "stamens exserted is the state exserted PATO:0000623 on stamen PO:0009029 (the union pair included/exserted already uses FLOPO:0991121 and PATO:0000623). There is no number, so no unit is needed and the 'missing unit' hold is wrong; annotate the state, with 'exserted beyond the corolla' as an implied target in RDF only.",
+  "reason": "Exserted is a plain positional state with a term; nothing in the statement is a measurement.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02830",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "'3(-5)-veined' is the 'N-xed' count on the tepal PO:0009033: vein count 3 with extreme 5 (pattern 05 for the parenthetical extreme), container the tepal, ending 'veined' → vein already in config/flora_counted_parts.tsv. The transcribed 'petal' should be tepal (the flora says 'tepals'); the unit 'count' is set by the pattern, so no missing unit.",
+  "reason": "The count-in-a-word pattern covers 'veined' and the parenthetical extreme is pattern 05.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02831",
+  "decision": "missing_term",
+  "target": "imparipinnate",
+  "fix": "Add imparipinnate as a FLOPO value under PATO:0000410 pinnate (a pinnate quality with a single terminal leaflet, i.e. an odd number of leaflets), and the sister paripinnate. Then annotate leaf PO:0025034 imparipinnate; the '4-6 pairs of opposite or sub-opposite leaflets' is a jugate count (pattern 03) and 'and a terminal leaflet' is the definition of the word, not a second statement. PO names odd-pinnate/even-pinnate only in a comment, so the value must be FLOPO's.",
+  "reason": "'imparipinnate' is a standard leaf-architecture value with no PATO or FLOPO term; the structure is otherwise the basic pattern.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02832",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "The pattern exists: split '3-lobed' with the counted-parts table into lobe count 3, but the bearer is the lip (label) of the orchid, FLOPO:0980978 labellum / FLOPO:0986028 labellum lobe, with the apex as region (pattern 18), not the leaf apex of the clause. Since the compound word 'trilobed' has its own term (PATO:0002241), use trilobed on the labellum as the previous review's P00181 did for '2-lobée'.",
+  "reason": "A 'N-lobed' compound either splits (pattern 03) or grounds to trilobed; the miss is in the bearer, not the pattern.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02833",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "'subtended by' is a relation of the fruit to the bracts: annotate bract PO:0009055 non-deciduous (persistent, PATO:0001732) towards the berry (fruit PO:0009001, pattern 09 with the bract as bearer and the fruit as target), or the fruit with 'enclosed by/surrounded by' PATO:0005016 towards the persistent bracts. Pattern 09 lists 'enclosed by, surrounded by' and the previous review's P00006 ('crowned by the persistent calyx') reads the same construction. Add 'subtended by' to the cue table of pattern 09, which its limits section still lists as unread.",
+  "reason": "The relation words are in pattern 09's cue list except 'subtended by'; the fix is a cue row, not a new pattern.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02834",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md (negation)",
+  "fix": "'eglandular' is the privative negation covered by pattern 15 / the negation rules; the previous review's P00024 added the English 'e-' prefix rule (eglandular stem → stem not glandular, negation_scope quality, value PATO:0002117). Apply that rule to the stem PO:0009047 here; 'or lightly glandular-villous' makes it an alternative with its own frequency (pattern 08) and is a second operand.",
+  "reason": "The negation of a quality is an existing pattern, and the same word was already resolved in the 2026-11-14 review.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02835",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "'1 or 2 deep notches' is notched PATO:0001495 (already the value in the union-pair table with entire/unstructured) with an alternative count of notches 1 or 2, on the glandular rim of the cyathium involucre (involucre PO:0009100, rim as region). Read it as notched with a count operand (pattern 03 + 07 over counts) rather than a disjunction of values; 'occasionally' is a frequency cue.",
+  "reason": "The value 'notched' exists and two alternative counts of one notch character is the existing alternatives-of-one-attribute construction.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02836",
+  "decision": "existing_pattern",
+  "target": "docs/odp/13-indefinite-count.md",
+  "fix": "'other striae few' is an indefinite count: stria (a FLOPO anatomy part of the lamina; the 'striae' of a fern lamina) present, count_word amount few, 'other' as a series word. The word 'striae' needs a bearer rule to a part class (a stria of the lamina), which is the missing piece; the count itself is pattern 13, not a presence statement.",
+  "reason": "A few/many count is pattern 13; the only gap is the bearer class for 'stria'.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02837",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "'basal membrane none' is a negation of the endostome basal membrane, FLOPO:0986125 (in config/flopo_anatomy_support_id_registry.tsv), present and negated, negation_scope absence. The part exists and the module states that the basal membrane is absent; the 'negation cue not in span' hold is because 'none' is not yet a cue — add 'none' (and 'aucune') to the absence cues of pattern 15.",
+  "reason": "Absence of a part is pattern 15; 'none' is an absence cue, not a presence statement.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02838",
+  "decision": "existing_pattern",
+  "target": "docs/odp/04-state-of-the-bearer.md",
+  "fix": "'in early anthesis' is the flowering stage PO:0007616 (row 'at anthesis'), so the inflorescence has the shape corymbose (corymb inflorescence present, PO:0030124, or the corymb-like value) during that stage; 'early' is a stage qualifier kept in RDF and 'soon much elongating' is a separate statement. Add 'in early anthesis' as a stage row of the kind A table.",
+  "reason": "The stage table covers 'at anthesis' and 'in flower'; the early-anthesis wording is a missing row of an existing pattern.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02839",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "narrow and broad are alternative width values: decreased width PATO:0599 and increased width PATO:0600 / broad PATO:0002359 on bract PO:0009055, with '1-9' as the count of bracts in the same clause (pattern 03). Add the pair narrow/broad to config/flora_union_pairs.tsv (accept) — the 'narrow or broad and blunt bracts' clause is the standard alternative of one width attribute.",
+  "reason": "A plain 'or' between two width values; only the reviewed pair row and the 'narrow' rule are missing.",
+  "confidence": "medium"
+ }
+]

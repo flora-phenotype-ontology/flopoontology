@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00223",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Artemisia hyperborea",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "stem-leaves smaller",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "smaller",
+   "context": "ves numerous, 2-4 cm. long, finely silverytomentose, twice pinnatifid into appro.ximate linear divisions; primary divisions 5-7, the secondary ones mostly 3-5; stem-leaves smaller, less divided, the primary divisions often entire; heads mostly conglomerate in a short spike at the end of the stems a",
+   "id": "P00223"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "comparison with an implied second term",
+   "fix": "Slots: bearer (cauline leaf, FLOPO:0991117 position), relative quality (decreased size), and an implied target resolved from the previous clause (the basal leaves). OWL: has part some (leaf and has position some cauline and has characteristic some (decreased size and towards some (leaf and has position some basal))). RDF: fb:towards plus fb:targetResolvedFrom with the cue offsets.",
+   "reason": "The second term of 'smaller' is not stated. It is the leaves described just before."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "comparative size with an implied second term (the basal leaves)",
+   "fix": "'stem-leaves smaller' compares the stem leaves with the leaves described before (the basal leaves). It would need the implied-target reading: leaf with cauline position FLOPO_0991117, decreased size PATO_0000587 towards a basal leaf. Kept out because the target is not stated and 'smaller' alone was rejected in the 2026-11-13 review.",
+   "reason": "Comparative size without its second term in the statement."
+  }
+ },
+ {
+  "key": "patterns:P00081",
+  "item": {
+   "flora": "usda-plants",
+   "taxon": "Juniperus scopulorum Sarg.",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "rounded crown to pyramidal",
+   "transcribed_entity": "crown",
+   "transcribed_quality": "rounded",
+   "context": ") is a medium sized dioecious or rarely monoecious tree from 10-20 m (33-66') tall (M c Gregor et al. 1986, Stephens 1973). The evergreen tree is scraggly with rounded crown to pyramidal. The bark is dark reddish-brown to grayish in color, thin, fibrous, and usually shreds with age. Leaves are green or bl",
+   "id": "P00081"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (continuum)",
+   "fix": "Ground 'crown' of a tree to shoot system PO:0009006 (synonym 'tree crown'). Rejoin the detached 'to pyramidal' with 'rounded crown' and read it as a continuum from rounded to pyramidal PATO:0002336. 'scraggly' is vague and is dropped.",
+   "reason": "Crown shape as a continuum between two comparable 3-D shapes. The structure exists; only the split wording 'rounded crown to pyramidal' blocked it."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "crown (tree crown): the branched, leafy part of a tree carried on the trunk — a FLOPO anatomy class part of shoot system PO:0009006",
+   "fix": "With the crown grounded, the statement is the existing continuum between rounded and pyramidal PATO:0002336, with 'to' as the transition cue. The same class is needed for 'crown narrowly conic' and for crown width/depth statements across the floras.",
+   "reason": "Neither PO nor FLOPO has a class for the crown of a tree (PO's 'crown' is the Poaceae crown and the crown root), so neither the continuum nor the plain pattern can be applied to the bearer the flora names."
+  }
+ },
+ {
+  "key": "patterns:P00140",
+  "item": {
+   "flora": "flora-guianas",
+   "taxon": "Chamissoa altissima Kunth",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Climbing liana",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Climbing liana to 15(-20) m or more; stems glabrous or puberulent. Petiole: Petiole to 6.5 cm long; blade elliptical, ovate or lanceol",
+   "id": "P00140"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Same rule as P00139: 'climbing liana' becomes whole plant + climbing FLOPO:0991108 (and woody). Height '15(-20) m' is pattern 05.",
+   "reason": "The climbing value class exists. The habit-class rule held the statement."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "climbing (adjective) and liana (noun) as habit words → rule to climbing FLOPO:0991108",
+   "fix": "Add the adjective 'climbing' and the noun 'liana' as whole-plant habit words for FLOPO:0991108 (whole plant PO:0000003), like the 'climber', 'liane' and 'twining' rules proposed in the earlier review. The height 'to 15(-20) m or more' is a separate measurement (patterns 02 and 05).",
+   "reason": "The quality is in the ontology ('climbing', whose bearers include liana and vine) but the word has no rule, which is why the row was held for a missing EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00207",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Yushania rugosa",
+   "reason": "measurement_missing_unit",
+   "statement": "initially brown setulose",
+   "transcribed_entity": "stem",
+   "transcribed_quality": "pubescence",
+   "context": "urple spotted, terete, 12–18 cm, white powdery below nodes, glabrous; wall 1.5–2.3 mm thick; supra-nodal ridges weakly prominent; sheath scar weakly prominent, initially brown setulose. Branches 1 per node, nearly as wide as culm. Culm sheath persistent, triangularly narrowly rounded, leathery, base spa",
+   "id": "P00207"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "bearer: sheath scar (culm node), not stem",
+   "fix": "The bearer is the sheath scar at the culm node. 'initially' is in the context table (young). 'setulose' has no rule yet; ground it as setose PATO:0002289, approximately. Colour brown is a second statement.",
+   "reason": "The hairs are on the sheath scar, not on the culm. The reason 'measurement_missing_unit' does not apply."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/04-state-of-the-bearer.md",
+   "fix": "Read 'initially' as young PATO:0000309 (it is already a bearer_quality row of flora_context_words.tsv) and 'brown setulose' as brown PATO:0000952 with setulose -> setose PATO:0002289 (a rule to add: 'setulose' = covered with small bristles, as strigillose -> strigulose). No measurement is missing a unit.",
+   "reason": "No number is involved: the stage word 'initially' and a colour plus an indumentum quality. Both readings exist or need only a synonym rule."
+  }
+ },
+ {
+  "key": "patterns:P00363",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Actinidia eriantha",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Climbing shrubs",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "climbing shrub",
+   "context": "Climbing shrubs, large, deciduous. Young branchlets, petioles, inflorescences, and sepals densely tomentose with milky-white to dirty y",
+   "id": "P00363"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/flora_value_term_rules.tsv (rule V209 climbing -> FLOPO:0991108)",
+   "fix": "The rule for 'climbing' with bearer whole plant already exists; it did not fire because the phrase is 'Climbing shrubs', whose head is a habit noun. Ground 'shrub' to whole plant PO:0000003 (exact synonym in config/po_lexicon.tsv) and let the habit noun be the bearer of the quality, keeping the noun as cue text. That gives whole plant climbing FLOPO:0991108.",
+   "reason": "Nothing is missing in the ontology: the adjective has a reviewed rule and the habit noun is a PO synonym. This is a grounding rule, not a new term."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "ncvc_normalization.tsv row Q11 'climbing shrub' (and Q10 'climber') still point to the held class FLOPO_0985031. Make them flopo_value FLOPO:0991108 climbing on whole plant PO:0000003, as rules R1297, R1610 and R2016 already do for liana-like. The shrub part is a separate habit statement. The 2026-09-18 curator decision to hold climbers was made before FLOPO:0991108 existed, so a curator should confirm this change.",
+   "reason": "Climbing is a reviewed FLOPO value of the whole plant."
+  }
+ },
+ {
+  "key": "patterns:P00174",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Piper boehmeriifolium var. glabricaule",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "Subshrubs to more than 1.5 m high",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "Subshrubs to more than 1.5 m high, glabrous except for rachis and bases of bracts. Stems terete, usually smooth. Petiole 3-6 mm on wider side; leaf blade",
+   "id": "P00174"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "'to more than 1.5 m high' is a strict lower bound on height (value_low 1.5, low inclusive false, unit m) followed by an upper-bound cue, so read the bound first and stop; it is not 'to 1.5 m'. Height on whole plant PO:0000003, and 'subshrub' is suffrutescent FLOPO:0987003 / whole plant suffrutescent FLOPO:0987004 as a second record.",
+   "reason": "A 'more than' bound is already in pattern 02; the cue reader took the 'to' of the same phrase as an upper bound."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "bound on the maximum",
+   "fix": "Whole plant height whose maximum exceeds 1.5 m: RDF fb:maxAtLeast 1.5 m, with the cue 'to more than'. OWL carries no data range, because the statement bounds the largest plants, not every plant. 'Subshrubs' is a separate habit record.",
+   "reason": "'To more than X' sets a lower bound on the maximum. It is neither the inclusive bound 'to' nor the strict lower bound 'more than' of pattern 02; this construction is listed as open."
+  }
+ },
+ {
+  "key": "patterns:P00487",
+  "item": {
+   "flora": "illinois-wildflowers",
+   "taxon": "Cosmos bipinnatus",
+   "reason": "count_container_not_grounded",
+   "statement": "about 8 floral bracts in each series",
+   "transcribed_entity": "bract",
+   "transcribed_quality": "amount",
+   "context": " florets are about ¼\" long, bright yellow, and narrowly cylindrical. At the base of the flowerhead, there are floral bracts (phyllaries) in 2 series; there are about 8 floral bracts in each series. The outer floral bracts are green and lanceolate, while the inner floral bracts are purple and ovate. Both types of br",
+   "id": "P00487"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/14-count-at-a-position.md",
+   "fix": "Add a count_position kind per_series (cues \"in each series/row/whorl\"), with the capitulum or involucre as container and phyllary as bearer, about 8 (value_qualifier approximately). A pattern-14 record, so no phenotype class.",
+   "reason": "\"About 8 in each series\" is a count per place of a kind. Pattern 14 lacks the series kind, so the container was not grounded."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "count per unit",
+   "fix": "As P00089/P00104, with a series as the unit: counted part involucral bract PO:0009045, count 8 (approximate, 'about'), unit 'series' with cue 'in each series'. OWL: amount with a data range on 'involucral bract and part of some involucre PO:0009100' in one series; no class for the whole, because 2 series x 8 is not a total. RDF: fb:low/fb:high 8, fb:perUnit \"series\", fb:perUnitText 'in each series'. 'Outer/inner floral bracts' are separate position statements (pattern 18).",
+   "reason": "The number counts the members of each series, not the whole involucre; the position kinds of pattern 14 do not include a series and the count would otherwise be read as the total."
+  }
+ },
+ {
+  "key": "patterns:P00420",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Amaranthus greggii",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "7-10 mm. thick",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "thick",
+   "context": ", thick and fleshy, deep-green, sparingly viscid-puberulent or glabrate, prominently veined beneath; flowers dioecious, in dense stout spikes 5-15 cm. long and 7-10 mm. thick, these interrupted below; bracts ovate, ovate-oblong, or lanceolate, one third to two thirds as long as the calyx, acut",
+   "id": "P00420"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "inflorescence thickness PATO:0000915, 7–10 mm",
+   "fix": "Transcribe the attribute thickness PATO:0000915 (or diameter PATO:0001334) with the range 7–10 mm, not the value word 'thick'. Bearer: spike (inflorescence PO:0009049).",
+   "reason": "A numeric range needs the attribute. 'thick' is a value adjective."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Map the dimension word 'thick' to thickness PATO:0000915 (a rule from 'N mm thick' to the attribute), bearer the spike inflorescence PO:0030117, value 7-10, unit millimetre UO:0000016. 'stout' and 'dense' stay in RDF.",
+   "reason": "The number and the unit are both in the text; only the mapping of the English dimension word to the PATO attribute was missing, as in 'about 7 mm. thick' in the previous review."
+  }
+ },
+ {
+  "key": "patterns:P00437",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Pitcairnia saxicola",
+   "reason": "measurement_missing_unit",
+   "statement": "rojos",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "color",
+   "context": "táceas a subcoriáceas. Flores sésiles o con pedicelos hasta 0.2 cm; sépalos 4-4.5 cm, triangulares, cortamente atenuados, carinados, coriáceos; pétalos 7-8 cm, rojos, sin apéndices; ovario casi súpero.Bosques de coníferas y deQuercus. Ch (Matuda 4226, MEXU); P (Warscewicz s.n., foto F",
+   "id": "P00437"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Spanish 'rojos' is red PATO:0000322 on the petal PO:0009032; no unit is involved. The petal length 7-8 cm in the same clause is a separate measurement (pattern 00 with UO centimetre).",
+   "reason": "A colour word misrouted to the measurement check, as in the calyx colour item of this batch."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "'rojo/roja/rojos/rojas' (es) = red PATO:0000322; a row in botanical_colour_synonyms.tsv",
+   "fix": "Same as P00427: petal PO:0009032 red, using the value rather than the attribute 'color'.",
+   "reason": "This is the same missing Spanish colour synonym."
+  }
+ },
+ {
+  "key": "patterns:P00076",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Myristica umbrosa J. Sinclair",
+   "reason": "count_or_non_length_measurement",
+   "statement": "lateral nerves 16-20(-22) per side",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "lateral nerves",
+   "context": "us or brown, lower surface whitish or greyish, glabrescent, hairs thin, scale-like, less than 0.1 mm; not papillose; dots absent; midrib slightly raised above, lateral nerves 16-20(-22) per side, at 60-80° to the midrib, flat above, brown and contrasting in colour below, lines of interarching and venation indisti",
+   "id": "P00076"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/14-count-at-a-position.md",
+   "fix": "'Per side' is the each_side cue of the pattern (its wording already lists 'teeth 30-75 per side'); add it as a cue row (the previous review rejected 'per side' only as a bearer word) and use secondary leaf vein PO:0020140, already the target of the 'lateral nerve' bearer rule. The record is count 16-20 with extremes 16 and 22 (pattern 05 on a count), container leaf lamina PO:0020039, landmark leaf midvein PO:0020139, no phenotype class.",
+   "reason": "Both the per-side count and the extremes are existing patterns; the cue row and the interaction of an extreme with a count are the missing pieces."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: lateral (secondary) vein, container leaf lamina. Count 16-20 with extreme 22 (pattern 05) at position each side (pattern 14).",
+   "reason": "The noun 'lateral nerves' was put in the quality slot. Pattern 14 covers this exact wording once it is transcribed correctly."
+  }
+ },
+ {
+  "key": "patterns:P00198",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Barbula umbrosa",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "broader at midleaf",
+   "transcribed_entity": "costa",
+   "transcribed_quality": "broader",
+   "context": "sharply differentiated in shape, ovate, margins usually plane, entire, apex narrowly acute, not fragile; costa percurrent or ending a few cells below the apex, broader at midleaf, occasionally weakly spurred, with a low adaxial pad of cells, adaxial costal cells rectangular, 4--6 cells wide at mid",
+   "id": "P00198"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (slot 1, kind C, region)",
+   "fix": "Add 'midleaf / mid-leaf / at midleaf' as a region row (BSPO medial region of the lamina) as was done for 'centre' in the earlier review, then costa PO:0030072 with increased width PATO:0000600 in that region. 'broader' is unary here (broader at a place than elsewhere), not a comparison with a second part, so it must not go to pattern 09.",
+   "reason": "A region of the part, which slot 1 implements; the place word midleaf is missing from the region table."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "position of greatest width",
+   "fix": "Bearer: costa (leaf midvein of the moss leaf). Its greatest width lies at the middle of the leaf. RDF: fb:widestAt 'midleaf'. OWL: has part some (costa and has characteristic some (width and widest at some middle region)) once a value for the position of greatest width exists.",
+   "reason": "This says where the costa is widest, not a comparison with an unnamed part. The construction is listed as open."
+  }
+ },
+ {
+  "key": "patterns:P00375",
+  "item": {
+   "flora": "phytokeys",
+   "taxon": "Hedychium villosum villosum Fl. Ind. (ed. Carey) 1: 12. 1820.",
+   "reason": "numeric_quality_not_pato_attribute",
+   "statement": "unilaterally split upto 5–8 mm",
+   "transcribed_entity": "bracteole",
+   "transcribed_quality": "split",
+   "context": "ular, more or less leathery, densely hairy externally, hairs brown; margin non-ciliate; cincinnus 2–3 -flowered. Bracteoles 1–1.3 × c. 0.25 cm, brown, tubular, unilaterally split upto 5–8 mm, densely hairy externally, hairs brown; margin non-ciliate. Flower 4.7–5.2 cm long, pale yellow, highly fragrant, many ",
+   "id": "P00375"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Read 'split up to 5-8 mm' as two slots, not as a quality with numbers: the quality is split PATO:0001786 (already in config/pato_lexicon.tsv) on the bracteole PO:0009043, and the number is a bounded measurement of the depth of the split, value_low 5, value_high 8, unit mm, with 'upto' as the (inclusive) bound cue. 'unilaterally' is a side (one side of the bracteole) and stays cue text.",
+   "reason": "The numeric quality did not ground because a measurement cannot be the value of 'split'; attaching it as a bounded measurement of the split's depth uses pattern 02 as written."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "depth of division",
+   "fix": "Bracteole PO:0009043 split PATO:0001786. The depth of the split is a length of 5-8 mm on the cleft region: has part some (bracteole and has characteristic some split and has part some (cleft region and has characteristic some (length and has magnitude 5-8 and has value unit mm))). 'Unilaterally' is a lateral position cue. Fractions ('divided 1/3') would use the same slot with a ratio unit.",
+   "reason": "A division measured by its depth. No pattern gives a length to a split."
+  }
+ }
+]

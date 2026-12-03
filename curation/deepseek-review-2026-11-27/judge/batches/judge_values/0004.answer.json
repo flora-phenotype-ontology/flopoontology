@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:base symmetry",
+  "verdict": "neither",
+  "decision": "rejected",
+  "target": "",
+  "reason": "\"Base symmetry\" is a transcribed character heading (region + attribute, as in \"simetria da base assimétrica(s)\"), not a quality value: A maps it to the attribute PATO_0000965 symmetry rather than a value, and B lists two opposite values (PATO_0000616 and PATO_0000632) that a single lexical rule cannot choose between. The heading itself must be rejected so that the stated value (asymmetrical or symmetrical) and the base region are grounded from the text.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:ciliate-serrate",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: two values of one bearer (serrated PATO:0001206 + ciliated margin PATO:0001408)",
+  "reason": "Both serrated (PATO:0001206) and ciliated (PATO:0001408, already used for ciliate margins in rule C136 and config/flora_union_pairs.tsv) are existing qualities that hold of the same margin, so this low-frequency two-value compound (10 statements) belongs to a conjunction pattern rather than a new class.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:swollen at base",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "increased thickness (PATO_0000591)",
+  "reason": "PATO:0001851 swollen is defined as a transient abnormal enlargement and is avoided for normal botanical thickenings (as in the earlier tuberous and turgid decisions). A thickened organ base is PATO:0000591 increased thickness (exact synonym thickened), with 'at base' handled by the region context words.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:round in cross section",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "terete (PATO_0104016)",
+  "reason": "In botanical descriptions of scapes, branchlets, stems and pedicels, 'round in cross section' is the standard meaning of terete (PATO:0104016), matching existing rule C140 ('round' on stems/branches -> PATO:0104016 terete) without needing a new cross-section pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:keel extending",
+  "verdict": "B",
+  "decision": "rule:flopo_value",
+  "target": "percurrent (FLOPO:0991163) [bearer: keel ridge of the sepal or bract]",
+  "reason": "In all occurrences ('keel extending to/near apex'), the statement means the dorsal keel ridge runs the full length to the apex, which is FLOPO:0991163 percurrent (parallel to rule R1015 for 'midvein extending'). Answer A wrongly cites PO:0025327 keel, which is the fused lower petal pair of a papilionaceous legume corolla, not the ridge of a sepal or bract.",
+  "confidence": "medium"
+ },
+ {
+  "key": "values:glandular-fimbriate",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "A glandular-fimbriate margin has fimbriae tipped with glands (122 statements), directly parallel to FLOPO:0991173 glandular-pubescent and FLOPO:0991283 glandular-scaly under PATO:0002311 fimbriated. Answer B's conjunction with PATO:0002117 glandular on the same bearer would say the bract or stipule itself has the morphology of a gland, and 'fringe'/'fimbria' was rejected as a generic part.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:ferruginous-furfuraceous",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "new: conjunction of two values (scurfy FLOPO:0991127 + ferruginous colour of the scales)",
+  "reason": "Both reviewers recognize the pattern (FLOPO:0991127 scurfy, which has furfuraceous as a related synonym, combined with the ferruginous colour of the scales), but Answer A cites PATO:0070059 rusty, which is an iron-oxide oxidation texture quality in PATO rather than a colour.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:chestnut-black",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "black (PATO_0000317)",
+  "reason": "Under FLOPO's colour rules (config/botanical_colour_synonyms.tsv), two-colour compounds not named by ISCC-NBS map to the head (final) colour, so 'chestnut-black' maps to black (PATO_0000317, equivalent to FLOPO:0988011). Answer B cites PATO_0104329 chestnut colour, which is withdrawn in config/colour_backbone_crosswalk.tsv and absent from ont/quality.obo.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:ovate-cuneate",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (continuum between two values: ovate FLOPO:0991024 and cuneate PATO_0001955)",
+  "reason": "Both answers make the same decision ('pattern') and identify the same two shape classes (ovate FLOPO:0991024 and cuneate PATO:0001955) linked by the compound-shape continuum relation; they differ only in whether target cites docs/annotation-context-patterns.md or labels the pattern 'new: compound shape' because it has no numbered file under docs/odp/.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:flavous",
+  "verdict": "both",
+  "decision": "rule:pato",
+  "target": "yellow (PATO_0000324)",
+  "reason": "Flavous means yellow, and in FLOPO's colour backbone (config/colour_backbone_crosswalk.tsv) PATO_0000324 yellow and FLOPO:0988004 yellow are declared EquivalentTo (EXACT), so both targets resolve to the same canonical colour class.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:nonaromatic",
+  "verdict": "B",
+  "decision": "rule:negated_value",
+  "target": "not odorous (PATO_0001331)",
+  "reason": "In ont/quality.obo, PATO:0002191 aromatic and PATO:0002192 non-aromatic are molecular ring-structure qualities under PATO:0002190 aromaticity, so Answer A grounds a plant scent character to a molecular homonym. Answer B rightly avoids PATO:0002192 and negates PATO:0001331 odorous (matching rules C114 unscented and C115 scentless).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:margins not thickened",
+  "verdict": "A",
+  "decision": "rule:negated_value",
+  "target": "not increased thickness (PATO:0000591)",
+  "reason": "Both negate PATO:0000591 increased thickness (exact synonym thickened), but Answer A gives the clean single-class quality target while 'margins' is handled by config/flora_context_words.tsv (mapping leaf PO:0025034 to leaf margin PO:0020128 and leaf lamina PO:0020039 to leaf lamina margin PO:0025009), whereas Answer B embeds a second identifier (PO_0025009) in target that violates the single-class rule format and does not cover non-laminar or bryophyte leaves (PO:0025034).",
+  "confidence": "high"
+ }
+]

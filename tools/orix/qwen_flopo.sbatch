@@ -27,6 +27,9 @@ KEYF=state/$SLURM_JOB_ID.key EPF=state/$SLURM_JOB_ID.endpoint
 python3 -c "import secrets; print(secrets.token_hex(24))" > "$KEYF"
 echo "[$(date -Is)] node=$(hostname) job=$SLURM_JOB_ID port=$PORT"
 nvidia-smi --query-gpu=name,memory.total --format=csv
+# Triton (vLLM's kernels) looks for libcuda.so in the linker cache; on ORIX it is not there.
+CUDA_LIB=$(find /usr/lib /usr/lib64 /usr/local /run /opt /lib -name 'libcuda.so.1' 2>/dev/null | head -1)
+[ -n "$CUDA_LIB" ] && export TRITON_LIBCUDA_PATH=$(dirname "$CUDA_LIB")
 nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv,noheader -l 30 \
   > "logs/gpu-$SLURM_JOB_ID.csv" 2>&1 &
 SMI=$!

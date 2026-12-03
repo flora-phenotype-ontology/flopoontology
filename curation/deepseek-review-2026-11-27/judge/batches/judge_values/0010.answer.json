@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:growth form",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Growth form' is an attribute heading from transcription rather than a quality word in the flora text, like 'habit' and 'arrangement' in the 2026-11-14 review; the actual values in the examples (erect PATO_0000622, terrestrial FLOPO:0991111) ground directly on their own.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:aciliate",
+  "verdict": "A",
+  "decision": "rule:negated_value",
+  "target": "not ciliate (no term yet: needs a FLOPO value 'ciliate' under hairy PATO_0000454)",
+  "reason": "Aciliate negates the marginal-fringe quality ciliate, for which PATO_0001408 ciliated is ontologically a cellular quality (cell organelle cilia). Answer B is wrong because 'cilia' is only a NARROW synonym of trichome (PO_0000282) in PO, and 'trichome absent' on a stipule, sepal or leaf lamina falsely denies all surface hairs on the organ.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:sinus depth",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1, part of the bearer): phyllome sinus PO_0025383 / leaf sinus PO_0025384 + depth PATO_0001595, numbers per docs/odp/05-range-with-extremes.md",
+  "reason": "Both answers choose 'pattern' and decompose the phrase into a depth measurement (PATO_0001595) on the sinus (phyllome sinus PO_0025383 / leaf sinus PO_0025384) as a part of the bearer; for pattern decisions the difference in target wording does not affect rule generation.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:apophysate",
+  "verdict": "B",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Apophysate' refers to non-homologous structures across plant groups and organs: a moss sporangium base (PO_0030040), a conifer cone-scale swelling, or a basal outgrowth of an angiosperm hypanthium, calyx or stamen. Answer A's unconstrained presence rule would falsely assert a bryophyte sporangium base on angiosperm hypanthia, calyces and stamens.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:anthelate",
+  "verdict": "both",
+  "decision": "rule:entity_presence",
+  "target": "anthela inflorescence (PO_0030125) present",
+  "reason": "Both answers ground 'anthelate' to anthela inflorescence (PO_0030125); in tools/apply_candidate_review.py, rule:bearer on an inflorescence class in the values queue and rule:entity_presence compile to the identical entity_presence rule ('anthela inflorescence present').",
+  "confidence": "high"
+ },
+ {
+  "key": "values:equaling or exceeding the sepals",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/odp/10-ratio-to-another-part.md",
+  "reason": "Both answers choose 'pattern' and identify pattern 10 (docs/odp/10-ratio-to-another-part.md) together with pattern 09/07 towards sepal (PO_0009031); whether the secondary pattern files and target organ are written in target or in reason makes no difference.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:connate length",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "new: extent of fusion of like parts (connate FLOPO:0991067 + length PATO_0000122)",
+  "reason": "Both answers choose 'pattern' for a new pattern combining connate (FLOPO:0991067) with a length measurement (PATO_0000122) of the fused portion; the difference between the two 'new:' pattern labels does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:variable length",
+  "verdict": "neither",
+  "decision": "rejected",
+  "target": "",
+  "reason": "The phrase mixes inter-individual or heterostylous variation of a single organ ('style de longueur variable', 'pedicel of variable length') with unequal members of a whorl ('filamentos variables en longitud') and states no length value. PATO_0001227 variant loses the length dimension and is blocked on several organs, while FLOPO:0991101 unequal falsely asserts a set of unequal styles within one gynoecium (as with variable-sized, R1047, which was dropped in review).",
+  "confidence": "medium"
+ },
+ {
+  "key": "values:nonpeltate",
+  "verdict": "A",
+  "decision": "rule:negated_value",
+  "target": "not peltate (FLOPO:0991107)",
+  "reason": "Both recognize nonpeltate as the negation of peltate (FLOPO:0991107), but Answer A includes the identifier in target as required by tools/apply_candidate_review.py, whereas Answer B omits the identifier from target and would fail rule compilation.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:gland color",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (slot 1: part of the bearer)",
+  "reason": "'Gland color' combines a sub-part of the bearer (portion of secretory tissue PO_0005656, already covered by bearer rule C265 for 'gland') with the colour attribute, whose actual values ('amber-green', 'yellow', 'dark') must be grounded from the text via the part-of-bearer pattern. Answer A's rule:bearer in the values queue is rejected by the rule compiler or would reduce the statement to gland presence, losing the colour.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:unequal at base",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "asymmetrical (PATO:0000616)",
+  "reason": "A leaf blade or leaflet 'unequal at base' (inéquilatérale à la base) has an asymmetrical, oblique base, matching rule C236 (inequilateral -> asymmetrical PATO:0000616) and R0097 (unequal-sided), with 'at base' scoped to the base region by config/flora_context_words.tsv. Answer B's FLOPO:0991101 unequal applies to a set of like structures differing in size from one another rather than the two sides of one base, and its two-ID target string is rejected by the rule compiler.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:length of spur",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/odp/02-bounded-measurement.md (bearer spur PO_0025511 / corolla spur PO_0025512, length PATO_0000122)",
+  "reason": "'Length of spur' is a numeric length measurement (PATO_0000122) of a sub-part (petal spur PO_0025511 or corolla spur PO_0025512) of the stated bearer, handled by the measurement and part-of-bearer patterns. Answer B's rule:bearer in the values queue is rejected by the rule compiler for length phrases and cannot represent the measurement.",
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00323",
+  "item": {
+   "flora": "flora-zimbabwe",
+   "taxon": "Emilia",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "Calyculus 0",
+   "transcribed_entity": "calyx",
+   "transcribed_quality": "present",
+   "context": "Herbs. Leaves alternate , sometimes radical. Capitula pedunculate, in loose cymes or solitary, homogamous, discoid or radiate. Calyculus 0 . Phyllaries in 1 series. Receptacle without scales. Flowers bisexual. Style branches with an acute appendage. Pappus o",
+   "id": "P00323"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "Calyculus 0",
+   "fix": "The entity is epicalyx PO:0009063 (po_lexicon lists calyculus as a synonym), not calyx. '0' is the absence cue of pattern 15 ('stipules 0'), so the record is epicalyx present, negated, scope absence.",
+   "reason": "The calyx of Emilia is the pappus, which the next clause describes. 'Calyx absent' would be a wrong record that contradicts the pappus."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/15-absence-of-a-part.md",
+   "fix": "Read a count of 0 ('Calyculus 0', 'pétales 0') as the absence cue: the part present, negated, negation_scope absence (the 2026-11-14 review did this for 'pétales 0' and 'bracteoles 0'). Correct the bearer first: the calyculus is the outer series of phyllaries (outer involucral bract, config/flopo_positioned_parts.tsv; or epicalyx FLOPO:0986037), not the calyx PO:0009060.",
+   "reason": "Negation is modelled and '0' is the cue; the gate looked only for a negation word, and the entity was transcribed as the calyx."
+  }
+ },
+ {
+  "key": "patterns:P00087",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Clematis simensis Fresen.",
+   "reason": "relation_to_another_part",
+   "statement": "les rachis foliaires",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "clinging by leaf rachises",
+   "context": "Liane: ligneuse, grêle, longuement rampante ou s'accrochant par les pétioles, les rachis foliaires ou les pétiolules, souvent volubile; tige de 0,2–0,5 cm de diam., glabre ou tout au plus pubescente aux nœuds supérieur",
+   "id": "P00087"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "leaf-climbing: climbing by means of twining or clasping petioles, petiolules or leaf rachises",
+   "fix": "Add a FLOPO value under climbing FLOPO:0991108, as a sibling of root-climbing FLOPO:0991319, and annotate the whole plant PO:0000003 with it. The clasping parts (petiole, rachis, petiolule) can stay as cues in RDF. 'ligneuse' (ligneous PATO:0002348) and 'souvent volubile' (twining, frequency often) are separate records.",
+   "reason": "The way the plant climbs is a standard character (Clematis, Tropaeolum), and FLOPO already models it for roots. The transcribed quality is a sentence, not a value."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Add 's'accrochant par', 's'accroche par', 'clinging by' to the relation cues: the quality is climbing FLOPO:0991108 (its definition already names clinging) with towards the part named after 'par' — petiole PO:0020038, leaf rachis PO:0020055, petiolule PO:0020050. The three are alternatives of one attribute, so pattern 07a groups them into one union operand; 'souvent volubile' is a separate statement.",
+   "reason": "A relation to another part with a grounded target; the pattern exists and only the French clinging cue is missing from the cue table."
+  }
+ },
+ {
+  "key": "patterns:P00209",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Chusquea paludicola",
+   "reason": "count_per_position",
+   "statement": "1 yema central",
+   "transcribed_entity": "bud",
+   "transcribed_quality": "amount",
+   "context": "abras a hirsutas en la base del envés; láminas 1.4-2.5 cm, anchas, erectas, lisas en el envés, persistentes; anillo 1-2 mm de ancho, glabro a peloso. Nudos con 1 yema central triangular y numerosas yemas subsidiarias subyacentes; cicatriz de la vaina casi horizontal. Ramificación infravaginal.",
+   "id": "P00209"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/14-count-at-a-position.md",
+   "fix": "Add 'nudos con' / 'nodes with' as a per_node cue. Count of bud = 1, with the position 'central' (pattern 18, median FLOPO value). 'numerosas yemas subsidiarias' is pattern 13 on subsidiary buds.",
+   "reason": "The number of central buds at each node is a count per node. The node is not the organ as a whole."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "the bud number is not a per-bearer count",
+   "fix": "'1 yema central' is the number of central buds at the node and nothing else; 'numerosas yemas subsidiarias' is an indefinite count of the subsidiary buds. Keep them held until a container is decided: the bud is per node and no 'central bud' class exists.",
+   "reason": "A count of a part at a place with no container and no determined bearer (the node rather than the stem), and the relevant rows of the table are missing; it is not a phenotype of the stem that the count pattern can state."
+  }
+ },
+ {
+  "key": "patterns:P00469",
+  "item": {
+   "flora": "eflora-fop",
+   "taxon": "Paspalum cartilagineum",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "lower lemma similar",
+   "transcribed_entity": "lemma",
+   "transcribed_quality": "similar",
+   "context": "-like rhachis 1-2.5 mm wide. Spikelets broadly elliptic, obovate or suborbicular, 1.4-3 mm long, green, becoming brown; lower glume absent; upper glume papery; lower lemma similar or rarely coriaceous, 3-5-nerved (in the latter case the nerves evenly spaced or the laterals close together); upper le",
+   "id": "P00469"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "description by reference to another part",
+   "fix": "Implied target: the preceding member of the series, upper glume ('papery'). Record: bearer lemma with position lower (FLOPO:0991377), fb:towards upper glume, cue 'similar'. The alternative 'rarely coriaceous' is pattern 08.",
+   "reason": "The second term must be recovered from the preceding clause, so the statement is not a quality as written."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Leave 'similar' unannotated as in the earlier decisions (C245, P00025, P00066); the grass character that follows ('or rarely coriaceous, 3-5-nerved') is the real content and can be read as two statements: lemma texture (coriaceous in the rare case, pattern 08) and lemma 3-5-nerved (count, 'nerved' row).",
+   "reason": "'Similar' names no quality in which the lower lemma resembles something; the useful values are in the same clause."
+  }
+ },
+ {
+  "key": "patterns:P00348",
+  "item": {
+   "flora": "powo-neotropical",
+   "taxon": "Passiflora ursina Killip & Cuatrec.",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Trepadora",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "climber",
+   "context": "Habit: Trepadora.",
+   "id": "P00348"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "trepadora (Spanish 'climber') → climbing FLOPO:0991108 on whole plant",
+   "fix": "Same fix as P00324 (EQ signature for FLOPO_0985031). Also add a source-language rule for 'trepadora'.",
+   "reason": "A Spanish habit noun that means climber."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows)",
+   "fix": "Add Spanish 'trepadora' (and 'trepador') to the same habit rule: whole plant PO:0000003 with climbing FLOPO:0991108, plus ligneous PATO:0002348 only when the source says woody. In the same POWO habit list 'arbusto' is frutescent FLOPO:0987002 and 'epífita' epiphytic FLOPO:0991110, each a separate record.",
+   "reason": "The value class exists and the word names it; only the Spanish synonym is missing from the habit rule."
+  }
+ },
+ {
+  "key": "patterns:P00167",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Piptochaetium brevicalyx",
+   "reason": "count_or_non_length_measurement",
+   "statement": "the innovations numerous",
+   "transcribed_entity": "innovation",
+   "transcribed_quality": "number",
+   "context": "brevicalyx Foum. Mex. PI. Gram. 150. 1886. Culms densely cespitose in tussocks, slender, glabrous, usually 2-noded, 10-30 cm. tall, the nodes black (when dry), the innovations numerous; sheaths glabrous; ligule 0.5-1 mm. long; blades involute-filiform, glabrous or nearly so, sulcate, 5-15 cm. long, the ",
+   "id": "P00167"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/13-indefinite-count.md",
+   "fix": "Indefinite count: amount 'many' (numerous) of innovations. Add a bearer grounding row 'innovation(s)' → basal axillary shoot system PO:0005001 (tiller), for grass descriptions. The container is the whole plant (the tuft).",
+   "reason": "'Numerous' is a cue of pattern 13. Only the bearer word is missing a grounding; PO has tiller under basal axillary shoot system."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "innovation: a new vegetative shoot produced at the base of a caespitose grass, inside the leaf sheaths of the previous season",
+   "fix": "No PO class covers the intravaginal/extravaginal innovation of a grass, so the bearer cannot ground; add a FLOPO anatomy class for it under shoot system (PO:0009006) or shoot-borne shoot system. With it, 'the innovations numerous' is pattern 13 (amount PATO:0000467, count word 'many').",
+   "reason": "The count construction is fine; the counted part, the innovation of a tussock grass, has no PO or FLOPO class."
+  }
+ },
+ {
+  "key": "patterns:P00181",
+  "item": {
+   "flora": "fdac",
+   "taxon": "Garcinia pachyclada N.Robson",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "semblables à ceux des fleurs ♂",
+   "transcribed_entity": "sepal",
+   "transcribed_quality": "similar",
+   "context": "tamines ∞, libres, disposées sur le bord du disque; filet cylindrique, de 2 mm de long, glabre; anthères ovoïdes; ovaire absent. Fleurs: ♀ à sépales et pétales semblables à ceux des fleurs ♂; étamines libres, moins nombreuses et plus petites que dans les fleurs ♂, stériles; ovaire 2–3-loculaire; stigmate sess",
+   "id": "P00181"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'(semblable à) / similar to': a similarity quality of one part towards a named other part",
+   "fix": "The 'similar' rule (C245) was rejected because the compared part was absent; here it is present ('ceux des fleurs ♂'), so the gap is the relational quality itself. Add a FLOPO similarity value (sibling of PATO:0002457 leaf-like and the '-oid' values) used with pattern 09's towards slot, whose target is the sepal/petal of a male flower (pattern 12: the part of a flower that has male PATO:0000384). Until it exists the row stays held.",
+   "reason": "Structure and second term are both available; PATO has no relational 'similar to' and the class of the target comes from pattern 12."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "description by reference to another part",
+   "fix": "Bearer: sepal of the female flower (pattern 12). The statement says its qualities are those of the sepal of the male flower. Represent it by copying the reviewed records of the referenced bearer to this bearer, each with fb:derivedByReference to the source record and the cue 'semblables à ceux des fleurs ♂'. OWL gets the copied classes only; 'similar' itself has no PATO term.",
+   "reason": "A frequent construction in descriptions of dimorphic flowers. It states no quality of its own and needs the other description to be resolved."
+  }
+ },
+ {
+  "key": "patterns:P00279",
+  "item": {
+   "flora": "fdac-genera",
+   "taxon": "Atopostema Boutique",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Lianes",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Lianes ligneuses, à indument de poils simples. Inflorescences en fascicules caulinaires ou fleurs solitaires caulinaires. Fleu",
+   "id": "P00279"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "As P00253/P00277: the French 'Lianes' should reach the defined liana class (climbing and ligneous). 'ligneuses' repeats ligneous.",
+   "reason": "This growth-form class has no EQ definition, so it is held."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liane → whole plant PO:0000003 with climbing FLOPO:0991108 and ligneous PATO:0002348",
+   "fix": "As P00277: the class exists (FLOPO_0900035 'whole plant lianescent') but has no EQ signature, so 'Lianes ligneuses' cannot be grounded. Give it whole plant + climbing + ligneous, and read 'ligneuses' as the same ligneous quality (it is already implied by the noun, so record it once).",
+   "reason": "A growth-form noun for which no entity-quality signature exists; the same missing reading as the other liana items of this batch, so one fix serves them all."
+  }
+ },
+ {
+  "key": "patterns:P00028",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Lycium ferocissimum",
+   "reason": "explicit_disjunction",
+   "statement": "Leaves clustered on branchlets and thorns, 3-6 per cluster, sometimes solitary and alternate on young stems, succulent, subsessile or petioles ± 1 mm long; blade obovate to elliptic, 12-24 x 4-7 mm, bright green and shiny",
+   "transcribed_entity": "leaf blade",
+   "transcribed_quality": "shiny",
+   "context": "ies 8-10 mm diam., red. Shrub, 2-3 m high. Stems rigid, erect-spreading, thorny, glabrous, young stems dull green, older stems pale grey to pale pinkish brown. Leaves clustered on branchlets and thorns, 3-6 per cluster, sometimes solitary and alternate on young stems, succulent, subsessile or petioles ± 1 mm long; blade obovate to elliptic, 12-24 x 4-7 mm, bright green and shiny. Flowers: bisexual; stamens and style conspicuously exserted from corolla mouth, stamens inserted at or below middle of",
+   "id": "P00028"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "The row is a long sentence, not one union: split it into clauses — leaves clustered 3–6 per cluster on branchlets and thorns (arrangement, pattern 16, with a count), 'sometimes solitary and alternate on young stems' (an alternative with its own frequency, pattern 08), succulent (texture), and 'bright green and shiny' = green plus glistening PATO:0001373 on the leaf blade (pattern 00). 'subsessile or petioles ± 1 mm long' is a pair for the union table, with '±' as approximate.",
+   "reason": "The disjunction is over different clauses and attributes; each clause is a known pattern once separated."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The statement should be only the clause 'blade obovate to elliptic, 12-24 x 4-7 mm, bright green and shiny' → leaf blade shiny (pattern 00). The disjunction 'sometimes solitary and alternate' belongs to another clause.",
+   "reason": "The transcribed span covers the whole leaf sentence. The disjunction that held it is in a different clause from the quality."
+  }
+ },
+ {
+  "key": "patterns:P00052",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Symphyotrichum simmondsii",
+   "reason": "process_or_event",
+   "statement": "proximal cauline mostly withering by flowering",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "withering",
+   "context": "g by flowering, petiolate (petioles winged, bases sheathing), blades oblanceolate, 26–80 × 6–16 mm, bases attenuate , margins serrate , apices obtuse to acute; proximal cauline mostly withering by flowering, petiolate to subpetiolate (petioles winged, sheathing to clasping), blades elliptic to oblanceolate or lanceolate or l",
+   "id": "P00052"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "before or after a stage",
+   "fix": "Bearer: cauline leaf PO:0000013 with the position lower ('proximal', pattern 18). Quality: senescent PATO:0001487 (withered). Stage relation: by the flowering stage PO:0007616. Frequency: 'mostly'. OWL holds the quality only; RDF holds fb:beforeStage or fb:byStage.",
+   "reason": "'By flowering' means 'no later than a stage'. The model has only present_during."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/04-state-of-the-bearer.md",
+   "fix": "Read 'withering' as senescent PATO:0001487 (as already read for marcescent FLOPO:0991181) on leaf PO:0025034, 'proximal cauline' as the position lower FLOPO:0991377 (pattern 18), and 'by flowering' as a row for the flowering stage PO:0007616 in config/flora_context_words.tsv (kind stage); 'mostly' is a frequency in RDF only.",
+   "reason": "Bearer state and stage are both existing patterns; the French-free 'by flowering' wording and the participle 'withering' are the two missing readings."
+  }
+ },
+ {
+  "key": "patterns:P00584",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Cajanus goensis",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "twining",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "twining",
+   "context": "Vines, woody, twining, to several meters tall, yellow-brown villous except for corolla. Stems densely hairy when young, later glabrescent, to",
+   "id": "P00584"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "twining: a climbing quality of a plant whose stem winds spirally around its support (child of climbing FLOPO:0991108, sibling of root-climbing FLOPO:0991319)",
+   "fix": "Add the FLOPO value. Until then, annotate whole plant climbing FLOPO:0991108.",
+   "reason": "Twining versus tendril- or root-climbing is a standard diagnostic habit character. FLOPO has climbing and root-climbing but not twining."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "flopo2/ingest/ncvc_normalization.tsv (growth-form row Q12)",
+   "fix": "Row Q12 grounds 'twining' to twining climbing phenotype FLOPO_0985034, which like the climbing class has no EQ signature: give it whole plant PO:0000003 + climbing FLOPO:0991108 (the definition of climbing already includes twining round a support). In this clause the vine is also 'woody', a second record (ligneous PATO:0002348).",
+   "reason": "The value and the growth-form row exist; only the EQ signature of the habit class is missing, as for 'vine' and 'climber'."
+  }
+ },
+ {
+  "key": "patterns:P00342",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Synaptolepis kirkii",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Branches divaricate, twining",
+   "transcribed_entity": "branch",
+   "transcribed_quality": "twining",
+   "context": "af-blade ovate to elliptic-lanceolate, (14–)24–38(–52) mm. long, (9–)14–20(–25) mm. wide, acute or apiculate, subcoriaceous, glabrous; lateral nerves parallel. Branches divaricate, twining, with blackish bark and numerous bright lenticels, young shoots sometimes glandular. Small shrub, most often climbing, ",
+   "id": "P00342"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (growth-form rows) and config/flopo_flora_value_terms.tsv",
+   "fix": "Add 'twining' (and 'volubile') as a reading of climbing FLOPO:0991108, whose definition already covers twining round a support and whose bearer list includes branch PO:0025073; a rule is enough, a child 'twining' class only if the flora counts justify it. 'divaricate' is FLOPO:0991080 and is a separate record.",
+   "reason": "The value class exists and admits a branch as bearer; only the word rule is missing, so no new term is needed."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "twining → climbing FLOPO:0991108 (EQ signature for FLOPO_0985034)",
+   "fix": "Give FLOPO_0985034 'twining climbing phenotype' an EQ signature on climbing, or add a rule mapping 'twining' to climbing, as for twiner (R0321) and left-twining (R1215). Bearer: branch.",
+   "reason": "The definition of climbing includes twining. The grounding stopped at a FLOPO class without a signature."
+  }
+ }
+]

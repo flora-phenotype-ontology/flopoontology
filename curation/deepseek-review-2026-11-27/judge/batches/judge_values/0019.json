@@ -1,0 +1,471 @@
+[
+ {
+  "key": "values:glandular-scabrid",
+  "item": {
+   "word": "glandular-scabrid",
+   "floras": 2,
+   "statements": 10,
+   "examples": [
+    "leaf: faces densely glandular-scabrid",
+    "leaf: The leaves, stems and involucral...",
+    "bract: The leaves, stems and involucral..."
+   ],
+   "with": [
+    "leaf (PO_0025034)",
+    "leaf lamina (PO_0020039)",
+    "bract (PO_0009055)",
+    "stem (PO_0009047)",
+    "inflorescence (PO_0009049)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:flopo_value",
+   "target": "scabrous (FLOPO:0991058)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "glandular-scabrous",
+    "scabrid-glandular"
+   ],
+   "reason": "scabrid is the EXACT synonym of FLOPO:0991058 scabrous, the head value; 'glandular-' adds glands to the roughness as it does for glandular-pubescent (FLOPO:0991173), and the two qualities (scabrous, glandular) are recorded, not a new compound class."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: conjunction of two values (glandular PATO_0002117 and scabrous FLOPO:0991058)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Rough and glandular at once. Both values exist, and at 10 statements a combined class like glandular-pubescent is not warranted."
+  }
+ },
+ {
+  "key": "values:narrower than perigynia",
+  "item": {
+   "word": "narrower than perigynia",
+   "floras": 2,
+   "statements": 11,
+   "examples": [
+    "scale: narrower and shorter than perigynia",
+    "pistillate scale: narrower than perignyia",
+    "scale: Pistillate scales shorter and nar..."
+   ],
+   "with": [
+    "scale",
+    "pistillate scale",
+    "bract (PO_0009055)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A comparison of width with a named second term: decreased width (PATO:0000599) towards the perigynium PO_0009044, the bearer being the pistillate scale; the second term is present, so 'narrower' is not rejected as a comparison without its target."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/09-relation-to-another-part.md (decreased width towards perigynium PO_0009044)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A comparison with its second part named (perigynium PO_0009044) is pattern 09. Bare 'narrower' was rejected only because the second part was missing."
+  }
+ },
+ {
+  "key": "values:margins ciliate",
+  "item": {
+   "word": "margins ciliate",
+   "floras": 2,
+   "statements": 27,
+   "examples": [
+    "leaf: margins ciliate with short hairs",
+    "utricle: margins ciliate",
+    "glume: margins ciliate"
+   ],
+   "with": [
+    "leaf lamina (PO_0020039)",
+    "bract (PO_0009055)",
+    "sepal (PO_0009031)",
+    "scale",
+    "petal (PO_0009032)",
+    "leaf (PO_0025034)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/annotation-context-patterns.md slot 1 (part of the bearer): margin of the stated organ (leaf margin PO_0020128 for leaves) + ciliated (PATO_0001408, the pipeline's current grounding of 'ciliate')",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The quality is ciliate and 'margins' is the region of the bearer, so this is the margin slot plus a quality, not a new term. PATO_0001408 is defined as a cell quality (having cilia), so a botanical 'ciliate' value deserves its own review."
+  },
+  "answer_B": {
+   "decision": "rule:pato",
+   "target": "ciliated (PATO_0001408)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "ciliate",
+    "ciliolate",
+    "margin ciliate"
+   ],
+   "reason": "Floras' 'ciliate' margins are already grounded to PATO:0001408 ciliated, in the reviewed union pairs and in rules R0942 and R1136. 'Margins' is the region of the bearer (the margin row of config/flora_context_words.tsv), not part of the quality."
+  }
+ },
+ {
+  "key": "values:forklike pubescent",
+  "item": {
+   "word": "forklike pubescent",
+   "floras": 2,
+   "statements": 10,
+   "examples": [
+    "leaf blade: or forklike pubescent",
+    "leaf blade: and forklike pubescent on midvein",
+    "leaf blade: stellate-pubescent or forklike pu...",
+    "leaf blade: adaxially with transparent glandu..."
+   ],
+   "with": [
+    "leaf lamina (PO_0020039)"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/odp/00-part-and-quality.md (has part trichome PO_0000282 and bifurcated PATO_0001784)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "furcate-pubescent"
+   ],
+   "reason": "It says the hairs are forked. That is a quality of the hairs (trichome bifurcated) on the blade, so no new hair-type term is needed."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: indumentum with hair type (pubescent PATO:0001320 + forked hairs)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "forked-pubescent"
+   ],
+   "reason": "Two statements at once: the blade is pubescent (PATO:0001320) and its trichomes (PO:0000282) are forked. No single term should fuse hair density with hair branching, and the forked quality inheres in the trichome, not in the blade."
+  }
+ },
+ {
+  "key": "values:purple stripes",
+  "item": {
+   "word": "purple stripes",
+   "floras": 2,
+   "statements": 11,
+   "examples": [
+    "spur: sometimes with purple stripes or...",
+    "labellum: with purple stripes",
+    "petal: rayas purpúreas anchas"
+   ],
+   "with": [
+    "fruit (PO_0009001)",
+    "FLOPO_0980978",
+    "petal (PO_0009032)",
+    "flower (PO_0009046)",
+    "FLOPO_0985017",
+    "short shoot (PO_0004701)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:pato",
+   "target": "banded (PATO_0001946)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Stripes are the colour-pattern quality banded (PATO:0001946, EXACT synonym striped); the hue 'purple' is a colour assertion on the same record, and no stripe quality class is needed."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: colour of a surface marking",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "rayas purpúreas"
+   ],
+   "reason": "Two values in one phrase: banded (PATO_0001946, EXACT synonym striped) and purple (PATO_0000951), where purple is the colour of the stripes, not of the whole part. A pattern should link the colour to the marking instead of making one term per colour."
+  }
+ },
+ {
+  "key": "values:teeth length",
+  "item": {
+   "word": "teeth length",
+   "floras": 2,
+   "statements": 27,
+   "examples": [
+    "calyx: Calyx teeth almost as long as tube",
+    "fruit: teeth to 0.2 mm",
+    "beak: beak with apical teeth 0.1–0.3 mm"
+   ],
+   "with": [
+    "calyx (PO_0009060)",
+    "involucre (PO_0009100)",
+    "leaf lamina (PO_0020039)",
+    "leaf margin (PO_0020128)",
+    "fruit (PO_0009001)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:bearer",
+   "target": "calyx lobe (FLOPO_0986005) for calyx teeth; quality length (PATO_0000122)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The length belongs to the teeth, and calyx teeth are calyx lobes. Teeth of leaf margins, involucres and fruit beaks have no class, and those statements should stay unresolved rather than go to the organ."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/00-part-and-quality.md (measurement of a tooth of the bearer)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "teeth to 0.2 mm",
+    "calyx teeth almost as long as tube"
+   ],
+   "reason": "The bearer is the tooth of the organ named (phyllome lamina tooth PO:0025515, leaf lamina tooth PO:0025518, calyx tooth as calyx lobe FLOPO:0986005), and length is PATO:0000122. Where a comparison is stated ('almost as long as tube') it is pattern 09; either way no new term is needed."
+  }
+ },
+ {
+  "key": "values:compressed globose",
+  "item": {
+   "word": "compressed globose",
+   "floras": 2,
+   "statements": 65,
+   "examples": [
+    "fruit: compressed globose",
+    "fruit: compressed globose or compressed...",
+    "fruit: Capsules compressed globose to co..."
+   ],
+   "with": [
+    "fruit (PO_0009001)",
+    "seed (PO_0009010)",
+    "plant ovary (PO_0009072)",
+    "stigma (PO_0009073)",
+    "FLOPO_0986026"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "00-part-and-quality.md: one row per value (spherical PATO_0001499; flattened PATO_0002254)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A globose body flattened laterally, not oblate (that is depressed-globose, rule C170). Two existing values stated together."
+  },
+  "answer_B": {
+   "decision": "rule:pato",
+   "target": "oblate (PATO_0000409)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A sphere flattened at the poles is oblate, exactly as the previous review read 'depressed-globose' (rule C170); the examples 'compressed globose to compressed...' are continua of that value. If the axis of compression is given, read laterally compressed (PATO_0002054) instead."
+  }
+ },
+ {
+  "key": "values:dichotomously cymose",
+  "item": {
+   "word": "dichotomously cymose",
+   "floras": 2,
+   "statements": 10,
+   "examples": [
+    "inflorescence: Male flowers dichotomously cymose...",
+    "inflorescence: Inflorescence dichotomously cymose"
+   ],
+   "with": [
+    "inflorescence (PO_0009049)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:flopo_value",
+   "target": "cyme-like (FLOPO:0991255)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "cymose",
+    "cymoid"
+   ],
+   "reason": "A cyme whose branching is dichotomous is still a cyme-like inflorescence: FLOPO:0991255 cyme-like covers the branching pattern, and 'dichotomous' only says how the lateral branches arise from each terminal flower, which PO:0030126 cyme inflorescence records as the bearer."
+  },
+  "answer_B": {
+   "decision": "rule:bearer",
+   "target": "cyme inflorescence (PO_0030126)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A dichotomously branched cyme is a dichasium, which is an exact synonym on PO_0030126. The word names the kind of inflorescence."
+  }
+ },
+ {
+  "key": "values:fixed",
+  "item": {
+   "word": "fixed",
+   "floras": 2,
+   "statements": 17,
+   "examples": [
+    "part:: indusium covering and fixed all r...",
+    "stipule: fixed 4-7 mm above base of petiole",
+    "stamen: fixed at or near the top of the c..."
+   ],
+   "with": [
+    "stamen (PO_0009029)",
+    "FLOPO_0986020",
+    "stipule (PO_0020041)",
+    "part:"
+   ]
+  },
+  "answer_A": {
+   "decision": "pattern",
+   "target": "docs/odp/09-relation-to-another-part.md (attached to PATO_0001667 towards the named part)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "'Fixed at the top of the column', 'fixed 4-7 mm above the base of the petiole' state attachment to another part; without that part the word is meaningless."
+  },
+  "answer_B": {
+   "decision": "rejected",
+   "target": "relation stated without its second term",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "'Fixed all round', 'fixed 4-7 mm above the base of the petiole', 'fixed at the top of the connective' state an attachment and the second term that gives it meaning. As with the rejected 'contiguous' and 'perpendicular', the quality is the attachment (PATO:0001667 attached to, or dorsifixed/basifixed FLOPO:0991134/0991135) and is read from pattern 09, not from a term for 'fixed'."
+  }
+ },
+ {
+  "key": "values:fused to halfway",
+  "item": {
+   "word": "fused to halfway",
+   "floras": 2,
+   "statements": 11,
+   "examples": [
+    "style: fused to halfway",
+    "filament: fused to halfway"
+   ],
+   "with": [
+    "style (PO_0009074)",
+    "filament (PO_0009067)",
+    "stamen (PO_0009029)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:flopo_value",
+   "target": "connate (FLOPO:0991067)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Like structures (styles, filaments) united for half their length; FLOPO:0991067 connate (related synonym fused) gives the quality, and the extent 'to halfway' stays in the record."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: extent of fusion (degree of union towards a part)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [
+    "united to halfway",
+    "connate to the middle",
+    "fused halfway"
+   ],
+   "reason": "The quality is already connate FLOPO:0991067 (fusion of like parts); 'to halfway' states how far up the fusion extends, a fraction of the length of the part, which belongs to the ratio/fraction patterns (config/flora_context_words.tsv marks 'halfway' nowhere) rather than to a new value class. Mapping it to connate alone would lose the extent, and the extent is RDF-only, so a small pattern is the right home."
+  }
+ },
+ {
+  "key": "values:glandular trichome length",
+  "item": {
+   "word": "glandular trichome length",
+   "floras": 2,
+   "statements": 14,
+   "examples": [
+    "leaf: 0.6-1.8 mm patent glandular trich...",
+    "peduncle: poils terminés par une glande(0,2...",
+    "stem: usually 0.4-3.4 mm patent glandul..."
+   ],
+   "with": [
+    "stem (PO_0009047)",
+    "petiole (PO_0020038)",
+    "pedicel (PO_0030112)",
+    "sepal (PO_0009031)",
+    "peduncle (PO_0009053)",
+    "leaf (PO_0025034)"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:bearer",
+   "target": "glandular trichome (PO_0004509)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A part plus an attribute: the bearer is the glandular trichome (as rule C396), and the length is a measurement of it as a part of the organ named."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "docs/odp/02-bounded-measurement.md (glandular trichome PO_0004509 as substituted bearer, length PATO_0000122)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "The word is not a quality but a measurement of a part: the length (PATO:0000122) of the glandular trichomes (PO:0004509), whose range in mm is the number. Slot 1 substitutes that part as the bearer of the measurement."
+  }
+ },
+ {
+  "key": "values:ciliate-lacerate",
+  "item": {
+   "word": "ciliate-lacerate",
+   "floras": 2,
+   "statements": 11,
+   "examples": [
+    "indusium: ciliate-lacerate at margin",
+    "bract: with a very narrow ciliate-lacera...",
+    "bract: margin narrowly ciliate-lacerate"
+   ],
+   "with": [
+    "bract (PO_0009055)",
+    "sepal (PO_0009031)",
+    "scale",
+    "corolla (PO_0009059)",
+    "stipule (PO_0020041)",
+    "FLOPO_0986020"
+   ]
+  },
+  "answer_A": {
+   "decision": "rule:pato",
+   "target": "fringed (PATO_0040008)",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "A margin torn into hair-like segments is fringed (fimbriate). One fringed annotation keeps more of the meaning than lacerate (FLOPO:0991115) plus ciliated as two separate values."
+  },
+  "answer_B": {
+   "decision": "pattern",
+   "target": "new: compound-margin-value",
+   "label": "",
+   "parent": "",
+   "definition": "",
+   "synonyms": [],
+   "reason": "Two margin values of one attribute are conjoined, ciliated (PATO:0001408) and lacerate (FLOPO:0991115); neither alone is the stated value, so the margin needs a compound-value (intermediate form) pattern, not a term."
+  }
+ }
+]

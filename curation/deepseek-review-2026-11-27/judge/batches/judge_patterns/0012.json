@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00031",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Beaumontia brevituba",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Lianas to 12 m",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Lianas to 12 m. Branchlets pale yellow or gray, pubescent when young, glabrescent, lenticellate. Petiole 1-3 cm; leaf blade narrowly o",
+   "id": "P00031"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "habit noun as phenotype",
+   "fix": "Map the habit noun to its EQ meaning through a reviewed table: liana → whole plant climbing (FLOPO:0991108) and woody. The bound 'to 12 m' is a separate pattern-02 measurement of the whole plant.",
+   "reason": "'Lianas' names a growth form as a noun. 'liana' is only a synonym of whole plant in the PO lexicon, so the quality is lost."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liana (habit noun): whole plant PO:0000003 + climbing FLOPO:0991108 (and woody); no new class",
+   "fix": "Add a lexicon rule beside the reviewed 'lianescent' rule (C354) for the habit nouns liana, vine, climber and twining climber, so 'Lianas' gives whole plant climbing. 'to 12 m' is a separate upper bound on height (pattern 02).",
+   "reason": "The quality exists; the noun has no route from a habit word to an entity–quality pair, as in the earlier reviews P00035 and P00222."
+  }
+ },
+ {
+  "key": "patterns:P00384",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Viola diffusa",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "conspicuously shorter than other petals",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "shorter",
+   "context": "te, apex rounded or remotely denticulate. Lateral petals obovate or oblong-obovate, 6-8 mm, glabrous or shortly bearded, anterior one ca. 6 mm (spur included), conspicuously shorter than other petals, apex acute; spur very short, only ca. 1.5 mm, slightly exserted out of basal auricles of sepals; spur of 2 anterior st",
+   "id": "P00384"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The second term is in the text: 'other petals' grounds to petal PO:0009032, with the anterior (spurred) petal as the bearer. Record: petal with decreased length PATO:0000574 towards petal PO:0009032, comparison_text 'conspicuously shorter than'; 'conspicuously' is a degree cue in RDF. Add 'other X' as a target phrase (a part of the same kind as the bearer, another member of the same whorl) to comparison().",
+   "reason": "A comparison with a named second term is pattern 09; the reader rejected 'other petals' because the phrase is not a bare part name."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "comparison within a series",
+   "fix": "Petal PO:0009032 with 'has position' anterior: decreased length towards some (petal and not anterior), which in practice means the lateral and upper petals. 'Conspicuously' stays in RDF. Use the same form as for the terminal and lateral leaflets.",
+   "reason": "One member of a series is compared with the others of the same kind, so the target class is the bearer's own class."
+  }
+ },
+ {
+  "key": "patterns:P00171",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Tayloria squarrosa",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "shorter and much narrower than the urns",
+   "transcribed_entity": "apophysis",
+   "transcribed_quality": "shorter",
+   "context": "l leavesnot differentiated from stem leaves.Perigoniabudlike.Setaeerect, orange-yellow, 1.0–1.5 cm long; capsules oblong-ovoid, apophyses moderately developed, shorter and much narrower than the urns; opercula low-conic, bluntly beaked; annuli none; peristome teeth typical as in the genus.Calyptraehairy.Sporesspherica",
+   "id": "P00171"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "urn: the spore-bearing body of a moss capsule, between the apophysis (neck) and the operculum",
+   "fix": "Ground 'urn(s)' to a PO moss sporangium class (as a lexicon synonym if PO's moss capsule class fits, otherwise a FLOPO anatomy class). Then pattern 09 applies: apophysis = sporangium base PO:0030040, with decreased length PATO:0000574 and decreased width PATO:0000599, each towards the urn. 'Much' goes in RDF.",
+   "reason": "The second term is stated ('than the urns'), but it does not ground. The PO lexicon has apophysis (sporangium base) and no urn."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Both comparatives have their second term in the clause: read 'shorter and much narrower than the urns' as two qualities on the apophysis, decreased length PATO:0000574 and decreased width PATO:0000921, each with towards the urn (sporangium theca PO:0030041, exact synonym 'sporangium urn'). Allow two relational qualities joined by 'and' to share one target, and keep 'much' as a degree cue in RDF.",
+   "reason": "The comparison is complete; the reader took the first comparative only and dropped the target, which the pattern requires verbatim in the clause."
+  }
+ },
+ {
+  "key": "patterns:P00322",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Sphaeranthus ukambensis",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "woody herb",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "woody herb",
+   "context": "erulous and glandular, anthers 0.8–1.4 mm long, style white with a purple tip 1.5–3.1 mm long, papillose, entire or minutely bifid. Annual or perennial herb or woody herb, 0.6–1.5 m high, much branched, the whole plant aromatic; branches sometimes flushed reddish or purple, winged, densely",
+   "id": "P00322"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "woody herb → semi-woody FLOPO:0991309 on whole plant PO:0000003",
+   "fix": "Add a rule mapping 'woody herb' to semi-woody (synonyms subwoody, suffrutescent). The list 'annual or perennial herb or woody herb' then resolves as a pattern 07 union over the habit values.",
+   "reason": "A woody herb is a herb that is lignified in part. FLOPO semi-woody already has this definition; only the phrase rule is missing."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/flora-annotation-playbook.md (rule 8, merge_compound_habits)",
+   "fix": "'woody herb' is one habit, not two exclusive ones: read it as suffrutescent (FLOPO:0987003, or semi-woody FLOPO:0991309) on whole plant PO:0000003. The clause 'annual or perennial herb or woody herb' is then split into herbaceous PATO:0002352 and suffrutescent, held as one union (growth forms are the reviewed exception to the one-attribute rule, playbook rule 4); 'annual or perennial' is a separate statement.",
+   "reason": "The compound-habit rule already exists and merges 'woody herb'; the row was left as an alternative across attributes."
+  }
+ },
+ {
+  "key": "patterns:P00549",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Tetrapterys seemannii",
+   "reason": "flopo_phenotype_class_without_eq_signature",
+   "statement": "Liana or scandent shrub",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "liana",
+   "context": "Liana or scandent shrub, the stems slender, sparsely pubescent with T-shaped trichomes when young, soon glabrous, bearing interpetiolar ridges ",
+   "id": "P00549"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/00-part-and-quality.md",
+   "fix": "Same rule as P00524. 'Liana' and 'scandent shrub' both mean whole plant climbing FLOPO:0991108, since scandent is a synonym of climbing, so the alternative collapses.",
+   "reason": "Both alternatives map to one existing value."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "liane / liana (habit noun) -> rule to climbing FLOPO:0991108 on whole plant PO:0000003",
+   "fix": "The same lexicon rule as for the other 'liane' rows. 'or scandent shrub' is an alternative with a second value, frutescent habit FLOPO:0987002, so the record is 07b (climbing or frutescent on whole plant) once that pair is accepted in config/flora_union_pairs.tsv; 'scandent' is already a synonym of climbing (rule C355).",
+   "reason": "The value exists; the noun has no rule, so the row hit a phenotype class with no EQ signature."
+  }
+ },
+ {
+  "key": "patterns:P00367",
+  "item": {
+   "flora": "powo-fz",
+   "taxon": "Pericopsis angolensis (Baker) Meeuwen",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "terminal leaflet usually rather broader than the laterals",
+   "transcribed_entity": "terminal leaflet",
+   "transcribed_quality": "broader",
+   "context": ".5(9.5) × (1.5)2–3.5(4) cm, ovate to elliptic or the distal ones obovate, rounded to cuneate and ± asymmetrical at the base, rounded to emarginate at the apex; terminal leaflet usually rather broader than the laterals; stipels usually inconspicuous and caducous, 1–2(4) mm long; leaflets glabrous except on the underside of the midrib, o",
+   "id": "P00367"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "The second term is in the clause as an ellipsis: 'the laterals' = lateral leaflets. Ground it through pattern 18: leaflet PO:0020049 with the position lateral FLOPO:0991380 (already a row for leaflet in config/flora_context_words.tsv), target of the comparison. Record: terminal leaflet (leaflet + terminal PATO:0002476) with increased width PATO:0000600 (broader) towards lateral leaflet; 'usually' is a frequency_qualifier and 'rather' a degree cue in RDF only. Add 'the laterals' / 'the others' as an elliptical target phrase for comparison().",
+   "reason": "comparison() refused the target because it is not a bare part name; the row is a normal dimension comparison once the elliptical target is resolved to a positioned part."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "comparison within a series",
+   "fix": "The bearer is leaflet with 'has position' terminal (PATO:0002476). Its quality is increased width towards some (leaflet and 'has position' some lateral). In OWL: has part some (leaflet and has position some terminal and has characteristic some (increased width and towards some (leaflet and has position some lateral))). 'Usually' and 'rather' stay in RDF.",
+   "reason": "The second term ('the laterals') is given, but it is the same part at another position. The comparison() rule requires a target class other than the bearer."
+  }
+ },
+ {
+  "key": "patterns:P00523",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Potamogeton zosteriformis",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "present",
+   "transcribed_entity": "rhizome",
+   "transcribed_quality": "present",
+   "context": "ifolius var. americanus A. BennettRhizomes absent. Cauline stems conspicuously flattened (\"wing-flattened\"), without spots, 60--120 cm; glands absent or rarely present, when present, gold, 0.3 mm diam. Turions common, terminal or lateral, 4--7.5 ´ 2--4.5 cm, firm; leaves ± 2-ranked; out",
+   "id": "P00523"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "rhizome absent",
+   "fix": "The source says 'Rhizomes absent'. Re-transcribe as rhizome absent (pattern 15). The 'present' comes from 'glands absent or rarely present', which concerns the glands.",
+   "reason": "The transcribed quality contradicts the source span."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "rhizome PO:0004542, present PATO:0000467 negated (pattern 15)",
+   "fix": "The source reads 'Rhizomes absent'. Annotate the rhizome as absent: quality present PATO:0000467, negated true, negation_scope absence, with 'absent' as the cue. A quality 'present' without the negation states the opposite of the text.",
+   "reason": "The negation cue ('absent') stands in the source span, so the failure is in the transcription, not in the cue check."
+  }
+ },
+ {
+  "key": "patterns:P00021",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Helicteres biflexa",
+   "reason": "no_ontology_term:comparison or relation stated without its second term",
+   "statement": "uña(s) 1 a(s) 3 veces más corta que cáliz",
+   "transcribed_entity": "claw",
+   "transcribed_quality": "shorter",
+   "context": "s); profilo subulada(s) o linear(es). Flor: genículo en la(s) flor(es) flor(es) 2 veces geniculada(s); pétala(s) superior(es) diferente(s) de las inferior(es); uña(s) 1 a(s) 3 veces más corta que cáliz; número de estambre(s) igual(es) a(s) 10; estambre(s) conato(s) en la(s) base. Fruto: cápsula(s) recta(s); indumento de",
+   "id": "P00021"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/10-ratio-to-another-part.md",
+   "fix": "Add the Spanish ratio cues 'N (a M) veces más corta/larga que X' and ground 'cáliz' as target calyx PO:0009060. '1 to 3 times shorter' is the reciprocal ratio (claw length = calyx length / 1–3). The bearer 'uña' is the petal claw.",
+   "reason": "This is a ratio of a part to another part. The Spanish wording and the reciprocal 'times shorter' are not read."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "petal claw (uña): the narrow, stalk-like basal part of a petal, part_of petal PO:0009032",
+   "fix": "The candidate review rejected bare 'claw' as a generic part, but with the organ fixed it is a real class (as corolla tube and corolla limb were added). With the claw grounded, pattern 10 applies: decreased length PATO:0000574 towards calyx PO:0009060, ratio_low 0.33, ratio_high 1.0, because '1 a 3 veces más corta' is one third to one times the calyx.",
+   "reason": "The ratio is a known pattern; the bearer (petal claw) has no PO or FLOPO class."
+  }
+ },
+ {
+  "key": "patterns:P00525",
+  "item": {
+   "flora": "flora-malesiana",
+   "taxon": "Weinmannia devogelii H.C. Hopkins",
+   "reason": "developmental_stage_context",
+   "statement": "valves 1.9-2.5 by 1.2-1.5 mm at dehiscence",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "length",
+   "context": "emale flowers: filaments 0.6-0.9 mm long, ovary 0.9-1.1 mm long, densely pubescent, styles 0.9-1.1 mm long, straight, stigmas papillose. Capsules: Capsule with valves 1.9-2.5 by 1.2-1.5 mm at dehiscence; exocarp pubescent; calyx lobes persistent. Seeds: Seeds ellipsoid to broadly ellipsoid, 0.5-0.7 mm long, 4 per capsule",
+   "id": "P00525"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (stage, kind A)",
+   "fix": "Add 'at dehiscence' as a stage row (fruit ripening stage PO:0025502, or bearer state mature). Re-ground the bearer to fruit valve PO:0000033, not fruit, and split into two measurements: length 1.9-2.5 mm and width 1.2-1.5 mm.",
+   "reason": "The stage wording has no table row, and the bearer and attribute were taken from the wrong part."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "'at dehiscence': the stage at which the fruit opens and the valves spread",
+   "fix": "The bearer is the fruit valve PO:0000033 (part of the capsule), not the fruit; its length and width (1.9-2.5 x 1.2-1.5 mm) are ordinary measurements. 'at dehiscence' is kind A of the stage qualifier, but no row covers it: PO, as far as the lexicon shows, has anther dehiscence stage PO:0001035 and dehiscence zone PO:0025092 and no fruit dehiscence stage, so a stage class (PO request) or a FLOPO stage value is needed and then a row in config/flora_context_words.tsv.",
+   "reason": "The structure (valve measurement at a stage) is fine; the stage word has no term, which is why it fell out as developmental_stage_context."
+  }
+ },
+ {
+  "key": "patterns:P00527",
+  "item": {
+   "flora": "nybg-naf",
+   "taxon": "Coulterophytum laxum",
+   "reason": "count_or_non_length_measurement",
+   "statement": "2-3-pinnate",
+   "transcribed_entity": "leaf",
+   "transcribed_quality": "2-3-pinnate",
+   "context": "dm. high, woody and about 2.5 cm. thick at the base, glabrous; leaves ovatedeltoid in general oudine, excluding the petioles 2.5-4 dm. long, 2.5-4.5 dm. broad, 2-3-pinnate, the leaflets ovate to ovate-lanceolate, 4—10 cm. long, 1.5-4.5 cm. broad, acute to acuminate at the apex, narrowed, ro",
+   "id": "P00527"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "Read 'N-M-pinnate' as one_of over the pinnation values: bipinnate FLOPO:0991014 or tripinnate FLOPO:0991159. Add '2-pinnate' as a synonym of bipinnate ('3-pinnate' is already a synonym of tripinnate). This is not a count.",
+   "reason": "Both values exist. Only the rule for the numeric compound with a range is missing."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "depth and order of division",
+   "fix": "Slots: the bearer (leaf PO:0025034), an attribute 'order of division', and a range value_low 2, value_high 3, with the cue '2-3-pinnate'. A single order is an existing FLOPO value (bipinnate FLOPO:0991014, tripinnate FLOPO:0991159), but the range between two orders is not read; RDF keeps the numbers and no union, and OWL states only the lower order ('has part' some (leaf and 'has characteristic' some bipinnate)), because the class must not say that every leaf is thrice divided.",
+   "reason": "A range over the order of pinnation, not a count or a length; docs/annotation-context-patterns.md lists 'depth and order of division' as still open."
+  }
+ },
+ {
+  "key": "patterns:P00065",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Goyazia petraea",
+   "reason": "count_per_position",
+   "statement": "margen(es) número diente(s) 2/3",
+   "transcribed_entity": "teeth",
+   "transcribed_quality": "amount",
+   "context": " opuesta(s); pecíolo(s) ausente(s); forma oval(es)/anchamente oval(es); ápice(s) agudo(s)/acuminado(s); base arredondada(s)/cordada(s); margen(es) serreada(s); margen(es) número diente(s) 2/3; nervura-marginal presente(s). Flor: cáliz color vinaceo; lacínia(s) cáliz forma lanceolada(s); corola forma infundibul",
+   "id": "P00065"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "",
+   "reason": "This is a matrix record 'número diente(s) 2/3' with no unit or scope (per margin, per cm, or per side). A doubtful count is better rejected."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/14-count-at-a-position.md",
+   "fix": "'Margen(es) número diente(s) 2/3' is the matrix wording of a count of teeth on the margin: leaf lamina tooth PO:0025518 in container leaf lamina PO:0020039, value_low 2, value_high 3, unit count, count_position at_region with leaf margin PO:0020128 as landmark, no phenotype class. Read the slash as 'or', i.e. the range 2-3, as the curator's decision reads '4 or 5 leaves'. Add the matrix character wording 'número diente(s)' to the cue table.",
+   "reason": "The count is at a place and the slash is the range convention already accepted; only the characteristic-matrix phrasing is missing from the table."
+  }
+ },
+ {
+  "key": "patterns:P00596",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Eremocaulon amazonicum",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "culm long (m) to 6",
+   "transcribed_entity": "whole plant",
+   "transcribed_quality": "height",
+   "context": "ntrenudo(s) ráquila piloso(s). Flor: indumento lema(s) pilosa(s); indumento ovario(s) glabro(s) en la(s) base y híspido(s) en el ápice(s); estambre(s) 6. Stem: culm long (m) to 6; culm diam. (cm) bigger than 1 cm; internode indumentum pubescent; internode interior hollow/pithy; band hair infranoda",
+   "id": "P00596"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is the culm, stem PO:0009047, with length PATO:0000122, not whole plant height. Take the unit from the field label '(m)' of the structured line: at most 6 m via the cue 'to'.",
+   "reason": "The text says culm length in metres. The transcription changed the bearer and quality, and the unit sits in the header."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "'culm long (m) to 6' is a database field: the unit sits in the field label '(m)' and 'to 6' is an inclusive upper bound. Read it as culm (stem PO:0009047, whose PO synonym culm grounds the bearer), length PATO:0000122, value_high 6 m in metre. The gate must accept the field-label unit and treat 'to N' as an upper bound when no lower number is given.",
+   "reason": "A one-sided bound with a listed cue ('to') where the unit comes from the label; the pattern applies unchanged."
+  }
+ }
+]

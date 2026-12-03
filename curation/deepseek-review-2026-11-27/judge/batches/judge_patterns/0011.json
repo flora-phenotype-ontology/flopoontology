@@ -1,0 +1,302 @@
+[
+ {
+  "key": "patterns:P00036",
+  "item": {
+   "flora": "flora-zimbabwe",
+   "taxon": "Jatropha curcas L.",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "peduncle to ± 5 cm",
+   "transcribed_entity": "pedicel",
+   "transcribed_quality": "length",
+   "context": "us, dark green; base cordate; margin usually entire, but sometimes remotely and shallowly toothed, 7-9-nerved from the base. Inflorescence ± corymb-like with a peduncle to ± 5 cm. Fruit ellipsoid,\\nscarcely 3-lobed, 2.5-3 cm long by 2 cm in diameter.",
+   "id": "P00036"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "The bearer is peduncle PO:0009053, not pedicel. Then pattern 02 with an approximate upper bound ('to ±', pattern 01): peduncle length ≤ 5 cm.",
+   "reason": "The text says 'a peduncle to ± 5 cm' of the inflorescence. The transcription gave pedicel."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "peduncle PO:0009053, not pedicel",
+   "fix": "The clause says 'peduncle to ± 5 cm', so the bearer is the peduncle PO:0009053; annotate its length with the upper-bound cue 'to ±' (pattern 02 with '±' as approximate, pattern 01), as in the reviewed 'to ± 4 m tall'. The pedicels are not mentioned with a measurement here.",
+   "reason": "The transcribed entity is the wrong organ; the text names the peduncle."
+  }
+ },
+ {
+  "key": "patterns:P00018",
+  "item": {
+   "flora": "powo-kew",
+   "taxon": "Zea mays L.",
+   "reason": "taxon_level_alternatives_or_continuum",
+   "statement": "with palea, or without significant palea",
+   "transcribed_entity": "floret",
+   "transcribed_quality": "with palea",
+   "context": " scarious; of similar consistency above; without keels; 0 -veined. Upper glume lateral veins absent. Upper glume margins ciliate. Basal sterile florets barren; with palea, or without significant palea. Lemma of lower sterile floret ovate; membranous; 0 -veined; without midvein; without lateral veins. Fertile florets fe",
+   "id": "P00018"
+  },
+  "answer_A": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "'with palea, or without significant palea' is a value together with its negation and is true of every plant (as 'imbricate or not' and 'with or without prickles' in the earlier reviews). Only the rest of the sentence should be annotated: basal sterile florets barren = sterile PATO:0000956 on the floret.",
+   "reason": "A value-or-not construction states no phenotype; it is the tautology the review has rejected twice."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "optional part",
+   "fix": "Record the part (palea, inside the basal sterile floret) as variably present: record only in RDF, with both readings. No OWL class, since 'present or absent' is true of every plant.",
+   "reason": "'with palea, or without significant palea' says the palea may or may not be there. As a union of presence and absence it is a tautology."
+  }
+ },
+ {
+  "key": "patterns:P00132",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Bulbophyllum scaphiforme",
+   "reason": "process_or_event",
+   "statement": "not fully opening",
+   "transcribed_entity": "flower",
+   "transcribed_quality": "fully opening",
+   "context": "-flowered; peduncle 14-25 cm; rachis not thickened, 14-22 cm, glabrous; floral bracts triangular, 3-4 × ca. 2 mm, acute. Flowers spreading to reflexed, secund, not fully opening, many simultaneously, blackish purple, yellowish toward base, or yellowish with blackish purple veins, margins, and sca",
+   "id": "P00132"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "'partially open' (of a flower at anthesis): the perianth opens only part of the way, so the flower never becomes fully open",
+   "fix": "Add a FLOPO value under open (PATO:0000610) as its sibling beside closed (PATO:0000608): a flower that does not reach the fully open state at anthesis. The record is flower (PO:0009046) partially open, with 'not fully' as the cue and 'many simultaneously' as a separate frequency statement.",
+   "reason": "The structure is a state of the flower, which the model holds (patterns 01/04), but neither open nor closed states the half-open condition, and a plain negation of open would be false."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/01-approximate-value.md",
+   "fix": "Read 'not fully opening' as the value open PATO:0000610 of the flower at the flowering stage, with a degree qualifier 'partly' and the cue in RDF. It must not be negated: 'not fully open' does not mean 'not open'.",
+   "reason": "This is a degree of a quality that exists. Negating 'open' would be false, and a new term is not needed."
+  }
+ },
+ {
+  "key": "patterns:P00364",
+  "item": {
+   "flora": "eflora-fna",
+   "taxon": "Ophioglossum pusillum",
+   "reason": "process_or_event",
+   "statement": "Trophophore stalk expanding gradually into blade",
+   "transcribed_entity": "trophophore",
+   "transcribed_quality": "stalk",
+   "context": "udopodum (S.F. Blake) FarwellRoots yellow to tan, to 15 per plant, 0.3-1 mm diam., producing proliferations. Stem upright, to 2 cm, 3mm diam., 1 leaf per stem. Trophophore stalk expanding gradually into blade. Trophophore blade erect or spreading, usually plane when alive, pale green, dull, mostly oblanceolate to obovate to ov",
+   "id": "P00364"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "trophophore stalk (PO has no class; a FLOPO anatomy class part of the trophophore) with tapered PATO:0001500 / dilated PATO:0001571",
+   "fix": "'stalk' is a part, not a quality, and it was transcribed as the quality of the trophophore. The source says the stalk widens gradually into the blade: the bearer is the trophophore stalk and the quality is the gradual widening (tapered PATO:0001500, or dilated PATO:0001571 if the widening is read as an increase). Add the trophophore and its stalk as FLOPO anatomy classes (richardsiopsid ferns; Ophioglossaceae) so the bearer can ground.",
+   "reason": "The transcribed quality names the part itself, not what is said of it; 'expanding' is a shape of the stalk, not a process."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "trophophore stalk / blade base: attenuate",
+   "fix": "Re-transcribe as: the base of the trophophore blade is attenuate (PATO:0001982), tapering gradually into the stalk. 'Stalk' is a part, not a quality. 'Trophophore' needs a bearer rule (the sterile lamina of the Ophioglossum leaf).",
+   "reason": "The sentence says there is no abrupt junction between stalk and blade. It does not give 'stalk' as a quality of the trophophore."
+  }
+ },
+ {
+  "key": "patterns:P00411",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Commiphora boranensis",
+   "reason": "explicit_disjunction",
+   "statement": "crenate or crenate-serrate or rarely subentire",
+   "transcribed_entity": "leaflet",
+   "transcribed_quality": "crenate",
+   "context": "5–25(–35) mm. long, crisped-puberulous, sometimes narrowly winged near the top, as is the rhachis in 5-foliolate leaves; leaflets elliptic to slightly obovate, crenate or crenate-serrate or rarely subentire, broadly acute, rounded or emarginate apically, the laterals ± rounded below, sessile or on petiolules up to 2 mm. long",
+   "id": "P00411"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/07-alternatives.md",
+   "fix": "One union over the margin values of the leaflet: crenate (scalloped PATO:0001889), serrated PATO:0001206 (the compound 'crenate-serrate' as its own value if a reviewed pair is added to config/flora_union_pairs.tsv), and the 'rarely subentire' operand with frequency rarely (pattern 08). 'subentire' needs a value first: either entire PATO:0104359 with approximately, or a reviewed subentire value class.",
+   "reason": "A disjunction of margin values of one bearer is the primary alternative pattern; three operands ground already, and the fourth is a wording row rather than a new construction."
+  },
+  "answer_B": {
+   "decision": "new_pattern",
+   "target": "continuum inside an alternative",
+   "fix": "This needs a one_of union with three operands: crenate (scalloped PATO:0001889), crenate-serrate as a continuum scalloped–serrated (PATO:0001206), and 'subentire' as entire PATO:0104359 with value_qualifier approximately, carrying frequency 'rarely' (pattern 08). OWL: has characteristic some (scalloped or serrated or entire). The continuum and the frequency stay in RDF.",
+   "reason": "Every value grounds, but a continuum used as one operand of an alternative is not handled. The same construction was named this way in the 2026-11-15 review."
+  }
+ },
+ {
+  "key": "patterns:P00149",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Begonia velata",
+   "reason": "upper_bound_cue_not_supported",
+   "statement": "larger fruits bodies (to 17 × 12 mm",
+   "transcribed_entity": "fruit",
+   "transcribed_quality": "length",
+   "context": "5–28 × 9–22 mm vs 4–6 × 1.5–4 mm); its larger staminate flowers (44–90 mm wide vs 12–16 mm wide); its bracteolate pistillate flowers (vs ebracteolate); and its larger fruits bodies (to 17 × 12 mm vs 9 × 8 mm). When sterile,B. velatamay be distinguished fromB. piurensisby the cusps on the longest edge of its leaf, ",
+   "id": "P00149"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/02-bounded-measurement.md",
+   "fix": "Read '(to 17 × 12 mm' as this taxon's own upper bounds: fruit (PO:0009001) length (PATO:0000122) to 17 mm and width (PATO:0000921) to 12 mm, 'to' as the inclusive cue, the unclosed parenthesis ignored. 'larger' and the second pair 'vs 9 × 8 mm' compare this species with B. piurensis and stay unannotated.",
+   "reason": "The numbers give the taxon's fruit size, which pattern 02 holds; only the comparison word and the broken bracket made the row unreadable."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "Skip diagnostic sentences built on 'vs' / 'distinguished from'. The fruit size of B. velata belongs in its description proper.",
+   "reason": "It compares the taxon with another taxon."
+  }
+ },
+ {
+  "key": "patterns:P00070",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Banisteriopsis sellowiana",
+   "reason": "negation_cue_not_in_source_span",
+   "statement": "eglandular",
+   "transcribed_entity": "connective",
+   "transcribed_quality": "eglandular",
+   "context": "rior sepals 1.0 mm long, 0.6-0.9 mm wide, 0.6-0.8 mm deep, obovate, glandular apically, the others 0.4-0.8 mm long, 0.2-0.4 mm wide, 0.1-0.3 mm deep, elliptic, eglandular. Ovary 1.0-1.4 mm tall, sericeous, the styles slender and subequal, 2.4-2.8 mm long, the anterior style directed anteri",
+   "id": "P00070"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "",
+   "fix": "Bearer: sepal PO:0009031 ('the others', the sepals other than the anterior ones), eglandular (privative, see P00041). The connective is not mentioned in the passage.",
+   "reason": "'The others ... elliptic, eglandular' refers back to the sepals."
+  },
+  "answer_B": {
+   "decision": "transcription_error",
+   "target": "sepal PO:0009031 (the 'others'), glandular negated",
+   "fix": "In 'the others 0.4-0.8 mm long, 0.2-0.4 mm wide, 0.1-0.3 mm deep, elliptic, eglandular' the subject is the four sepals other than the anterior one, not the connective. Annotate sepal PO:0009031 with glandular PATO:0002117 negated (negation_scope: quality), reading the in-word 'e-' as the negation cue; the connective of the anthers is not mentioned in this clause.",
+   "reason": "The bearer was taken from a neighbouring sentence segment; the text's bearer is the sepal, and the quality is a negated glandularity."
+  }
+ },
+ {
+  "key": "patterns:P00038",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Dichapetalum madagascariense",
+   "reason": "explicit_disjunction",
+   "statement": "lenticellate or not",
+   "transcribed_entity": "branch",
+   "transcribed_quality": "lenticellate",
+   "context": "re, sometimes denticulate, triangular, usually narrowly so, (1–)2–5(–7) mm. long, hairy as branchlet or more densely so. Branches and branchlets hollow or not, lenticellate or not, the branches glabrous or glabrescent, the branchlets from glabrous to tomentellous to tomentose, the indumentum silver",
+   "id": "P00038"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "optional part",
+   "fix": "'lenticellate or not' = lenticels (PO:0000031) present or absent on branches and branchlets: record only in RDF, marked variable. No OWL class, since the union is a tautology.",
+   "reason": "'X or not' with a presence quality is the same construction as 'with or without palea'."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "'lenticellate or not' is a value with its negation, true of every plant (as 'imbricate or not' and 'with or without prickles'); 'branches and branchlets hollow or not' in the same clause is the same. Only the parts of the sentence that state something are annotatable: 'the branches glabrous or glabrescent, the branchlets from glabrous to tomentellous to tomentose'.",
+   "reason": "Value-or-not constructions state no phenotype."
+  }
+ },
+ {
+  "key": "patterns:P00433",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Stevia catharinensis",
+   "reason": "relation_to_another_part",
+   "statement": "position axillary",
+   "transcribed_entity": "capitulescence",
+   "transcribed_quality": "position",
+   "context": "s) pedunculado(s). Fruto: indumento setoso(s); pápus aristado(s). Leaf: phylotaxy alternate/opposite; petiole absent. Inflorescence: capitulescence paniculate; position axillary; disposition capitulum lax; capitulum pedunculate. Fruit: indumentum setose; pappus awned.",
+   "id": "P00433"
+  },
+  "answer_A": {
+   "decision": "transcription_error",
+   "target": "inflorescence axillary FLOPO:0991000",
+   "fix": "From the 'character: state' line, transcribe the value axillary FLOPO:0991000 (its bearers include inflorescence PO:0009049) on the capitulescence, not the attribute 'position'. Annotate with pattern 00; no second part is needed.",
+   "reason": "'axillary' is a positional value with a FLOPO term. The relation reason is wrong."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/18-position-of-the-bearer.md",
+   "fix": "Add FLOPO:0991000 axillary to config/bearer_positions.tsv (the class already exists in config/flopo_flora_value_terms.tsv, so the Limits note that 'axillary has no value class' is out of date) and read 'position axillary' as the bearer position of the capitulescence/inflorescence; 'capitulescence paniculate' is a separate record.",
+   "reason": "A position of the bearer relative to the axis it arises on, which is what the position pattern and 'has position' are for; the value class exists and only the table row was missing."
+  }
+ },
+ {
+  "key": "patterns:P00025",
+  "item": {
+   "flora": "eflora-foc",
+   "taxon": "Psychotria morindoides",
+   "reason": "relation_to_another_part",
+   "statement": "sometimes becoming pseudoaxillary",
+   "transcribed_entity": "inflorescence",
+   "transcribed_quality": "pseudoaxillary",
+   "context": "g-ovate, interpetiolar, 8-20 mm, puberulent to densely hirtellous, ciliolate, 2-lobed for 1/4-1/2, lobes narrowly triangular to linear. Inflorescences terminal sometimes becoming pseudoaxillary, capitate to subcapitate, densely hirtellous, many flowered, subsessile to pedunculate; peduncle to 6 cm; head or branc",
+   "id": "P00025"
+  },
+  "answer_A": {
+   "decision": "missing_term",
+   "target": "pseudoaxillary: a positional quality of an inflorescence or flower that is terminal in origin but appears axillary because an axillary shoot overtops it (sympodial growth); sibling of pseudoterminal FLOPO:0991291 and pseudolateral FLOPO:0991321, under axillary's parent PATO:0000140",
+   "fix": "With the term in place, 'terminal sometimes becoming pseudoaxillary' is a temporal transition (terminal → pseudoaxillary) with frequency 'sometimes'.",
+   "reason": "The transition structure exists. PO, PATO and the FLOPO values have pseudoterminal and pseudolateral but not pseudoaxillary."
+  },
+  "answer_B": {
+   "decision": "missing_term",
+   "target": "axillary / pseudoaxillary: a positional quality of a part inserted, or appearing to be inserted, in a leaf axil PO:0009023 (FLOPO position value, sibling of terminal PATO:0002476)",
+   "fix": "Pattern 18 already records that 'axillary' has no value class; with this one, the record is inflorescence PO:0009049 with terminal PATO:0002476 and pseudoaxillary as a second position, and 'sometimes becoming' stays in RDF as the transition cue. The leaf axil the part appears to sit in is kept as the cue text.",
+   "reason": "A position quality is the right structure, but no value class exists for axillary or pseudoaxillary."
+  }
+ },
+ {
+  "key": "patterns:P00231",
+  "item": {
+   "flora": "eflora-other",
+   "taxon": "Voitia nivalis",
+   "reason": "process_or_event",
+   "statement": "often sliding down on seta",
+   "transcribed_entity": "calyptra",
+   "transcribed_quality": "sliding down",
+   "context": "low capsule. Capsule oblong-ovate, symmetric or slightly curved, gradually narrowed to seta, basal ridge absent, smooth or nearly so. Calyptra sometimes split, often sliding down on seta, base not hyaline. Spores 7-11 µm. Capsules mature fall. Coprophilic; moderate to high elevations; Alta., N. W. T.; Ala",
+   "id": "P00231"
+  },
+  "answer_A": {
+   "decision": "existing_pattern",
+   "target": "docs/annotation-context-patterns.md (§5 Processes: a quality under another name)",
+   "fix": "Read 'sliding down on seta' as deciduous PATO:0001730 (the calyptra falls from the capsule) with 'on seta' a place relative to seta PO_0030032, as 'opening widely' was read as open and 'breaking up' as deciduous. 'sometimes' is a frequency.",
+   "reason": "A disposition of the calyptra stated as an event; the docs' process section already covers this reading."
+  },
+  "answer_B": {
+   "decision": "not_annotatable",
+   "target": "",
+   "fix": "",
+   "reason": "A loose calyptra 'often' slipping down the seta describes what the detached calyptra does on some capsules. It has no stable part-quality reading; at most it implies a loose or deciduous calyptra, which would be a doubtful term."
+  }
+ },
+ {
+  "key": "patterns:P00304",
+  "item": {
+   "flora": "wfo",
+   "taxon": "Maxillaria picta",
+   "reason": "relation_to_another_part",
+   "statement": "dorsal sepal and petal position in relation to column porrect/dorsal sepal porrect/petal more recurved than sepal dorsal",
+   "transcribed_entity": "petal",
+   "transcribed_quality": "more recurved than sepal dorsal",
+   "context": "e 1 to 2 rachis by pseudo/shorter than leaf. Flower: sepal petal and main colour and pattern white/yellow/maculate; lip main colour and pattern white/maculate; dorsal sepal and petal position in relation to column porrect/dorsal sepal porrect/petal more recurved than sepal dorsal; sepal shape oblong/apex obtuse; petal shape linear/lanceolate/apex acute; petal size in relation to sepal shorter than",
+   "id": "P00304"
+  },
+  "answer_A": {
+   "decision": "new_pattern",
+   "target": "comparison of degree with another part",
+   "fix": "Petal recurved PATO:0002211 towards the dorsal sepal (sepal with position dorsal), with \"more ... than\" kept in RDF as comparison_text. OWL keeps the quality and the second part (as pattern 09), since PATO has no increased-degree form of a curvature.",
+   "reason": "Pattern 09 reads comparisons of dimensions only, not \"more recurved than\"."
+  },
+  "answer_B": {
+   "decision": "existing_pattern",
+   "target": "docs/odp/09-relation-to-another-part.md",
+   "fix": "Two records. (1) 'dorsal sepal ... porrect': sepal in the upper/median position (FLOPO_0996029 upper sepal, rule R2756 dorsal sepal) with porrect FLOPO:0991382, and the column as target through pattern 09 (towards column) where the flora means the attitude relative to it. (2) 'petal more recurved than sepal dorsal': add a cue rule for 'more <value> than X' -> increased <attribute> towards X, here increased curvature PATO:0001592 towards the dorsal sepal. comparison() must accept a degree comparative of a qualitative value, not only the dimension words.",
+   "reason": "Every slot of pattern 09 is present (bearer, relation, named second term); only the comparative of a value word and the orchid 'dorsal sepal' grounding are missing from the cue and bearer tables."
+  }
+ }
+]

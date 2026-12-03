@@ -1,0 +1,98 @@
+[
+ {
+  "key": "values:length of lobes",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/odp/00-part-and-quality.md (measurement of a lobe of the bearer)",
+  "reason": "This is a measurement (PATO:0000122 length) of the organ's lobe rather than a single bearer class, so it uses the part-and-quality pattern with the organ-specific lobe as bearer (corolla lobe FLOPO:0986006, calyx lobe FLOPO:0986005, perianth lobe FLOPO:0986004, leaf lamina lobe PO:0025517). Answer A misclassifies a part-plus-measurement as rule:bearer and wrongly states that no lobe class exists for leaf lamina (PO:0025517 leaf lamina lobe exists).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:androgynophore-shaped",
+  "verdict": "A",
+  "decision": "rejected",
+  "target": "",
+  "reason": "'Androgynophore-shaped' is not an established botanical shape quality, but a literal translation of 11 French occurrences of 'en forme d'androgynophore' on a floral disc (FLOPO:0986025), and an androgynophore (FLOPO:0986018) is defined structurally and positionally rather than by a characteristic geometric shape (PATO:0000052). Following the curation principle to reject doubtful or ad-hoc analogy terms rather than minting a new class, Answer A is right.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:campanulate-cylindrical",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/annotation-context-patterns.md (continuum: campanulate PATO_0104350 – cylindrical PATO_0001873)",
+  "reason": "Both answers make the same decision ('pattern'), cite docs/annotation-context-patterns.md for the continuum between two shape values, and ground the compound to the same two valid PATO classes (campanulate PATO:0104350 and cylindrical PATO:0001873). The only difference is whether the two identifiers are written in target or in reason, which does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:shoot-bearing",
+  "verdict": "B",
+  "decision": "rule:entity_presence",
+  "target": "root-borne shoot system (PO_0004544) present",
+  "reason": "PO has the exact class root-borne shoot system (PO:0004544, synonyms sucker and sucker shoot) for shoots initiated from a root. Because an entity_presence rule replaces the bearer with the target PO class, Answer A's 'shoot axis (PO_0025029) present' would lose the root context and merely state that a shoot axis is present.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:apex subacuminate",
+  "verdict": "both",
+  "decision": "pattern",
+  "target": "docs/odp/01-approximate-value.md",
+  "reason": "Both answers give the same decision ('pattern'), cite docs/odp/01-approximate-value.md, and decompose the phrase into the approximate-value prefix 'sub-' on acuminate (PATO:0002228) inhering in the apex of the bearer (such as leaf apex PO:0020137). They differ only in whether the value and region explanation is appended to target or kept in reason.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:broadly paniculate",
+  "verdict": "both",
+  "decision": "rule:entity_presence",
+  "target": "panicle inflorescence (PO_0030123) present",
+  "reason": "Both answers drop the vague width modifier 'broadly' and ground 'paniculate' on an inflorescence to panicle inflorescence (PO:0030123), matching existing rules Q51 ('paniculate') and R0154 ('panicled'). For an inflorescence subtype in the quality table, tools/apply_candidate_review.py compiles both rule:entity_presence and rule:bearer into the identical entity_presence rule ('panicle inflorescence present').",
+  "confidence": "high"
+ },
+ {
+  "key": "values:long sheathed",
+  "verdict": "A",
+  "decision": "pattern",
+  "target": "docs/odp/00-part-and-quality.md (part of the part: leaf sheath PO_0020104 increased length PATO_0000573)",
+  "reason": "'Long sheathed' states that a part of the bearer—the sheath (leaf sheath PO:0020104)—has increased length (PATO:0000573), which requires the part-and-quality pattern to shift the bearer to the sheath. Answer B's rule:pato target 'increased length (PATO_0000573)' would keep the stated leaf, blade or bract as the bearer and wrongly annotate the whole organ as long.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:uniformly distributed",
+  "verdict": "A",
+  "decision": "rule:flopo_value",
+  "target": "evenly spaced (FLOPO:0991365)",
+  "reason": "Leaves or other structures uniformly distributed along an axis or surface are separated by about equal distances, which matches evenly spaced (FLOPO:0991365). Answer B's invariant (PATO:0000438) is a variability quality meaning lacking variation (as in monomorphic leaves), not spatial spacing, and is not an arrangement value in pattern 16.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:papillose-denticulate",
+  "verdict": "B",
+  "decision": "pattern",
+  "target": "docs/odp/00-part-and-quality.md (two values of one margin: papillose FLOPO:0991059 and toothed)",
+  "reason": "This compound states two qualities of the same margin—papillose (FLOPO:0991059) and denticulate/toothed (dentated PATO:0001205)—which are represented as two part-and-quality annotations (docs/odp/00-part-and-quality.md). Answer A cites docs/odp/09-relation-to-another-part.md, which is the wrong pattern (relational qualities towards a second plant part).",
+  "confidence": "high"
+ },
+ {
+  "key": "values:red spots",
+  "verdict": "B",
+  "decision": "rule:pato",
+  "target": "spotted (PATO_0000333)",
+  "reason": "'With red spots' means the bearer is spotted (PATO:0000333), with the spot colour kept in the source text cue because 'spot' is not a PO anatomy class (and was rejected as a generic part in the previous review). This follows the established convention of rules R0894 ('pale-speckled'), R1132 ('brown-flecked') and L0198 ('spotted with red') rather than leaving statements unannotated under a non-existent pattern.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:trichomatous",
+  "verdict": "A",
+  "decision": "rule:pato",
+  "target": "hairy (PATO_0000454)",
+  "reason": "'With trichomes' states the pilosity covering of the named organ, which is PATO:0000454 hairy (matching R1270 'trichome-bearing' -> hairy and C235 'lepidote' -> scaly PATO:0001804). Answer B's entity_presence rule ('trichome (PO_0000282) present') would replace the bearer with trichome in the annotator, losing the organ (calyx, style, spine or leaf) that bears the trichomes.",
+  "confidence": "high"
+ },
+ {
+  "key": "values:transversely ellipsoid",
+  "verdict": "B",
+  "decision": "new_class",
+  "target": "",
+  "reason": "'Transversely ellipsoid' is a standard 3-D botanical shape term for an ellipsoid structure (anther, connective, ovary, fruit or seed) whose longest axis is perpendicular to its axis of attachment (broader than long), properly placed under convex 3-D shape (PATO:0002007) alongside depressed (FLOPO:0991103) and obpyriform (FLOPO:0991289). Answer A conflates the intrinsic proportions of the shape relative to its attachment axis with an orientation pattern of the organ.",
+  "confidence": "high"
+ }
+]

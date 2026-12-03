@@ -1,0 +1,98 @@
+[
+ {
+  "key": "patterns:P00438",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "trichome of leaf: sparse PATO:0001609",
+  "reason": "The transcriber recorded the entity as 'leaf' and the quality as the attribute 'pubescence' with a missing unit, instead of the hairs (trichomes PO:0000282 on leaf PO:0025034) and the spatial-pattern value sparse (PATO:0001609). Answer B ignores that the row's transcribed quality is 'pubescence' rather than the text phrase and wrongly treats PATO:0001609 sparse as a pilosity value.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00414",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "anther recurved PATO:0002211",
+  "reason": "The transcriber placed the attribute 'orientation' in the quality slot instead of the curvature value 'recurved' (PATO:0002211) and populated a measurement value without a unit. Answer B overlooks that the transcribed quality is 'orientation', which does not match 'slightly recurved' and cannot ground to PATO:0002211 without correcting the transcription.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00071",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "config/flopo_flora_value_terms.tsv FLOPO:0991108 climbing",
+  "reason": "FLOPO:0991108 (climbing) is already defined as growing upwards supported by another object 'round which it twines or clings', and existing review rules (such as R0321 twiner, R0614 voluble, and R1998 volubile) map twining words to FLOPO:0991108 rather than minting a narrower term. Following the principle to prefer an existing term and a rule over a new term, the legacy Q12 rule on FLOPO_0985034 should map to FLOPO:0991108.",
+  "confidence": "medium"
+ },
+ {
+  "key": "patterns:P00250",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "alternative with its own bearer",
+  "reason": "The disjunction links a quality of the sepals as a whole ('reddish') with a quality restricted to the inner sepals ('the inner subpetaloid'), so the two operands have different bearers. Answer B misapplies pattern 08 (which only attaches a frequency or degree qualifier to an operand of the same bearer, not bearer_context_qualities) and wrongly proposes 'subpetaloid' as an exact synonym of petaloid FLOPO:0991141 instead of an approximate ('sub-') reading.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00365",
+  "verdict": "A",
+  "decision": "transcription_error",
+  "target": "dorsal sepal and petals: recurved",
+  "reason": "The transcriber invented 'dorsal petal' (orchids have a dorsal sepal and petals) and put the template field label 'position' as the quality instead of the value 'recurvada(s)' (recurved PATO:0002211). Answer B misses the mis-transcribed bearer and quality, treats non-relational recurved PATO:0002211 as a pattern 09 relation, and asks for a gynostemium/column class that already exists (FLOPO:0986015).",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00554",
+  "verdict": "A",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "reason": "Consistent with existing review rules that map diminutive '-ulous' indumentum terms (such as hirsutulous and lanulose) to their base value rather than minting new diminutive classes, 'villosulous' maps to villous (FLOPO:0991051) once the OCR join 'rufousvillous' and the coordinated bearers (calyx PO:0009060 and hypanthium PO:0009065) are split. Answer B proposes an unnecessary diminutive class and overlooks the OCR join in the transcribed quality.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00510",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "relational_quality_with_magnitude",
+  "reason": "In the annotation model, numeric measurements require a PATO attribute (such as length), whereas exserted (PATO:0000623) is a value quality and pattern 09 does not support measurements on relations. Answer B wrongly cites pattern 02 (one-sided bounded measurement) for the two-sided range '1-2 mm' and violates the data-model rule against attaching numeric measurements directly to a value class.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00361",
+  "verdict": "B",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "reason": "Both fruit (PO:0009001) and winged (PATO:0104354, exact synonym alate) are already in the lexicons; the statement was only blocked because legacy rows Q75 and Q83 in flopo2/ingest/ncvc_normalization.tsv send 'winged' on fruit to the primitive class FLOPO_0900021 without an EQ signature. Answer A contradicts itself by classifying an existing PATO lexicon term as 'missing_term'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00328",
+  "verdict": "B",
+  "decision": "transcription_error",
+  "target": "prickles ... yellowish",
+  "reason": "This row's transcribed quality is 'yellowish' (a single approximate colour, not the disjunction 'scattered or in pairs'), and its transcribed entity 'spine' (PO:0025171) does not match the text 'prickles' (PO:0025169). Answer A treats the colour row as if it were the arrangement disjunction and suggests adding two values that share the attribute spatial pattern (PATO:0000060) to the across-attributes table config/flora_union_pairs.tsv.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00072",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "usual bound with rare exceedance",
+  "reason": "Pattern 02 (docs/odp/02-bounded-measurement.md) explicitly excludes negated upper-bound cues such as 'rarely less than', which express a usual minimum that is rarely undershot rather than a strict OWL bound. Answer A's proposal to encode 'rarely less than 10 cm' as a strict lower bound (> 10 cm, excluding 10 cm) with frequency 'rarely' on the record would invert the meaning to 'rarely more than 10 cm'.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00213",
+  "verdict": "A",
+  "decision": "new_pattern",
+  "target": "part present at a position",
+  "reason": "The clause states that an achene rib bears a tooth at its apex (a part present at a region of another part, listed as an open pattern in docs/annotation-context-patterns.md). Answer B misuses PATO:0000573 (increased length) towards a target—which in pattern 09 means 'longer than'—and grounds an achene rib tooth to PO:0025518 (leaf lamina tooth), which is specific to leaves.",
+  "confidence": "high"
+ },
+ {
+  "key": "patterns:P00161",
+  "verdict": "B",
+  "decision": "new_pattern",
+  "target": "region defined by a landmark",
+  "reason": "PATO:0001847 (constricted) is a non-relational structural quality, and 'below the spike' locates the region of the lamina where the constriction occurs by reference to an adjacent landmark part rather than a fixed region in config/flora_context_words.tsv. Answer A wrongly treats constricted (PATO:0001847) as a relational quality taking 'towards' under pattern 09.",
+  "confidence": "high"
+ }
+]

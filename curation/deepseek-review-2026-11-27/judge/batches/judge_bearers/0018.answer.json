@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bearers:standard limb",
+  "verdict": "B",
+  "decision": "rule:bearer_part",
+  "target": "lamina (PO_0025060) part_of banner petal (PO_0025324), pattern 12",
+  "reason": "Both answers use rule:bearer_part with banner petal (PO_0025324), but B properly grounds the expanded blade ('limb'/'limbe') above the claw to PO's lamina (PO_0025060) as part_of banner petal (PO_0025324), whereas A treats 'limb' as an ungrounded region that does not exist in the region pattern table.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:flowers per fascicle",
+  "verdict": "B",
+  "decision": "not_a_part",
+  "target": "pattern 03, count of parts: flowers (PO_0009046) counted per fascicle",
+  "reason": "Both recognize the phrase as a pattern 03 count of flowers (PO_0009046) rather than a plant part, but A wrongly uses the phenotype class inflorescence type fascicle (FLOPO_0907000) as an anatomical container (missing PO's flower fascicle PO_0025323) and mistakenly proposes adding '-fascicled' to config/flora_counted_parts.tsv with flower as the counted part.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:intercostal area",
+  "verdict": "B",
+  "decision": "new_class",
+  "target": "",
+  "reason": "The intercostal strip of a leaf lamina (PO_0020039) between adjacent veins (PO_0020138) is contrasted with the veins in indumentum and cannot be expressed by any existing PO class or pinned region pattern (apex, base, margin, distal, proximal). A's rule:bearer_part relies on an ungrounded 'veins left out of the filler' region that the annotation model does not have.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:pinna margin",
+  "verdict": "B",
+  "decision": "rule:bearer",
+  "target": "leaflet margin (PO_0006034)",
+  "reason": "Because PO lists pinna as a narrow synonym of leaflet (PO_0020049) and already provides the pre-composed class leaflet margin (PO_0006034), this is a direct rule:bearer mapping (like 'leaf blade margin' to leaf margin PO_0020128 in C385), whereas A chooses rule:bearer_part while acknowledging that no composition is needed.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:male flower calyx",
+  "verdict": "both",
+  "decision": "rule:bearer_part",
+  "target": "calyx (PO_0009060) as part of a qualified whole (pattern 12): whole flower (PO_0009046) with male (PATO_0000384); equivalently part of staminate flower (PO_0025600)",
+  "reason": "Both answers choose rule:bearer_part and express the phrase via pattern 12 (part of a qualified whole) with calyx (PO_0009060) as the bearer and the male/staminate flower (PO_0009046 with male PATO_0000384, or staminate flower PO_0025600) as the whole; the minor difference in target phrasing does not affect the annotation.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:pleat",
+  "verdict": "both",
+  "decision": "rejected",
+  "target": "generic part: the fold needs the organ it belongs to (corolla plica FLOPO_0986067, Pandanus fruit pleats, folds of a moss cell)",
+  "reason": "Both answers rightly reject 'pleat' as an ambiguous generic part spanning unrelated structures (corolla plicae FLOPO_0986067, leaf/fruit pleats, and cell folds, with the quality plicate PATO_0104365), consistent with the earlier rejections of 'fold' and 'plicae'; whether target is empty or holds a rejection note does not matter.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:veinlet-reticulation",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "leaf lamina vascular system (PO_0000048)",
+  "reason": "The qualities (lax, copious, prominulous, plane) describe the veinlet network as a whole, matching the existing rules that map 'vein network', 'vein reticulum', and 'réseau de nervilles' to leaf lamina vascular system (PO_0000048). B's tertiary leaf vein (PO_0008021) is a single vein class and also arbitrarily fixes the vein order, since PO lists 'veinlet' under tertiary, quaternary, and higher-order leaf veins.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:corolla mouth",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "corolla throat (FLOPO_0986110)",
+  "reason": "FLOPO already has the anatomy class corolla throat (FLOPO_0986110), whose definition explicitly includes the opening of the corolla tube where it widens into the limb. A maps directly to this existing class with rule:bearer, whereas B uses rule:bearer_part with an ungrounded 'distal opening / throat region' that the region pattern cannot express.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:floral leaf",
+  "verdict": "A",
+  "decision": "rule:bearer",
+  "target": "bract (PO_0009055)",
+  "reason": "Floras use 'floral leaf' (folia floralia, hypsophyll) for leaf-like bracts in the flowering region that subtend either partial inflorescences such as verticillasters (inflorescence bract PO_0009054) or single flowers (flower bract PO_0009034). A's parent class bract (PO_0009055, synonym hypsophyll) safely covers both, whereas B's flower bract (PO_0009034) is too narrow.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:syrinx",
+  "verdict": "B",
+  "decision": "new_class",
+  "target": "FLOPO-local; low priority for PO (one family)",
+  "reason": "In botany, 'syrinx' is a specific, unambiguous anatomical structure—the collar- or funnel-like diaphragm in the throat of the Aristolochia perianth tube (FLOPO_0986010) between the utricle and tube—described in 51 statements across 2 floras. B properly defines it as a new FLOPO-local class (is_a PO_0025001, part_of FLOPO_0986010), whereas A wrongly rejects it as ungroundable.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:elaiophore",
+  "verdict": "A",
+  "decision": "new_class",
+  "target": "",
+  "reason": "An elaiophore is a floral oil-secreting gland (a portion of secretory tissue PO_0005656 that is part_of flower PO_0009046, as on the calyx of Malpighiaceae) with no class in PO or FLOPO. B's mapping to elaiosome (PO_0020062) is ontologically wrong because PO defines elaiosome as a lipid-rich outgrowth of a seed or fruit for ant dispersal.",
+  "confidence": "high"
+ },
+ {
+  "key": "bearers:distal medial cell",
+  "verdict": "both",
+  "decision": "rule:bearer_part",
+  "target": "laminal cell (FLOPO_0986100), has position median (FLOPO:0991381), in the distal region of the non-vascular leaf (BSPO distal region as part_restriction)",
+  "reason": "Both answers use rule:bearer_part to model moss leaf lamina cells in the upper middle of the blade using the median position (FLOPO_0991381) and the distal region; A uses the FLOPO anatomy class laminal cell (FLOPO_0986100, defined as a cell part_of the lamina of a non-vascular leaf PO_0025075) while B writes out its PO decomposition plant cell (PO_0009002) part of non-vascular leaf (PO_0025075) as in rules R3737–R3738.",
+  "confidence": "high"
+ }
+]
