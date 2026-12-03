@@ -119,6 +119,9 @@ def call(
         "response_format": {"type": "json_object"},
         "chat_template_kwargs": {"enable_thinking": thinking},
     }
+    # Fields for one server or model, e.g. '{"thinking_token_budget": 8000, "max_tokens": 24000}' for a
+    # model that thinks whatever enable_thinking says (GLM-5.3-Flash); it overrides the fields above.
+    body.update(json.loads(os.environ.get("FLOPO_LLM_EXTRA_BODY") or "{}"))
     request = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode("utf-8"),
