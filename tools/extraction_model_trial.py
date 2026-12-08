@@ -126,14 +126,14 @@ def _gold_statements(item: dict) -> list[tuple]:
 
 
 def _same(a: tuple, b: tuple) -> bool:
-    """Same statement: the quality words agree and the part words overlap."""
+    """Same statement: the quality words agree and the part words overlap (or both name only the
+    whole plant, whose words are stop words)."""
 
-    return bool(a[1]) and a[1] == b[1] and bool(a[0] & b[0]) and a[2] == b[2]
+    return bool(a[1]) and a[1] == b[1] and (bool(a[0] & b[0]) or not (a[0] or b[0])) and a[2] == b[2]
 
 
-def score() -> None:
+def score(models: list[str]) -> None:
     sample = json.loads((OUT / "sample.json").read_text(encoding="utf-8"))
-    models = sorted(p.name for p in OUT.iterdir() if p.is_dir())
     found = {m: {} for m in models}
     for m in models:
         for path in (OUT / m).glob("*.jsonl"):
@@ -186,13 +186,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--key-file")
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--thinking", action="store_true")
+    parser.add_argument("--models", default="deepseek,glm,qwen", help="score: the transcriptions to compare")
     args = parser.parse_args(argv)
     if args.action == "pick":
         pick(args.n, args.seed)
     elif args.action == "transcribe":
         transcribe(args.name, args.model, args.base_url, args.key_file, args.workers, args.thinking)
     else:
-        score()
+        score(args.models.split(","))
 
 
 if __name__ == "__main__":
