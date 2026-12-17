@@ -5,9 +5,16 @@ the public atlas runs on its own VM, **cbrc-flopo** (10.254.146.154, Ubuntu 24.0
 196 GB data disk at `/var/lib/docker`, linked as `/srv/flopo`). Releases are still built and
 checked on ws, which keeps its own copy at `http://10.73.11.158:8778/` for staging and fallback.
 
+The public address is **https://flopo.phenomebrowser.net/** (since 16 December 2026). The old address
+`http://phenomebrowser.net/flopo/` still answers with the same site and is not advertised; it does not
+redirect yet (see "The public route").
+
 ```
-phenomebrowser.net/flopo/…  (frontend, frontend1: nginx, deploy/atlas/frontend-phenomebrowser.conf)
-   │  strips /flopo, sends X-Forwarded-Prefix: /flopo
+https://flopo.phenomebrowser.net/…  (borg-server 157.180.118.170: nginx, Let's Encrypt certificate,
+   │                                  sends X-Atlas-Via: flopo-subdomain)
+   ▼
+http://phenomebrowser.net:27004/flopo/…  (KAUST firewall, then frontend and frontend1: nginx,
+   │  strips /flopo                        deploy/atlas/frontend-phenomebrowser.conf)
    ▼
 cbrc-flopo :8778  flopo-atlas-nginx (live)       127.0.0.1:8779 (staging: the release being switched to)
    │  /            browser of the live release
@@ -43,10 +50,14 @@ Access: `ssh a-hohndor@10.254.146.154` (key from ws; the account is in the docke
 only through `sudo /usr/local/bin/rootsh` (the remote-connect skill). The votes database moved
 with `tools/deploy_atlas_vm.sh --feedback`; it lives in `/srv/flopo/feedback/` and is the one in use.
 
-The data IRIs are `http://phenomebrowser.net/flopo/…` (FLOPO keeps its own identifier space; there
-is no w3id redirect), so serving the atlas at `/flopo/` makes them resolve:
-`curl -H 'Accept: text/turtle' http://phenomebrowser.net/flopo/annotation-class/FAC_…`.
-Ontology terms stay OBO PURLs.
+The data IRIs of the knowledge graph are `https://flopo.phenomebrowser.net/…` since release
+20261216-1441 (FLOPO keeps its own identifier space; there is no w3id redirect), and they resolve:
+`curl -H 'Accept: text/turtle' https://flopo.phenomebrowser.net/annotation-class/FAC_…`.
+The build pipeline still writes `http://phenomebrowser.net/flopo/…`; `tools/atlas_release.py --rebase`
+rewrites every IRI when the release is made (`flopo2/saudi/iris.py`: `public_iri`), and a release
+records its `iri_base` in `release.json`. Fourteen annotation properties that the published ontology
+defines keep `http://phenomebrowser.net/flopo/annotation/…` (`ONTOLOGY_TERMS`), because the ontology
+itself is unchanged. Ontology terms stay OBO PURLs.
 
 The Oxigraph server (`flopo2.saudi.server`, port 8777) stays the development server. The checks
 prove that QLever gives the browser the same answers.
@@ -61,8 +72,12 @@ tools/deploy_atlas.sh --status        # what is live
 tools/deploy_atlas.sh --rollback      # previous release back (its QLever is kept running)
 ```
 
-`PUBLIC_URL` (default `http://phenomebrowser.net/flopo/`) is checked after the switch; use
-`PUBLIC_URL= tools/deploy_atlas.sh` while the frontends do not yet proxy `/flopo/`.
+`PUBLIC_URL` (default `https://flopo.phenomebrowser.net/`) is checked after the switch. That address
+is served by the VM, which still holds the previous release while ws deploys, so on ws the "public"
+stage always fails and ws switches back to its previous release. This is expected: the gate for a
+release is that preflight, staging, crawl, parity and live pass on ws. Then run
+`tools/deploy_atlas_vm.sh <stamp>`, which checks the public address against the release it has just
+switched to. `PUBLIC_URL= tools/deploy_atlas.sh` skips the public stage and leaves ws on the new release.
 
 A release is `local-corpora/saudi-flora/releases/<stamp>/` (git-ignored):
 
@@ -110,7 +125,7 @@ switch, a failure restores the previous release. Warnings are recorded and do no
 | pre-flight | C1 | atlas, flora annotation, iNaturalist, deployment and browser request-recovery tests pass |
 | | C2 | no local paths, hostnames or API keys in literals |
 | | C3 | every N-Quads file matches its SHA-256 and triple count |
-| | C4 | data IRIs are under `http://phenomebrowser.net/flopo/`, none on w3id, `file:` or localhost; every FLOPO class used exists (obsolete ones: warning) |
+| | C4 | data IRIs are under the release's `iri_base` (`https://flopo.phenomebrowser.net/`), none on w3id, `file:` or localhost; every FLOPO class used exists (obsolete ones: warning) |
 | | C5 | provisional value terms carry IAO:0000114 'pending final vetting'; every FLOPO:0991xxx used is in the spec |
 | | C6 | accepted statements and taxa are not more than 1% below the live release |
 | staging | C13–C17 | below, against the staging server |
@@ -149,16 +164,24 @@ four minutes; the copy and its QLever are removed afterwards.
 
 `tools/deploy_atlas.sh --monitor` runs C13–C17 against the live and public addresses. It appends
 one line to `releases/state/monitor.log` and keeps the details in `state/monitor-last.json`.
-ws's crontab runs it every 15 minutes, with `PUBLIC_URL=` until the frontends proxy `/flopo/`
-(then drop that setting so the public address is checked too). It writes to the log only and does
-not send mail.
+ws's crontab runs it every 15 minutes. Its public line compares the public address with the release
+live on ws, so it reports a failure whenever the VM is ahead of ws; read the `live` line for ws and
+use `tools/deploy_atlas_vm.sh --status` for the VM. It writes to the log only and does not send mail.
 
-## Connecting phenomebrowser.net
+## The public route
+
+`flopo.phenomebrowser.net` is an A record to borg-server (157.180.118.170), the same route PAVS uses:
+KAUST's frontends cannot obtain a certificate for a subdomain, so borg-server holds the Let's Encrypt
+certificate (renewed by certbot; current one valid to 16 March 2027) and proxies to
+`http://phenomebrowser.net:27004/flopo/`, which the frontends pass to the VM. borg-server adds
+`X-Atlas-Via: flopo-subdomain`, so the VM knows the request came through the new address and builds
+links and redirects without the `/flopo` prefix.
 
 `deploy/atlas/frontend-phenomebrowser.conf` is the location block for the phenomebrowser.net server
 on `frontend` and `frontend1` (borg-infrastructure: `/etc/nginx/sites-available/phenomebrowser.net`,
-root via `sudo rootsh`). It was tested against a local nginx with the same block: C13–C18 pass
-under `/flopo/`. After it is applied, run `tools/deploy_atlas.sh --monitor` without `PUBLIC_URL=`.
+root via `sudo rootsh`). The copy in this repository also holds a redirect of
+`http://phenomebrowser.net/flopo/` to the new address for browsers. **It is not applied on the
+frontends** (decision of 17 December 2026: the old address is left as it is for now).
 
 ## Review by readers
 
@@ -171,16 +194,19 @@ of the live and the staging server). A vote never changes the atlas data.
   voter is a keyed hash of the address; the address is not stored; one vote per record per
   address, 200 a day) and `named` (signed in with GitHub or ORCID; stored as `github:<login>` or
   `orcid:<iD>` with the displayed name).
-- **Data:** `local-corpora/saudi-flora/feedback/feedback.sqlite`, outside the releases, so it
+- **Data:** `/srv/flopo/feedback/feedback.sqlite` on the VM, outside the releases, so it
   survives deployments and rollbacks. It is not in git and has no backup yet.
-  `python -m flopo2.saudi.feedback export --db local-corpora/saudi-flora/feedback/feedback.sqlite`
+  `python -m flopo2.saudi.feedback export --db <copy of feedback.sqlite>`
   writes all votes as TSV (record, taxon, source, vote, reason, comment, release).
 - **Settings:** `local-corpora/saudi-flora/feedback/feedback.env` (created by the deploy script
   with a random `FEEDBACK_SECRET`). Sign-in is offered for a provider once its client is set:
-  `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` (OAuth app with callback
-  `http://phenomebrowser.net/flopo/feedback/callback/github`), `ORCID_CLIENT_ID`/
-  `ORCID_CLIENT_SECRET` (callback `…/feedback/callback/orcid`; ORCID accepts only https callbacks,
-  so this waits for https on phenomebrowser.net). Then `tools/deploy_atlas.sh --feedback`.
+  `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` (OAuth app with homepage
+  `https://flopo.phenomebrowser.net/` and callback
+  `https://flopo.phenomebrowser.net/feedback/callback/github`; updated on GitHub on 17 December 2026),
+  `ORCID_CLIENT_ID`/`ORCID_CLIENT_SECRET` (callback `…/feedback/callback/orcid`; ORCID accepts only
+  https callbacks, which the new address now provides; no ORCID client is registered yet).
+  `FEEDBACK_PUBLIC_BASE` is the public address used in sign-in redirects. The service, its database
+  and these settings live on the VM in `/srv/flopo/feedback/`; ws's copy is no longer in use.
 - **The voter's address** is taken from `Incap-Client-IP`, which the firewall in front of
   phenomebrowser.net sets, for requests that come from the two frontends; `X-Forwarded-For` can
   be sent by the reader and is not used (`deploy/atlas/nginx/atlas.conf`).
@@ -211,9 +237,9 @@ that changes only the website keeps the version of the release it is built on. A
 
 | Address | Answers |
 |---|---|
-| `http://phenomebrowser.net/flopo/dataset` | the dataset, whatever its version |
-| `http://phenomebrowser.net/flopo/release/<version>` | one version |
-| `http://phenomebrowser.net/flopo/void.ttl` | the description both addresses lead to |
+| `https://flopo.phenomebrowser.net/dataset` | the dataset, whatever its version |
+| `https://flopo.phenomebrowser.net/release/<version>` | one version |
+| `https://flopo.phenomebrowser.net/void.ttl` | the description both addresses lead to |
 
 Both addresses return `void.ttl` to a program that asks for RDF and forward a browser to the
 Downloads page. Only the files of the current version are served; earlier versions stay in the
