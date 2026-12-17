@@ -4,8 +4,8 @@
     python -m tools.atlas_zenodo record RELEASE_DIR               after it was published by hand: write its DOI
 
 ``draft`` never publishes. The deposit is created as a new version of the earlier deposit when
-``deploy/atlas/dois.tsv`` has one, otherwise as a new record. Zenodo takes at most 100 files, so the
-compressed graphs (rdf/) and the tables (tsv/) are each put into one uncompressed tar file; the rest
+``deploy/atlas/dois.tsv`` has one, otherwise as a new record. Zenodo takes at most 100 files and refused
+an 8.3 GB file, so the compressed graphs (rdf/) and the tables (tsv/) are packed into tar files of at most 2 GB; the rest
 (Darwin Core Archive, README, checksums, VoID, JSON-LD, CITATION.cff, licence) are uploaded as they are.
 The person publishes the draft on zenodo.org; ``record`` then reads the DOI from Zenodo and appends it to
 ``deploy/atlas/dois.tsv``, from which ``tools/atlas_metadata.py`` puts it into the VoID, the JSON-LD and
@@ -31,7 +31,6 @@ from tools.atlas_metadata import (CREATOR, DESCRIPTION, DOIS, KEYWORDS, PUBLISHE
 
 HOSTS = {False: "https://zenodo.org", True: "https://sandbox.zenodo.org"}
 STATE = "zenodo.json"  # in the release directory: the deposit id and its links
-BUNDLES = {"rdf": "flopo-trait-atlas-rdf.tar", "tsv": "flopo-trait-atlas-tsv.tar"}
 
 
 def _token(sandbox: bool) -> str:
@@ -43,9 +42,9 @@ def metadata(version: str) -> dict:
         f"<p>{DESCRIPTION}</p>"
         f"<p>Version {version} of the dataset served at <a href=\"{SITE}\">{SITE}</a>, where every record, taxon and "
         f"term has its own IRI (<a href=\"{release_iri(version)}\">{release_iri(version)}</a>), with a SPARQL endpoint.</p>"
-        "<p>Files: <code>flopo-trait-atlas-rdf.tar</code> holds one gzipped N-Quads file per named graph (records, "
+        "<p>Files: <code>flopo-trait-atlas-rdf-1.tar</code>, <code>-2</code>, ... hold one gzipped N-Quads file per named graph (records, "
         "their OWL definitions, provenance and places for each source flora; taxa; vocabulary; links to the source "
-        "treatments); <code>flopo-trait-atlas-tsv.tar</code> holds the same records as gzipped tab-separated tables; "
+        "treatments; unpack all of them into one folder); <code>flopo-trait-atlas-tsv-1.tar</code> holds the same records as gzipped tab-separated tables; "
         "<code>flopo-trait-atlas-dwca.zip</code> is a Darwin Core Archive (Taxon core with MeasurementOrFact and "
         "Distribution extensions). README.txt describes every file and column; SHA256SUMS.txt gives the checksums of the "
         "files inside the tar files.</p>"
@@ -73,23 +72,37 @@ def metadata(version: str) -> dict:
     }
 
 
+PART_BYTES = 2_000_000_000  # Zenodo's front server refused an 8.3 GB file (HTTP 500, 2026-12-17)
+
+
 def bundle(release: Path) -> list[Path]:
-    """The files to upload; the two tar files are written into RELEASE/zenodo/."""
+    """The files to upload. The compressed graphs (rdf/) and the tables (tsv/) are packed into uncompressed tar files
+    of at most 2 GB, flopo-trait-atlas-rdf-1.tar, -2, ... (largest files first, each into the first tar it fits),
+    written into RELEASE/zenodo/; the other files are uploaded as they are."""
 
     downloads = release / "downloads"
     folder = release / "zenodo"
     folder.mkdir(exist_ok=True)
     out = []
-    for sub, name in BUNDLES.items():
-        target = folder / name
-        if not target.exists():
-            partial = target.with_name(name + ".partial")
-            with tarfile.open(partial, "w", format=tarfile.PAX_FORMAT) as tar:
-                for path in sorted((downloads / sub).iterdir()):
-                    tar.add(path, arcname=f"{sub}/{path.name}")
-            partial.rename(target)
-        out.append(target)
-    out += sorted(p for p in downloads.rglob("*") if p.is_file() and p.parent.name not in BUNDLES)
+    for sub in ("rdf", "tsv"):
+        parts: list[list[Path]] = []
+        for path in sorted((downloads / sub).iterdir(), key=lambda p: -p.stat().st_size):
+            for part in parts:
+                if sum(p.stat().st_size for p in part) + path.stat().st_size <= PART_BYTES:
+                    part.append(path)
+                    break
+            else:
+                parts.append([path])
+        for k, part in enumerate(parts, 1):
+            target = folder / f"flopo-trait-atlas-{sub}-{k}.tar"
+            if not target.exists():
+                partial = target.with_name(target.name + ".partial")
+                with tarfile.open(partial, "w", format=tarfile.PAX_FORMAT) as tar:
+                    for path in sorted(part):
+                        tar.add(path, arcname=f"{sub}/{path.name}")
+                partial.rename(target)
+            out.append(target)
+    out += sorted(p for p in downloads.rglob("*") if p.is_file() and p.parent.name not in ("rdf", "tsv"))
     return out
 
 
