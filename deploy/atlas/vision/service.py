@@ -8,6 +8,8 @@ POST /vision/api/part?upload=U&image=J&part=K   raw bytes of one piece of image 
                            front of the atlas refuse request bodies of 64 KB or more, so the page sends images in pieces
 POST /vision/api/assembled?upload=U&kind=photo|sheet&images=M&parts=N1,N2,...   read the images sent in pieces
 GET  /vision/api/health    {"ok": true} once the models are loaded
+GET  /vision/examples.json, /vision/examples/<file>   20 example images (CC0 or CC BY, credited in examples.json)
+GET  /vision/api/example?file=<file>                  what the models read from an example (computed once at start-up)
 
 Photographs: FLOPOVision 0.1 heads on BioCLIP 2; several photographs are one plant (probabilities averaged).
 Herbarium sheets: the release head of FLOPOVision-Sheet on the whole sheet plus 3 x 4 tiles, without the label
@@ -28,7 +30,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from huggingface_hub import snapshot_download
 from PIL import Image
 
@@ -54,9 +56,29 @@ def _load() -> None:
     sd = torch.load(sheet_dir / "head-5.pt", map_location="cpu")
     net.load_state_dict({k.replace("out.", "", 1): v for k, v in sd.items()})
     MODELS.update(photo=photo, sheet=net.eval(), sheet_cfg=cfg)
+    for ex in EXAMPLES.values():  # the examples, once: a click on one then answers at once
+        with LOCK:
+            img = Image.open(HERE / "examples" / ex["file"]).convert("RGB")
+            result = predict_photos([img]) if ex["kind"] == "photo" else predict_sheets([img])
+        EXAMPLE_RESULTS[ex["file"]] = {**result, "kind": ex["kind"], "images": 1, "example": ex}
 
 
-threading.Thread(target=_load, daemon=True).start()
+EXAMPLES = {e["file"]: e for e in json.loads((HERE / "examples" / "examples.json").read_text(encoding="utf-8"))}
+EXAMPLE_RESULTS: dict[str, dict] = {}
+
+
+def _load_until_done() -> None:
+    while True:
+        try:
+            _load()
+            return
+        except Exception as err:  # e.g. no memory for the encoder: try again rather than stay down
+            print(f"vision: loading failed ({err}); trying again in 60 s", flush=True)
+            MODELS.clear()
+            time.sleep(60)
+
+
+threading.Thread(target=_load_until_done, daemon=True).start()
 
 
 def _name(trait: str) -> str:
@@ -140,6 +162,27 @@ def predict_sheets(images: list[Image.Image]) -> dict:
 @app.get("/vision/", response_class=HTMLResponse)
 def page() -> str:
     return (HERE / "page.html").read_text(encoding="utf-8")
+
+
+@app.get("/vision/examples.json")
+def examples() -> JSONResponse:
+    return JSONResponse(list(EXAMPLES.values()))
+
+
+@app.get("/vision/examples/{name}")
+def example_image(name: str) -> FileResponse:
+    if name not in EXAMPLES:
+        raise HTTPException(404, "no such example")
+    return FileResponse(HERE / "examples" / name, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/vision/api/example")
+def example_result(file: str) -> JSONResponse:
+    if file not in EXAMPLES:
+        raise HTTPException(404, "no such example")
+    if file not in EXAMPLE_RESULTS:
+        raise HTTPException(503, "The examples are still being read after a restart; try again in a few minutes.")
+    return JSONResponse(EXAMPLE_RESULTS[file])
 
 
 @app.get("/vision/api/health")

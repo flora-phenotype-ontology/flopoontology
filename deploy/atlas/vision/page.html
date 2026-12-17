@@ -23,6 +23,17 @@
     .status.error { color: var(--error); }
     button.primary { font: inherit; padding: .5rem 1.1rem; background: var(--juniper); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
     button.primary:disabled { opacity: .5; cursor: default; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .6rem; margin: .5rem 0 1rem; }
+    .gallery button { padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; text-align: left; font: inherit; }
+    .gallery button[aria-pressed="true"] { border-color: var(--juniper); }
+    .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+    .gallery span { display: block; font-size: .78rem; font-style: italic; padding: .15rem .2rem; line-height: 1.2; }
+    .gallery small { display: block; font-size: .7rem; color: var(--muted); padding: 0 .2rem .2rem; font-style: normal; }
+    .result { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .result figure { margin: 0; position: sticky; top: 1rem; }
+    .result figure img { width: 100%; border-radius: 4px; border: 1px solid var(--wadi); display: block; margin-bottom: .4rem; }
+    .result figcaption { font-size: .8rem; color: var(--muted); line-height: 1.35; }
+    @media (max-width: 760px) { .result { grid-template-columns: minmax(0, 1fr); } .result figure { position: static; max-width: 20rem; } }
   </style>
 </head>
 <body>
@@ -38,6 +49,13 @@
       morphological traits: growth habit, leaf shape and margin, hairs, flower colour, fruit type and others. They do not
       need to know the species.</p>
 
+    <h2>Try an example</h2>
+    <p class="muted">Twenty images under CC0 or CC BY: thirteen photographs from iNaturalist and seven herbarium sheets
+      from GBIF. Choose one to see what the models read from it; the species name is shown for comparison only, the
+      models do not use it.</p>
+    <div class="gallery" id="gallery"></div>
+
+    <h2>Or upload your own</h2>
     <form id="form">
       <fieldset class="kinds">
         <legend class="muted">What is in the image?</legend>
@@ -55,13 +73,15 @@
     </form>
 
     <section id="out" hidden>
-      <h2>Traits</h2>
+      <h2 id="out-title">Traits</h2>
+      <div class="result"><figure id="shown"></figure><div>
       <table class="results"><thead><tr><th>Trait</th><th>Predicted value</th><th>Probability</th><th>Next values</th></tr></thead><tbody id="traits"></tbody></table>
       <div id="sizes-box" hidden>
         <h2>Sizes and counts</h2>
         <p class="muted">Typical values for the species, read from the sheet; their accuracy is given on the model page.</p>
         <table class="results"><thead><tr><th>Size or count</th><th>Predicted</th></tr></thead><tbody id="sizes"></tbody></table>
       </div>
+      </div></div>
     </section>
 
     <h2>What the models are</h2>
@@ -77,7 +97,7 @@
       <li>Predictions for 186,638 species, and the expected accuracy of each, are on the <a href="../#/photos">Traits from photographs</a> page and in the <a href="../#/downloads">downloads</a>.</li>
     </ul>
     <p class="muted">Images are shrunk in your browser, sent to the atlas server, read in memory and not stored. The service
-      runs on a CPU and reads one request at a time: a photograph takes a few seconds, a herbarium sheet about ten.</p>
+      runs on a CPU and reads one request at a time: a photograph takes a few seconds, a herbarium sheet half a minute.</p>
   </main>
   <script>
   "use strict";
@@ -109,6 +129,43 @@
     $("go").disabled = !chosen.length;
     $("status").textContent = chosen.length ? `${chosen.length} image${chosen.length > 1 ? "s" : ""} chosen.` : "";
   }
+
+  function figure(images, caption) {
+    $("shown").innerHTML = images.map((src) => `<img src="${esc(src)}" alt="">`).join("") + (caption ? `<figcaption>${caption}</figcaption>` : "");
+  }
+
+  async function showExample(ex, button) {
+    document.querySelectorAll(".gallery button").forEach((b) => b.setAttribute("aria-pressed", b === button ? "true" : "false"));
+    $("status").className = "status";
+    $("status").textContent = "Reading the example…";
+    try {
+      const r = await fetch(`api/example?file=${encodeURIComponent(ex.file)}`);
+      const data = await r.json().catch(() => ({ detail: `The server answered ${r.status}.` }));
+      if (!r.ok) throw new Error(data.detail || `The server answered ${r.status}.`);
+      last = data;
+      figure([`examples/${ex.file}`], `<i>${esc(ex.species)}</i>, ${ex.kind === "sheet" ? "herbarium sheet" : "photograph"}.<br>
+        ${esc(ex.credit)}, <a href="${esc(ex.license_url)}" rel="license">${esc(ex.license)}</a>, <a href="${esc(ex.source)}">source</a>.`);
+      $("out-title").textContent = `What the model reads from this ${ex.kind === "sheet" ? "herbarium sheet" : "photograph"}`;
+      $("status").textContent = "";
+      render();
+      $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      $("status").className = "status error";
+      $("status").textContent = err.message;
+    }
+  }
+
+  fetch("examples.json").then((r) => r.json()).then((list) => {
+    $("gallery").innerHTML = "";
+    for (const ex of list) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<img src="examples/${esc(ex.file)}" alt="${esc(ex.species)}, ${ex.kind === "sheet" ? "herbarium sheet" : "photograph"}" loading="lazy"><span>${esc(ex.species)}</span><small>${ex.kind === "sheet" ? "herbarium sheet" : "photograph"}</small>`;
+      b.addEventListener("click", () => showExample(ex, b));
+      $("gallery").append(b);
+    }
+  }).catch(() => { $("gallery").textContent = "The examples could not be loaded."; });
 
   function render() {
     if (!last) return;
@@ -158,6 +215,9 @@
       const data = await r.json().catch(() => ({ detail: `The server answered ${r.status}.` }));
       if (!r.ok) throw new Error(data.detail || `The server answered ${r.status}.`);
       last = data;
+      figure(chosen.map((f) => URL.createObjectURL(f)), "Your image" + (chosen.length > 1 ? "s" : "") + " (not stored).");
+      $("out-title").textContent = `What the model reads from your ${kind === "sheet" ? "herbarium sheet" : "photograph"}${chosen.length > 1 ? "s" : ""}`;
+      document.querySelectorAll(".gallery button").forEach((b) => b.setAttribute("aria-pressed", "false"));
       $("status").textContent = `${data.images} image${data.images > 1 ? "s" : ""} read in ${((performance.now() - started) / 1000).toFixed(1)} s.`;
       render();
     } catch (err) {

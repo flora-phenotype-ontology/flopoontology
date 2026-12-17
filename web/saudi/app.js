@@ -217,7 +217,9 @@ async function overview() {
         <a class="starter" href="#/compare/ipni-520167-1/ipni-491231-1"><b>Compare two plants</b><span><i class="sci">Tamarindus indica</i> and <i class="sci">Delonix regia</i>, trait by trait.</span></a>
         <a class="starter" href="#/identify"><b>Name a plant from its traits</b><span>Say what you see and get a ranked list of taxa.</span></a>
         <a class="starter" href="#/photos"><b>Traits from photographs</b><span>Flower colour and other traits read from photographs, mapped across the world.</span></a>
+        <a class="starter" href="vision/"><b>Read traits from your own image</b><span>Upload a photograph or a herbarium sheet, or try one of the examples.</span></a>
       </div>
+      <p class="muted models-line">The image models are open: <a href="https://huggingface.co/bio-ontology-research-group/FLOPOVision" target="_blank" rel="noopener">FLOPOVision</a> (photographs) and <a href="https://huggingface.co/bio-ontology-research-group/FLOPOVision-Sheet" target="_blank" rel="noopener">FLOPOVision-Sheet</a> (herbarium sheets) on Hugging Face.</p>
     </section>
     <div class="figures figures-row">
       <div class="figure"><b class="num">${n(s.taxa.taxa)}</b><span>taxa described in ${n(keys.length)} floras</span></div>
