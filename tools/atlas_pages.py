@@ -23,6 +23,7 @@ import csv
 import gzip
 import html
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -160,6 +161,8 @@ def build(release: Path, max_traits: int = 80) -> dict:
         if not totals[iri] and not places.get(iri):
             continue  # a taxon with nothing to show
         local = _local(iri)
+        if not re.fullmatch(r"[A-Za-z0-9._~-]+", local):
+            continue  # taxon/name/<name> (no IPNI match): no page route in nginx; the IRI opens the atlas view
         (out / f"{local}.html").write_text(
             page(taxon, traits[iri], places.get(iri, []), sources[iri], titles, version, totals[iri]), encoding="utf-8")
         urls.append(f"{BASE}{PAGE_DIR}/{local}")

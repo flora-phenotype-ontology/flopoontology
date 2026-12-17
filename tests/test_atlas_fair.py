@@ -126,7 +126,7 @@ def test_static_pages(tmp_path):
     _tables(downloads)
     (tmp_path / "web").mkdir()
     result = atlas_pages.build(tmp_path)
-    assert result == {"pages": 1, "sitemaps": 1}
+    assert result == {"pages": 1, "sitemaps": 1}  # a taxon/name/... IRI would get no page
     page = (tmp_path / "web" / "page" / "taxon" / "ipni-60509-2.html").read_text()
     data = json.loads(page.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
     assert data["@type"] == "Taxon" and "https://www.ipni.org/n/60509-2" in data["sameAs"]
