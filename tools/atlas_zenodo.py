@@ -124,10 +124,7 @@ def draft(release: Path, sandbox: bool = False) -> dict:
         if path.name in state["uploaded"]:
             continue
         print(f"upload {path.name} ({path.stat().st_size / 1e9:.2f} GB)", file=sys.stderr, flush=True)
-        with path.open("rb") as handle:
-            r = session.put(f"{state['bucket']}/{path.name}", data=handle,
-                            headers={"Content-Type": "application/octet-stream"})
-        r.raise_for_status()
+        _upload(session, host, state["id"], path)
         state["uploaded"].append(path.name)
         state_file.write_text(json.dumps(state, indent=1) + "\n")
     r = session.get(f"{host}/api/deposit/depositions/{state['id']}")
@@ -136,6 +133,26 @@ def draft(release: Path, sandbox: bool = False) -> dict:
     return {"draft": state["html"], "files": len(deposit.get("files", [])),
             "bytes": sum(f["filesize"] for f in deposit.get("files", [])),
             "reserved_doi": deposit["metadata"].get("prereserve_doi", {}).get("doi"), "state": deposit["state"]}
+
+
+def _upload(session: requests.Session, host: str, record: int, path: Path, tries: int = 3) -> None:
+    """One file into the draft with the records API (start, content, commit), which takes large files better
+    than the legacy bucket PUT (an 8.3 GB PUT ended in HTTP 500 on 2026-12-17)."""
+
+    files = f"{host}/api/records/{record}/draft/files"
+    for attempt in range(1, tries + 1):
+        session.delete(f"{files}/{path.name}")  # a half-finished earlier try
+        r = session.post(files, json=[{"key": path.name}])
+        if not r.ok:
+            raise SystemExit(f"start of {path.name} refused: {r.status_code} {r.text[:500]}")
+        with path.open("rb") as handle:
+            r = session.put(f"{files}/{path.name}/content", data=handle, headers={"Content-Type": "application/octet-stream"})
+        if r.ok:
+            r = session.post(f"{files}/{path.name}/commit")
+        if r.ok:
+            return
+        print(f"  try {attempt}: {r.status_code} {r.text[:300]}", file=sys.stderr, flush=True)
+    raise SystemExit(f"{path.name} could not be uploaded")
 
 
 def _dois() -> list[dict]:
