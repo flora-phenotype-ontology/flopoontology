@@ -179,7 +179,7 @@ location ^~ /vision/api/ {
 location ^~ /vision/ {
     proxy_set_header Host $http_host;
     proxy_read_timeout 30s;
-    add_header Cache-Control "public, max-age=600";
+    add_header Cache-Control "no-cache" always;  # the CDN in front would otherwise keep an old page
     proxy_pass http://127.0.0.1:8790;
 }
 
