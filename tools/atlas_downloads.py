@@ -565,6 +565,82 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _link(source: Path, target: Path) -> None:
+    try:
+        os.link(source, target)
+    except OSError:
+        shutil.copy2(source, target)
+
+
+def _supplemented(release: Path, meta: dict) -> Path | None:
+    """The release this one supplements (``atlas_release --supplement``), when its downloads are there."""
+
+    if not meta.get("supplements"):
+        return None
+    base = release.parent / meta["supplements"]
+    return base if (base / "downloads" / "downloads.json").exists() else None
+
+
+def _build_supplement(release: Path, meta: dict, present: list[dict], base: Path, tmp: Path, out: Path,
+                      jobs: int, started: float) -> Path:
+    """Downloads of a release that adds graphs to ``base`` and changes none of its records.
+
+    The compressed graphs whose file is unchanged (same SHA-256) and the tables are hard-linked from the
+    base release; the new graphs are compressed; the Darwin Core Archive is written from the tables.
+    """
+
+    listing = json.loads((base / "downloads" / "downloads.json").read_text())
+    base_meta = json.loads((base / "release.json").read_text())
+    base_sha = {g["file"]: g.get("sha256") for g in base_meta["graphs"]}
+    by_path = {f["path"]: f for f in listing["files"]}
+    files: list[dict] = []
+    compressed = 0
+    for g in present:
+        path = f"rdf/{Path(g['file']).name}.gz"
+        target = tmp / path
+        if g.get("sha256") and base_sha.get(g["file"]) == g["sha256"] and path in by_path:
+            _link(base / "downloads" / path, target)
+            entry = dict(by_path[path])
+        else:
+            with target.open("wb") as handle:
+                if subprocess.run(["pigz", "-6", "-p", "6", "-c", str(release / g["file"])], stdout=handle).returncode:
+                    raise SystemExit("pigz failed")
+            compressed += 1
+            name = g["graph"].rsplit("/graph/", 1)[-1]
+            source, kind = name.rsplit("/", 1) if "/" in name else ("", name)
+            entry = {"path": path, "format": "nquads", "graph": g["graph"], "source": source, "kind": kind,
+                     "triples": g["triples"], "bytes": target.stat().st_size, "sha256": _sha256(target)}
+        files.append(entry)
+    print(f"rdf: {compressed} files compressed, {len(present) - compressed} reused ({time.time() - started:.0f}s)",
+          file=sys.stderr)
+    for f in listing["files"]:  # the plain triples and the tables: the records are those of the base
+        if f["format"] in ("ntriples", "tsv"):
+            _link(base / "downloads" / f["path"], tmp / f["path"])
+            files.append(dict(f))
+    sources = listing["sources"]
+
+    from tools import atlas_dwca
+    from tools.atlas_metadata import citation_text, data_version, version_date
+
+    version = data_version(meta["stamp"])
+    (tmp / "dwca").mkdir()
+    dwca_counts = atlas_dwca.build(tmp, tmp / DWCA_PATH, sources,
+                                   {"version": version, "date": version_date(version), "citation": citation_text(version)})
+    print(f"dwca: {dwca_counts} ({time.time() - started:.0f}s)", file=sys.stderr)
+    dwca = tmp / DWCA_PATH
+    files.append({"path": DWCA_PATH, "format": "dwca", "source": "", "title": "Darwin Core Archive: taxa (core), trait records (MeasurementOrFact), places (Distribution)",
+                  "rows": dwca_counts["facts"], "taxa": dwca_counts["taxa"], "places": dwca_counts["places"],
+                  "bytes": dwca.stat().st_size, "sha256": _sha256(dwca)})
+    (tmp / "README.txt").write_text(readme(meta, files, sources), encoding="utf-8")
+    (tmp / "SHA256SUMS.txt").write_text("".join(f"{f['sha256']}  {f['path']}\n" for f in files))
+    manifest = {**listing, "release": meta["stamp"], "supplements": base.name,
+                "shared_graphs": SHARED_GRAPHS, "files": files}
+    (tmp / "downloads.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.rename(out)
+    print(f"downloads: {len(files)} files, {sum(f['bytes'] for f in files) / 1e9:.1f} GB ({time.time() - started:.0f}s)", file=sys.stderr)
+    return out
+
+
 def build(release: Path, jobs: int = 8) -> Path:
     global LOOKUP
     meta = json.loads((release / "release.json").read_text())
@@ -580,6 +656,9 @@ def build(release: Path, jobs: int = 8) -> Path:
     # RDF: every graph file, compressed.
     files: list[dict] = []
     present = [g for g in meta["graphs"] if (release / g["file"]).stat().st_size]
+    base = _supplemented(release, meta)
+    if base is not None:  # the base release's files of the same graphs are used as they are
+        return _build_supplement(release, meta, present, base, tmp, out, jobs, started)
     procs = []
     for g in present:
         target = tmp / "rdf" / (Path(g["file"]).name + ".gz")
