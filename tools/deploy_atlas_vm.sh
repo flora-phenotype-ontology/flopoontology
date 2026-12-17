@@ -3,6 +3,7 @@
 #
 #   tools/deploy_atlas_vm.sh [STAMP]          copy release STAMP (default: the release live on ws) and switch to it
 #   tools/deploy_atlas_vm.sh --web-only       copy only web/ of the VM's live release again (text and page fixes)
+#   tools/deploy_atlas_vm.sh --vision         copy the image service of /vision/ and (re)start it, with nginx's routes
 #   tools/deploy_atlas_vm.sh --feedback       copy the votes database and settings once (moving the service from ws)
 #   tools/deploy_atlas_vm.sh --status | --rollback | --prune N
 #
@@ -24,6 +25,8 @@ push_conf() {
   rsync -a "$REPO/deploy/atlas/nginx/atlas.conf" "$REPO/deploy/atlas/nginx/atlas-common.inc" "$VM:/srv/flopo/conf/"
   rsync -a "$REPO/deploy/atlas/vm/atlas-vm.sh" "$VM:/srv/flopo/bin/"
   rsync -a "$REPO/flopo2/saudi/feedback.py" "$VM:/srv/flopo/feedback/"
+  vm 'mkdir -p /srv/flopo/vision'
+  rsync -a --exclude cache "$REPO/deploy/atlas/vision/" "$VM:/srv/flopo/vision/"
 }
 
 public_check() {
@@ -37,6 +40,10 @@ case ${1:-} in
   --status) vm /srv/flopo/bin/atlas-vm.sh status; exit;;
   --rollback) vm /srv/flopo/bin/atlas-vm.sh rollback; exit;;
   --prune) vm /srv/flopo/bin/atlas-vm.sh prune "${2:-1}"; exit;;
+  --vision)
+    push_conf
+    vm '/srv/flopo/vision/up.sh /srv/flopo/vision && docker exec flopo-atlas-nginx nginx -t && docker exec flopo-atlas-nginx nginx -s reload'
+    exit 0 ;;
   --feedback)
     push_conf
     F=$REPO/local-corpora/saudi-flora/feedback

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read traits from your image · FLOPO Trait Atlas</title>
+  <meta name="description" content="Upload a photograph of a plant or a herbarium sheet and read its morphological traits with the FLOPOVision models.">
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    main { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+    .kinds { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; border: 0; padding: 0; }
+    .drop { border: 2px dashed var(--wadi); border-radius: 6px; padding: 1.5rem; text-align: center; background: var(--paper); cursor: pointer; }
+    .drop.over { border-color: var(--juniper); background: var(--juniper-soft); }
+    .thumbs { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+    .thumbs img { height: 96px; border-radius: 4px; border: 1px solid var(--wadi); }
+    .bar { display: inline-block; height: .6rem; background: var(--juniper); border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
+    table.results { width: 100%; border-collapse: collapse; }
+    table.results th, table.results td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--wadi); vertical-align: top; }
+    .muted { color: var(--muted); }
+    .status { min-height: 1.5rem; margin: .5rem 0; }
+    .status.error { color: var(--error); }
+    button.primary { font: inherit; padding: .5rem 1.1rem; background: var(--juniper); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    button.primary:disabled { opacity: .5; cursor: default; }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="../#/">
+      <span class="wordmark-title">FLOPO Trait Atlas</span>
+      <span class="wordmark-sub">Plant traits from the world's floras</span>
+    </a>
+  </header>
+  <main id="view">
+    <h1>Read traits from your image</h1>
+    <p class="lede">Upload a photograph of a plant, or a scanned herbarium sheet, and the FLOPOVision models read its
+      morphological traits: growth habit, leaf shape and margin, hairs, flower colour, fruit type and others. They do not
+      need to know the species.</p>
+
+    <form id="form">
+      <fieldset class="kinds">
+        <legend class="muted">What is in the image?</legend>
+        <label><input type="radio" name="kind" value="photo" checked> Photographs of a living plant (one or several of the same plant)</label>
+        <label><input type="radio" name="kind" value="sheet"> Herbarium sheets (one or several of the same species)</label>
+      </fieldset>
+      <label class="drop" id="drop" for="files">Drop images here, or click to choose (up to 6, JPEG or PNG)
+        <input type="file" id="files" accept="image/*" multiple hidden>
+      </label>
+      <div class="thumbs" id="thumbs"></div>
+      <label>Show traits whose best value has at least this probability:
+        <select id="low"><option>0.4</option><option selected>0.5</option><option>0.6</option><option>0.7</option><option>0.8</option><option>0.9</option></select></label>
+      <p><button class="primary" id="go" type="submit" disabled>Read traits</button></p>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <section id="out" hidden>
+      <h2>Traits</h2>
+      <table class="results"><thead><tr><th>Trait</th><th>Predicted value</th><th>Probability</th><th>Next values</th></tr></thead><tbody id="traits"></tbody></table>
+      <div id="sizes-box" hidden>
+        <h2>Sizes and counts</h2>
+        <p class="muted">Typical values for the species, read from the sheet; their accuracy is given on the model page.</p>
+        <table class="results"><thead><tr><th>Size or count</th><th>Predicted</th></tr></thead><tbody id="sizes"></tbody></table>
+      </div>
+    </section>
+
+    <h2>What the models are</h2>
+    <p>The models were trained without hand-labelled images. The labels are trait statements that a language model read
+      from published floras (the records of this atlas), attached to the species; the images are research-grade iNaturalist
+      photographs and GBIF herbarium sheets of those species. The models therefore learn what plants with a stated trait
+      look like. A prediction is a statement about the typical form of the species, not a measurement of the plant in the
+      image, and it is better for several images of one plant than for one. Accuracy differs a lot between traits; it is
+      given per trait on the model pages, measured on genera the models had never seen.</p>
+    <ul>
+      <li><a href="https://huggingface.co/bio-ontology-research-group/FLOPOVision">FLOPOVision</a>: photographs (version 0.1 heads on BioCLIP 2; the December 2026 heads are in the same repository).</li>
+      <li><a href="https://huggingface.co/bio-ontology-research-group/FLOPOVision-Sheet">FLOPOVision-Sheet</a>: herbarium sheets (whole sheet and 12 tiles; this page runs it without the label detector, which costs about 1 point of balanced accuracy).</li>
+      <li>Predictions for 186,638 species, and the expected accuracy of each, are on the <a href="../#/photos">Traits from photographs</a> page and in the <a href="../#/downloads">downloads</a>.</li>
+    </ul>
+    <p class="muted">Images are shrunk in your browser, sent to the atlas server, read in memory and not stored. The service
+      runs on a CPU and reads one request at a time: a photograph takes a few seconds, a herbarium sheet about ten.</p>
+  </main>
+  <script>
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let chosen = [];
+  let last = null;
+
+  async function shrink(file, side) {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return new Promise((ok) => canvas.toBlob(ok, "image/jpeg", 0.88));
+  }
+
+  function choose(files) {
+    chosen = [...files].filter((f) => f.type.startsWith("image/")).slice(0, 6);
+    $("thumbs").innerHTML = "";
+    for (const f of chosen) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(f);
+      img.alt = f.name;
+      $("thumbs").append(img);
+    }
+    $("go").disabled = !chosen.length;
+    $("status").textContent = chosen.length ? `${chosen.length} image${chosen.length > 1 ? "s" : ""} chosen.` : "";
+  }
+
+  function render() {
+    if (!last) return;
+    const low = Number($("low").value);
+    const rows = last.traits.filter((t) => t.probability >= low);
+    $("traits").innerHTML = rows.map((t) => `<tr><td>${esc(t.trait)}</td><td><b>${esc(t.value)}</b></td>
+      <td><span class="bar" style="width:${Math.round(60 * t.probability)}px"></span>${t.probability.toFixed(2)}</td>
+      <td class="muted">${t.others.map(([c, q]) => `${esc(c)} ${q.toFixed(2)}`).join(", ")}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="muted">No trait reaches this probability; choose a lower one.</td></tr>`;
+    $("sizes-box").hidden = !last.sizes.length;
+    $("sizes").innerHTML = last.sizes.map((s) => `<tr><td>${esc(s.trait)}</td><td>${esc(s.value)}</td></tr>`).join("");
+    $("out").hidden = false;
+  }
+
+  $("files").addEventListener("change", (e) => choose(e.target.files));
+  const drop = $("drop");
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); choose(e.dataTransfer.files); });
+  $("low").addEventListener("change", render);
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const kind = new FormData($("form")).get("kind");
+    $("go").disabled = true;
+    $("status").className = "status";
+    $("status").textContent = "Reading the images…";
+    try {
+      const body = new FormData();
+      body.append("kind", kind);
+      for (const f of chosen) body.append("files", await shrink(f, kind === "sheet" ? 2000 : 1024), f.name.replace(/\.\w+$/, "") + ".jpg");
+      const started = performance.now();
+      const r = await fetch("api/predict", { method: "POST", body });
+      const data = await r.json().catch(() => ({ detail: `The server answered ${r.status}.` }));
+      if (!r.ok) throw new Error(data.detail || `The server answered ${r.status}.`);
+      last = data;
+      $("status").textContent = `${data.images} image${data.images > 1 ? "s" : ""} read in ${((performance.now() - started) / 1000).toFixed(1)} s.`;
+      render();
+    } catch (err) {
+      $("status").className = "status error";
+      $("status").textContent = err.message;
+    } finally {
+      $("go").disabled = !chosen.length;
+    }
+  });
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 #   atlas-vm.sh rollback         the previous release back
 #   atlas-vm.sh status           what is live
 #   atlas-vm.sh feedback         (re)start the votes service
+#   atlas-vm.sh vision           (re)build and start the image service of /vision/ (vision/up.sh)
 #   atlas-vm.sh prune KEEP       delete releases except the live, the previous and KEEP newest
 #
 # Layout under /srv/flopo: releases/<stamp>/{web,downloads,index,release.json}, releases/state/
@@ -94,6 +95,7 @@ case ${1:-status} in
     printf 'LIVE_STAMP=%s\nLIVE_COLOUR=%s\nPREV_STAMP=%s\nPREV_COLOUR=%s\n' "$PREV_STAMP" "$PREV_COLOUR" "$LIVE_STAMP" "$LIVE_COLOUR" > "$STATE/live.env"
     echo "live: $PREV_STAMP";;
   feedback) feedback_up;;
+  vision) "$ROOT/vision/up.sh" "$ROOT/vision";;
   status)
     echo "live: ${LIVE_STAMP:-none} (${LIVE_COLOUR:-}), previous: ${PREV_STAMP:-none}"
     docker ps --format '{{.Names}}\t{{.Status}}' | grep flopo || true
