@@ -255,3 +255,37 @@ Evidence and provenance are separate in the data: `obo:RO_0002558` (has evidence
 to its source sentence, which is typed `obo:ECO_0007319` (author statement used in automatic
 assertion); `fb:evidence` gives the class on the flat record. PROV-O (`prov:wasDerivedFrom`,
 `prov:wasGeneratedBy`) says how the record was made.
+
+## FAIR additions (December 2026)
+
+Every release now has two more graphs, built by `tools/atlas_release.py`: `graph/vocabulary`
+(`tools/atlas_vocabulary.py`: label, definition and mappings of every fb: and annotation: term, also at
+`/vocabulary` and `/browse`) and `graph/links` (`tools/atlas_links.py`: source documents to the web page of
+their treatment or a page citation, sources to publisher and licence, extractions to their software agent).
+`tools/atlas_downloads.py` adds a Darwin Core Archive (`tools/atlas_dwca.py`); `tools/deploy_atlas.sh` writes one
+static page per taxon with Bioschemas JSON-LD, the sitemap and robots.txt (`tools/atlas_pages.py`), and taxon
+IRIs send browsers to that page.
+
+To add these to a live release without rebuilding its data:
+`python -m tools.atlas_release --stamp S --supplement local-corpora/saudi-flora/releases/LIVE`, then
+`REUSE_RELEASE=1 PUBLIC_URL= tools/deploy_atlas.sh --stamp S` and `tools/deploy_atlas_vm.sh S`. The downloads
+of the supplement hard-link the live release's files; only the new graphs and the archive are written.
+
+A DOI per version: `python -m tools.atlas_zenodo draft RELEASE` makes a Zenodo draft (token with deposit:write
+only, in `~/.config/zenodo/token`); a person publishes it on zenodo.org; `python -m tools.atlas_zenodo record
+RELEASE` writes the DOI to `deploy/atlas/dois.tsv`, and the next deploy puts it into VoID, JSON-LD and
+CITATION.cff. Registry entries are prepared in `docs/atlas-registrations.md`.
+
+## Traits from an uploaded image (/vision/)
+
+`deploy/atlas/vision/` is a small CPU service (FastAPI, port 8790, 4 GB and 4 CPUs at most) that reads traits
+from a photograph (FLOPOVision 0.1) or a herbarium sheet (FLOPOVision-Sheet, release head) and serves the page
+`/vision/`. Start or update it with `tools/deploy_atlas_vm.sh --vision` (VM) or `deploy/atlas/vision/up.sh DIR`
+(ws, for the staging crawl). The weights are downloaded from Hugging Face on first start into `DIR/cache`.
+
+The KAUST front-end proxies refuse request bodies of 64 KB or more (seen 17 Dec 2026; borg-server allows 1 MB),
+so the page shrinks each image (photographs to 448 px on the short side, sheets to 1,400 px on the long side;
+predictions within 0.02 of full size) and sends it in pieces of 48 KB to `/vision/api/part`, then asks
+`/vision/api/assembled` to read them. Imperva caches responses that allow it: the page is sent with
+`Cache-Control: no-cache`. Hugging Face would host the demo only on a paid plan (Team for the organisation, PRO
+for a personal account).
