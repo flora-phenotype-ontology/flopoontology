@@ -147,7 +147,8 @@ p { max-width: 72ch; }
 .taxon-head .auth { font-family: var(--serif); color: var(--muted); font-size: 1.05rem; }
 .taxon-meta { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
 .taxon-meta .ar { font-size: 1.2rem; color: var(--basalt); }
-.taxon-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(350px, 2fr); gap: 32px; margin-top: 8px; }
+.taxon-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; margin-top: 8px; }
+.taxon-grid > .taxon-traits { grid-column: 1 / -1; order: 2; }  /* the traits table gets the full width, below the summary */
 
 .chip { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 0.74rem; background: var(--juniper-soft); color: var(--juniper); white-space: nowrap; }
 .chip.collenette { background: var(--ochre-soft); color: var(--basalt); }
@@ -465,16 +466,17 @@ main a, .doc pre.code { overflow-wrap: anywhere; }
 .photo-heat { image-rendering: auto; }
 
 /* Traits predicted from images: a block of its own, set apart from the annotations read from floras. */
-.predicted-block { margin-top: 1.6rem; padding: .2rem 1rem 1rem; border: 1px dashed #9aa7b8; border-radius: 8px; background: #f6f8fb; }
+.predicted-block { margin-top: 1.6rem; padding: .2rem 1rem 1rem; border: 1px dashed var(--muted); border-radius: 8px; background: var(--paper); color: var(--basalt); }
+.predicted-block p.muted { color: var(--basalt); opacity: .85; }
 .predicted-block h3 { margin-top: .9rem; }
-.predicted-block h3::after { content: "not from a flora"; margin-left: .6rem; padding: .1rem .5rem; border-radius: 999px; background: #dfe6f0; color: #34435a; font-size: .72rem; font-weight: 600; vertical-align: middle; }
+.predicted-block h3::after { content: "not from a flora"; margin-left: .6rem; padding: .1rem .5rem; border-radius: 999px; background: var(--wadi); color: var(--basalt); font-size: .72rem; font-weight: 600; vertical-align: middle; }
 table.traits.predicted td { font-style: italic; }
 table.traits.predicted td.q, table.traits.predicted td.acc { font-style: normal; }
 table.traits.predicted td.acc { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.accbar { display: inline-block; width: 2.2rem; height: .5rem; margin-right: .35rem; border-radius: 3px; background: linear-gradient(to right, #4a6fa5 var(--a), #dfe6f0 var(--a)); vertical-align: middle; }
-.chip.predicted { background: #dfe6f0; color: #34435a; }
-.chip.predicted.ev-a, .chip.predicted.ev-b { background: #d5e6dc; color: #24523f; }
-.chip.predicted.ev-d { background: #f3e2c4; color: #6b4a12; }
+.accbar { display: inline-block; width: 2.2rem; height: .5rem; margin-right: .35rem; border-radius: 3px; background: linear-gradient(to right, var(--juniper) var(--a), var(--wadi) var(--a)); vertical-align: middle; }
+.chip.predicted { background: var(--wadi); color: var(--basalt); }
+.chip.predicted.ev-a, .chip.predicted.ev-b { background: var(--juniper-soft); color: var(--basalt); border: 1px solid var(--juniper); }
+.chip.predicted.ev-d { background: var(--ochre-soft); color: var(--basalt); border: 1px solid var(--ochre); }
 .about-more { border-top: 1px solid var(--wadi); padding: 4px 0; }
 .about-more:last-of-type { border-bottom: 1px solid var(--wadi); }
 .about-more > summary { cursor: pointer; padding: 10px 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--juniper); }

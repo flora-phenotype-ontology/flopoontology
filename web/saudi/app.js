@@ -532,13 +532,15 @@ async function taxonPage(t) {
     <p class="muted">These statements cannot both be true of one plant. A taxon covers many plants, so the sources may describe different plants or one may be wrong.</p>
     <ul>${conflictHtml.slice(0, CONFLICT_SHOWN).join("")}</ul>
     ${conflictHtml.length > CONFLICT_SHOWN ? `<details class="more"><summary>${n(conflictHtml.length - CONFLICT_SHOWN)} more group${conflictHtml.length - CONFLICT_SHOWN > 1 ? "s" : ""}</summary><ul>${conflictHtml.slice(CONFLICT_SHOWN).join("")}</ul></details>` : ""}</div>` : "";
+  const sources = [...new Set(records.map((r) => r.source))];
+  const oneSource = sources.length === 1;
   const recordRow = (r, sub = false) => {
     const id = `d${rowId++}`;
     const clash = conflictOf.has(r.r) ? ` <span class="chip conflict" title="${esc(conflictOf.get(r.r).join("; "))}">conflict</span>` : "";
     const status = (r.status === "accepted" ? "" : `<span class="chip review" title="${STATUS_TIP}">${esc(r.status)}</span>`) + clash;
     return `<tr class="rec${sub ? " sub" : ""}" data-detail="${id}"><td class="q"><button type="button" class="rowtoggle" aria-expanded="false" aria-controls="${id}"><span class="chev" aria-hidden="true">▸</span><span>${sub ? "↳ " : ""}${esc(r.label)}${r.qualifier ? ` <span class="muted">(${esc(r.qualifier)})</span>` : ""}</span></button></td>
       <td>${valueCell(r)}</td>
-      <td><span class="chip ${sourceClass(r.source)}">${esc(r.source)}</span> ${status} <span class="tally" data-tally="${esc(r.r)}"></span></td></tr>
+      <td>${oneSource ? "" : `<span class="chip ${sourceClass(r.source)}">${esc(r.source)}</span> `}${status} <span class="tally" data-tally="${esc(r.r)}"></span></td></tr>
       <tr class="detail" id="${id}" hidden><td colspan="3">${highlight(r.context, r.text)}<br>
         <span class="muted">Annotation <a href="#/query?describe=${encodeURIComponent(r.r)}">${esc(local(r.r))}</a>: bearer ${termLink(r.bearer, r.blabel || curie(r.bearer))}${r.relation ? "" : `, quality ${termLink(r.quality, r.qlabel || curie(r.quality))}`}${r.unit ? `, unit ${termLink(r.unit, r.unitLabel || curie(r.unit))}` : ""}${r.fclass ? `, FLOPO class ${termLink(r.fclass, r.flabel || curie(r.fclass))}` : ""}${owlLink(r.fac)}</span>
         <div class="review" data-record="${esc(r.r)}"></div></td></tr>`;
@@ -602,18 +604,20 @@ async function taxonPage(t) {
     </div>
     <div id="inat-panel"></div>
     <div class="taxon-grid">
-      <div>
+      <div class="taxon-traits">
         <h2>Traits</h2>
         ${conflictBox}
-        ${records.length ? `<p class="muted">${n(records.length)} annotations. Select a row to see the sentence it was read from, and to say whether the annotation is right.</p><p class="reviewbar" id="reviewbar" hidden></p><div class="tablewrap"><table class="traits"><thead><tr><th scope="col">Statement</th><th scope="col">Value</th><th scope="col">Source and review</th></tr></thead><tbody>${traitRows}</tbody></table></div>` : `<p class="muted">No trait annotations yet.</p>`}
+        ${records.length ? `<p class="muted">${n(records.length)} annotations${oneSource ? `, all from <span class="chip ${sourceClass(sources[0])}">${esc(sources[0])}</span>` : ""}. Select a row to see the sentence it was read from, and to say whether the annotation is right.</p><p class="reviewbar" id="reviewbar" hidden></p><div class="tablewrap"><table class="traits"><thead><tr><th scope="col">Statement</th><th scope="col">Value</th><th scope="col">${oneSource ? "Review" : "Source and review"}</th></tr></thead><tbody>${traitRows}</tbody></table></div>` : `<p class="muted">No trait annotations yet.</p>`}
         ${inheritedHtml}
         ${blockedHtml}
         <div id="predicted-panel"></div>
         ${pending.length ? `<details class="pending"><summary>${n(pending.length)} statements not yet annotated</summary><ul>${pending.map((p) => `<li>${highlight(p.context, p.text)} <span class="muted">— ${esc(p.reason.replace(/_/g, " "))}</span></li>`).join("")}</ul></details>` : ""}
       </div>
-      <div>
+      <div class="taxon-aside">
         <h2>Trait fingerprint</h2>
         <div class="fingerprint tablewrap" tabindex="0" role="region" aria-label="Trait fingerprint">${records.length ? atlasTable(fpCells, g.organs, g.traits, { link: false, short: true }) : `<p class="muted">Nothing to show.</p>`}</div>
+      </div>
+      <div class="taxon-aside">
         <h2>Where it grows</h2>
         <div id="wcvp-range"></div>
         ${regions.size ? `<div class="regions">${[...regions].map(([, l]) => `<span class="region on">${esc(l)}</span>`).join("")}</div>` : ""}
