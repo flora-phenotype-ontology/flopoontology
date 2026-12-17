@@ -3,8 +3,8 @@ import json
 
 from flopo2.saudi.feedback import App, Store
 
-REC = "http://phenomebrowser.net/flopo/flora-assertion/abc123"
-TAXON = "http://phenomebrowser.net/flopo/taxon/ipni-1-1"
+REC = "https://flopo.phenomebrowser.net/flora-assertion/abc123"
+TAXON = "https://flopo.phenomebrowser.net/taxon/ipni-1-1"
 JSON = {"content-type": "application/json", "x-atlas-sparql": "http://q/", "x-atlas-release": "r1"}
 
 

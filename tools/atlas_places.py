@@ -26,6 +26,7 @@ country stay uncounted and are listed under ``unmatched``.
 
 from __future__ import annotations
 
+from flopo2.saudi.iris import BASE, public_nquads_line
 import argparse
 import json
 import re
@@ -139,7 +140,7 @@ def aggregate(rdf: Path = RDF) -> dict:
         # the lines of one record need not be adjacent, so collect each record's fields first
         fields: dict[str, dict[str, str]] = defaultdict(dict)
         with path.open(encoding="utf-8") as handle:
-            for line in handle:
+            for line in map(public_nquads_line, handle):  # source data still has the old namespace
                 m = line_re.match(line)
                 if not m:
                     continue
@@ -170,11 +171,11 @@ def aggregate(rdf: Path = RDF) -> dict:
     flora_taxa: dict[str, set] = defaultdict(set)
     flora_sources: dict[str, Counter] = defaultdict(Counter)
     name_re = re.compile(r"^<[^>]*/taxon-name/(.+)/([^/]+)/[0-9a-f]+> <[^>]*browse#source> ")
-    base = "http://phenomebrowser.net/flopo/taxon/"
+    base = BASE + "taxon/"
     # printed names, taxon-name/<taxon key>/<source>/<digest> fb:source <...>: taxa.nt, or NN-taxa.nq in a release
     for taxa_file in [*rdf.glob("taxa.nt"), *rdf.glob("*-taxa.nq")]:
         with taxa_file.open(encoding="utf-8") as handle:
-            for line in handle:
+            for line in map(public_nquads_line, handle):  # source data still has the old namespace
                 m = name_re.match(line)
                 if m and m.group(2) in FLORA_AREAS:
                     for a3 in FLORA_AREAS[m.group(2)]:

@@ -32,7 +32,7 @@ import pyoxigraph as ox
 
 DATA = Path("local-corpora/saudi-flora")
 WEB = Path("web/saudi")
-FLOPO_GRAPH = "http://phenomebrowser.net/flopo/saudi-flora/graph/flopo"
+FLOPO_GRAPH = "https://flopo.phenomebrowser.net/saudi-flora/graph/flopo"
 FLOPO_FILE = Path("ontology/flopo-inferred.owl")
 FORMATS = {
     "json": (ox.QueryResultsFormat.JSON, "application/sparql-results+json"),
@@ -45,8 +45,8 @@ GRAPH_FORMATS = {
     "application/n-triples": ox.RdfFormat.N_TRIPLES,
 }
 PREFIXES = {
-    "fb": "http://phenomebrowser.net/flopo/browse#",
-    "flopoann": "http://phenomebrowser.net/flopo/annotation/",
+    "fb": "https://flopo.phenomebrowser.net/browse#",
+    "flopoann": "https://flopo.phenomebrowser.net/annotation/",
     "obo": "http://purl.obolibrary.org/obo/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",

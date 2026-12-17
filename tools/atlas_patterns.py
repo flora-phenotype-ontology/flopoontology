@@ -18,7 +18,10 @@ import json
 import re
 from pathlib import Path
 
+from flopo2.saudi.iris import OLD_BASE, public_iri
+
 ODP = Path("docs/odp")
+OLD_IRI = re.compile(re.escape(OLD_BASE) + r"[A-Za-z0-9_#/.-]*")
 REPO = "https://github.com/flora-phenotype-ontology/flopoontology/blob/master/"
 # Triple patterns over ?r (a fb:TraitRecord) that only records of the pattern match.
 SELECTORS = {
@@ -145,7 +148,8 @@ def to_html(markdown: str) -> str:
             para.append(lines[i].strip())
             i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
-    return "\n".join(out)
+    # the atlas serves its graph under the public namespace (flopo2.saudi.iris)
+    return OLD_IRI.sub(lambda m: public_iri(m.group(0)), "\n".join(out))
 
 
 def build(odp: Path = ODP) -> dict:

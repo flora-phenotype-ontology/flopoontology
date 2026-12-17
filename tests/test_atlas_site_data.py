@@ -4,8 +4,9 @@ from tools.atlas_patterns import SELECTORS, build as pattern_docs, to_html
 from tools.atlas_places import aggregate
 from tools.atlas_taxa_index import build as taxa_index
 
-B = "http://phenomebrowser.net/flopo/browse#"
+B = "http://phenomebrowser.net/flopo/browse#"  # the flora pipeline writes the old namespace
 T = "http://phenomebrowser.net/flopo/taxon/"
+PUBLIC_T = "https://flopo.phenomebrowser.net/taxon/"  # what the release tools write
 
 
 def test_every_pattern_page_has_text_and_a_selector():
@@ -43,7 +44,7 @@ def test_map_counts_coded_regions_and_flora_areas(tmp_path):
     result = aggregate(tmp_path)
     sau = result["countries"]["SAU"]
     assert sau["taxa_places"] == 1 and sau["taxa_flora"] == 1 and sau["taxa"] == 2
-    assert result["_taxa"]["SAU"] == {T + "ipni-1", T + "ipni-2"}
+    assert result["_taxa"]["SAU"] == {PUBLIC_T + "ipni-1", PUBLIC_T + "ipni-2"}
 
 
 def test_taxon_index(tmp_path):

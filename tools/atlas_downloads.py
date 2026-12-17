@@ -21,11 +21,14 @@ all written from them.
 
 from __future__ import annotations
 
+from flopo2.saudi.iris import BASE as IRI_BASE
 import argparse
+import gzip
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -35,7 +38,7 @@ from pathlib import Path
 
 import pyoxigraph as ox
 
-BASE = "http://phenomebrowser.net/flopo/"
+BASE = IRI_BASE
 FB = BASE + "browse#"
 OBO = "http://purl.obolibrary.org/obo/"
 RDFS_LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
@@ -181,6 +184,45 @@ TERM_COLUMNS = [
     ("trait_group", FB + "traitGroup", "local", "Group of traits it belongs to on the website."),
 ]
 
+
+# Traits predicted from images (FLOPOVision; flopo2/herbvision/predicted_layer.py --all), copied as they are from
+# the atlas data directory (PREDICTED_DIR). They are predictions, kept apart from the RDF and the trait records.
+PREDICTED_DIR = Path('local-corpora/saudi-flora/predicted/download')
+PREDICTED_TRAIT_COLUMNS = [
+    ('taxon', None, 'text', 'Accepted species name (WCVP).'),
+    ('ipni_id', None, 'text', 'IPNI identifier of the accepted name, where the name is accepted in WCVP.'),
+    ('family', None, 'text', 'Family.'),
+    ('trait', None, 'text', 'Trait (FLOPOVision trait key; the atlas About page and the model card list the classes).'),
+    ('value', None, 'text', 'Predicted value: the most probable class; where both models predict, the top of their averaged probabilities.'),
+    ('evidence', None, 'text', 'agree (photographs and sheets give the same value), differ (they give different values), photos (photographs only), sheets (herbarium sheets only).'),
+    ('expected_accuracy', None, 'text', 'Share of correct predictions among species with a flora statement of the same trait, predicted value, evidence and a similar confidence; models never saw the genus of those species.'),
+    ('calibration_pairs', None, 'text', 'Number of species the expected accuracy is measured on.'),
+    ('confidence', None, 'text', 'Probability of the predicted value.'),
+    ('photo_value', None, 'text', 'Value predicted from photographs.'),
+    ('photo_p', None, 'text', 'Its probability.'),
+    ('sheet_value', None, 'text', 'Value predicted from herbarium sheets.'),
+    ('sheet_p', None, 'text', 'Its probability.'),
+    ('photographs', None, 'text', 'Number of iNaturalist photographs of the species.'),
+    ('sheets', None, 'text', 'Number of herbarium sheets of the species.'),
+    ('flora_value', None, 'text', 'Values the floras allow for this species and trait, separated by |; empty where no flora states the trait.'),
+    ('flora_agrees', None, 'text', '1 if the predicted value is among the flora values, 0 if not; empty without a flora statement.'),
+]
+PREDICTED_SIZE_COLUMNS = [
+    ('taxon', None, 'text', 'Accepted species name (WCVP).'),
+    ('ipni_id', None, 'text', 'IPNI identifier of the accepted name.'),
+    ('family', None, 'text', 'Family.'),
+    ('trait', None, 'text', 'Size or count (FLOPOVision trait key).'),
+    ('log10_value', None, 'text', 'Predicted value, log10 of metres for lengths and areas in square metres, log10 of the number for counts.'),
+    ('evidence', None, 'text', 'both (photographs and sheets; the mean), photos, sheets.'),
+    ('typical_error_factor', None, 'text', 'Median factor between prediction and flora value among species with a flora value and the same trait and evidence (genera unseen by the models).'),
+    ('calibration_pairs', None, 'text', 'Number of species the error factor is measured on.'),
+    ('photo_log10', None, 'text', 'Value from photographs.'),
+    ('sheet_log10', None, 'text', 'Value from herbarium sheets.'),
+    ('photographs', None, 'text', 'Number of iNaturalist photographs.'),
+    ('sheets', None, 'text', 'Number of herbarium sheets.'),
+    ('flora_log10', None, 'text', 'Flora value (log10), where the floras state one.'),
+]
+
 TABLES = {
     "traits": ("Trait records", "One row per trait record: a statement of a flora as an annotation.", TRAIT_COLUMNS),
     "occurrences": ("Places", "One row per place a source gives for a taxon.", OCCURRENCE_COLUMNS),
@@ -188,6 +230,8 @@ TABLES = {
     "taxa": ("Taxa", "One row per taxon.", TAXON_COLUMNS),
     "taxon-names": ("Printed names", "One row per name a flora prints, with the taxon it was matched to.", NAME_COLUMNS),
     "terms": ("Ontology terms", "One row per ontology class used in the records, with its name.", TERM_COLUMNS),
+    "predicted-traits": ("Traits predicted from images", "FLOPOVision predictions from iNaturalist photographs and GBIF herbarium sheets, one row per species and categorical trait, with an expected accuracy and the flora value where one exists. Predictions, not observations.", PREDICTED_TRAIT_COLUMNS),
+    "predicted-sizes": ("Sizes predicted from images", "FLOPOVision predictions of sizes and counts from photographs and herbarium sheets, one row per species and trait, with a typical error factor.", PREDICTED_SIZE_COLUMNS),
 }
 
 GRAPH_KINDS = {
@@ -405,7 +449,7 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
         "FLOPO Trait Atlas: data downloads",
         "=================================",
         "",
-        f"Release {meta['stamp']}. Website, queries and documentation: http://phenomebrowser.net/flopo/",
+        f"Release {meta['stamp']}. Website, queries and documentation: https://flopo.phenomebrowser.net/",
         "",
         "The atlas holds plant trait statements from floras, each annotated with the Flora Phenotype",
         "Ontology (FLOPO), the Plant Ontology (PO) and the quality ontology PATO, for taxa named after",
@@ -426,15 +470,15 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
         "previous version, every graph and file with size and checksum, the sources); dataset.jsonld",
         "is the same in schema.org terms; tsv/csv-metadata.json gives the columns of the tables as",
         "CSV on the Web. The version is the build time of the data; its permanent address is",
-        "http://phenomebrowser.net/flopo/release/<version>.",
+        "https://flopo.phenomebrowser.net/release/<version>.",
         "",
         "RDF (rdf/)",
         "----------",
         "",
         "N-Quads, gzip-compressed, one file per named graph. Graph names are",
-        "http://phenomebrowser.net/flopo/saudi-flora/graph/<name>. Blank-node labels are distinct",
+        "https://flopo.phenomebrowser.net/saudi-flora/graph/<name>. Blank-node labels are distinct",
         "between files, so the files can be loaded together or concatenated. Loading all files",
-        "into a SPARQL store reproduces the public endpoint (http://phenomebrowser.net/flopo/sparql).",
+        "into a SPARQL store reproduces the public endpoint (https://flopo.phenomebrowser.net/sparql).",
         "",
         "Without OWL: rdf/plain-records.nt.gz has the flat records, the places, the taxa and the term",
         "names of all sources as N-Triples: no named graphs, no blank nodes, no OWL constructs. It is",
@@ -450,8 +494,8 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
     lines += ["", "Shared graphs:"] + [f"  {name}: {text}" for name, text in SHARED_GRAPHS.items()]
     lines += [
         "",
-        "Namespaces: fb: http://phenomebrowser.net/flopo/browse# (flat record properties),",
-        "http://phenomebrowser.net/flopo/annotation/ (annotation model), obo: http://purl.obolibrary.org/obo/",
+        "Namespaces: fb: https://flopo.phenomebrowser.net/browse# (flat record properties),",
+        "https://flopo.phenomebrowser.net/annotation/ (annotation model; the properties the FLOPO ontology itself defines keep http://phenomebrowser.net/flopo/annotation/), obo: http://purl.obolibrary.org/obo/",
         "(FLOPO, PO, PATO, UO, RO, BFO), sio: http://semanticscience.org/resource/, prov: http://www.w3.org/ns/prov#.",
         "The annotation patterns, with their OWL and RDF forms, are documented on the Patterns pages of the website.",
         "",
@@ -582,6 +626,16 @@ def build(release: Path, jobs: int = 8) -> Path:
         if LOOKUP.vocab[iri].get(FB + "curie"):
             gz.write(_cells(iri, LOOKUP.vocab[iri], TERM_COLUMNS))
     table_rows["terms"] = gz.close()
+
+    # Traits predicted from images: linked in from the data directory, when present.
+    for key in ("predicted-traits", "predicted-sizes"):
+        source = PREDICTED_DIR / f"{key}.tsv.gz"
+        if not source.exists():
+            TABLES.pop(key, None)
+            continue
+        os.link(source, tsv / source.name) if source.stat().st_dev == tsv.stat().st_dev else shutil.copy2(source, tsv / source.name)
+        with gzip.open(source, "rt", encoding="utf-8") as f:
+            table_rows[key] = sum(1 for _ in f) - 1
 
     # The list of files.
     for g, target, _ in procs:

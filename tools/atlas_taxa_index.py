@@ -8,7 +8,7 @@ the browser:
     {"sources": [source key, ...], "families": [family, ...],
      "taxa": [[key, label, authorship, family index, trait records, [source index, ...], vernacular, printed names], ...]}
 
-``key`` is the taxon IRI without ``http://phenomebrowser.net/flopo/taxon/`` ("ipni-822006-1").
+``key`` is the taxon IRI without ``https://flopo.phenomebrowser.net/taxon/`` ("ipni-822006-1").
 ``printed names`` are the names that floras print for the taxon and that differ from the accepted name
 (Acacia tortilis for Vachellia tortilis), reduced to genus, species and infraspecific epithets and joined
 with "|"; the Taxa page and the search of the overview find a taxon by them. Taxa are ordered by name
@@ -20,14 +20,15 @@ without leading punctuation ('Lithospermum' under L).
 
 from __future__ import annotations
 
+from flopo2.saudi.iris import BASE, public_nquads_line
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TAXON = "http://phenomebrowser.net/flopo/taxon/"
-B = "http://phenomebrowser.net/flopo/browse#"
+TAXON = BASE + "taxon/"
+B = BASE + "browse#"
 TRIPLE = re.compile(r'^<([^>]+)> <([^>]+)> (?:<([^>]+)>|"((?:[^"\\]|\\.)*)"(?:@([\w-]+)|\^\^<[^>]+>)?)')
 
 
@@ -62,7 +63,7 @@ def build(rdf: Path) -> tuple[dict, dict[str, int]]:
     sources: dict[str, set] = defaultdict(set)
     for path in [*rdf.glob("taxa.nt"), *rdf.glob("*-taxa.nq")]:
         with path.open(encoding="utf-8") as handle:
-            for line in handle:
+            for line in map(public_nquads_line, handle):  # source data still has the old namespace
                 m = TRIPLE.match(line)
                 if not m:
                     continue
@@ -87,8 +88,8 @@ def build(rdf: Path) -> tuple[dict, dict[str, int]]:
     records: Counter = Counter()
     for path in [*rdf.glob("*-index.nt"), *rdf.glob("*-index.nq")]:
         with path.open(encoding="utf-8") as handle:
-            for line in handle:
-                if line.startswith("<http://phenomebrowser.net/flopo/flora-assertion/") and f"<{B}taxon> <{TAXON}" in line:
+            for line in map(public_nquads_line, handle):  # source data still has the old namespace
+                if line.startswith(f"<{BASE}flora-assertion/") and f"<{B}taxon> <{TAXON}" in line:
                     records[line.split(f"<{B}taxon> <{TAXON}", 1)[1].split(">", 1)[0]] += 1
     source_keys = sorted({s for v in sources.values() for s in v})
     source_pos = {s: i for i, s in enumerate(source_keys)}

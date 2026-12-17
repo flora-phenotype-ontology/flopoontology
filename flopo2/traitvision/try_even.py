@@ -12,7 +12,8 @@
                       saw no species of its genus.
             Arms (``+`` joins): ``emb`` embedding; ``f3`` flora network with 3 sizes + categorical traits; ``f8`` with the
             8 sizes of ``measure-labels-v2.tsv``; ``fx`` with leaflet sizes and the traits of ``labels_extra.py`` (leaf
-            texture, life span, leaf persistence, leaf shape) as well; ``loc`` the Climplicit climate embedding of the photograph's location (the
+            texture, life span, leaf persistence, leaf shape) as well; ``f6`` the flora network on the larger photograph set
+            (``--flora-data``: 65,227 species, ``labels-v6.tsv``, 17 sizes and counts of ``measure-labels-v4.tsv``); ``loc`` the Climplicit climate embedding of the photograph's location (the
             location encoder PlantTraitNet itself uses; ``climplicit`` mode writes it); ``ours`` TRY species values also
             put on our own photographs of the training species.
             The species name is a label and fold key only, never an input; there is no species classifier or lookup.
@@ -34,6 +35,8 @@ TRAITS = ['Height', 'LeafArea', 'SLA', 'Leaf_N']
 SIZES3 = ('height', 'leaf_length', 'leaf_width')
 SIZESX = ('height', 'leaf_length', 'leaf_width', 'fruit_length', 'fruit_width', 'seed_length', 'petal_length', 'flower_diameter',
           'leaflet_length', 'leaflet_width')
+SIZES6 = ('height', 'leaf_length', 'leaf_width', 'leaf_area', 'fruit_length', 'fruit_width', 'petal_length', 'seed_length',
+          'flower_diameter', 'leaflet_length', 'leaflet_width', 'leaflet_area', 'n_flowers', 'n_stamens', 'n_petals', 'n_seeds', 'n_leaflets')
 SIZES8 = ('height', 'leaf_length', 'leaf_width', 'fruit_length', 'fruit_width', 'seed_length', 'petal_length', 'flower_diameter')
 
 
@@ -116,33 +119,40 @@ def score(a):
                 if len(ks) >= 20:
                     r[f'reference {t} | {g}'] = {'n': len(ks), 'species': len({ref[k]['species'] for k in ks}),
                                                  'spearman': round(spearman([float(ref[k]['value']) for k in ks], [dr[k][ti] for k in ks]), 3)}
-    # difference to PlantTraitNet on the field reference, resampling species (1,000 samples): is a lead or a lag more than chance?
+    # difference to the base model (PlantTraitNet, or --base NAME: e.g. the same head without the flora inputs), resampling species
+    # (1,000 samples): is a lead or a lag more than chance? Field reference by group, and the validation photographs.
     rng = np.random.default_rng(0)
-    base = models['PlantTraitNet multi-trait'][1]
-    for name, (_, dr) in models.items():
-        if name.startswith('PlantTraitNet'):
+    bname = a.base or 'PlantTraitNet multi-trait'
+    tagd = 'minus_planttraitnet' if not a.base else 'minus_' + a.base
+    for name, (dv, dr) in models.items():
+        if name == bname or (not a.base and name.startswith('PlantTraitNet')):
             continue
         for ti, t in enumerate(TRAITS):
+            cells_ = {}
             by = collections.defaultdict(list)
             for k in dr:
-                if k in ref and k in base and ref[k]['trait'] == t:
+                if k in ref and k in models[bname][1] and ref[k]['trait'] == t:
                     for g in group(ref[k]):
                         by[g].append(k)
             for g, ks in by.items():
-                if len(ks) < 20:
+                cells_[f'reference {t} | {g}'] = (ks, [float(ref[k]['value']) for k in ks], [ref[k]['species'] for k in ks], dr, models[bname][1])
+            ks = [k for k in dv if k in val and k in models[bname][0]]
+            cells_[f'validation {t} | all (every species in its training set)'] = (ks, [float(val[k][t]) for k in ks], [val[k]['species'] for k in ks], dv, models[bname][0])
+            for cell, (ks, truth, species, mine, theirs) in cells_.items():
+                if len(ks) < 20 or cell not in res[name]:
                     continue
                 sp = collections.defaultdict(list)
-                for n_, k in enumerate(ks):
-                    sp[ref[k]['species']].append(n_)
-                y = np.array([float(ref[k]['value']) for k in ks]); o = np.array([dr[k][ti] for k in ks]); q = np.array([base[k][ti] for k in ks])
+                for n_, s_ in enumerate(species):
+                    sp[s_].append(n_)
+                y = np.array(truth); o = np.array([mine[k][ti] for k in ks]); q = np.array([theirs[k][ti] for k in ks])
                 groups = [np.array(v) for v in sp.values()]
                 d = []
-                for _ in range(1000):
+                for _ in range(a.boot):
                     idx = np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))])
                     d.append(spearman(y[idx], o[idx]) - spearman(y[idx], q[idx]))
                 lo, hi = np.percentile(d, [2.5, 97.5])
-                res[name][f'reference {t} | {g}']['minus_planttraitnet'] = [round(float(spearman(y, o) - spearman(y, q)), 3), round(float(lo), 3), round(float(hi), 3)]
-                print(f'DIFF {name:22s} {t:9s} {g:34s} n={len(ks):5d} species={len(groups):5d}  {spearman(y, o) - spearman(y, q):+.3f} ({lo:+.3f} to {hi:+.3f})', flush=True)
+                res[name][cell][tagd] = [round(float(spearman(y, o) - spearman(y, q)), 3), round(float(lo), 3), round(float(hi), 3)]
+                print(f'DIFF {name:22s} - {bname:22s} {cell:60s} n={len(ks):5d} species={len(groups):5d}  {spearman(y, o) - spearman(y, q):+.3f} ({lo:+.3f} to {hi:+.3f})', flush=True)
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / f'even-scores{a.tag}.json').write_text(json.dumps(res, indent=1) + '\n')
     cells = sorted({c for r in res.values() for c in r}, key=lambda c: (c.split()[0] != 'validation', TRAITS.index(c.split()[1]), c))
@@ -158,8 +168,9 @@ def fit(a):
     D, S = a.data, a.data / 'sota-out'
     a.out.mkdir(parents=True, exist_ok=True)
     parts = set(a.arm.split('+'))
-    sizes = SIZESX if 'fx' in parts else SIZES8 if 'f8' in parts else SIZES3
-    use_flora = bool(parts & {'f3', 'f8', 'fx'})
+    sizes = SIZES6 if 'f6' in parts else SIZESX if 'fx' in parts else SIZES8 if 'f8' in parts else SIZES3
+    use_flora = bool(parts & {'f3', 'f8', 'fx', 'f6'})
+    F = a.flora_data or D                         # f6: the larger photograph set and the rebuilt labels (pilot-v2)
 
     def load(name, emb_dir):
         rows = tsv(S / f'{name}.tsv')
@@ -188,21 +199,22 @@ def fit(a):
     # flora side: our photographs with flora labels
     if use_flora or 'ours' in parts:
         size = collections.defaultdict(dict)
-        for r in tsv(D / ('measure-labels-v3.tsv' if 'fx' in parts else 'measure-labels-v2.tsv' if 'f8' in parts else 'measure-labels.tsv')):
+        for r in tsv(F / 'measure-labels-v4.tsv') if 'f6' in parts else tsv(D / ('measure-labels-v3.tsv' if 'fx' in parts else 'measure-labels-v2.tsv' if 'f8' in parts else 'measure-labels.tsv')):
             if r['trait'] in sizes:
                 size[r['taxon']][r['trait']] = float(r['log10_m'])
         allowed = collections.defaultdict(dict)
-        for r in tsv(D / 'pilot-labels-v3.tsv') + (tsv(D / 'extra-labels.tsv') if 'fx' in parts else []):
-            allowed[r['trait']][r['taxon']] = set(r['allowed'].split('|'))
+        for r in tsv(F / 'labels-v6.tsv') if 'f6' in parts else tsv(D / 'pilot-labels-v3.tsv') + (tsv(D / 'extra-labels.tsv') if 'fx' in parts else []):
+            if r['allowed']:
+                allowed[r['trait']][r['taxon']] = set(r['allowed'].split('|'))
         cats = sorted(allowed)
         classes = {t: sorted({c for s in allowed[t].values() for c in s}) for t in cats}
         labelled = set(size) | {t for d in allowed.values() for t in d}
-        emb, ids = T.load_embeddings(D / 'emb')
+        emb, ids = T.load_embeddings((F if 'f6' in parts else D) / 'emb')
         row = {}
         for n, i in enumerate(ids):
             row.setdefault(int(i), n)
         rows, taxa = [], []
-        for r in csv.DictReader(open(D / 'inat-photos-v3-all.tsv'), delimiter='\t'):
+        for r in csv.DictReader(open(F / 'inat-photos-v4-all.tsv' if 'f6' in parts else D / 'inat-photos-v3-all.tsv'), delimiter='\t'):
             if int(r['photo_id']) in row and r['taxon'] in labelled:
                 rows.append(row[int(r['photo_id'])]); taxa.append(r['taxon'])
         names, inv = np.unique(np.array(taxa), return_inverse=True)
@@ -338,6 +350,7 @@ def main():
     p.add_argument('mode', choices=('lists', 'climplicit', 'fit', 'score'))
     p.add_argument('--data', type=Path)
     p.add_argument('--root', type=Path)
+    p.add_argument('--flora-data', type=Path, help='fit, arm f6: folder with labels-v6.tsv, measure-labels-v4.tsv, inat-photos-v4-all.tsv, emb')
     p.add_argument('--models', type=Path)
     p.add_argument('--out', type=Path)
     p.add_argument('--arm', default='emb')
@@ -353,6 +366,8 @@ def main():
     p.add_argument('--ours-weight', type=float, default=1.0)
     p.add_argument('--seeds', default='0,1,2')
     p.add_argument('--tag', default='')
+    p.add_argument('--base', default='', help='score: differences against this NAME instead of PlantTraitNet')
+    p.add_argument('--boot', type=int, default=1000)
     p.add_argument('preds', nargs='*', help='score: NAME=predictions.npz')
     a = p.parse_args()
     {'lists': lists, 'climplicit': climplicit, 'fit': fit, 'score': score}[a.mode](a)

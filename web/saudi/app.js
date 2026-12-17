@@ -1,8 +1,8 @@
 /* FLOPO Trait Atlas: a browser over the SPARQL endpoint next to this page ("sparql"). */
 "use strict";
 
-const FB = "http://phenomebrowser.net/flopo/browse#";
-const TAXON = "http://phenomebrowser.net/flopo/taxon/";
+const FB = "https://flopo.phenomebrowser.net/browse#";
+const TAXON = "https://flopo.phenomebrowser.net/taxon/";
 // Relative to the page, so the atlas runs at / (development) and under /flopo/ (public).
 const ENDPOINT = new URL("sparql", document.baseURI).href;
 const SUMMARY = new URL("summary.json", document.baseURI).href;
@@ -10,7 +10,7 @@ const INATURALIST = new URL("inaturalist.json", document.baseURI).href;
 // The endpoint predefines no prefixes; queries get the declarations they do not make themselves.
 const PREFIXES = {
   fb: FB,
-  flopoann: "http://phenomebrowser.net/flopo/annotation/",
+  flopoann: "https://flopo.phenomebrowser.net/annotation/",
   obo: "http://purl.obolibrary.org/obo/",
   rdfs: "http://www.w3.org/2000/01/rdf-schema#",
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -192,33 +192,14 @@ function atlasTable(cells, organs, traits, { link = true, caption = "", short = 
 /* ---------------------------------------------------------------- overview */
 async function overview() {
   setView(`<p class="loading">Loading the atlas…</p>`);
-  const [g, s, src, cells] = await Promise.all([
-    groups(),
+  const [s, pred] = await Promise.all([
     summary(),
-    sources(),
-    precomputed("atlas"),
+    cached("predicted-traits", () => requestJson(PREDICTED + "traits.json")).catch(() => null),
   ]);
   const keys = Object.keys(s).filter((k) => s[k] && s[k].phenotype_rows !== undefined);
   // Records that failed a check are kept for the record but are not traits: they are not counted.
-  const usable = (sk) => (sk.assertions || 0) - (sk.gate_blocked || 0);
-  const records = keys.reduce((a, k) => a + usable(s[k]), 0);
-  const rows = keys.reduce((a, k) => a + (s[k].phenotype_rows || 0), 0);
-  const formal = keys.reduce((a, k) => a + (s[k].rows_formalized || 0), 0);
+  const records = keys.reduce((a, k) => a + (s[k].assertions || 0) - (s[k].gate_blocked || 0), 0);
   const occurrences = keys.reduce((a, k) => a + (s[k].occurrences || 0), 0);
-  const atlasCells = cells.map((c) => ({ ...c, value: c.taxa, title: `${n(c.taxa)} taxa, ${n(c.n)} records` }));
-  const srcRows = keys
-    .map((k) => {
-      const meta = src.find((x) => x.s.endsWith("/" + k)) || { label: k, title: k };
-      const sk = s[k];
-      const share = sk.phenotype_rows ? sk.rows_formalized / sk.phenotype_rows : 0;
-      return `<div class="source-row">
-        <div><b>${esc(meta.label)}</b><br><span class="muted">${esc(meta.title)}</span><br>
-          <span class="muted num">${n(s.taxa.per_source[k] || 0)} taxa, ${n(usable(sk))} trait records, ${n(sk.occurrences || 0)} place records</span></div>
-        <div><div class="bar" title="${Math.round(share * 100)}% of transcribed statements are FLOPO annotations"><i style="width:${share * 100}%"></i></div>
-          <span class="muted num">${n(sk.rows_formalized)} of ${n(sk.phenotype_rows)} transcribed trait statements annotated (${Math.round(share * 100)}%)</span></div>
-      </div>`;
-    })
-    .join("");
   setView(html`
     <section class="hero">
       <h1>Plant traits across floras</h1>
@@ -232,29 +213,19 @@ async function overview() {
         <div id="home-results" class="home-results" aria-live="polite"></div>
       </form>
       <div class="starters">
-        <a class="starter" href="#/taxon/ipni-520167-1"><b>Read one plant in many floras</b><span><i class="sci">Tamarindus indica</i> is described in 14 floras. Open it to see the statements side by side.</span></a>
+        <a class="starter" href="#/taxon/ipni-520167-1"><b>Read one plant in many floras</b><span><i class="sci">Tamarindus indica</i> in 14 floras, statement by statement.</span></a>
         <a class="starter" href="#/compare/ipni-520167-1/ipni-491231-1"><b>Compare two plants</b><span><i class="sci">Tamarindus indica</i> and <i class="sci">Delonix regia</i>, trait by trait.</span></a>
-        <a class="starter" href="#/identify"><b>Name a plant from its traits</b><span>Say what you see, such as flower colour and leaf shape, and get a ranked list of taxa.</span></a>
+        <a class="starter" href="#/identify"><b>Name a plant from its traits</b><span>Say what you see and get a ranked list of taxa.</span></a>
+        <a class="starter" href="#/photos"><b>Traits from photographs</b><span>Flower colour and other traits read from photographs, mapped across the world.</span></a>
       </div>
     </section>
-    <section class="intro">
-      <div>
-        <p class="lede">Explore annotated plant traits from ${n(keys.length)} flora sources. Each annotation links a taxon,
-          a FLOPO phenotype built from a Plant Ontology part and a PATO quality, and its source sentence.
-          Most floras are included in full; the <a href="#/coverage">coverage</a> page gives the numbers for each, and the <a href="#/map">map</a> shows where the taxa are recorded.</p>
-        <div class="figures">
-          <div class="figure"><b class="num">${n(s.taxa.taxa)}</b><span>taxa, ${s.taxa.with_ipni !== undefined ? `${n(s.taxa.with_ipni)} with an IPNI name` : `${n(s.taxa.with_wfo)} with a recorded WFO mapping`}</span></div>
-          <div class="figure"><b class="num">${n(records)}</b><span>trait annotations</span></div>
-          <div class="figure"><b class="num">${Math.round((formal / Math.max(rows, 1)) * 100)}%</b><span>of ${n(rows)} transcribed trait statements captured</span></div>
-          <div class="figure"><b class="num">${n(occurrences)}</b><span>records of where taxa grow</span></div>
-        </div>
-        <p class="muted">Each number in the atlas counts the taxa with at least one trait for that plant part and kind of trait. Select a cell to see them.</p>
-      </div>
-      <div class="tablewrap" tabindex="0" role="region" aria-label="Taxa by plant part and trait">${atlasTable(atlasCells, g.organs, g.traits, { caption: "Taxa with an annotation, by plant part and kind of trait" })}</div>
-    </section>
-    <h2>Sources</h2>
-    <p class="muted">Counts describe the extracts currently included. Annotation percentages refer to transcribed statements, not the complete source. Taxon mappings and provisional traits remain under review.</p>
-    <div class="sources">${srcRows}</div>`);
+    <div class="figures figures-row">
+      <div class="figure"><b class="num">${n(s.taxa.taxa)}</b><span>taxa described in ${n(keys.length)} floras</span></div>
+      <div class="figure"><b class="num">${n(records)}</b><span>trait statements, each with its source sentence</span></div>
+      ${pred ? `<div class="figure"><b class="num">${n(pred.species)}</b><span>species with traits predicted from photographs and herbarium sheets</span></div>` : ""}
+      <div class="figure"><b class="num">${n(occurrences)}</b><span>place records from the floras</span></div>
+    </div>
+    <p class="muted">Each flora statement is linked to a taxon and a FLOPO phenotype (a Plant Ontology part with a PATO quality). Traits predicted from images are shown on species pages in a box of their own. <a href="#/traits">Browse traits</a> by plant part, see the numbers for each flora under <a href="#/coverage">Coverage</a>, or get everything from <a href="#/downloads">Downloads</a>.</p>`);
   homeSearch();
 }
 
@@ -635,13 +606,15 @@ async function taxonPage(t) {
         ${records.length ? `<p class="muted">${n(records.length)} annotations. Select a row to see the sentence it was read from, and to say whether the annotation is right.</p><p class="reviewbar" id="reviewbar" hidden></p><div class="tablewrap"><table class="traits"><thead><tr><th scope="col">Statement</th><th scope="col">Value</th><th scope="col">Source and review</th></tr></thead><tbody>${traitRows}</tbody></table></div>` : `<p class="muted">No trait annotations yet.</p>`}
         ${inheritedHtml}
         ${blockedHtml}
+        <div id="predicted-panel"></div>
         ${pending.length ? `<details class="pending"><summary>${n(pending.length)} statements not yet annotated</summary><ul>${pending.map((p) => `<li>${highlight(p.context, p.text)} <span class="muted">— ${esc(p.reason.replace(/_/g, " "))}</span></li>`).join("")}</ul></details>` : ""}
       </div>
       <div>
         <h2>Trait fingerprint</h2>
         <div class="fingerprint tablewrap" tabindex="0" role="region" aria-label="Trait fingerprint">${records.length ? atlasTable(fpCells, g.organs, g.traits, { link: false, short: true }) : `<p class="muted">Nothing to show.</p>`}</div>
         <h2>Where it grows</h2>
-        ${regions.size ? `<div class="regions">${[...regions].map(([, l]) => `<span class="region on">${esc(l)}</span>`).join("")}</div>` : `<p class="muted">No region recorded.</p>`}
+        <div id="wcvp-range"></div>
+        ${regions.size ? `<div class="regions">${[...regions].map(([, l]) => `<span class="region on">${esc(l)}</span>`).join("")}</div>` : ""}
         ${points.length ? `<div class="map" id="map" role="img" aria-label="Map of recorded localities"></div>` : ""}
         ${localities.length ? `<p class="muted" style="font-size:.88rem">Localities: ${localities.map(esc).join("; ")}</p>` : ""}
         ${i.emin ? `<p>Elevation ${n(i.emin)}${i.emax !== i.emin ? `–${n(i.emax)}` : ""} m</p>` : ""}
@@ -660,6 +633,8 @@ async function taxonPage(t) {
       img.replaceWith(Object.assign(document.createElement("span"), { textContent: "Photograph unavailable; open the source to view it." }));
     }));
   }).catch(() => { /* no photo block */ });
+  predictedPanel(pane.querySelector("#predicted-panel"), i.label);
+  taxonRange(pane.querySelector("#wcvp-range"), taxonKey(t));
   setupReview(pane, t, records, i.label || taxonKey(t));
   pane.querySelectorAll("tr.rec").forEach((tr) => {
     const button = tr.querySelector("button.rowtoggle");
@@ -678,6 +653,54 @@ async function taxonPage(t) {
     const markers = points.map((p) => L.circleMarker([+p.la, +p.lo], { radius: 6, color: "#2f5d50", weight: 2, fillColor: "#b8862b", fillOpacity: 0.8 }).bindTooltip(esc(p.loc || p.rlabel || "")).addTo(map));
     map.fitBounds(L.featureGroup(markers).getBounds().pad(0.4), { maxZoom: 8 });
   }
+}
+
+/* Traits predicted from images, for traits no flora states for the species (flopo2/herbvision/predicted_layer.py and
+   predicted_web.py): predicted/g/<Genus>.json, stored gzip-compressed like the photograph maps. They are not annotations:
+   they are shown in a block of their own, each with the share of such predictions that is right where a flora states the trait. */
+const PREDICTED = new URL("predicted/", document.baseURI).href;
+const PREDICTED_EVIDENCE = {
+  a: ["both agree", "The model for photographs and the model for herbarium sheets give the same value."],
+  d: ["models differ", "The two models give different values; the value shown is the more likely one of the two taken together."],
+  s: ["sheets", "Predicted from herbarium sheets; no photographs of this species were used."],
+  p: ["photographs", "Predicted from photographs; no herbarium sheets of this species were used."],
+  b: ["both", "Mean of the values predicted from photographs and from herbarium sheets."],
+};
+function predictedSize(log10, kind) {
+  const v = 10 ** log10;
+  const f = (x) => (x >= 100 ? Math.round(x) : x >= 10 ? x.toFixed(0) : x.toFixed(1)).toString();
+  if (kind === "count") return f(v);
+  if (kind === "area") return v >= 1 ? `${f(v)} m²` : v >= 1e-4 ? `${f(v * 1e4)} cm²` : `${f(v * 1e6)} mm²`;
+  return v >= 1 ? `${f(v)} m` : v >= 0.01 ? `${f(v * 100)} cm` : `${f(v * 1000)} mm`;
+}
+async function predictedPanel(box, label) {
+  if (!box || !label) return;
+  const genus = label.split(" ")[0];
+  let meta, doc;
+  try {
+    [meta, doc] = await Promise.all([
+      cached("predicted-traits", () => requestJson(PREDICTED + "traits.json")),
+      cached(`predicted-g-${genus}`, () => requestJson(`${PREDICTED}g/${encodeURIComponent(genus)}.json`)),
+    ]);
+  } catch (err) { return; /* no predictions for this genus, or none in this release */ }
+  const e = doc[label];
+  if (!e || !box.isConnected) return;
+  const chip = (ev, title = "") => `<span class="chip predicted ev-${ev}" title="${esc(title || PREDICTED_EVIDENCE[ev][1])}">${PREDICTED_EVIDENCE[ev][0]}</span>`;
+  const catRow = ([trait, value, ev, acc, pv, sv]) => `<tr><td class="q">${esc(meta.labels[trait] || trait)}</td><td>${esc(value)}</td>
+    <td class="acc"><span class="accbar" style="--a:${Math.round(acc * 100)}%"></span>${Math.round(acc * 100)}%</td>
+    <td>${chip(ev, ev === "d" ? `Photographs: ${pv}; herbarium sheets: ${sv}. ${PREDICTED_EVIDENCE.d[1]}` : "")}</td></tr>`;
+  const sizeRow = ([trait, log10, ev, factor]) => `<tr><td class="q">${esc(meta.labels[trait] || trait)}</td><td>about ${predictedSize(log10, meta.kinds[trait])}</td>
+    <td class="acc">within ×${factor.toFixed(1)}</td><td>${chip(ev)}</td></tr>`;
+  const cats = [...e.c].sort((x, y) => y[3] - x[3]);
+  const likely = cats.filter((x) => x[3] >= 0.5), unlikely = cats.filter((x) => x[3] < 0.5);
+  const table = (rows, head) => `<div class="tablewrap"><table class="traits predicted"><thead><tr><th scope="col">Trait</th><th scope="col">Predicted</th><th scope="col">${head}</th><th scope="col">From</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  box.innerHTML = `<section class="predicted-block"><h3>Predicted from images</h3>
+    <p class="muted">No flora in the atlas states these traits for this species. They are predicted by two models from ${e.n[0] ? `${n(e.n[0])} photograph${e.n[0] > 1 ? "s" : ""}` : ""}${e.n[0] && e.n[1] ? " and " : ""}${e.n[1] ? `${n(e.n[1])} herbarium sheet${e.n[1] > 1 ? "s" : ""}` : ""}, and they are not counted among the annotations. “Both agree”: the model for photographs and the model for herbarium sheets give the same value.
+      “Expected accuracy” is the share of such predictions that is right for species where a flora states the trait; the models had never seen the genus of those species. <a href="#/about">More on the About page</a></p>
+    ${likely.length ? table(likely.map(catRow).join(""), "Expected accuracy") : ""}
+    ${unlikely.length ? `<details class="more"><summary>${n(unlikely.length)} prediction${unlikely.length > 1 ? "s" : ""} more often wrong than right</summary>${table(unlikely.map(catRow).join(""), "Expected accuracy")}</details>` : ""}
+    ${e.s.length ? `<details class="more"><summary>${n(e.s.length)} predicted size${e.s.length > 1 ? "s" : ""} and number${e.s.length > 1 ? "s" : ""}</summary>
+      <p class="muted">“Within ×1.4” means that half of such predictions are within a factor of 1.4 of the value a flora states.</p>${table(e.s.map(sizeRow).join(""), "Expected error")}</details>` : ""}</section>`;
 }
 
 /* ---------------------------------------------------------------- traits browser */
@@ -703,7 +726,13 @@ async function traits(organKey, traitKey, valueKey, params = new URLSearchParams
     .filter((o) => oc[o.g])
     .map((o) => `<li><a class="${o.g === og ? "current" : ""}" href="#/traits/${local(o.g)}">${esc(o.label)}<small class="num">${n(oc[o.g])}</small></a></li>`)
     .join("")}</ul>`;
-  if (!og) return;
+  if (!og) {
+    const [cells] = await Promise.all([precomputed("atlas")]);
+    const atlasCells = cells.map((c) => ({ ...c, value: c.taxa, title: `${n(c.taxa)} taxa, ${n(c.n)} records` }));
+    document.getElementById("trait-taxa").innerHTML = `<h2>Taxa by plant part and kind of trait</h2><p class="muted">Each number counts the taxa with at least one statement for that plant part and kind of trait. Select a cell to list them.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Taxa by plant part and trait">${atlasTable(atlasCells, g.organs, g.traits, { caption: "Taxa with an annotation, by plant part and kind of trait" })}</div>`;
+    return;
+  }
   const traitCounts = await sparql(`SELECT ?tg (COUNT(DISTINCT ?t) AS ?n) WHERE { ?r a fb:TraitRecord ; fb:organGroup ${iriLiteral(og)} ; fb:traitGroup ?tg ; fb:taxon ?t . ${NOT_BLOCKED} } GROUP BY ?tg`);
   const tc = Object.fromEntries(traitCounts.map((r) => [r.tg, r.n]));
   document.getElementById("c2").innerHTML = `<p class="col-title">Kind of trait</p><ul class="pick">${g.traits
@@ -982,7 +1011,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # Every record links its taxon, plant part, value and sentence directly.
 # The taxon links to its records with fb:record.
 SELECT ?part ?value ?low ?high ?unit ?text ?source WHERE {
-  <http://phenomebrowser.net/flopo/taxon/ipni-862354-1> fb:record ?r .   # Clerodendrum robecchii
+  <https://flopo.phenomebrowser.net/taxon/ipni-862354-1> fb:record ?r .   # Clerodendrum robecchii
   ?r fb:bearer/rdfs:label ?part ; fb:quality/rdfs:label ?value ; fb:text ?text ; fb:source/rdfs:label ?source .
   OPTIONAL { ?r fb:low ?low } OPTIONAL { ?r fb:high ?high } OPTIONAL { ?r fb:unit ?unit }
   FILTER(LANG(?part) = "" && LANG(?value) = "")
@@ -996,7 +1025,7 @@ SELECT DISTINCT ?name ?height WHERE {
   ?size fb:taxon ?t ; fb:bearer obo:PO_0000003 ; fb:quality obo:PATO_0000119 ; fb:high ?h ; fb:unit ?unit .
   BIND(IF(?unit = "cm", ?h / 100, IF(?unit = "mm", ?h / 1000, ?h)) AS ?height)
   FILTER(?height > 2)
-  ?occ a fb:Occurrence ; fb:taxon ?t ; fb:region <http://phenomebrowser.net/flopo/geo/region/SA-14> .
+  ?occ a fb:Occurrence ; fb:taxon ?t ; fb:region <https://flopo.phenomebrowser.net/geo/region/SA-14> .
   ?t rdfs:label ?name .
 } ORDER BY DESC(?height)`,
   "FLOPO classes most used across the floras": `PREFIX fb: <${FB}>
@@ -1149,7 +1178,7 @@ function iriHtml(labels, iri) {
   const text = esc(iriText(labels, iri));
   if (isObo(iri)) return `<a href="${esc(termHref(iri))}" title="${esc(curie(iri))}">${text}</a>`;
   if (iri.startsWith(TAXON)) return `<a href="${taxonHref(iri)}">${text}</a>`;
-  if (iri.startsWith("http://phenomebrowser.net/flopo/")) return `<a href="#/query?describe=${encodeURIComponent(iri)}">${text}</a>`;
+  if (iri.startsWith("https://flopo.phenomebrowser.net/")) return `<a href="#/query?describe=${encodeURIComponent(iri)}">${text}</a>`;
   return `<a href="${esc(iri)}" target="_blank" rel="noopener">${text}</a>`;
 }
 // A class expression, in the words of Manchester syntax: has part some (leaf and has characteristic some glabrous).
@@ -1201,7 +1230,7 @@ async function describeHtml(body) {
   // terms to name: the properties and the IRIs inside class expressions, not the records of a taxon
   const want = new Set();
   for (const [s, p, o] of triples) {
-    if (p !== "http://phenomebrowser.net/flopo/browse#record") want.add(p);
+    if (p !== "https://flopo.phenomebrowser.net/browse#record") want.add(p);
     for (const x of [s, o]) if (x.t === "i" && (isObo(x.v) || s.t === "i")) want.add(x.v);
   }
   let labels = new Map();
@@ -1339,103 +1368,120 @@ async function coverage() {
 }
 
 /* ---------------------------------------------------------------- map */
-/* Where the taxa are recorded, by country (places.json, built by tools/atlas_places.py). */
+/* Where the taxa grow, by botanical country (WGSRPD level 3): Kew's World Checklist of Vascular Plants,
+   joined to the atlas taxa by IPNI identifier (regions.json and regions/<AREA>.json, built by tools/atlas_regions.py). */
 async function placesMap() {
-  const [places, shapes] = await Promise.all([
-    cached("places", () => requestJson(new URL("places.json", document.baseURI).href)),
-    cached("countries", () => requestJson(new URL("data/countries.geojson", document.baseURI).href)),
+  const [regions, shapes] = await Promise.all([
+    cached("regions", () => requestJson(new URL("regions.json", document.baseURI).href)),
+    cached("wgsrpd", () => requestJson(new URL("data/wgsrpd-l3.geojson", document.baseURI).href)),
   ]);
   const src = await sources();
   const label = (key) => (src.find((x) => x.s.endsWith("/" + key)) || {}).label || key;
-  const countries = places.countries || {};
-  const max = Math.max(1, ...Object.values(countries).map((c) => c.taxa));
-  const steps = [1, 10, 100, 1000, 10000].filter((v) => v <= max * 10);
-  const shades = ["#e3ede8", "#bcd6cb", "#8cbba9", "#5d9c86", "#3a7b66", "#1f5a49"];
-  const shade = (taxa) => (taxa ? shades[Math.min(shades.length - 1, 1 + Math.floor(Math.log10(taxa)))] : "transparent");
-  const total = Object.keys(countries).length;
-  const countryName = (a3) => ((shapes.features.find((f) => f.properties.a3 === a3) || { properties: { name: a3 } }).properties.name);
+  const areas = regions.areas || {};
+  const total = (c) => (c ? c.native + c.introduced : 0);
+  const steps = [1, 500, 1000, 2000, 4000, 8000];
+  const shades = ["", "#dcebe4", "#b5d4c7", "#88b8a5", "#5d9c86", "#3a7b66", "#1f5a49"];
+  const shade = (k) => (k ? shades[steps.filter((v) => k >= v).length] : "transparent");
+  const areaName = (code) => (areas[code] || {}).name || code;
   setTitle("Map");
   setView(html`<h1>Map</h1>
-    <p class="lede">Where the taxa of the atlas grow. A taxon counts for a country when a regional flora of that country describes it (every taxon of the Flora of China, of NCVC and Collenette for Saudi Arabia), or when a place record names the country, one of its provinces or a coded region; ${n(places.matched)} of ${n(places.records)} place records could be assigned to one of ${n(total)} countries. Worldwide sources (World Flora Online, Plazi, GrassBase…) count only through their place records. Select a country for its floras and taxa.</p>
+    <p class="lede">Where the taxa of the atlas grow, by botanical country. Select an area for its taxa and the floras that describe them.</p>
+    <p class="muted">Distributions from Kew’s World Checklist of Vascular Plants, for ${n(regions.taxa_placed)} of the ${n(regions.taxa_with_ipni)} atlas taxa with an IPNI name; areas of the World Geographical Scheme for Recording Plant Distributions (TDWG), which splits large countries such as China, Brazil or the United States into several areas.</p>
     <div class="map-layout">
       <div>
-        <div class="field country-pick"><label for="country-select">Choose a country from the list (the map can also be clicked)</label>
-          <select id="country-select"><option value="">Choose a country…</option>${Object.keys(countries).map((a3) => [a3, countryName(a3)]).sort((a, b) => a[1].localeCompare(b[1])).map(([a3, name]) => `<option value="${a3}">${esc(name)} (${n(countries[a3].taxa)})</option>`).join("")}</select></div>
-        <div id="world" class="worldmap" role="img" aria-label="World map of taxa recorded per country"></div>
-        <div class="map-legend"><span class="muted">Taxa recorded</span>${steps
+        <div class="field country-pick"><label for="country-select">Choose an area from the list (the map can also be clicked)</label>
+          <select id="country-select"><option value="">Choose an area…</option>${Object.keys(areas).sort((x, y) => areaName(x).localeCompare(areaName(y))).map((c) => `<option value="${c}">${esc(areaName(c))} (${n(total(areas[c]))})</option>`).join("")}</select></div>
+        <div id="world" class="worldmap" role="img" aria-label="World map of atlas taxa per botanical country"></div>
+        <div class="map-legend"><span class="muted">Taxa</span>${steps
           .map((v, i) => `<span><i style="background:${shades[i + 1]}"></i>${n(v)}${i === steps.length - 1 ? "+" : "–" + n(steps[i + 1] - 1)}</span>`)
           .join("")}<span><i class="none"></i>none</span></div>
       </div>
-      <aside id="country" class="country-panel" aria-live="polite"><p class="muted">No country selected.</p>
-        <h3>Most taxa</h3><ol class="country-top">${Object.entries(countries).sort((a, b) => b[1].taxa - a[1].taxa).slice(0, 12)
-          .map(([a3, c]) => `<li><button type="button" class="link" data-a3="${a3}">${esc(countryName(a3))}</button> <span class="num muted">${n(c.taxa)}</span></li>`)
+      <aside id="country" class="country-panel" aria-live="polite"><p class="muted">No area selected.</p>
+        <h3>Most taxa</h3><ol class="country-top">${Object.entries(areas).sort((x, y) => total(y[1]) - total(x[1])).slice(0, 12)
+          .map(([c, v]) => `<li><button type="button" class="link" data-a3="${c}">${esc(v.name)}</button> <span class="num muted">${n(total(v))}</span></li>`)
           .join("")}</ol>
-        ${places.unmatched && places.unmatched.length ? `<h3>Not placed in a country</h3><p class="muted">${places.unmatched.slice(0, 14).map(([name, count]) => `${esc(name)} (${n(count)})`).join(", ")}, …</p>` : ""}
       </aside>
     </div>`);
   const panel = document.getElementById("country");
-  const show = async (a3, name) => {
-    const c = countries[a3];
-    if (!c) { panel.innerHTML = `<h2>${esc(name)}</h2><p class="muted">No taxa recorded for this country in the floras of the atlas.</p>`; return; }
-    const floras = Object.entries(c.floras || {});
-    panel.innerHTML = `<h2>${esc(name)}</h2>
-      <dl class="kv"><dt>Taxa</dt><dd class="num">${n(c.taxa)}</dd>
-        ${c.taxa_flora !== undefined ? `<dt>in a flora of the country</dt><dd class="num">${n(c.taxa_flora)}</dd><dt>with a place record</dt><dd class="num">${n(c.taxa_places)}</dd>` : ""}
-        <dt>Place records</dt><dd class="num">${n(c.records)}</dd></dl>
-      ${floras.length ? `<h3>Floras of the country</h3><ul class="plain">${floras.map(([k, v]) => `<li>${esc(label(k))} <span class="num muted">${n(v)} taxa</span></li>`).join("")}</ul>` : ""}
-      ${Object.keys(c.sources).length ? `<h3>Place records from</h3><ul class="plain">${Object.entries(c.sources).map(([k, v]) => `<li>${esc(label(k))} <span class="num muted">${n(v)}</span></li>`).join("")}</ul>` : ""}
-      ${c.localities.length ? `<h3>Named as</h3><p class="muted">${c.localities.slice(0, 24).map(esc).join(", ")}${c.localities.length > 24 ? ", …" : ""}</p>` : ""}
-      <h3>Taxa</h3><input id="ctfilter" type="search" placeholder="Filter these taxa" autocomplete="off"><div id="country-taxa"><p class="muted">Loading…</p></div>`;
+  const show = async (code) => {
+    const c = areas[code];
+    if (!c) { panel.innerHTML = `<h2>${esc(areaName(code))}</h2><p class="muted">No atlas taxon is recorded for this area.</p>`; return; }
+    const floras = Object.entries(c.sources || {}).slice(0, 12);
+    panel.innerHTML = `<h2>${esc(c.name)}</h2>
+      <dl class="kv"><dt>Native taxa</dt><dd class="num">${n(c.native)}</dd><dt>Introduced</dt><dd class="num">${n(c.introduced)}</dd></dl>
+      ${floras.length ? `<h3>Described in</h3><ul class="plain">${floras.map(([k, v]) => `<li>${esc(label(k))} <span class="num muted">${n(v)} taxa</span></li>`).join("")}</ul>` : ""}
+      <h3>Taxa</h3><label class="check"><input type="checkbox" id="ctintro"> include introduced taxa</label>
+      <input id="ctfilter" type="search" placeholder="Filter these taxa" autocomplete="off"><div id="country-taxa"><p class="muted">Loading…</p></div>`;
     try {
-      const [byCountry, index] = await Promise.all([
-        cached("country-taxa", () => requestJson(new URL("country-taxa.json", document.baseURI).href)),
+      const [lists, index] = await Promise.all([
+        cached(`region-${code}`, () => requestJson(new URL(`regions/${code}.json`, document.baseURI).href)),
         taxonIndex(),
       ]);
-      const rows = (byCountry[a3] || []).map((i) => index.rows[i]).filter(Boolean);
       const box = document.getElementById("country-taxa");
       const filter = document.getElementById("ctfilter");
+      const intro = document.getElementById("ctintro");
       if (!box || !filter) return;
+      const byName = (x, y) => (x.sk < y.sk ? -1 : x.sk > y.sk ? 1 : 0);
       const draw = () => {
+        const rows = [...lists[0], ...(intro.checked ? lists[1] : [])].map((i) => index.rows[i]).filter(Boolean).sort(byName);
         const words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         const shown = rows.filter((r) => words.every((w) => r.find.includes(w)));
-        box.innerHTML = `<ul class="plain taxa-list">${shown.slice(0, 400).map((r) => `<li><a href="${taxonHref(r.t)}"><i>${esc(r.label)}</i></a> <span class="muted">${esc(r.family)}</span></li>`).join("")}</ul>${shown.length > 400 ? `<p class="muted">The first 400 of ${n(shown.length)}, in alphabetical order; type to narrow the list.</p>` : ""}`;
+        box.innerHTML = `<ul class="plain taxa-list">${shown.slice(0, 400).map((r) => `<li><a href="${taxonHref(r.t)}"><i>${esc(r.label)}</i></a> <span class="muted">${esc(r.family)}</span></li>`).join("")}</ul>${shown.length > 400 ? `<p class="muted">The first 400 of ${n(shown.length)}, in alphabetical order; filter to find others.</p>` : ""}`;
       };
       filter.addEventListener("input", draw);
+      intro.addEventListener("change", draw);
       draw();
     } catch (err) {
       const box = document.getElementById("country-taxa");
       if (box) box.innerHTML = `<p class="error">${esc(err.message)}</p>`;
     }
   };
-  // Every country can be chosen from the list, with or without the map.
   const pickSelect = document.getElementById("country-select");
-  let pick = (a3) => show(a3, countryName(a3));
+  let pick = (code) => show(code);
   pickSelect.addEventListener("change", () => { if (pickSelect.value) pick(pickSelect.value); });
   view.querySelectorAll("[data-a3]").forEach((b) => b.addEventListener("click", () => { pickSelect.value = b.dataset.a3; pick(b.dataset.a3); }));
   if (!window.L) return;
   const map = L.map("world", { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1, maxZoom: 6, attributionControl: true }).setView([22, 15], 2);
-  map.attributionControl.setPrefix("").addAttribution("Country outlines: Natural Earth");
+  map.attributionControl.setPrefix("").addAttribution("Areas: TDWG WGSRPD; distributions: Kew WCVP");
   let selected = null;
   const layers = new Map();
   const layer = L.geoJSON(shapes, {
-    style: (f) => ({ color: "#7d8a83", weight: 0.6, fillColor: shade((countries[f.properties.a3] || {}).taxa), fillOpacity: (countries[f.properties.a3] || {}).taxa ? 0.9 : 0.05 }),
+    style: (f) => ({ color: "#7d8a83", weight: 0.5, fillColor: shade(total(areas[f.properties.code])), fillOpacity: areas[f.properties.code] ? 0.9 : 0.05 }),
     onEachFeature: (f, l) => {
-      const c = countries[f.properties.a3];
-      l.bindTooltip(`${esc(f.properties.name)}: ${c ? n(c.taxa) + " taxa" : "none"}`, { sticky: true });
-      layers.set(f.properties.a3, l);
+      const c = areas[f.properties.code];
+      l.bindTooltip(`${esc(f.properties.name)}: ${c ? n(c.native) + " native, " + n(c.introduced) + " introduced" : "none"}`, { sticky: true });
+      layers.set(f.properties.code, l);
       l.on("click", () => {
         if (selected) layer.resetStyle(selected);
         selected = l;
         l.setStyle({ weight: 2, color: "#b8862b" });
-        pickSelect.value = f.properties.a3;
-        show(f.properties.a3, f.properties.name);
+        pickSelect.value = f.properties.code;
+        show(f.properties.code);
       });
     },
   }).addTo(map);
-  pick = (a3) => {
-    const l = layers.get(a3);
-    if (l) { map.fitBounds(l.getBounds(), { maxZoom: 4 }); l.fire("click"); } else show(a3, countryName(a3));
+  pick = (code) => {
+    const l = layers.get(code);
+    if (l) { map.fitBounds(l.getBounds(), { maxZoom: 4 }); l.fire("click"); } else show(code);
   };
+}
+
+// Native and introduced range of a taxon from Kew's WCVP, by botanical country (tools/atlas_regions.py).
+async function taxonRange(box, key) {
+  if (!box || !/^ipni-\d/.test(key)) return;
+  try {
+    const bucket = parseInt(key.slice(5), 10) % 16;
+    const [byTaxon, regions] = await Promise.all([
+      cached(`region-taxa-${bucket}`, () => requestJson(new URL(`regions/taxa/${bucket}.json`, document.baseURI).href)),
+      cached("regions", () => requestJson(new URL("regions.json", document.baseURI).href)),
+    ]);
+    const r = byTaxon[key];
+    if (!r || !box.isConnected) return;
+    const names = (codes) => codes.map((c) => (regions.areas[c] || {}).name || c).sort((a, b) => a.localeCompare(b));
+    const list = (codes, max) => { const all = names(codes); return all.length > max ? `${all.slice(0, max).map(esc).join(", ")} and ${n(all.length - max)} more` : all.map(esc).join(", "); };
+    box.innerHTML = `<dl class="kv">${r[0].length ? `<dt>Native in</dt><dd>${list(r[0], 30)}</dd>` : ""}${r[1].length ? `<dt>Introduced in</dt><dd>${list(r[1], 12)}</dd>` : ""}</dl>
+      <p class="muted" style="font-size:.85rem">Botanical countries from Kew’s World Checklist of Vascular Plants; see the <a href="#/map">map</a>.</p>`;
+  } catch (err) { /* no range */ }
 }
 
 /* ---------------------------------------------------------------- photo traits */
@@ -1507,9 +1553,10 @@ async function photoTraits(params) {
   const sure = meta.confident && meta.confident[trait] ? `, and ${pct(meta.confident[trait].agree)} where the model is at least ${pct(meta.confident[trait].threshold)} sure` : "";
   const caution = trait === "flower_colour" ? "" : ` <strong>Experimental.</strong> Within species, only flower colour has passed a check of its regional patterns so far; on the other maps a pattern within a species can come from how the plants were photographed and needs checking before it is read as biology.`;
   setView(html`<h1>Traits from photographs</h1>
-    <div class="field"><label for="photo-trait">Trait</label>
-      <select id="photo-trait">${traitNames.map((t) => `<option value="${t}"${t === trait ? " selected" : ""}>${esc(meta.traits[t].label)}${t === "flower_colour" ? "" : " (experimental)"}</option>`).join("")}</select></div>
-    <p class="lede">The ${esc(info.label)} that FLOPOVision reads from ${info.photographs ? n(info.photographs) + " " : ""}research-grade iNaturalist photographs ${whose}, in cells of ${doc.cell}°. Each photograph is read by a model that never saw its genus in training. On ${n(info.species)} species the floras describe, the most frequent value of a species agrees with the floras for ${pct(info.agree)}${sure}; always answering the commonest value (${esc(info.majority_value)}) would agree for ${pct(info.majority)}. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface. Scroll or pinch to zoom in; finer cells of 0.25° appear when zoomed in. This is a model's reading, not a botanist's.${caution}</p>
+    <nav class="trait-chips" aria-label="Trait">${[["Flowers", /^(flower_|corolla|inflorescence)/], ["Fruits", /^fruit_/], ["Leaves", /^leaf_/], ["Stem and whole plant", /./]]
+      .reduce((acc, [label, re]) => { const ts = traitNames.filter((t) => re.test(t) && !acc.used.has(t)); ts.forEach((t) => acc.used.add(t)); acc.html += `<div><span class="muted">${label}</span><span class="chips">${ts.map((t) => `<button type="button" data-trait="${t}"${t === trait ? ' aria-pressed="true"' : ""}>${esc(meta.traits[t].label)}</button>`).join("")}</span></div>`; return acc; }, { used: new Set(), html: "" }).html}</nav>
+    <p class="lede">The ${esc(info.label)} read by FLOPOVision from ${info.photographs ? n(info.photographs) + " " : ""}iNaturalist photographs ${whose}, mapped in cells of ${doc.cell}°. On ${n(info.species)} species the floras describe, it agrees with the floras for ${pct(info.agree)}${sure} (the commonest value alone: ${pct(info.majority)}).</p>
+    <details class="more"><summary>How the map is made</summary><p class="muted">Each research-grade photograph is read by a model that never saw its genus in training. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface; finer cells of 0.25° appear when zoomed in. Herbarium sheets are left out: their records carry a country but no coordinates. This is a model's reading, not a botanist's.${caution}</p></details>
     ${missing ? `<p class="muted"><i>${esc(name)}</i> has no photographs for this trait; the map shows all plants.</p>` : ""}
     <div class="map-layout">
       <div>
@@ -1537,7 +1584,7 @@ async function photoTraits(params) {
         ${list}
       </aside>
     </div>`);
-  document.getElementById("photo-trait").addEventListener("change", (e) => go(rank, name, minPhotos, e.target.value));
+  view.querySelectorAll(".trait-chips [data-trait]").forEach((b) => b.addEventListener("click", () => go(rank, name, minPhotos, b.dataset.trait)));
   const search = document.getElementById("photo-search"), options = document.getElementById("photo-taxa");
   let index = null, byName = null, indexLoading = null;
   const needIndex = () => indexLoading ||= loadIndex().then((ix) => {
@@ -2037,7 +2084,7 @@ const STANDARDS = [
     [ext("https://github.com/MaastrichtU-IDS/semanticscience", "SIO") + ", " + ext("https://www.dublincore.org/specifications/dublin-core/dcmi-terms/", "Dublin Core terms") + ", " + ext("https://www.w3.org/TR/skos-reference/", "SKOS"), "Source statements and their text (SIO), titles and identifiers of sources (Dublin Core), links from taxa to IPNI, Plants of the World Online and World Flora Online (skos:exactMatch)."],
     [ext("https://www.ogc.org/standards/geosparql/", "GeoSPARQL"), "Coordinates of named places, as WKT points."],
     [ext("https://shex.io/shex-semantics/", "ShEx") + " and " + ext("https://linkml.io/", "LinkML"), "The annotation record is defined as a LinkML schema; each annotation pattern has a ShEx shape that its RDF is checked against."],
-    ["Linked data", "Every record, annotation class and taxon has an IRI under <code>http://phenomebrowser.net/flopo/</code> that returns RDF to programs (Turtle or N-Triples, by the Accept header) and a page to people. Ontology classes keep their OBO PURLs."],
+    ["Linked data", "Every record, annotation class and taxon has an IRI under <code>https://flopo.phenomebrowser.net/</code> that returns RDF to programs (Turtle or N-Triples, by the Accept header) and a page to people. Ontology classes keep their OBO PURLs."],
   ]],
   ["Ontologies", [
     [ext("https://github.com/flora-phenotype-ontology/flopoontology", "FLOPO") + ", the Flora Phenotype Ontology", "Phenotype classes of plants, each defined from a plant part and a quality; also the quality words of floras that PATO lacks."],
@@ -2077,13 +2124,27 @@ async function about() {
   setView(`<h1>About the atlas</h1>
     <p class="lede">The FLOPO Trait Atlas turns the descriptions in floras into data: every statement about a plant (“leaves glabrous”, “petals white or pink”, “fruit 3–5 cm”) becomes an annotation with ontology classes, linked to the taxon and to the sentence it comes from.</p>
     <div class="doc">
+    <h2>Who made the atlas</h2>
+    <p>The atlas is the work of ${ext("https://www.kaust.edu.sa/en/study/faculty/robert-hoehndorf", "Robert Hoehndorf")} (ORCID ${ext("https://orcid.org/0000-0001-8149-5890", "0000-0001-8149-5890")}), King Abdullah University of Science and Technology (KAUST): the annotation of the floras, the data model and annotation patterns, the models that predict traits from images, and this website. The floras, checklists, photographs and herbarium sheets it draws on are the work of their authors and institutions, named with each source.</p>
     <h2>How the annotations are made</h2>
     <p>The text of each flora is split into single trait statements by a language model. Each statement is then mapped to a plant part (Plant Ontology) and a quality (PATO, or FLOPO where PATO has no term) with rule tables, and written as a record following one of the <a href="#/patterns">annotation patterns</a>. Automatic checks decide whether a record is accepted, kept for review or blocked: rules on the record, ShEx shapes on its RDF, and a reasoner run that finds contradictory classes. Statements that could not be mapped are kept as pending, with the reason; the <a href="#/coverage">coverage</a> page counts them per flora.</p>
     <p>Taxon names are matched to Kew’s World Checklist of Vascular Plants and keyed by IPNI identifier. A language model repairs names the checklist did not match, and a repair counts only if the checklist then matches it.</p>
     <p>The annotations are made automatically and contain errors. Each record keeps the words of the source so that it can be checked, and terms not yet reviewed by a curator are marked as provisional.</p>
-    <h2>Standards and vocabularies</h2>
+    <h2 id="predicted">Traits predicted from images</h2>
+    <p>For traits that no flora in the atlas states for a species, a species page can show a value predicted from images, in a box of its own marked “not from a flora”. Two models make these predictions: one reads photographs of living plants (iNaturalist), the other scanned herbarium sheets (GBIF). Both were trained on the traits the floras state for other species. Predicted values are not annotations: they are not part of the RDF data, the counts or the SPARQL endpoint.</p>
+    <p>Each prediction carries an expected accuracy, measured on species whose genus the models had never seen: about 82 of 100 predictions are right where both models agree, about 73 where only one model has images, and about 59 where the two models differ.</p>
+    <p>The full collection is on the <a href="#/downloads">Downloads</a> page: predictions for all 186,638 species with iNaturalist photographs or GBIF herbarium sheets, including the many species no flora in the atlas describes, and also for traits a flora does state, with the flora value next to the prediction (they agree in about 76 of 100 cases). The tables are <a href="downloads/tsv/predicted-traits.tsv.gz">categorical traits</a> (3.8 million values) and <a href="downloads/tsv/predicted-sizes.tsv.gz">sizes and numbers</a> (2.4 million; log<sub>10</sub> of metres, square metres or the count). The trained models are public: ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision", "FLOPOVision")} for photographs, and all checkpoints behind the collection, including the model for herbarium sheets, at ${ext("https://bio2vec.net/data/flopovision/", "bio2vec.net/data/flopovision")}.</p>
+    <h2>How to cite</h2>
+    <p>Until the atlas has its own publication, please cite the FLOPO paper (reference 1) and the data version you used; the <a href="#/downloads">downloads</a> page gives the version, its permanent address and the line to cite.</p>
+    <h2>Licence</h2>
+    <p>The annotations and the traits predicted from images are licensed ${ext("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}: use them for any purpose, with credit (the <a href="#/downloads">downloads</a> page has the line to cite). The Flora Phenotype Ontology is released under CC0. The sentences quoted from the floras are there so that annotations can be checked; rights in them remain with the floras they come from and are not covered by the licence.</p>
+    <h2>Code and contact</h2>
+    <p>The ontology, the annotation pipeline and this website are developed at ${ext("https://github.com/flora-phenotype-ontology/flopoontology", "github.com/flora-phenotype-ontology/flopoontology")}; questions and corrections are welcome as issues there.</p>
+    <h2>Background for ontology and data specialists</h2>
+    <details class="about-more"><summary>Standards and vocabularies</summary>
     ${STANDARDS.map(([title, rows]) => `<h3>${title}</h3><div class="tablewrap"><table class="results about"><tbody>${rows.map(([what, use]) => `<tr><th scope="row">${what}</th><td>${use}</td></tr>`).join("")}</tbody></table></div>`).join("")}
-    <h2>Principles</h2>
+    </details>
+    <details class="about-more"><summary>Principles for phenotype ontologies</summary>
     <p>The atlas follows the principles for phenotype ontologies set out by Gkoutos, Schofield and Hoehndorf (reference 2). In the terms of that review:</p>
     <div class="tablewrap"><table class="results about"><tbody>
     <tr><th scope="row">Direct statements</th><td>A flora describes each taxon by itself, without a reference plant. Every annotation is such a direct statement about one taxon. Comparative statements (“leaf colour differs”, “petals longer”) are not stored; they are derived from two direct statements, as the review describes, on the <a href="#/compare">Compare</a> page.</td></tr>
@@ -2096,22 +2157,19 @@ async function about() {
     <tr><th scope="row">Reasoning in OWL 2 EL</th><td>Classes are classified with ELK. Negation, unions, number ranges and functional properties are outside OWL 2 EL, so the reasoner passes over them; they are kept in the classes and checked separately. Whether the statements about one taxon can all hold of one plant is checked with ELK through one extra axiom per class (<code>'has phenotype' some C SubClassOf <i>defining property</i></code>), and on the published axioms themselves with HermiT, a reasoner for all of OWL 2 DL, one taxon at a time.</td></tr>
     <tr><th scope="row">Evidence and provenance</th><td>PATO does not record what supports a statement or how it was obtained. The atlas keeps the two apart. <b>Evidence</b> is what supports the annotation: the sentence of the flora, linked with <code>has evidence</code> (RO:0002558) and typed with the Evidence and Conclusion Ontology as ${ext("http://purl.obolibrary.org/obo/ECO_0007319", "ECO:0007319")}, an author statement used in an automatic assertion. <b>Provenance</b> is how the annotation was made: the extraction step and the program that ran it, in PROV-O.</td></tr>
     </tbody></table></div>
-    <h2>Work the atlas builds on</h2>
+    </details>
+    <details class="about-more"><summary>Work the atlas builds on, with references</summary>
     <p>The representation follows the entity–quality model of the phenotype ontologies, the principles above, the phene of reference 3, and the OWL model of species descriptions of Balhoff and colleagues. The <a href="#/patterns">pattern pages</a> say, for each pattern, where it follows this literature and where it departs from it.</p>
     <ol class="refs">${REFERENCES.map(([cite, id, use]) => `<li>${cite} ${doi(id)}<br><span class="muted">${use}</span></li>`).join("")}</ol>
-    <h2>How to cite</h2>
-    <p>Until the atlas has its own publication, please cite the FLOPO paper (reference 1) and the data version you used; the <a href="#/downloads">downloads</a> page gives the version, its permanent address and the line to cite.</p>
-    <h2>Licence</h2>
-    <p>The annotations are licensed ${ext("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}: use them for any purpose, with credit (the <a href="#/downloads">downloads</a> page has the line to cite). The Flora Phenotype Ontology is released under CC0. The sentences quoted from the floras are there so that annotations can be checked; rights in them remain with the floras they come from and are not covered by the licence.</p>
-    <h2>FAIR data</h2>
+    </details>
+    <details class="about-more"><summary>FAIR data</summary>
     <div class="tablewrap"><table class="results about"><tbody>
     <tr><th scope="row">Findable</th><td>Every record, annotation class, taxon and data version has its own IRI. The dataset is described in <a href="void.ttl">void.ttl</a> (VoID, DCAT) and, for dataset search engines, in schema.org terms in this page.</td></tr>
     <tr><th scope="row">Accessible</th><td>Everything is open over HTTP without registration: by IRI, through the SPARQL endpoint, and as files. Earlier versions stay listed, with their date and what changed, after their files are gone.</td></tr>
     <tr><th scope="row">Interoperable</th><td>RDF and OWL with community ontologies (PO, PATO, FLOPO, UO, RO, ECO, PROV-O) and shared identifiers for taxa (IPNI, World Flora Online); tables with a machine-readable column description.</td></tr>
     <tr><th scope="row">Reusable</th><td>A stated licence (CC BY 4.0), versions with dates and a note of what changed, checksums, the source sentence and the evidence and provenance of every record, and documented annotation patterns.</td></tr>
     </tbody></table></div>
-    <h2>Code and contact</h2>
-    <p>The ontology, the annotation pipeline and this website are developed at ${ext("https://github.com/flora-phenotype-ontology/flopoontology", "github.com/flora-phenotype-ontology/flopoontology")}; questions and corrections are welcome as issues there.</p>
+    </details>
     </div>`);
 }
 
@@ -2183,7 +2241,7 @@ async function downloads() {
     <h2>Other ways to get the data</h2>
     <ul>
       <li><b>SPARQL:</b> <code>${esc(ENDPOINT)}</code>. Add <code>format=csv</code>, <code>tsv</code> or <code>json</code> to a query URL to choose the result format; the <a href="#/query">Query</a> page has examples.</li>
-      <li><b>By IRI:</b> every record, annotation class and taxon IRI returns its RDF: <code>curl -H 'Accept: text/turtle' http://phenomebrowser.net/flopo/taxon/ipni-…</code></li>
+      <li><b>By IRI:</b> every record, annotation class and taxon IRI returns its RDF: <code>curl -H 'Accept: text/turtle' https://flopo.phenomebrowser.net/taxon/ipni-…</code></li>
       <li><b>The ontology:</b> FLOPO in OWL at ${ext("http://purl.obolibrary.org/obo/flopo.owl", "purl.obolibrary.org/obo/flopo.owl")}; releases and source at ${ext("https://github.com/flora-phenotype-ontology/flopoontology", "GitHub")}.</li>
     </ul>`);
 }
@@ -2268,6 +2326,15 @@ function route() {
   routing = routing.then(() => { routeQueued = false; return renderRoute(); });
   return routing;
 }
+document.addEventListener("click", (e) => {
+  document.querySelectorAll(".mainnav .navgroup[open]").forEach((g) => { if (!g.contains(e.target)) g.open = false; });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.querySelectorAll(".mainnav .navgroup[open]").forEach((g) => { g.open = false; g.querySelector("summary").focus(); });
+});
+document.addEventListener("toggle", (e) => { // one menu open at a time
+  if (e.target.matches?.(".mainnav .navgroup") && e.target.open) document.querySelectorAll(".mainnav .navgroup[open]").forEach((g) => { if (g !== e.target) g.open = false; });
+}, true);
 const PAGE_TITLES = { overview: "", taxa: "Taxa", taxon: "Taxon", traits: "Traits", identify: "Identify", query: "Query", coverage: "Coverage", map: "Map", photos: "Traits from photographs", patterns: "Patterns", compare: "Compare", about: "About", downloads: "Downloads", term: "Term" };
 async function renderRoute() {
   const [path, qs] = location.hash.replace(/^#/, "").split("?");
@@ -2276,11 +2343,12 @@ async function renderRoute() {
   setTitle(PAGE_TITLES[section] ?? "Page not found"); // pages that know more (a taxon, a term) refine it
   const nav = { taxon: "taxa", term: "traits" }[section] || section;
   document.querySelectorAll(".mainnav a").forEach((a) => {
-    if (a.dataset.nav === nav) {
-      a.setAttribute("aria-current", "page");
-      const bar = a.parentElement; // a phone shows part of the row: the current section is brought into view
-      if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2);
-    } else a.removeAttribute("aria-current");
+    if (a.dataset.nav === nav) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".mainnav .navgroup").forEach((g) => { // a menu marks its current page and closes after a choice
+    g.classList.toggle("current", !!g.querySelector('a[aria-current="page"]'));
+    g.open = false;
   });
   try {
     if (section === "overview") await overview();

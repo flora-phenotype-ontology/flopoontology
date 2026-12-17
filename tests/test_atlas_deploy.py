@@ -202,7 +202,7 @@ def test_release_metadata_states_licence_version_and_every_file(tmp_path):
     assert (version, DCAT.previousVersion, rdflib.URIRef(md.release_iri("20261101-0800"))) in g
     assert (version, rdflib.DCTERMS.license, rdflib.URIRef("https://creativecommons.org/licenses/by/4.0/")) in g
     assert g.value(version, VOID.triples).toPython() == 30
-    assert g.value(rdflib.URIRef(graph), VOID.dataDump) == rdflib.URIRef(md.BASE + "downloads/rdf/01-ncvc-index.nq.gz")
+    assert g.value(rdflib.URIRef(graph), VOID.dataDump) == rdflib.URIRef(md.SITE + "downloads/rdf/01-ncvc-index.nq.gz")
     assert len(set(g.objects(version, DCAT.distribution))) == 2
     assert g.value(g.value(version, VOID.classPartition), VOID.entities).toPython() == 7
 

@@ -14,6 +14,11 @@ Writes ``local-corpora/saudi-flora/releases/<stamp>/`` with
   against the loaded endpoint.
 
 The QLever index is built from ``rdf/`` by ``tools/deploy_atlas.sh``.
+
+Every IRI is written in the public namespace ``https://flopo.phenomebrowser.net/``
+(``flopo2/saudi/iris.py``); the flora pipeline's ``http://phenomebrowser.net/flopo/`` IRIs are mapped
+on export. ``--rebase S`` writes a release from release ``S`` with its graph files mapped the same way
+(for a release built before the change of namespace); the index and downloads are then built anew.
 """
 
 from __future__ import annotations
@@ -31,6 +36,7 @@ from pathlib import Path
 
 import pyoxigraph as ox
 
+from flopo2.saudi.iris import BASE as IRI_BASE, public_iri, public_nquads_line
 from flopo2.saudi.server import DATA, WEB, _inputs
 
 RELEASES = DATA / "releases"
@@ -52,17 +58,22 @@ def export_graph(source: Path, graph: str, target: Path, tag: str) -> int:
     """Write ``source`` into ``graph`` as N-Quads; returns the number of triples."""
 
     fmt = ox.RdfFormat.RDF_XML if source.suffix == ".owl" else ox.RdfFormat.from_extension(source.suffix.lstrip("."))
-    name = ox.NamedNode(graph)
+    name = ox.NamedNode(public_iri(graph))
     count = 0
 
     def term(t):
-        return ox.BlankNode(f"{tag}{t.value}") if isinstance(t, ox.BlankNode) else t
+        if isinstance(t, ox.BlankNode):
+            return ox.BlankNode(f"{tag}{t.value}")
+        if isinstance(t, ox.NamedNode):
+            mapped = public_iri(t.value)
+            return t if mapped == t.value else ox.NamedNode(mapped)
+        return t
 
     def quads():
         nonlocal count
         for q in ox.parse(path=str(source), format=fmt, lenient=True):
             count += 1
-            yield ox.Quad(term(q.subject), q.predicate, term(q.object), name)
+            yield ox.Quad(term(q.subject), term(q.predicate), term(q.object), name)
 
     ox.serialize(quads(), output=str(target), format=ox.RdfFormat.N_QUADS)
     return count
@@ -92,13 +103,30 @@ def _places(release: Path, data: Path) -> None:
     )
 
 
+def _regions(release: Path) -> None:
+    """Taxa per botanical country for the Map page (tools/atlas_regions.py, from WCVP), after taxa.json."""
+    if not Path("local-corpora/wcvp/raw/wcvp_distribution.csv").exists():
+        print("atlas_release: no WCVP distribution file; the Map page will be empty", file=sys.stderr)
+        return
+    subprocess.run([sys.executable, "-m", "tools.atlas_regions", str(release / "web")], check=True)
+
+
 def _photomap(release: Path, data: Path) -> None:
     """Photo-trait maps (``data/photomap``, built on IBEX by flopo2/traitvision/bulk/bulk_map.py), linked into web/."""
-    src = data / "photomap"
+    _link_tree(release, data, "photomap")
+
+
+def _predicted(release: Path, data: Path) -> None:
+    """Traits predicted from images (``data/predicted``, built by flopo2/herbvision/predicted_web.py), linked into web/."""
+    _link_tree(release, data, "predicted")
+
+
+def _link_tree(release: Path, data: Path, name: str) -> None:
+    src = data / name
     if not src.is_dir():
         return
     for source in src.rglob("*"):
-        target = release / "web" / "photomap" / source.relative_to(src)
+        target = release / "web" / name / source.relative_to(src)
         if source.is_dir():
             target.mkdir(parents=True, exist_ok=True)
             continue
@@ -119,13 +147,15 @@ def build(stamp: str, out: Path = RELEASES, data: Path = DATA, web: Path = WEB) 
         started = time.time()
         target = release / "rdf" / f"{i:02d}-{graph.rstrip('/').rsplit('/graph/', 1)[-1].replace('/', '-')}.nq"
         triples = export_graph(source, graph, target, tag=f"g{i}x")
-        graphs.append({"graph": graph, "source": str(source), "file": f"rdf/{target.name}", "triples": triples,
+        graphs.append({"graph": public_iri(graph), "source": str(source), "file": f"rdf/{target.name}", "triples": triples,
                        "sha256": _sha256(target)})
         print(f"{graph}: {triples} triples ({time.time() - started:.1f}s)", file=sys.stderr)
     shutil.copytree(web, release / "web")
     shutil.copy2(data / "summary.json", release / "web" / "summary.json")
-    _places(release, data)
+    _places(release, release)  # from the exported graphs, in the public namespace
+    _regions(release)
     _photomap(release, data)
+    _predicted(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
@@ -136,6 +166,7 @@ def build(stamp: str, out: Path = RELEASES, data: Path = DATA, web: Path = WEB) 
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "commit": _git("rev-parse", "HEAD"),
         "dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
+        "iri_base": IRI_BASE,
         "triples": sum(g["triples"] for g in graphs),
         "graphs": graphs,
         "inaturalist_sha256": _sha256(release / "web" / "inaturalist.json"),
@@ -155,6 +186,8 @@ def build_web(stamp: str, base: Path, out: Path = RELEASES, data: Path = DATA, w
     if release.exists():
         raise SystemExit(f"{release} exists; choose another stamp")
     meta = json.loads((base / "release.json").read_text())
+    if meta.get("iri_base") != IRI_BASE:
+        raise SystemExit(f"{base} names its resources under the old namespace; build with --rebase {base.name}")
     (release / "rdf").mkdir(parents=True)
     for graph in meta["graphs"]:
         source, target = base / graph["file"], release / graph["file"]
@@ -179,7 +212,9 @@ def build_web(stamp: str, base: Path, out: Path = RELEASES, data: Path = DATA, w
     shutil.copytree(web, release / "web")
     shutil.copy2(base / "web" / "summary.json", release / "web" / "summary.json")
     _places(release, base if (base / "rdf").is_dir() else data)
+    _regions(release)
     _photomap(release, data)
+    _predicted(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
@@ -195,13 +230,66 @@ def build_web(stamp: str, base: Path, out: Path = RELEASES, data: Path = DATA, w
     return release
 
 
+def _rebase_file(job: tuple[str, str]) -> tuple[str, int, str]:
+    source, target = Path(job[0]), Path(job[1])
+    lines = 0
+    with source.open(encoding="utf-8") as handle, target.open("w", encoding="utf-8") as out:
+        for line in handle:
+            lines += 1
+            out.write(public_nquads_line(line))
+    return target.name, lines, _sha256(target)
+
+
+def rebase(stamp: str, base: Path, out: Path = RELEASES, data: Path = DATA, web: Path = WEB, workers: int = 16) -> Path:
+    """A release with the graphs of ``base`` in the public namespace, and the current website.
+
+    The index and the downloads are built from the new graph files by ``tools/deploy_atlas.sh``."""
+
+    from multiprocessing import Pool
+
+    release = out / stamp
+    if release.exists():
+        raise SystemExit(f"{release} exists; choose another stamp")
+    meta = json.loads((base / "release.json").read_text())
+    (release / "rdf").mkdir(parents=True)
+    jobs = [(str(base / g["file"]), str(release / g["file"])) for g in meta["graphs"]]
+    with Pool(workers) as pool:
+        done = {name: (lines, digest) for name, lines, digest in pool.imap_unordered(_rebase_file, jobs)}
+    for g in meta["graphs"]:
+        g["graph"] = public_iri(g["graph"])
+        g["sha256"] = done[Path(g["file"]).name][1]
+    shutil.copytree(web, release / "web")
+    shutil.copy2(base / "web" / "summary.json", release / "web" / "summary.json")
+    _places(release, release)
+    _regions(release)
+    _photomap(release, data)
+    _predicted(release, data)
+    inat = data / "inaturalist.json"
+    if inat.exists():
+        shutil.copy2(inat, release / "web" / "inaturalist.json")
+    else:
+        (release / "web" / "inaturalist.json").write_text('{"taxa":{}}\n')
+    meta.update({"stamp": stamp, "rebased_from": meta["stamp"], "iri_base": IRI_BASE,
+                 "commit": _git("rev-parse", "HEAD"),
+                 "dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
+                 "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 "inaturalist_sha256": _sha256(release / "web" / "inaturalist.json")})
+    for target in (release / "release.json", release / "web" / "release.json"):
+        target.write_text(json.dumps(meta, indent=1) + "\n")
+    return release
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stamp", default=datetime.now().strftime("%Y%m%d-%H%M"))
     parser.add_argument("--out", type=Path, default=RELEASES)
     parser.add_argument("--base-release", type=Path, help="update website assets, preserving this release's RDF and summary")
+    parser.add_argument("--rebase", type=Path, help="a release built before 2026-12-16: map its graphs to the public namespace")
     args = parser.parse_args(argv)
-    print(build_web(args.stamp, args.base_release, args.out) if args.base_release else build(args.stamp, args.out))
+    if args.rebase:
+        print(rebase(args.stamp, args.rebase, args.out))
+    else:
+        print(build_web(args.stamp, args.base_release, args.out) if args.base_release else build(args.stamp, args.out))
 
 
 if __name__ == "__main__":

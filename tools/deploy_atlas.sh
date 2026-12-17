@@ -11,7 +11,7 @@
 #   tools/deploy_atlas.sh --feedback                     (re)start the service that receives votes,
 #                                                        after a change of its code or feedback.env
 #
-# Set PUBLIC_URL (default http://phenomebrowser.net/flopo/) to also check the public address after
+# Set PUBLIC_URL (default https://flopo.phenomebrowser.net/) to also check the public address after
 # the switch; PUBLIC_URL= skips that check. The script stops at the first failed check; a failure
 # after the switch restores the previous release.
 set -euo pipefail
@@ -26,7 +26,7 @@ NGINX_IMAGE=nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76f
 NGINX=flopo-atlas-nginx
 LIVE_URL=http://127.0.0.1:8778/
 STAGING_URL=http://127.0.0.1:8779/
-PUBLIC_URL=${PUBLIC_URL-http://phenomebrowser.net/flopo/}
+PUBLIC_URL=${PUBLIC_URL-https://flopo.phenomebrowser.net/}
 PYTHON_IMAGE=python@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535  # 3.11-slim
 FEEDBACK=flopo-atlas-feedback
 FEEDBACK_DIR=$REPO/local-corpora/saudi-flora/feedback   # votes (feedback.sqlite) and feedback.env; not part of a release

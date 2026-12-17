@@ -41,8 +41,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-FB = "http://phenomebrowser.net/flopo/browse#"
-RECORD = re.compile(r"^http://phenomebrowser\.net/flopo/[A-Za-z0-9._~/-]{1,200}$")
+FB = "https://flopo.phenomebrowser.net/browse#"
+RECORD = re.compile(r"^https://flopo\.phenomebrowser\.net/[A-Za-z0-9._~/-]{1,200}$")
 REASONS = {
     "wrong_part": "The plant part is wrong",
     "wrong_value": "The trait value is wrong",

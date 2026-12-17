@@ -463,3 +463,109 @@ Benchmark, untouched -> after: validation height 0.941 -> 0.947, leaf area 0.888
 leaf nitrogen 0.757 -> 0.774; reference 0.877 -> 0.883, 0.618 -> 0.622, 0.563 -> 0.560, 0.427 -> 0.422 (reference rows as this
 script counts them: n 4460, 1283, 2027, 1378). The gain is on species seen in training only. GPU 44% (image decoding limits it); the
 held-out-fold run was not started. Third attempt at training the image model with the same outcome.
+
+## 13. Fair tests against PhenoVision and PlantTraitNet, and what the flora traits add (2026-12-13)
+
+### 13.1 PhenoVision: flowering and fruiting on observations made after its training snapshot
+
+`phenology_fair.py`, `phenology_ft.py` (`tools/orix/traitvision_phenofair.sbatch`, `traitvision_phenoft.sbatch`; ORIX
+`pilot-v2/pheno-fair/`, `pilot-v2/pheno-ft/`; score files copied to `~/tmp/pheno/scores`). PhenoVision v1.1.0 was trained on an
+iNaturalist snapshot of 2025-10-27 (model card). Test: the 13,640 annotated observations of ours *observed* from 2025-11-01 on
+(8,963 flowering, 3,365 fruiting), the same photographs for both models (up to 12, maximum over the photographs), iNaturalist's
+annotations as truth. Our training: annotated observations observed up to 2025-10-26. Annotations for the 447,000 observations
+added in pilot-v2 were fetched (`inat_phenology.py`, now the v2 API with a field list; `phenology-v4-all.tsv`, 82,518 more
+annotated observations). Area under the ROC curve; intervals are 95% of 1,000 resamples of the observations.
+
+| model | training observations | flowering | fruiting | minus PhenoVision, fruiting |
+|---|---|---|---|---|
+| PhenoVision (ViT-L trained end to end, 1.5 M photographs) | - | 0.9707 | 0.9189 | |
+| BioCLIP 2 frozen, head | 99,810 | 0.9586 | 0.8627 | -0.062 to -0.050 |
+| + flora network outputs as inputs | 99,810 | 0.9642 | 0.8894 | -0.035 to -0.024 |
+| BioCLIP 2 frozen, head | 172,377 | 0.9595 | 0.8652 | -0.060 to -0.047 |
+| + flora | 172,377 | 0.9657 | 0.8929 | -0.031 to -0.021 |
+| + four tiles per photograph | 172,377 | 0.9630 | 0.8776 | -0.047 to -0.036 |
+| + tiles + flora | 172,377 | 0.9686 | 0.9034 | -0.021 to -0.010 |
+| BioCLIP 2 + DINOv3 frozen | 172,377 | 0.9727 | 0.9147 | -0.009 to +0.001 |
+| + tiles | 172,377 | 0.9731 | 0.9163 | -0.007 to +0.002 |
+| + tiles + flora (**best frozen model**) | 172,377 | 0.9745 | 0.9230 | -0.000 to +0.009 |
+| BioCLIP 2, last 6 blocks trained, 5 epochs (last epoch) | 99,911 | 0.9715 | 0.9174 | -0.006 to +0.003 |
+| same with flora inputs to the head | 99,911 | 0.9718 | 0.9175 | -0.006 to +0.003 |
+| **mean of the ranks of the best frozen model and the trained one** | | **0.9757** | **0.9302** | **+0.007 to +0.015** |
+| same without flora inputs | | 0.9754 | 0.9288 | +0.006 to +0.014 |
+
+Flowering, minus PhenoVision: best frozen model +0.002 to +0.006, mean of the two +0.003 to +0.007.
+Flora inputs, paired: best frozen model with against without, flowering +0.001 to +0.002, fruiting +0.005 to +0.009; inside
+the mean of the two +0.000 to +0.001 and +0.000 to +0.002. On BioCLIP 2 alone the flora inputs add 2.7 points on fruiting.
+With the genera of the test observations also kept out of our training (PhenoVision has seen them), the best frozen model
+has 0.9720 / 0.9123 (fruiting -0.011 to -0.002 against PhenoVision).
+
+Notes. (1) "flora" = per photograph the probabilities of every categorical value and the sizes from run `scale6-s0`
+(labels v6, 65,227 species, no organ-visibility inputs; each prediction from the fold that held out the genus). The final
+model `final1` is not used here because its organ-visibility inputs include PhenoVision's own scores. (2) Month and latitude
+as inputs add nothing. (3) The trained image model peaks at epoch 2 (fruiting 0.9246) and declines; the last epoch is
+reported, as fixed before the run. Its training photographs are the ones on disk (pilot-v1), 15 times fewer than
+PhenoVision's. (4) The mean of two models uses equal weights on ranks, nothing fitted on the test. (5) One test set, one
+seed for the trained model, three for the frozen heads.
+
+### 13.2 PlantTraitNet: the flora network of the larger set as input (arm `f6`)
+
+`try_even.py`, arm `f6` (flora network on the 2.66 M photographs of 64,861 species with `labels-v6.tsv` and 17 sizes and counts
+of `measure-labels-v4.tsv`; 12,000 steps), regime `all` (PlantTraitNet's own 222,590 training photographs), job 458058; scores
+`try-even/even-scores-v6-{ptn,loc,emb}.json` (`score --base NAME` gives paired differences against another of our arms).
+Spearman difference with 95% interval over resampled species.
+
+| trait | emb+f6+loc minus PlantTraitNet, validation | field reference, all | flora gain (emb+f6+loc minus emb+loc), validation | flora gain, field reference |
+|---|---|---|---|---|
+| height | +0.107 (+0.095 to +0.122) | +0.041 (+0.019 to +0.066) | +0.008 (+0.007 to +0.010) | +0.006 (-0.005 to +0.020) |
+| leaf area | +0.149 (+0.133 to +0.166) | +0.006 (-0.039 to +0.053) | +0.013 (+0.010 to +0.016) | +0.006 (-0.015 to +0.026) |
+| specific leaf area | +0.241 (+0.213 to +0.269) | +0.155 (+0.085 to +0.255) | +0.016 (+0.013 to +0.020) | +0.009 (-0.017 to +0.035) |
+| leaf nitrogen | +0.322 (+0.288 to +0.354) | +0.030 (-0.066 to +0.122) | +0.021 (+0.016 to +0.025) | -0.054 (-0.112 to -0.000) |
+
+With TRY species values also put on our own photographs (`emb+f6+loc+ours`) the field reference is +0.050 / -0.020 / +0.178 /
++0.092 against PlantTraitNet (leaf nitrogen +0.023 to +0.173). Reading: ahead of PlantTraitNet on every trait on its
+validation photographs and on height and specific leaf area on the field reference; leaf area and leaf nitrogen on the field
+reference are level (136 and 144 species; for leaf area the species' true value itself reaches 0.75). The flora inputs give a
+small gain on all four traits on validation, clear of chance; on the field reference the effect cannot be told from zero.
+
+### 13.3 Overfitting of the trained image model (2026-12-13, evening)
+
+`phenology_ft.py` now keeps 5% of the training observations out to choose the checkpoint (scored twice per epoch; never the
+test), and has a running mean of the trained weights (`--ema 0.999`), stochastic depth in the trained blocks
+(`--drop-path 0.1`), RandAugment (`--randaug`) and weights interpolated towards the untouched model (`--wise 0.5`). It writes
+a checkpoint at every scored point and on SIGTERM and resumes from it (`traitvision_phenoft_free.sbatch`, freecycle with
+requeue; tested with two forced stops). Runs `pheno-ft/reg-ema`, `reg-all`, `reg-all-flora` (jobs 459151-459153, 41 min each,
+94,916 training observations, 4,995 kept out). Test as in 13.1 (PhenoVision 0.9707 / 0.9189).
+
+| run | flowering | fruiting | after the last epoch |
+|---|---|---|---|
+| first run of 13.1 (no measure, last epoch) | 0.9715 | 0.9174 | same |
+| mean weights, checkpoint chosen on kept-out observations (epoch 2) | 0.9738 | 0.9259 | 0.9718 / 0.9191 |
+| + stochastic depth + RandAugment (chosen: epoch 3.5) | **0.9736** | **0.9269** | 0.9736 / 0.9261 |
+| same with flora inputs to the head (chosen: epoch 5) | 0.9727 | 0.9259 | 0.9726 / 0.9259 |
+| weights half-way to the untouched model (all three runs) | 0.970-0.971 | 0.912-0.917 | |
+
+With stochastic depth and RandAugment the score no longer declines after epoch 2. The trained model alone is now ahead of
+PhenoVision: flowering +0.001 to +0.005, fruiting +0.004 to +0.012. Mean of ranks with the best frozen model of 13.1:
+0.9761 / 0.9318 (flowering +0.004 to +0.007, fruiting +0.009 to +0.017 against PhenoVision); the flora inputs inside that
+mean add +0.001 to +0.003 on fruiting. Interpolating towards the untouched weights lowers the score here (the test is not a
+shifted distribution). Flora inputs to the head of a trained image model add nothing.
+
+### 13.4 Five times more training observations (2026-12-14)
+
+`inat_pheno_more.py` listed 413,698 further research-grade annotated observations (2019-01 to 2025-10-26, quota per month and
+value: fruiting 2,400, flowering 2,000, budding 600, none 600; up to four open-data photographs each); `download.py` fetched
+803,064 photographs to ORIX `pilot-v2/pheno-more/` (cpu-only job 459346). `phenology_ft.py --more` adds them to the training
+only (406,501 observations after removing ours and those after the cutoff; 501,412 training observations in all, 5,000 kept
+out). Run `pheno-ft/more-reg` (job 459725, freecycle, 1 h 25 min, no preemption): 3 epochs, `--ema 0.999 --drop-path 0.1
+--randaug`, checkpoint chosen on the kept-out observations (the last, epoch 3).
+
+| model | flowering | fruiting | minus PhenoVision, flowering | minus PhenoVision, fruiting |
+|---|---|---|---|---|
+| PhenoVision | 0.9707 | 0.9189 | | |
+| trained, 94,916 observations (13.3) | 0.9736 | 0.9269 | +0.001 to +0.005 | +0.004 to +0.012 |
+| trained, 501,412 observations | **0.9751** | **0.9307** | +0.003 to +0.006 | +0.008 to +0.016 |
+| mean of ranks with the best frozen model (flora inputs) | **0.9772** | **0.9349** | +0.005 to +0.008 | +0.012 to +0.020 |
+| same, frozen model without flora inputs | 0.9768 | 0.9331 | +0.004 to +0.008 | +0.011 to +0.018 |
+
+More data, paired: +0.001 to +0.002 flowering, +0.001 to +0.006 fruiting. Flora inputs inside the mean: +0.000 to +0.001
+flowering, +0.001 to +0.003 fruiting. The kept-out score was still rising at epoch 3 (0.9663), so more epochs may add a little.

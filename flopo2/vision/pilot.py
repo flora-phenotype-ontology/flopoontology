@@ -16,7 +16,7 @@ import urllib.request
 from flopo2.saudi.inaturalist import API, file_hash, write_json
 from flopo2.vision.logic import Compiler, UnsupportedExpression
 
-FB = "http://phenomebrowser.net/flopo/browse#"
+FB = "https://flopo.phenomebrowser.net/browse#"
 ALLOWED_LICENSES = {"cc0", "cc-by", "cc-by-sa"}
 ORGANS = {"leaf", "petal", "fruit"}
 
@@ -44,7 +44,7 @@ def freeze(release: Path, out: Path, taxon_limit: int = 40, diverse_only: bool =
         if file_hash(path) != graph["sha256"]:
             raise ValueError(f"Changed release graph: {path}")
         store.bulk_load(path=str(path), format=ox.RdfFormat.N_QUADS)
-    query = '''PREFIX fb: <http://phenomebrowser.net/flopo/browse#>
+    query = '''PREFIX fb: <https://flopo.phenomebrowser.net/browse#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?r ?t ?b ?bl ?q ?ql ?status ?text ?src ?pc ?attribute ?qualifier ?family WHERE {
 ?r a fb:TraitRecord; fb:taxon ?t; fb:bearer ?b; fb:quality ?q;

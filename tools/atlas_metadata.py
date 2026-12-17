@@ -30,6 +30,7 @@ not relicensed: rights in them stay with their sources.
 
 from __future__ import annotations
 
+from flopo2.saudi.iris import BASE
 import csv
 import json
 import os
@@ -37,7 +38,7 @@ import re
 import sys
 from pathlib import Path
 
-BASE = "http://phenomebrowser.net/flopo/"
+SITE = BASE  # the atlas is served where its IRIs live (flopo2/saudi/iris.py)
 DATASET = BASE + "dataset"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 LICENSE_NAME = "Creative Commons Attribution 4.0 International (CC BY 4.0)"
@@ -143,8 +144,8 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
         g.add((node, DCTERMS.publisher, publisher))
         g.add((node, DCTERMS.license, URIRef(LICENSE)))
         g.add((node, DCTERMS.rights, Literal(RIGHTS, lang="en")))
-        g.add((node, DCAT.landingPage, URIRef(BASE)))
-        g.add((node, FOAF.homepage, URIRef(BASE)))
+        g.add((node, DCAT.landingPage, URIRef(SITE)))
+        g.add((node, FOAF.homepage, URIRef(SITE)))
         for word in KEYWORDS:
             g.add((node, DCAT.keyword, Literal(word, lang="en")))
         for reference in REFERENCES:
@@ -178,10 +179,10 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
     g.add((release, DCTERMS.title, Literal(f"{TITLE}, version {version}", lang="en")))
     g.add((release, DCTERMS.identifier, Literal(release_iri(version))))
     g.add((release, DCTERMS.bibliographicCitation, Literal(citation_text(version))))
-    g.add((release, VOID.sparqlEndpoint, URIRef(BASE + "sparql")))
+    g.add((release, VOID.sparqlEndpoint, URIRef(SITE + "sparql")))
     g.add((release, VOID.uriSpace, Literal(BASE)))
     g.add((release, VOID.triples, Literal(int(meta["triples"]))))
-    g.add((release, VOID.uriLookupEndpoint, URIRef(BASE + "sparql?query=DESCRIBE+")))
+    g.add((release, VOID.uriLookupEndpoint, URIRef(SITE + "sparql?query=DESCRIBE+")))
     for vocabulary in VOCABULARIES:
         g.add((release, VOID.vocabulary, URIRef(vocabulary)))
     if meta.get("commit"):
@@ -200,7 +201,7 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
             g.add((part, VOID["class"], URIRef(f"{BASE}browse#{cls}")))
             g.add((part, VOID.entities, Literal(int(count))))
     for f in listing["files"]:
-        url = URIRef(f"{BASE}downloads/{f['path']}")
+        url = URIRef(f"{SITE}downloads/{f['path']}")
         g.add((release, DCAT.distribution, url))
         g.add((url, RDF.type, DCAT.Distribution))
         g.add((url, DCAT.downloadURL, url))
@@ -216,7 +217,7 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
         if f["format"] == "tsv":
             table = listing["tables"][f["table"]]
             g.add((url, DCTERMS.title, Literal(table["title"] + (f" ({f['source']})" if f.get("source") else ""), lang="en")))
-            g.add((url, DCTERMS.conformsTo, URIRef(f"{BASE}downloads/tsv/csv-metadata.json")))
+            g.add((url, DCTERMS.conformsTo, URIRef(f"{SITE}downloads/tsv/csv-metadata.json")))
             continue
         if f["format"] == "ntriples":  # several graphs in one file, without their names
             g.add((url, DCTERMS.title, Literal(f["title"], lang="en")))
@@ -251,7 +252,7 @@ def jsonld(meta: dict, listing: dict, history: list[dict]) -> dict:
         "@id": release_iri(version),
         "name": TITLE,
         "description": DESCRIPTION,
-        "url": BASE,
+        "url": SITE,
         "identifier": release_iri(version),
         "version": version,
         "datePublished": version_date(version),
@@ -266,15 +267,15 @@ def jsonld(meta: dict, listing: dict, history: list[dict]) -> dict:
         "isBasedOn": [source["title"] for _key, source in sorted(listing["sources"].items())],
         "usageInfo": RIGHTS,
         "subjectOf": {"@type": "DataDownload", "name": "VoID and DCAT description", "encodingFormat": "text/turtle",
-                      "contentUrl": BASE + "void.ttl"},
+                      "contentUrl": SITE + "void.ttl"},
         "distribution": [
             {"@type": "DataDownload", "name": "All files, with a guide to the columns", "encodingFormat": "text/html",
-             "contentUrl": BASE + "#/downloads"},
+             "contentUrl": SITE + "#/downloads"},
             *({"@type": "DataDownload", "name": listing["tables"][f["table"]]["title"],
-               "encodingFormat": "text/tab-separated-values", "contentUrl": f"{BASE}downloads/{f['path']}",
+               "encodingFormat": "text/tab-separated-values", "contentUrl": f"{SITE}downloads/{f['path']}",
                "contentSize": str(f["bytes"]), "sha256": f["sha256"]} for f in picks),
             {"@type": "DataDownload", "name": "SPARQL endpoint", "encodingFormat": "application/sparql-results+json",
-             "contentUrl": BASE + "sparql"},
+             "contentUrl": SITE + "sparql"},
         ],
     }
 

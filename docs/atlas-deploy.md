@@ -1,21 +1,47 @@
 # Deploying the FLOPO Trait Atlas
 
-The browser in `web/saudi/` runs live SPARQL queries against a QLever endpoint. Both run on ws
-(10.73.11.158) in Docker. The campus address is `http://10.73.11.158:8778/`.
-The diagram below shows the intended public proxy; `phenomebrowser.net/flopo/` still
-returned 404 on 23 October 2026, so campus deployments use `PUBLIC_URL=` until it is configured.
+The browser in `web/saudi/` runs live SPARQL queries against a QLever endpoint. Since 16 December 2026
+the public atlas runs on its own VM, **cbrc-flopo** (10.254.146.154, Ubuntu 24.04, 8 cores, 15 GB,
+196 GB data disk at `/var/lib/docker`, linked as `/srv/flopo`). Releases are still built and
+checked on ws, which keeps its own copy at `http://10.73.11.158:8778/` for staging and fallback.
 
 ```
 phenomebrowser.net/flopo/…  (frontend, frontend1: nginx, deploy/atlas/frontend-phenomebrowser.conf)
    │  strips /flopo, sends X-Forwarded-Prefix: /flopo
    ▼
-ws :8778  flopo-atlas-nginx (live)          ws 127.0.0.1:8779 (staging: the release being deployed)
+cbrc-flopo :8778  flopo-atlas-nginx (live)       127.0.0.1:8779 (staging: the release being switched to)
    │  /            browser of the live release
    │  /sparql      → QLever (read-only, CORS, 10 req/s per client, ?format=csv|tsv|json|xml)
+   │  /feedback/   → votes service (127.0.0.1:7010, feedback.sqlite)
    │  /<ns>/<id>   data IRIs: Turtle/N-Triples by Accept (DESCRIBE), otherwise 303 to the browser
    ▼
 127.0.0.1:7001 flopo-atlas-qlever-blue   127.0.0.1:7002 flopo-atlas-qlever-green
 ```
+
+## The whole workflow
+
+1. **Data.** Rebuild the floras that changed (`tools/build_saudi_flora.sh`; a full-WFO build runs
+   on onto, see the memory note on atlas builds). Data layers made elsewhere are picked up from the
+   atlas data directory `local-corpora/saudi-flora/`:
+   - `photomap/`: photo-trait maps (`flopo2/traitvision/bulk/bulk_map.py`, on IBEX);
+   - `predicted/g`, `predicted/traits.json.gz`: predictions on species pages
+     (`flopo2/herbvision/predicted_web.py`, from the rows of the prediction tables without a flora value);
+   - `predicted/download/predicted-{traits,sizes}.tsv.gz`: the full prediction tables
+     (`flopo2/herbvision/predicted_layer.py --all`), published under Downloads;
+   - `inaturalist.json`; and from `local-corpora/wcvp/raw/` the WCVP distribution, from which
+     `tools/atlas_regions.py` writes the Map page data (botanical countries, WGSRPD level 3).
+2. **Release and checks on ws.** `tools/deploy_atlas.sh` (or `--web-only` when only the website or
+   these layers changed) builds the release, its QLever index and downloads, runs every check and
+   switches ws's own server. Look at `http://10.73.11.158:8778/`.
+3. **Publish on the VM.** `tools/deploy_atlas_vm.sh` copies that release (web, downloads, index;
+   unchanged files become hard links to the VM's live release), starts QLever on it with the other
+   colour, checks the VM's staging server, switches and checks again. `--web-only` copies only the
+   web files of the VM's live release; `--status`, `--rollback`, `--prune N` act on the VM.
+   On the VM, `deploy/atlas/vm/atlas-vm.sh` (installed as `/srv/flopo/bin/atlas-vm.sh`) does the work.
+
+Access: `ssh a-hohndor@10.254.146.154` (key from ws; the account is in the docker group). Root
+only through `sudo /usr/local/bin/rootsh` (the remote-connect skill). The votes database moved
+with `tools/deploy_atlas_vm.sh --feedback`; it lives in `/srv/flopo/feedback/` and is the one in use.
 
 The data IRIs are `http://phenomebrowser.net/flopo/…` (FLOPO keeps its own identifier space; there
 is no w3id redirect), so serving the atlas at `/flopo/` makes them resolve:

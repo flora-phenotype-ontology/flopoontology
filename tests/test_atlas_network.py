@@ -18,7 +18,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const context = vm.createContext({
   URL, URLSearchParams, TypeError, Error, Promise,
-  document: {baseURI: "http://atlas.test/", getElementById: () => null},
+  document: {baseURI: "http://atlas.test/", getElementById: () => null, addEventListener: () => {}},
   window: {addEventListener: () => {}},
   setTimeout: (fn) => fn(),
 });

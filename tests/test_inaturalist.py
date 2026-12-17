@@ -96,7 +96,7 @@ def test_release_copies_public_catalogue_only_and_supports_no_catalogue(tmp_path
 
 def test_web_release_preserves_published_rdf_and_summary(tmp_path):
     import json
-    from tools.atlas_release import build_web, _sha256
+    from tools.atlas_release import IRI_BASE, build_web, _sha256
     base, data, web = (tmp_path / n for n in ("base", "data", "web"))
     (base / "rdf").mkdir(parents=True)
     (base / "web").mkdir()
@@ -109,7 +109,7 @@ def test_web_release_preserves_published_rdf_and_summary(tmp_path):
     (data / "inaturalist.json").write_text('{"taxa":{"t":{"id":1}}}')
     (web / "app.js").write_text('new browser')
     graph = {"file": "rdf/g.nq", "graph": "http://g", "triples": 1, "sha256": _sha256(base / "rdf/g.nq")}
-    (base / "release.json").write_text(json.dumps({"stamp": "base", "commit": "old", "graphs": [graph], "triples": 1}))
+    (base / "release.json").write_text(json.dumps({"stamp": "base", "commit": "old", "graphs": [graph], "triples": 1, "iri_base": IRI_BASE}))
     release = build_web("next", base, tmp_path / "releases", data, web)
     assert json.loads((release / "web/summary.json").read_text()) == {"taxa": 1}
     assert _sha256(release / "rdf/g.nq") == graph["sha256"]

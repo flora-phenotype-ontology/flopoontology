@@ -18,10 +18,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 VALUES = {13: 'flowering', 14: 'fruiting', 15: 'budding', 21: 'none'}
-API = 'https://api.inaturalist.org/v1/observations?per_page=200&uuid='
+# v2 with a field list: only the annotations and photo ids come back (the full v1 records took about 25 s per request)
+API = ('https://api.inaturalist.org/v2/observations?per_page=200&fields=(uuid:!t,id:!t,annotations:(controlled_attribute_id:!t,'
+       'controlled_value_id:!t,vote_score:!t),photos:(id:!t))&uuid=')
 
 
 def fetch(uuids):
+    time.sleep(1.5)                                        # stay well under the API's request limit
     for attempt in range(8):
         try:
             req = urllib.request.Request(API + ','.join(uuids), headers={'User-Agent': 'research-client/1.0'})

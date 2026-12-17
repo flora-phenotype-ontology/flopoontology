@@ -19,7 +19,7 @@ location = / {
     add_header Cache-Control "no-cache";
 }
 
-location ~ "^/(index\.html|app\.js|styles\.css|summary\.json|release\.json|inaturalist\.json|places\.json|taxa\.json|country-taxa\.json|patterns\.json|attributes\.json|downloads\.json|precomputed-queries\.json|precomputed/[a-zA-Z]+\.json)$" {
+location ~ "^/(index\.html|app\.js|styles\.css|summary\.json|release\.json|inaturalist\.json|places\.json|regions\.json|taxa\.json|country-taxa\.json|patterns\.json|attributes\.json|downloads\.json|precomputed-queries\.json|precomputed/[a-zA-Z]+\.json)$" {
     try_files $uri =404;
     add_header X-Atlas-Release $atlas_release always;
     add_header Cache-Control "no-cache";
@@ -42,17 +42,44 @@ location ~ "^/(dataset|release/[0-9]+-[0-9]+)$" {
 }
 
 # country outlines of the Map page (an exact match, before the data IRIs below)
-location = /data/countries.geojson {
+location ~ "^/data/(countries|wgsrpd-l3)\.geojson$" {
     try_files $uri =404;
     default_type application/geo+json;
     add_header X-Atlas-Release $atlas_release always;
     add_header Cache-Control "public, max-age=86400";
 }
 
+# taxa per botanical country of the Map page (tools/atlas_regions.py)
+location ~ "^/regions/([A-Z]{3}|taxa/[0-9]{1,2})\.json$" {
+    try_files $uri =404;
+    default_type application/json;
+    gzip on;
+    gzip_types application/json;
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+
 # Photo-trait maps of the "Photo traits" page (flopo2/traitvision/bulk/bulk_map.py, linked in by tools/atlas_release.py).
 # "^~" keeps the data-IRI patterns below from matching these paths.
 # The files are stored gzip-compressed only (NAME.json.gz) and sent as they are; gunzip covers a client without gzip.
 location ^~ /photomap/ {
+    gzip_static always;
+    gunzip on;
+    default_type application/json;
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+
+# Traits predicted from images, shown on the species pages (flopo2/herbvision/predicted_web.py, linked in by
+# tools/atlas_release.py): per-genus JSON stored gzip-compressed only, and the two tables for download.
+location ^~ /predicted/download/ {
+    types { application/gzip gz; }
+    default_type application/octet-stream;
+    gzip off;
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+location ^~ /predicted/ {
     gzip_static always;
     gunzip on;
     default_type application/json;
@@ -108,7 +135,7 @@ location = /sparql {
     proxy_pass http://$atlas_qlever;
 }
 
-# Data IRIs http://phenomebrowser.net/flopo/<namespace>/<id>.
+# Data IRIs https://flopo.phenomebrowser.net/<namespace>/<id>.
 location ~ "^/taxon/([A-Za-z0-9._~-]+)$" {
     error_page 418 = @describe;
     if ($atlas_rdf_type) { return 418; }
@@ -118,7 +145,7 @@ location ~ "^/taxon/([A-Za-z0-9._~-]+)$" {
 location ~ "^/[a-z-]+/[A-Za-z0-9._~/-]+$" {
     error_page 418 = @describe;
     if ($atlas_rdf_type) { return 418; }
-    return 303 $http_x_forwarded_prefix/#/query?describe=http%3A%2F%2Fphenomebrowser.net%2Fflopo$uri;
+    return 303 $http_x_forwarded_prefix/#/query?describe=https%3A%2F%2Fflopo.phenomebrowser.net$uri;
 }
 
 location @describe {
@@ -126,7 +153,7 @@ location @describe {
     proxy_set_header Accept $atlas_rdf_type;
     proxy_hide_header Access-Control-Allow-Origin;
     add_header Access-Control-Allow-Origin "*" always;
-    proxy_pass http://$atlas_qlever/?query=DESCRIBE%20%3Chttp%3A%2F%2Fphenomebrowser.net%2Fflopo$uri%3E;
+    proxy_pass http://$atlas_qlever/?query=DESCRIBE%20%3Chttps%3A%2F%2Fflopo.phenomebrowser.net$uri%3E;
 }
 
 location / {

@@ -1302,3 +1302,290 @@ The heads never saw the genus, but BioCLIP 2 was trained on iNaturalist photogra
 it has seen most; the rise for common species may be that, or better photographs and flora descriptions of common species.
 The flat part from 1 to 1,000 observations is the case trait-based identification is meant for: a species with few photographs
 is identified as well as one with hundreds.
+
+## 32. Benchmark traitbench-v1 and the improvement programme (7 December 2026)
+
+Plan: `docs/flopo-trait-vision-plan-2026-12.md`; proposals: `paper/trait-vision/reviews/2026-12-07-agy-model-improvements.md`.
+Benchmark: `flopo2/traitvision/bench_refs.py` (reference sets, `local-corpora/trait-vision/bench-v1/refs/`, README there) and
+`flopo2/traitvision/bench.py` (scorer: balanced accuracy, hit-in-set, F1, ECE, Brier; Spearman and log error for sizes; AUC and
+precision/NPV against coverage for absences; bootstrap over species; seeds). Runs: `bench-v1/runs/<arm>-s<seed>`, scores
+`bench-v1/scores/<arm>`. Reference sets: A independent floras (WFO/POWO not counted; 74.0% of the old agreed pairs included WFO),
+B AusTraits v7, C TRY 7 measured datasets (39 compilation datasets excluded, listed in the README), E GIFT with repaired source
+filter, F West Africa / Caribbean / palms, G explicit flora absences. Arms below: 3 seeds, genus folds; numbers are the
+"decision" output (calibrated posterior with the rare-class shift tau of the other folds; `species-pred-dec.tsv.gz`).
+
+| arm | options | indep. floras | AusTraits | GIFT | West Africa | TRY (posterior) | ident. first / top ten |
+|---|---|---|---|---|---|---|---|
+| base | (old defaults) | 0.748 | 0.827 | 0.606 | 0.701 | 0.741 | 11.3 / 43.5 |
+| w-none | no class weights | (0.683 argmax) | | | | 0.777 | 12.5 / 45.2 |
+| w-setmean | mean class weight over the set | 0.750 | 0.826 | 0.605 | 0.708 | 0.744 | 11.3 / 43.6 |
+| calib | + temperature on photographs | (0.683 argmax) | | | | 0.772 | 12.1 / 45.0 |
+| calib2 | + temperature and tau on species | 0.759 | 0.833 | 0.615 | 0.676 | 0.776 | 12.7 / 46.0 |
+| calib-vis | calib + attention over the bag by organ visibility | | | | | 0.783 | 12.9 / 46.3 |
+| calib-vis-sizes | + heteroscedastic sizes, ordinal counts | | | | | | 11.5 / 42.8 (sizes 0.70 -> 0.66: dropped) |
+| lab6 | calib2 + labels-v6 | 0.753 | 0.841 | 0.610 | 0.681 | 0.770 | 13.0 / 46.3 |
+| vis2 | calib2 + vis pooling | 0.770 | 0.834 | 0.624 | 0.719 | 0.783 | 13.2 / 47.1 |
+| **vis2lab6** | calib2 + vis + labels-v6 | **0.774** | 0.840 | **0.638** | 0.713 | 0.781 | **13.6 / 47.5** |
+| base-family / calib-family | family folds | 0.691 (base, argmax) | 0.823 | 0.581 | 0.676 | 0.743 | 10.0 / 37.9 |
+
+Calibration (ECE, independent floras): base 0.095; calib (photo-level temperature) 0.180, because averaging photographs that were
+already flattened makes species under-confident; calib2 0.080; vis2lab6 0.081. Most of the identification gain comes from dropping
+the class weights. Agy's double-prior-division claim holds (class-weighted softmax then `m / prior` in `identify`).
+
+Absence heads (lab6, explicit flora absences, species-level AUC on held-out genera): petiole 0.93, petals 0.84, spines 0.81,
+leaves 0.81, bracts 0.78, pappus 0.74, stipules 0.61. Calibrated three-way calls (`flopo2/traitvision/absence.py`,
+`bench-v1/absence/absence-report.md`): only spines is usable outside the floras (West Africa AUC 0.87, absent calls 84% correct;
+AusTraits absent calls 97% correct; prevalence among photographed species 0.20 against 0.84 in the flora labels). Petiole absent
+calls fail in West Africa (25% correct). Petals, bracts, pappus, stipules, leaves: too few explicit absences (19-257 species).
+
+Scale (pilot-v2: 65,227 species, 2.69 M photographs; extra species from the IBEX bulk embeddings, at most 60 photographs each;
+`flopo2/traitvision/bulk/scale_v2.py`): scale6 (= lab6 on pilot-v2), scored on the 33,281 pilot species: independent floras
+0.753 -> 0.762, AusTraits 0.841 -> 0.844, GIFT 0.610 -> 0.619, West Africa 0.681 -> 0.698, absence AUC 0.794 -> 0.820.
+
+New image features (Phase 3; `embed_grid.py`, `tokenhead.py`, `--feat`): BioCLIP 2 4x4 patch grid and last-four-block CLS,
+four 224 px tiles of a 448 px crop, DINOv3 ViT-L/16 grid; token heads with trait queries. No arm beats calib2; the token-head
+control alone costs 1-2 points; tiles tie on identification (13.0 / 45.3); grid tokens lower identification by 2 points; DINOv3
+alone (never saw names) is 4-6 points lower on the large sets; only leaf_base gains (+0.03). About 16 GPU-hours. Dropped.
+
+Scale with the best options (scalevis = vis2lab6 on pilot-v2, identification on the same 1,553-candidate pool via
+`--ident-taxa pilot-taxa.txt`; scored on the 33,281 pilot species): independent floras 0.774 (= vis2lab6), AusTraits 0.840 -> 0.855,
+GIFT 0.638 -> 0.644, West Africa 0.713 -> 0.706, absence AUC 0.805 -> 0.824, identification 13.6 / 47.5 -> 13.7 / 47.7. Doubling the
+species adds about one point on the external sets and covers 65,227 species. Note: TRY 7 was meant to be scored once at the end, but
+bench.py reported it for every arm; arm choices were made on independent floras, AusTraits, GIFT and identification, not on TRY.
+
+Identification matcher and background invariance (`ident_vis.py`, `env_strata.py`, `shortcut_check.py`; `--ident vis`,
+`--invariance`). Identification with learned weights and value table (the strongest rule; vis2lab6 15.9 / 52.0 first / top ten):
+trait weights gated by the observation's organ visibility 16.7 / 53.2 (control with the same optimiser 16.0 / 52.2; gates sensible,
+e.g. petal length up with flower visibility): kept. Joint size scoring with a shrunk covariance: 15.3 / 50.3: dropped. Within-species
+variance penalty on fixed traits across climate/land-cover strata: shortcut slopes (annual, epiphytic, berry, opposite) fall 3% /
+8% / 18% at lambda 0.05 / 0.2 / 1 while AusTraits falls up to 0.05: dropped; removing the background shortcut needs another method.
+For comparison, the old model's learned identification was 13.5 / 47.9 (section 21).
+
+Species BioCLIP 2 may not have seen (`bench-v1/refs/subsets/`, `bench.py --taxa`). TreeOfLife-200M took iNaturalist through a GBIF
+snapshot of 2024-05-01 (EOL August 2024; arXiv 2505.23883, dataset card imageomics/TreeOfLife-200M). Subsets of pilot-v2 species by
+earliest research-grade iNaturalist observation (IBEX manifests): post-cutoff 4,380 species (upper bound on unseen: EOL, museum and
+Observation.org images may still include them), fewer than 5 observations before the cut-off 22,500, at most 200 observations in
+total 50,040. Best model (scalevis, decision output), subset against all species: AusTraits 0.814 (28 species) / 0.821 / 0.863
+against 0.855; GIFT 0.615 / 0.630 / 0.631 against 0.644; independent floras 0.612 (159 species, at most 40 per trait) / 0.705 /
+0.764 against 0.774; absence AUC 0.750 / 0.790 / 0.822 against 0.824. Rare species score as well as all species; species
+first seen after the cut-off lose 2-4 points on GIFT and AusTraits (small sets). The old model was trained on the 33,281 pilot
+species only, so its subset scores cover fewer species and are not a like-for-like comparison.
+
+Final model `final1` (pilot-v2, 65,227 species; `--learn --weights none --calib --calib-level species --pool vis --labels
+labels-v6.tsv --measures measure-labels-v4.tsv --ident vis`, 3 seeds; code `pilot-v1/src-step8/`): decision output, independent
+floras 0.775, AusTraits 0.865, GIFT 0.645, West Africa 0.713, TRY 0.716 (posterior 0.746), absence AUC 0.827, ECE 0.089;
+identification (visibility weights + value table, 1,553 candidates) 16.9% first / 40.3% first five / 52.9% first ten, within the
+family 37.3% / 83.4% first / first ten. Old model (base / section 21): 0.748, 0.827, 0.606, 0.701; identification 13.5 / 47.9.
+About 115 GPU-hours used of the 2,000 allowed.
+
+## 33. Second round: DINOv3 like for like, counts as classes, longer candidate lists (8 December 2026)
+
+Code `pilot-v1/src-step9/` (`baseline_v2.py` with `--ident-pool`, `--ident-by`, `--ident-min`, `--ident-sample`; `ident_vis.py`
+with an evaluation store; `bench_contrast.py`). Three seeds each; options of `final1` unless stated. Identification rows are first /
+first five / first ten.
+
+Within-genus contrasts (`bench_contrast.py`, new measure). Pairs of congeners that the floras describe differently (disjoint
+value sets; sizes differing by more than a factor of 1.5), predicted by heads that never saw the genus; a genus counts once per
+trait; chance 0.5. A model that only recognises the clade scores 0.5. identvis: categorical 0.754, sizes 0.767, counts 0.653.
+Flower-part numbers are near chance inside a genus (sepals 0.49, styles 0.55, seeds 0.57, petals 0.58, carpels 0.60); leaflet
+number 0.82, vein number 0.79, ray flowers 0.81.
+
+DINOv3 like for like (`d3cls`: `--emb emb-dinov3cls --regions=`; DINOv3 ViT-L/16, 256 px, CLS of the last four blocks, PCA 1024;
+control `bc2nr`: BioCLIP 2 with `--regions=`). The first submission ran six runs on one GPU and the DINOv3 runs ran out of memory in
+the learned identification; rerun alone with `--reuse` of their predictions (`d3clsA-s*`).
+
+| measure | BioCLIP 2 (bc2nr) | DINOv3 (d3cls) |
+|---|---|---|
+| independent floras | 0.773 | 0.739 |
+| AusTraits | 0.840 | 0.821 |
+| GIFT | 0.645 | 0.604 |
+| TRY 7 | 0.734 | 0.709 |
+| West Africa | 0.713 | 0.708 |
+| Caribbean | 0.632 | 0.588 |
+| absence AUC | 0.805 | 0.806 |
+| within genus: categorical / sizes / counts | 0.754 / 0.767 / 0.653 | 0.729 / 0.758 / 0.658 |
+| identification, fixed rule | 13.6 / 34.9 / 47.6 | 10.0 / 27.6 / 38.9 |
+| identification, visibility weights + value table | 16.7 / 40.3 / 53.1 | 12.4 / 32.9 / 45.0 |
+
+bc2nr equals identvis (fruit regions add nothing measurable). Inside a genus DINOv3 is 2.5 points behind; ahead on fruit type
+(+0.05), sepal number, vein number, spines; behind on branching (-0.09), leaf position, leaf texture, leaf arrangement, life span.
+
+Counts as classes (`cntcls`: `--labels labels-v6-counts.tsv`, six `count_*` traits with classes 1, 2, 3, 4, 5, 6, 7-9, 10-19, 20+;
+`--reuse identvis`). Identification 16.9 / 40.8 / 53.9 against 16.7 / 40.3 / 53.2 (seed range 0.1): kept, small. Within genus the
+count classes are near chance (petals 0.54, sepals 0.53, carpels 0.55, stamens 0.57, styles 0.59) except leaflets 0.84.
+
+Identification of the final model on longer candidate lists (pilot-v2 heads reused from `scalevis`, test observations from the
+pilot species, `--geo pilot-v1/geo-all` = WCVP distribution of all flora taxa, 116,463 of 124,404 with a distribution). Lists
+longer than 3,000 candidates: the learned rules are fitted on a list of 3,000 (true species and a random fill) and scored on
+the full list. Three seeds of these runs do not fit on one GPU (`SEQ=1` in `traitvision_bench_arms.sbatch` runs them in turn).
+
+| run | candidates | traits, fixed | traits, learned | + country, fixed | + country, learned (visibility) |
+|---|---|---|---|---|---|
+| f1place: fold, 4 of the 8 first traits | 1,553 | 13.7 / 35.1 / 47.7 | 15.8 / 38.8 / 51.9 | 25.3 / 55.5 / 67.7 | 33.8 / 66.6 / 77.8 |
+| f1fold: fold, 8 of all traits | 5,744 | 5.3 / 15.7 / 23.8 | 6.5 / 18.9 / 27.6 | 12.2 / 33.5 / 46.1 | 18.7 / 45.5 / 58.7 |
+| f1flora: all described species | 75,786 | 1.4 / 5.0 / 7.5 | 1.9 / 5.8 / 8.8 | 4.2 / 13.4 / 20.2 | 7.0 / 20.6 / 29.4 |
+| f1floraS: the same, one observation per species | 75,786 | 1.2 / 3.9 / 6.5 | 1.4 / 4.8 / 7.8 | 3.5 / 11.9 / 18.3 | 6.0 / 18.2 / 26.4 |
+
+Candidates left by the country: 299, 886, 9,025, 9,269; the true species is among them in 94.8-95.5% of observations. With the flora
+values read exactly the true species is first in 99.9% on every list. Within the family (about 1,450 candidates on the full
+list): 22.5 / 50.8 / 64.5 with country and the learned rule. The earlier figure with country (29.5%, section 21) was the old model.
+
+## 34. Larger DINOv3 models, higher resolution, and an adapter (8 December 2026)
+
+DINOv3 embeddings of all photographs with `embed_dino.py` (timm weights; CLS token of the last four blocks and the mean patch
+token of the last block, each L2-normalised, PCA to 1024 dimensions fitted on 100,000 training photographs), job
+`traitvision_embdino.sbatch`, about 7 GPU-hours for five sets. Benchmark arms as `bc2nr` with `--emb emb-d3-TAG --regions=`,
+three seeds. Identification: first / first ten of 1,553 candidates, visibility weights and value table, no country.
+
+| arm | model, pixels | indep. floras | AusTraits | GIFT | TRY | West Africa | within genus (cat.) | identification |
+|---|---|---|---|---|---|---|---|---|
+| bc2nr | BioCLIP 2 (ViT-L/14), 224 | 0.773 | 0.840 | 0.645 | 0.734 | 0.713 | 0.754 | 16.7 / 53.1 |
+| d3cls | ViT-L, 256, CLS only | 0.739 | 0.821 | 0.604 | 0.709 | 0.708 | 0.729 | 12.4 / 45.0 |
+| d3l256 | ViT-L, 256 | 0.735 | 0.823 | 0.602 | 0.699 | 0.700 | 0.725 | 12.7 / 45.0 |
+| d3l448 | ViT-L, 448 | 0.739 | 0.820 | 0.599 | 0.697 | 0.699 | 0.735 | 14.0 / 47.8 |
+| d3hp256 | ViT-H+, 256 | 0.732 | 0.801 | 0.602 | 0.713 | 0.702 | 0.729 | 14.3 / 48.5 |
+| d3hp448 | ViT-H+, 448 | 0.741 | 0.796 | 0.602 | 0.713 | 0.729 | 0.729 | 15.2 / 51.1 |
+| d37b256 | ViT-7B, 256 | 0.736 | 0.790 | 0.602 | 0.692 | 0.691 | 0.732 | 14.7 / 49.8 |
+| d37b448 | ViT-7B, 448 | 0.731 | 0.797 | 0.589 | 0.709 | 0.688 | 0.732 | 15.5 / 51.4 |
+
+Model size and resolution move identification (12.7 to 15.2, BioCLIP 2 16.7) and leave the trait scores where they were: the
+independent floras stay at 0.73-0.74 against 0.773, within genus at 0.73 against 0.754. ViT-7B (PCA keeps 86% of the variance)
+is no better than ViT-H+ at the same resolution. The mean patch token adds nothing to the CLS tokens.
+
+AusTraits falls for ViT-H+ and ViT-7B because of one trait. The set has 436 species, 16 of them spiny; spines score 0.72
+(ViT-L) and 0.62 / 0.57 (ViT-H+ 256 / 448). ViT-H+ finds 7-8 of the 16 (ViT-L 9, BioCLIP 2 10-11) and calls about 100 other
+species spiny (ViT-L about 50, BioCLIP 2 about 100). The other four traits average 0.849 (ViT-L 256), 0.847 (ViT-H+ 256),
+0.852 (ViT-H+ 448).
+
+Adapter (`dino_adapter.py`, job `traitvision_dinoadapter.sbatch`): LoRA of rank 16 on `attn.qkv` and `attn.proj` of all blocks
+of ViT-L (2.36 M parameters), trained on the flora traits (categorical: -log of the probability of the flora's set; sizes and
+counts: Huber on standardised log10 values), genera of fold 0 never seen, 2 epochs (9,584 steps, 256 pixels). Training loss
+0.54 to 0.48; loss on the held-out genera flat at 0.69, hit-in-set 0.717 to 0.722. Scored on the fold-0 species only (6,745
+of 33,282 pilot species), heads refitted on the new embeddings:
+
+| fold 0 | indep. floras | AusTraits | GIFT | TRY | West Africa | within genus (cat.) | within genus (sizes) |
+|---|---|---|---|---|---|---|---|
+| ViT-L frozen (d3l256) | 0.729 | 0.811 | 0.609 | 0.658 | 0.689 | 0.721 | 0.770 |
+| ViT-L with adapter (d3l256loraf0) | 0.718 | 0.863 | 0.611 | 0.687 | 0.660 | 0.731 | 0.773 |
+| BioCLIP 2 (bc2nr) | 0.766 | 0.866 | 0.637 | 0.672 | 0.704 | 0.750 | 0.770 |
+
+No clear gain on unseen genera: two sets up, two down, within genus +0.01. The adapter learns the training genera and little
+that carries over. (Identification over all folds, 14.2%, is not clean: four folds were in the adapter's training set.)
+
+### Spines apart and a species-weighted mean (benchmark report, 8 December 2026)
+
+`bench.py` now writes two more summary rows per table. "mean weighted by species": each trait counts by its number of scored
+species, so a trait measured on few species moves the mean little. "mean without spines" (AusTraits only, `APART` in
+`bench.py`): spines has 16 spiny species of 436 and a 95% interval of about 0.46-0.70, and is listed apart. The reference data
+and the per-trait rows are unchanged. Balanced accuracy, pilot species:
+
+| arm | AusTraits, mean | weighted by species | without spines | spines | indep. floras, weighted | GIFT, weighted | TRY, weighted |
+|---|---|---|---|---|---|---|---|
+| bc2nr (BioCLIP 2) | 0.840 | 0.877 | 0.875 | 0.701 | 0.781 | 0.700 | 0.827 |
+| d3l256 | 0.823 | 0.851 | 0.848 | 0.722 | 0.746 | 0.659 | 0.803 |
+| d3l448 | 0.820 | 0.849 | 0.845 | 0.718 | 0.752 | 0.653 | 0.796 |
+| d3hp256 | 0.801 | 0.846 | 0.847 | 0.621 | 0.743 | 0.655 | 0.800 |
+| d3hp448 | 0.796 | 0.847 | 0.852 | 0.571 | 0.754 | 0.655 | 0.798 |
+| d37b256 | 0.790 | 0.830 | 0.828 | 0.638 | 0.745 | 0.659 | 0.794 |
+
+With spines apart ViT-L and ViT-H+ are equal on AusTraits (0.85) and 2.5-3 points behind BioCLIP 2; ViT-7B is 2 points lower
+than both on the other four traits as well. The species-weighted mean gives the same order on every set.
+
+### Adapter trained on pairs of congeners (`dino_adapter.py --pairs`, 9 December 2026)
+
+Batches of 64 genera x 2 species that the floras describe differently x 2 photographs; added to the loss of the first adapter:
+logistic loss on d(a) - d(b) for every trait with disjoint flora sets, Huber loss on the difference of the size predictions
+against the difference of the flora values. Same length (9,584 steps), genera of fold 0 never seen; GPU use 75% or more in
+217 of 243 samples. Share of rightly ordered pairs in the held-out genera during training: 0.675 after 1,000 steps, 0.672 at
+the end (training loss 1.18 to 0.98). Fold-0 species, heads refitted (`d3l256pairsf0`):
+
+| fold 0 | indep. floras | AusTraits without spines | GIFT | TRY | West Africa | within genus (cat.) | within genus (sizes) |
+|---|---|---|---|---|---|---|---|
+| ViT-L frozen | 0.729 | | 0.609 | 0.658 | 0.689 | 0.721 | 0.770 |
+| first adapter | 0.718 | | 0.611 | 0.687 | 0.660 | 0.731 | 0.773 |
+| pair adapter | 0.725 | 0.863 | 0.609 | 0.666 | 0.697 | 0.726 | 0.774 |
+| BioCLIP 2 | 0.766 | | 0.637 | 0.672 | 0.704 | 0.750 | 0.770 |
+
+No gain: within genus 0.726 against 0.721 frozen (the first adapter had 0.731), all sets within a point of the frozen model.
+Training on the differences between congeners fits the training genera and does not carry over to new genera. Adapters stopped.
+
+## 35. The final model on all iNaturalist photographs: the trait table (9 December 2026)
+
+**Heads.** `baseline_v2.py --export` (run `final1x-s0`, BioCLIP 2, pilot-v2: 65,227 species, labels v6, measures v4) writes
+six heads per trait: five that each never saw the genera of one fold, and one trained on all species. Per trait the file holds
+the class list, the calibration temperature per fold, the prior correction and the training prior; `head-sizes.pt` holds the
+six size networks. Files: ORIX and IBEX `heads-final1-bc2/` (35 files, 863 MB).
+
+**Which head describes a species.** A species in a genus that the floras describe gets the head that held that genus out, so
+its row is a prediction for a genus the head never saw, as in the benchmark. A species in a genus absent from the floras
+gets the head trained on all species (no head has seen its genus either). The table marks which head each row comes from
+(`head`, `use`), and whether the species and the genus were in training.
+
+**Run.** `bulk_final.py batch` on IBEX, 8 CPU jobs over the 119 batches of stored BioCLIP 2 embeddings (117,098,383
+photographs); about 2.5 minutes and 10 GB per million photographs. Organ-visibility features: flower and fruit from the bulk
+phenology head, the other columns at the pilot means, as for the species added in pilot-v2. `bulk_final.py table` merges the
+per-species sums into `final1-bc2/trait-table-final1-bc2.tsv.gz` (518 MB; copy on ws in `~/tmp/trait-table/`).
+
+| | number |
+|---|---|
+| species with photographs | 147,666 |
+| in a genus described by the floras, species in training | 66,183 |
+| in a genus described by the floras, species not in training | 64,698 |
+| in a genus absent from the floras (all-data head) | 16,785 |
+| traits | 53 |
+| species x trait rows in use | 7,826,298 |
+| species with 10 or more photographs | 105,019 |
+| species with one photograph | 6,685 |
+
+Confidence of the 4.87 million categorical rows in use: 0.9 or more for 18%, 0.7-0.9 for 31%, 0.5-0.7 for 32%, below 0.5
+for 19%.
+
+**Check against the benchmark.** The held-out rows written as a benchmark run (`runs/bulk1dec-s0`) and scored on the species
+of the final run give the same scores, with all photographs of a species instead of the pilot sample:
+
+| same 65,227 species | indep. floras | AusTraits | AusTraits sizes | GIFT | TRY | West Africa |
+|---|---|---|---|---|---|---|
+| final1 (pilot photographs) | 0.773 | 0.865 | 0.852 | 0.644 | 0.710 | 0.710 |
+| trait table (all photographs) | 0.780 | 0.868 | 0.854 | 0.649 | 0.704 | 0.714 |
+
+**Species outside the training set.** 81,482 accepted names in the table are not training species; the reference sets hold
+values for many of them. Balanced accuracy / Spearman on these species only (`scores/chk3-bulk1dec`):
+
+| new species only | AusTraits | AusTraits without spines | AusTraits sizes | GIFT | GIFT sizes | TRY | West Africa |
+|---|---|---|---|---|---|---|---|
+| trait table | 0.813 | 0.835 | 0.810 | 0.634 | 0.794 | 0.649 | 0.690 |
+| training species (above) | 0.868 | 0.881 | 0.854 | 0.649 | 0.831 | 0.704 | 0.714 |
+
+AusTraits habit is scored on 17,687 species in the whole table (3,782 in the benchmark run) at 0.941 balanced accuracy.
+Species that the floras do not describe lose 2-5 points; they are also the species with fewer photographs.
+
+**DINOv3 on all photographs.** `bulk_embed_dino.py` (ViT-L/16, 256 px, the pilot PCA) on the small IBEX GPUs; 200 photographs
+shared with the pilot have cosine 0.9999 to their ORIX embeddings. GTX 1080 Ti: 35 photographs per second. The queue gives
+few small GPUs at a time; 2-hour jobs with 4 CPUs backfill better than 7-hour jobs with 8, and V100 jobs take free V100 slots.
+
+## 36. The DINOv3 trait table (10 December 2026)
+
+The final head design trained on DINOv3 ViT-L/16 256 px embeddings of the same 2,692,238 photographs (1,565,881 embeddings
+from the pilot, 1,126,357 picked from the IBEX run with `bulk/gather_ids.py`; none missing), exported on ORIX
+(`pilot-v1/heads-final1-d3`, run `final1d3x-s0`), applied to the 117,098,383 photographs on IBEX (`emb-d3`, `final1-d3/`).
+Table: `final1-d3/trait-table-final1-d3.tsv.gz`, same layout and the same 7,826,298 rows in use as the BioCLIP 2 table.
+GPU use of the short export job was at or above 75% in 56 of 83 samples.
+
+Scores of the held-out rows (`runs/bulk1d3dec-s0`; `scores/chk-bulk1d3dec`, new species `scores/chk3-bulk1d3dec`):
+
+| | indep. floras | AusTraits | without spines | AusTraits sizes | GIFT | GIFT sizes | TRY | TRY sizes | West Africa |
+|---|---|---|---|---|---|---|---|---|---|
+| training species, BioCLIP 2 | 0.780 | 0.868 | 0.881 | 0.854 | 0.649 | 0.831 | 0.704 | 0.767 | 0.714 |
+| training species, DINOv3 | 0.754 | 0.847 | 0.860 | 0.845 | 0.636 | 0.816 | 0.701 | 0.757 | 0.707 |
+| new species, BioCLIP 2 | | 0.813 | 0.835 | 0.810 | 0.634 | 0.794 | 0.649 | 0.794 | 0.690 |
+| new species, DINOv3 | | 0.809 | 0.835 | 0.798 | 0.620 | 0.795 | 0.636 | 0.777 | 0.666 |
+
+DINOv3 is 0-3 points below BioCLIP 2 on training species and 0-2 points below on the 81,482 species outside training; on
+AusTraits the two are level for new species.
+
+Agreement of the two tables (`~/tmp/trait-table/agree.py`): the same top value in 71.1% of the 4,872,978 categorical rows
+(training species 71.8%, new species 70.5%, species with 10 or more photographs 72.8%); 99.4% where both give 0.9 or more
+(363,671 rows, 7.5%). Highest: substrate 0.876, habit 0.854, petiole absent 0.840, leaf hair 0.833, spines 0.821, leaf
+complexity 0.815; lowest: fruit colour 0.466, corolla shape 0.481, fruit shape 0.558, leaf base 0.560. Sizes correlate at
+0.89-0.98 between the tables (height 0.984, leaf width 0.978, leaf length 0.974, flower diameter 0.891); counts at 0.58
+(carpels) to 0.90 (flowers per inflorescence).

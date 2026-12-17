@@ -11,6 +11,7 @@ command exits 1 when a check fails. Warnings do not stop a deployment.
 
 from __future__ import annotations
 
+from flopo2.saudi.iris import BASE, ONTOLOGY_TERMS
 import argparse
 import hashlib
 import csv
@@ -28,9 +29,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATA_NS = "http://phenomebrowser.net/flopo/"
-FLOPO_GRAPH = "http://phenomebrowser.net/flopo/saudi-flora/graph/flopo"
-FB = "http://phenomebrowser.net/flopo/browse#"
+DATA_NS = BASE
+FLOPO_GRAPH = "https://flopo.phenomebrowser.net/saudi-flora/graph/flopo"
+FB = "https://flopo.phenomebrowser.net/browse#"
 OBO = "http://purl.obolibrary.org/obo/"
 VALUE_TERMS = Path("config/flopo_flora_value_terms.tsv")
 FORBIDDEN_IRI = re.compile(r"w3id\.org/flopo|^file:|//localhost[:/]|//127\.0\.0\.1[:/]")
@@ -125,7 +126,8 @@ def preflight(release: Path, previous: Path | None, report: Report) -> None:
                 for term in terms:
                     if FORBIDDEN_IRI.search(term):
                         forbidden[term] += 1
-                    if not is_flopo and term.startswith("http://phenomebrowser.net/") and not term.startswith(DATA_NS):
+                    # old-namespace IRIs left unmapped (the ontology's own annotation properties keep theirs)
+                    if not is_flopo and term.startswith("http://phenomebrowser.net/") and term not in ONTOLOGY_TERMS:
                         foreign[term.split("#")[0][:60]] += 1
                     if not is_flopo and term.startswith(OBO + "FLOPO_"):
                         flopo_used.add(term)
@@ -145,7 +147,7 @@ def preflight(release: Path, previous: Path | None, report: Report) -> None:
     drift = [g["graph"] for g in meta["graphs"] if counts[g["graph"]] != g["triples"]]
     report.check("C3b", "every graph parses with its recorded triple count", not drift,
                  ", ".join(drift) or f"{meta['triples']} triples")
-    report.check("C4a", "data IRIs under http://phenomebrowser.net/flopo/", not foreign,
+    report.check("C4a", "no data IRIs left under http://phenomebrowser.net/flopo/", not foreign,
                  "; ".join(f"{k} ({v})" for k, v in foreign.most_common(5)))
     report.check("C4b", "no w3id, file: or localhost IRIs", not forbidden,
                  "; ".join(f"{k} ({v})" for k, v in forbidden.most_common(5)))
@@ -564,7 +566,7 @@ def smoke(base: str, release: Path | None, report: Report, expect_release: bool 
             wrong.append(f"void.ttl (HTTP {status}, {headers.get('Content-Type', '')})")
         else:
             graph = Graph().parse(data=body, format="turtle")
-            dataset = URIRef("http://phenomebrowser.net/flopo/dataset")
+            dataset = URIRef("https://flopo.phenomebrowser.net/dataset")
             version = graph.value(dataset, URIRef("http://www.w3.org/ns/dcat#hasCurrentVersion"))
             licence = graph.value(version, URIRef("http://purl.org/dc/terms/license")) if version else None
             if str(licence) != "https://creativecommons.org/licenses/by/4.0/":
