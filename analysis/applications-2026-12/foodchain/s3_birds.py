@@ -1,24 +1,43 @@
 """Step 3: timing of birds (and bats) that eat fruit or visit flowers against temperature and against the fruiting and flowering of their food plants.
 Usage: s3_birds.py birds|bats"""
-import sys, zipfile, numpy as np, pandas as pd, netCDF4 as nc, statsmodels.api as sm
+import sys, os, zipfile, numpy as np, pandas as pd, netCDF4 as nc, statsmodels.api as sm
 WHO = sys.argv[1]; K = ['species', 'cy', 'cx']
-if WHO == 'birds':
-    z = zipfile.ZipFile('gbif/birds.zip'); d = pd.read_csv(z.open(z.namelist()[0]), sep='\t', quoting=3, dtype={'species': str})
+if WHO == 'birds' and os.path.exists('bird_buckets/done'):
+    d = None; z = zipfile.ZipFile('gbif/birdeff.zip'); eff = pd.read_csv(z.open(z.namelist()[0]), sep='\t').rename(columns={'n': 'eff'})
+elif WHO == 'birds':
+    z = zipfile.ZipFile('gbif/birds.zip'); parts = []
+    for c in pd.read_csv(z.open(z.namelist()[0]), sep='\t', quoting=3, chunksize=10_000_000, dtype={'species': 'category', 'cy': 'float32', 'cx': 'float32', 'year': 'float32', 'month': 'float32', 'day': 'float32', 'n': 'float32'}):
+        c = c.dropna(); parts.append(c.astype({'cy': 'int16', 'cx': 'int16', 'year': 'int16', 'month': 'int8', 'day': 'int8', 'n': 'int32'}).assign(species=c.species.astype(str).astype('category')))
+    d = pd.concat(parts, ignore_index=True); del parts; d['species'] = d.species.astype('string[pyarrow]')
     z = zipfile.ZipFile('gbif/birdeff.zip'); eff = pd.read_csv(z.open(z.namelist()[0]), sep='\t').rename(columns={'n': 'eff'})
 else:
     z = zipfile.ZipFile('gbif/bats.zip'); d = pd.read_csv(z.open(z.namelist()[0]), sep='\t', quoting=3, dtype={'species': str, 'family': str, 'basisofrecord': str})
     d['cy'] = np.floor(d.decimallatitude / 2); d['cx'] = np.floor(d.decimallongitude / 2); d['n'] = 1; d = d.groupby(K + ['year', 'month', 'day'], as_index=False).n.sum()
     eff = d.groupby(['cy', 'cx', 'year'], as_index=False).n.sum().rename(columns={'n': 'eff'})
-d = d.dropna(subset=K + ['year', 'month', 'day', 'n']); dt = pd.to_datetime(dict(year=d.year, month=d.month, day=d.day), errors='coerce'); d = d[dt.notna()].copy(); d['doy'] = dt[dt.notna()].dt.day_of_year.values
-d[['cy', 'cx', 'year']] = d[['cy', 'cx', 'year']].astype(int); eff[['cy', 'cx', 'year']] = eff[['cy', 'cx', 'year']].astype(int)
-print(WHO, len(d), 'rows', int(d.n.sum()), 'observations', d.species.nunique(), 'species')
-ang = d.doy.values * 2 * np.pi / 365; d['ws'] = np.sin(ang) * d.n; d['wc'] = np.cos(ang) * d.n
-m = d.groupby(K).agg(s=('ws', 'sum'), c=('wc', 'sum'), nn=('n', 'sum')).reset_index(); m = m[m.nn >= 50]; m['cen'] = (np.arctan2(m.s, m.c) * 365 / (2 * np.pi)) % 365; m['conc'] = np.hypot(m.s, m.c) / m.nn
-d = d.merge(m[K + ['cen', 'conc']], on=K); diff = d.doy - d.cen; d['rel'] = ((diff + 182) % 365) - 182; d['py'] = d.year + (diff > 182) * 1 - (diff < -182) * 1
-d = d.groupby(K + ['py', 'cen', 'conc', 'rel'], as_index=False).n.sum().sort_values(K + ['py', 'rel']); gk = [d[c].values for c in K + ['py']]
-d['tot'] = d.groupby(K + ['py']).n.transform('sum'); d['cum'] = d.groupby(K + ['py']).n.cumsum() / d.tot
-g = d[d.cum >= 0.1].groupby(K + ['py', 'cen', 'conc', 'tot'], as_index=False).rel.first().rename(columns={'rel': 'q10', 'tot': 'n'}); med = d[d.cum >= 0.5].groupby(K + ['py'], as_index=False).rel.first().rename(columns={'rel': 'med'}); g = g.merge(med, on=K + ['py'])
-g = g[g.n >= 10]; g = g[g.groupby(K).py.transform('count') >= 5]
+if d is not None:
+  d = d.dropna(subset=K + ['year', 'month', 'day', 'n'])
+  cum = np.array([0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]); mo = d.month.to_numpy().astype(int); dy = d.day.to_numpy().astype(int); ok = (mo >= 1) & (mo <= 12) & (dy >= 1) & (dy <= 31)
+  d = d[ok]; mo = mo[ok]; dy = dy[ok]; leap = ((d.year.to_numpy() % 4) == 0) & (mo > 2); d['doy'] = (cum[mo - 1] + dy + leap).astype('int16')
+  print(WHO, len(d), 'rows', int(d.n.sum()), 'observations', d.species.nunique(), 'species')
+eff[['cy', 'cx', 'year']] = eff[['cy', 'cx', 'year']].astype(int)
+def units(d):
+    ang = d.doy.values * 2 * np.pi / 365; d['ws'] = np.sin(ang) * d.n; d['wc'] = np.cos(ang) * d.n
+    m = d.groupby(K).agg(s=('ws', 'sum'), c=('wc', 'sum'), nn=('n', 'sum')).reset_index(); m = m[m.nn >= 50]; m['cen'] = (np.arctan2(m.s, m.c) * 365 / (2 * np.pi)) % 365; m['conc'] = np.hypot(m.s, m.c) / m.nn
+    d = d.merge(m[K + ['cen', 'conc']], on=K); diff = d.doy - d.cen; d['rel'] = ((diff + 182) % 365) - 182; d['py'] = d.year + (diff > 182) * 1 - (diff < -182) * 1
+    d = d.groupby(K + ['py', 'cen', 'conc', 'rel'], as_index=False).n.sum().sort_values(K + ['py', 'rel']); gk = [d[c].values for c in K + ['py']]
+    d['tot'] = d.groupby(K + ['py']).n.transform('sum'); d['cum'] = d.groupby(K + ['py']).n.cumsum() / d.tot
+    g = d[d.cum >= 0.1].groupby(K + ['py', 'cen', 'conc', 'tot'], as_index=False).rel.first().rename(columns={'rel': 'q10', 'tot': 'n'}); med = d[d.cum >= 0.5].groupby(K + ['py'], as_index=False).rel.first().rename(columns={'rel': 'med'}); g = g.merge(med, on=K + ['py'])
+    g = g[g.n >= 10]; g = g[g.groupby(K).py.transform('count') >= 5]
+    return g
+if WHO == 'birds':
+    import os, pyarrow as pa, pyarrow.parquet as pq
+    os.makedirs('bird_buckets', exist_ok=True)
+    if len(sys.argv) > 2:
+        units(pd.read_parquet(f'bird_buckets/{sys.argv[2]}.parquet')).to_parquet(f'bird_buckets/g{sys.argv[2]}.parquet', index=False); sys.exit(0)
+    g = pd.concat([pd.read_parquet(f'bird_buckets/g{b}.parquet') for b in range(16)], ignore_index=True)
+else:
+    g = units(d)
+
 def grid(var):
     ds = nc.Dataset(f'../florawindow/climate/cru_ts4.10.1901.2025.{var}.dat.nc'); a = np.ma.filled(ds[var][(1990 - 1901) * 12:].astype('float32'), np.nan); return np.nanmean(a.reshape(a.shape[0], 90, 4, 180, 4), axis=(2, 4))
 T = grid('tmp'); ct = np.nanmean(T[12:372].reshape(30, 12, 90, 180), 0)
@@ -49,7 +68,7 @@ fruit = e[e.part.fillna('').str.contains('fruit|fruto|seed', case=False)][['cons
 vis = pd.read_csv('vert_flower_edges.tsv', sep='\t', names=['species', 'plant']).drop_duplicates()
 g['i_on'] = g.cen + g.q10; g['i_rel'] = g.q10 - g.groupby(K).q10.transform('mean'); rows = []
 def pairs(edges, pl, tag, lat=(30, 65)):
-    p = g.merge(edges, on='species').merge(pl, on=['plant', 'cy', 'cx', 'py']); p = p[(p.lat >= lat[0]) & (p.lat < lat[1])].copy()
+    q = pl[(pl.cy * 2 + 1 >= lat[0]) & (pl.cy * 2 + 1 < lat[1])].merge(edges, on='plant'); p = q.merge(g[(g.lat >= lat[0]) & (g.lat < lat[1])], on=['species', 'cy', 'cx', 'py']); del q
     if not len(p): print(tag, 'no pairs'); return
     p['gap'] = ((p.i_on - p.p_on + 182) % 365) - 182; p['logpn'] = np.log(p.p_n); p['pair'] = p.species + '|' + p.plant + '|' + p.cy.astype(str) + '_' + p.cx.astype(str); p = p[p.groupby('pair').py.transform('count') >= 5]; p['mgap'] = p.groupby('pair').gap.transform('mean')
     for sub, zz in [('all pairs', p), ('seasonal birds (conc >= 0.5)', p[p.conc >= 0.5]), ('onsets within 60 days', p[p.mgap.abs() <= 60]), ('seasonal, within 60 days', p[(p.conc >= 0.5) & (p.mgap.abs() <= 60)])]:
