@@ -1557,6 +1557,7 @@ async function photoTraits(params) {
       .reduce((acc, [label, re]) => { const ts = traitNames.filter((t) => re.test(t) && !acc.used.has(t)); ts.forEach((t) => acc.used.add(t)); acc.html += `<div><span class="muted">${label}</span><span class="chips">${ts.map((t) => `<button type="button" data-trait="${t}"${t === trait ? ' aria-pressed="true"' : ""}>${esc(meta.traits[t].label)}</button>`).join("")}</span></div>`; return acc; }, { used: new Set(), html: "" }).html}</nav>
     <p class="lede">The ${esc(info.label)} read by FLOPOVision from ${info.photographs ? n(info.photographs) + " " : ""}iNaturalist photographs ${whose}, mapped in cells of ${doc.cell}°. On ${n(info.species)} species the floras describe, it agrees with the floras for ${pct(info.agree)}${sure} (the commonest value alone: ${pct(info.majority)}).</p>
     <details class="more"><summary>How the map is made</summary><p class="muted">Each research-grade photograph is read by a model that never saw its genus in training. A cell is coloured by its most frequent value (paler cells are mixed), or the map shows where chosen values occur as a smoothed surface; finer cells of 0.25° appear when zoomed in. Herbarium sheets are left out: their records carry a country but no coordinates. This is a model's reading, not a botanist's.${caution}</p></details>
+    <p class="muted">The model: ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision", "FLOPOVision")} (and ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision-Sheet", "FLOPOVision-Sheet")} for herbarium sheets). <a href="vision/">Try it on your own image</a>.</p>
     ${missing ? `<p class="muted"><i>${esc(name)}</i> has no photographs for this trait; the map shows all plants.</p>` : ""}
     <div class="map-layout">
       <div>
@@ -2133,7 +2134,7 @@ async function about() {
     <h2 id="predicted">Traits predicted from images</h2>
     <p>For traits that no flora in the atlas states for a species, a species page can show a value predicted from images, in a box of its own marked “not from a flora”. Two models make these predictions: one reads photographs of living plants (iNaturalist), the other scanned herbarium sheets (GBIF). Both were trained on the traits the floras state for other species. Predicted values are not annotations: they are not part of the RDF data, the counts or the SPARQL endpoint.</p>
     <p>Each prediction carries an expected accuracy, measured on species whose genus the models had never seen: about 82 of 100 predictions are right where both models agree, about 73 where only one model has images, and about 59 where the two models differ.</p>
-    <p>The full collection is on the <a href="#/downloads">Downloads</a> page: predictions for all 186,638 species with iNaturalist photographs or GBIF herbarium sheets, including the many species no flora in the atlas describes, and also for traits a flora does state, with the flora value next to the prediction (they agree in about 76 of 100 cases). The tables are <a href="downloads/tsv/predicted-traits.tsv.gz">categorical traits</a> (3.8 million values) and <a href="downloads/tsv/predicted-sizes.tsv.gz">sizes and numbers</a> (2.4 million; log<sub>10</sub> of metres, square metres or the count). The trained models are public: ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision", "FLOPOVision")} for photographs, and all checkpoints behind the collection, including the model for herbarium sheets, at ${ext("https://bio2vec.net/data/flopovision/", "bio2vec.net/data/flopovision")}.</p>
+    <p>The full collection is on the <a href="#/downloads">Downloads</a> page: predictions for all 186,638 species with iNaturalist photographs or GBIF herbarium sheets, including the many species no flora in the atlas describes, and also for traits a flora does state, with the flora value next to the prediction (they agree in about 76 of 100 cases). The tables are <a href="downloads/tsv/predicted-traits.tsv.gz">categorical traits</a> (3.8 million values) and <a href="downloads/tsv/predicted-sizes.tsv.gz">sizes and numbers</a> (2.4 million; log<sub>10</sub> of metres, square metres or the count). The trained models are public on Hugging Face: ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision", "FLOPOVision")} for photographs and ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision-Sheet", "FLOPOVision-Sheet")} for herbarium sheets. You can try both on your own images on the page <a href="vision/">Read traits from your image</a>.</p>
     <h2>How to cite</h2>
     <p>Until the atlas has its own publication, please cite the FLOPO paper (reference 1) and the data version you used; the <a href="#/downloads">downloads</a> page gives the version, its permanent address and the line to cite.</p>
     <h2>Licence</h2>
@@ -2200,6 +2201,7 @@ async function downloads() {
   const rdf = d.files.filter((f) => f.format === "nquads");
   const tsv = d.files.filter((f) => f.format === "tsv");
   const plain = d.files.find((f) => f.format === "ntriples");
+  const dwca = d.files.find((f) => f.format === "dwca");
   const total = (list) => list.reduce((a, f) => a + f.bytes, 0);
   const all = tsv.find((f) => f.path === "tsv/traits-all.tsv.gz");
   const keys = [...new Set(rdf.filter((f) => f.source).map((f) => f.source))];
@@ -2238,8 +2240,13 @@ async function downloads() {
     <h2>Shared RDF graphs</h2>
     <p>RDF files are N-Quads, gzip-compressed, one named graph per file. Loading all of them into a SPARQL store gives the same data as the public endpoint. The OWL definitions of the annotation classes are in <code>annotation-classes</code>.</p>
     <div class="tablewrap"><table class="results"><thead><tr><th>Graph</th><th>Content</th><th>Triples</th><th>File</th></tr></thead><tbody>${shared}</tbody></table></div>
+    ${dwca ? `<h2>Darwin Core Archive</h2>
+    <p>${file(dwca)}: the taxa, the trait records that passed the automatic checks and the places, in the format GBIF and most biodiversity tools read (Taxon core with the MeasurementOrFact and Distribution extensions; ${n(dwca.taxa)} taxa, ${n(dwca.rows)} trait records).</p>` : ""}
+    <h2>Trained models</h2>
+    <p>The models that read traits from images, trained on these records, are on Hugging Face: ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision", "FLOPOVision")} (photographs) and ${ext("https://huggingface.co/bio-ontology-research-group/FLOPOVision-Sheet", "FLOPOVision-Sheet")} (herbarium sheets). Try them on your own images: <a href="vision/">Read traits from your image</a>.</p>
     <h2>Other ways to get the data</h2>
     <ul>
+      <li><b>Vocabulary:</b> the atlas’s own terms (record properties and annotation terms) are defined at <a href="vocabulary">vocabulary</a> (HTML, or Turtle for programs).</li>
       <li><b>SPARQL:</b> <code>${esc(ENDPOINT)}</code>. Add <code>format=csv</code>, <code>tsv</code> or <code>json</code> to a query URL to choose the result format; the <a href="#/query">Query</a> page has examples.</li>
       <li><b>By IRI:</b> every record, annotation class and taxon IRI returns its RDF: <code>curl -H 'Accept: text/turtle' https://flopo.phenomebrowser.net/taxon/ipni-…</code></li>
       <li><b>The ontology:</b> FLOPO in OWL at ${ext("http://purl.obolibrary.org/obo/flopo.owl", "purl.obolibrary.org/obo/flopo.owl")}; releases and source at ${ext("https://github.com/flora-phenotype-ontology/flopoontology", "GitHub")}.</li>
