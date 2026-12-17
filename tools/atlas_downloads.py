@@ -11,6 +11,8 @@ Writes ``RELEASE_DIR/downloads/``:
   index graph), and ``tsv/traits-all.tsv.gz`` with every source;
 - ``tsv/occurrences.tsv.gz``, ``tsv/growth-traits.tsv.gz``, ``tsv/taxa.tsv.gz``,
   ``tsv/taxon-names.tsv.gz``, ``tsv/terms.tsv.gz``;
+- ``dwca/flopo-trait-atlas-dwca.zip``: the taxa, trait records and places as a Darwin Core Archive
+  (``tools/atlas_dwca.py``), for GBIF and other biodiversity tools;
 - ``README.txt``: what the files are and what every column means;
 - ``SHA256SUMS.txt`` and ``downloads.json`` (the list the Downloads page of the website shows).
 
@@ -246,7 +248,10 @@ SHARED_GRAPHS = {
     "taxa": "The taxa: accepted name, family, IPNI and WFO identifiers, and the names each source prints.",
     "vocab": "Names and groups of the ontology classes used, and the list of sources.",
     "flopo": "The Flora Phenotype Ontology with its inferred class hierarchy (flopo-inferred.owl).",
+    "vocabulary": "Definitions of the atlas's own terms (the fb: record form and the annotation vocabulary), with mappings to standard vocabularies (tools/atlas_vocabulary.py).",
+    "links": "Links to the outside: each source document to the web page or citation of the treatment that was read, each source to its publisher, each extraction to the software agent that ran it.",
 }
+DWCA_PATH = "dwca/flopo-trait-atlas-dwca.zip"
 
 
 def curie(iri: str) -> str:
@@ -531,7 +536,26 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
             shown = f"{name}_id, {name}_label" if kind == "term" else name
             lines += [f"  {shown}", f"      {description}"]
         lines.append("")
-    lines += ["Sources", "-------", ""]
+    lines += [
+        "Darwin Core Archive (dwca/flopo-trait-atlas-dwca.zip)",
+        "-----------------------------------------------------",
+        "",
+        "The same taxa, trait records and places in the format GBIF and most biodiversity tools read:",
+        "taxon.txt (core dwc:Taxon; taxonID is the taxon IRI, scientificNameID the IPNI LSID),",
+        "measurementorfact.txt (dwc:MeasurementOrFact; one row per record that passed the automatic",
+        "checks; measurementID is the record IRI, which resolves to the full annotation),",
+        "distribution.txt (gbif:Distribution), meta.xml and eml.xml (dataset metadata).",
+        "",
+        "Vocabulary",
+        "----------",
+        "",
+        "The atlas's own terms (fb: and annotation:) are defined in the vocabulary graph, at",
+        "https://flopo.phenomebrowser.net/vocabulary and at each term's IRI.",
+        "",
+        "Sources",
+        "-------",
+        "",
+    ]
     for key, info in sorted(sources.items()):
         lines.append(f"  {key}: {info.get('title') or info.get('label') or key}")
     lines += ["", "Files", "-----", "", "SHA-256 checksums are in SHA256SUMS.txt.", ""]
@@ -637,6 +661,20 @@ def build(release: Path, jobs: int = 8) -> Path:
         with gzip.open(source, "rt", encoding="utf-8") as f:
             table_rows[key] = sum(1 for _ in f) - 1
 
+    # The Darwin Core Archive, from the tables just written.
+    from tools import atlas_dwca
+    from tools.atlas_metadata import citation_text, data_version, version_date
+
+    try:
+        version = data_version(meta["stamp"])
+        when = version_date(version)
+    except SystemExit:  # a test release with a free-form stamp
+        version, when = meta["stamp"], time.strftime("%Y-%m-%d")
+    (tmp / "dwca").mkdir()
+    dwca_counts = atlas_dwca.build(tmp, tmp / DWCA_PATH, sources,
+                                   {"version": version, "date": when, "citation": citation_text(version) if when == version_date(version) else ""})
+    print(f"dwca: {dwca_counts} ({time.time() - started:.0f}s)", file=sys.stderr)
+
     # The list of files.
     for g, target, _ in procs:
         name = g["graph"].rsplit("/graph/", 1)[-1]
@@ -654,6 +692,10 @@ def build(release: Path, jobs: int = 8) -> Path:
                       "table": "traits" if stem.startswith("traits-") else stem,
                       "rows": rows[source]["traits"] if source else table_rows[stem],
                       "bytes": path.stat().st_size, "sha256": _sha256(path)})
+    dwca = tmp / DWCA_PATH
+    files.append({"path": DWCA_PATH, "format": "dwca", "source": "", "title": "Darwin Core Archive: taxa (core), trait records (MeasurementOrFact), places (Distribution)",
+                  "rows": dwca_counts["facts"], "taxa": dwca_counts["taxa"], "places": dwca_counts["places"],
+                  "bytes": dwca.stat().st_size, "sha256": _sha256(dwca)})
     (tmp / "README.txt").write_text(readme(meta, files, sources), encoding="utf-8")
     (tmp / "SHA256SUMS.txt").write_text("".join(f"{f['sha256']}  {f['path']}\n" for f in files))
     manifest = {

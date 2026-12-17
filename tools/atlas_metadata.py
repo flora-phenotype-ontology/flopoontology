@@ -67,12 +67,29 @@ VOCABULARIES = [
     "http://purl.obolibrary.org/obo/ro.owl", "http://purl.obolibrary.org/obo/eco.owl",
     "http://www.w3.org/ns/prov#", "http://semanticscience.org/resource/", "http://purl.org/dc/terms/",
     "http://www.w3.org/2004/02/skos/core#", "http://www.w3.org/2002/07/owl#",
-    "http://www.opengis.net/ont/geosparql#", BASE + "browse#", BASE + "annotation/",
+    "http://www.opengis.net/ont/geosparql#", BASE + "browse#", BASE + "annotation/", BASE + "vocabulary",
+    "http://rs.tdwg.org/dwc/terms/",
 ]
 REFERENCES = ["https://doi.org/10.1186/s13326-016-0107-8", "https://doi.org/10.1093/bib/bbx035"]
 FLOPO_AUTHORS = [('Hoehndorf', 'R'), ('Alshahrani', 'M'), ('Gkoutos', 'GV'), ('Gosline', 'G'), ('Groom', 'Q'), ('Hamann', 'T'), ('Kattge', 'J'), ('de Oliveira', 'SM'), ('Schmidt', 'M'), ('Sierra', 'S'), ('Smets', 'E'), ('Vos', 'RA'), ('Weiland', 'C')]
 HISTORY = Path("deploy/atlas/data-releases.tsv")
-MEDIA = {"nquads": "application/n-quads", "ntriples": "application/n-triples", "tsv": "text/tab-separated-values"}
+MEDIA = {"nquads": "application/n-quads", "ntriples": "application/n-triples", "tsv": "text/tab-separated-values",
+         "dwca": "application/zip"}
+DWC_TEXT = "http://rs.tdwg.org/dwc/text/"  # the Darwin Core text guide, which a Darwin Core Archive follows
+# DOIs of archived versions (Zenodo): version, doi, concept_doi (the DOI of all versions).
+DOIS = Path("deploy/atlas/dois.tsv")
+
+
+def dois(path: Path = DOIS) -> dict:
+    """{"concept": concept DOI or "", version: DOI, ...}."""
+
+    out = {"concept": ""}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle, delimiter="\t"):
+                out[row["version"]] = row["doi"]
+                out["concept"] = row.get("concept_doi") or out["concept"]
+    return out
 XSD_TYPE = {"number": "decimal", "bool": "boolean"}
 
 
@@ -178,6 +195,12 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
     describe(release)
     g.add((release, DCTERMS.title, Literal(f"{TITLE}, version {version}", lang="en")))
     g.add((release, DCTERMS.identifier, Literal(release_iri(version))))
+    known = dois()
+    if known.get(version):
+        g.add((release, DCTERMS.identifier, Literal("https://doi.org/" + known[version])))
+        g.add((release, URIRef("http://www.w3.org/2002/07/owl#sameAs"), URIRef("https://doi.org/" + known[version])))
+    if known["concept"]:
+        g.add((dataset, DCTERMS.identifier, Literal("https://doi.org/" + known["concept"])))
     g.add((release, DCTERMS.bibliographicCitation, Literal(citation_text(version))))
     g.add((release, VOID.sparqlEndpoint, URIRef(SITE + "sparql")))
     g.add((release, VOID.uriSpace, Literal(BASE)))
@@ -206,7 +229,8 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
         g.add((url, RDF.type, DCAT.Distribution))
         g.add((url, DCAT.downloadURL, url))
         g.add((url, DCAT.mediaType, URIRef("https://www.iana.org/assignments/media-types/" + MEDIA[f["format"]])))
-        g.add((url, DCAT.compressFormat, URIRef("https://www.iana.org/assignments/media-types/application/gzip")))
+        if f["format"] != "dwca":
+            g.add((url, DCAT.compressFormat, URIRef("https://www.iana.org/assignments/media-types/application/gzip")))
         g.add((url, DCAT.byteSize, Literal(int(f["bytes"]), datatype=XSD.nonNegativeInteger)))
         g.add((url, DCTERMS.license, URIRef(LICENSE)))
         checksum = URIRef(f"{url}#sha256")
@@ -218,6 +242,10 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
             table = listing["tables"][f["table"]]
             g.add((url, DCTERMS.title, Literal(table["title"] + (f" ({f['source']})" if f.get("source") else ""), lang="en")))
             g.add((url, DCTERMS.conformsTo, URIRef(f"{SITE}downloads/tsv/csv-metadata.json")))
+            continue
+        if f["format"] == "dwca":
+            g.add((url, DCTERMS.title, Literal(f["title"], lang="en")))
+            g.add((url, DCTERMS.conformsTo, URIRef(DWC_TEXT)))
             continue
         if f["format"] == "ntriples":  # several graphs in one file, without their names
             g.add((url, DCTERMS.title, Literal(f["title"], lang="en")))
@@ -246,6 +274,12 @@ def citation_text(version: str) -> str:
 def jsonld(meta: dict, listing: dict, history: list[dict]) -> dict:
     version = data_version(listing["release"])
     picks = [f for f in listing["files"] if f["path"] in ("tsv/traits-all.tsv.gz", "tsv/taxa.tsv.gz", "tsv/terms.tsv.gz")]
+    dwca = [f for f in listing["files"] if f["format"] == "dwca"]
+    known = dois()
+    extra = {}
+    if known.get(version):
+        extra["sameAs"] = "https://doi.org/" + known[version]
+        extra["identifier"] = [release_iri(version), "https://doi.org/" + known[version]]
     return {
         "@context": "https://schema.org/",
         "@type": "Dataset",
@@ -274,9 +308,15 @@ def jsonld(meta: dict, listing: dict, history: list[dict]) -> dict:
             *({"@type": "DataDownload", "name": listing["tables"][f["table"]]["title"],
                "encodingFormat": "text/tab-separated-values", "contentUrl": f"{SITE}downloads/{f['path']}",
                "contentSize": str(f["bytes"]), "sha256": f["sha256"]} for f in picks),
+            *({"@type": "DataDownload", "name": f["title"], "encodingFormat": "application/zip",
+               "contentUrl": f"{SITE}downloads/{f['path']}", "contentSize": str(f["bytes"]), "sha256": f["sha256"]}
+              for f in dwca),
             {"@type": "DataDownload", "name": "SPARQL endpoint", "encodingFormat": "application/sparql-results+json",
              "contentUrl": SITE + "sparql"},
         ],
+        "variableMeasured": ["plant morphological traits (Plant Ontology part, PATO / FLOPO quality)", "plant part size",
+                             "flowering time", "distribution"],
+        **extra,
     }
 
 
@@ -326,6 +366,7 @@ def citation_cff(version: str) -> str:
         f'version: "{version}"',
         f"date-released: {version_date(version)}",
         f'url: "{release_iri(version)}"',
+        *([f'doi: "{dois()[version]}"'] if dois().get(version) else []),
         f'repository-code: "{REPOSITORY}"',
         "license: CC-BY-4.0",
         "authors:",

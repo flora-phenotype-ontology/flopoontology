@@ -167,7 +167,7 @@ else
 if [[ $SKIP_TESTS == 0 ]]; then
   log "C1 tests"
   "$PY" -m pytest -q tests/test_atlas_patterns.py tests/test_saudi_flora.py tests/test_ncvc_annotate.py \
-    tests/test_inaturalist.py tests/test_atlas_deploy.py tests/test_atlas_network.py tests/test_atlas_site_data.py \
+    tests/test_inaturalist.py tests/test_atlas_deploy.py tests/test_atlas_network.py tests/test_atlas_site_data.py tests/test_atlas_fair.py \
     || die "C1 tests failed"
 fi
 log "release $STAMP"
@@ -214,6 +214,10 @@ fi
 cp "$REL/downloads/downloads.json" "$REL/web/downloads.json"  # the list the Downloads page shows
 # Licence, version, files and sources for programs: void.ttl, dataset.jsonld, the table schema
 "$PY" -m tools.atlas_metadata "$REL" || die "the dataset description could not be written"
+if [[ ! -f $REL/web/sitemap.xml ]]; then  # a page per taxon, the sitemap and robots.txt, for search engines
+  log "static pages"
+  "$PY" -m tools.atlas_pages "$REL" || die "static pages could not be written"
+fi
 start_feedback
 write_conf staging "$STAMP" "$COLOUR"
 [[ -f $STATE/live.conf ]] || write_conf live "$STAMP" "$COLOUR"   # first deployment: nothing live yet

@@ -34,6 +34,42 @@ location ~ "^/(void\.ttl|dataset\.jsonld|versions\.json)$" {
     add_header Cache-Control "no-cache";
 }
 
+# For search engines (tools/atlas_pages.py): robots.txt, the sitemap index and its parts.
+location ~ "^/(robots\.txt|sitemap\.xml|sitemaps/taxa-[0-9]+\.xml)$" {
+    try_files $uri =404;
+    types { text/plain txt; application/xml xml; }
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+
+# Static taxon pages (tools/atlas_pages.py): what a browser gets for a taxon IRI, and what search engines index.
+location ~ "^/page/taxon/([A-Za-z0-9._~-]+)$" {
+    try_files /page/taxon/$1.html =404;
+    default_type text/html;
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Cache-Control "public, max-age=3600";
+}
+
+# The atlas's own vocabulary (tools/atlas_vocabulary.py). /browse is the document of the fb: hash IRIs
+# (https://flopo.phenomebrowser.net/browse#taxon); both answer Turtle to a program that asks for RDF.
+location ~ "^/(vocabulary|browse)$" {
+    if ($atlas_rdf_type) { rewrite ^ /vocabulary.ttl last; }
+    rewrite ^ /vocabulary.html last;
+}
+location ~ "^/vocabulary\.(ttl|html)$" {
+    try_files $uri =404;
+    types { text/turtle ttl; text/html html; }
+    add_header X-Atlas-Release $atlas_release always;
+    add_header Access-Control-Allow-Origin "*" always;
+    add_header Cache-Control "no-cache";
+}
+# Terms of the annotation vocabulary: their definition in the vocabulary page; RDF from the endpoint.
+location ~ "^/annotation/([A-Za-z_]+)$" {
+    error_page 418 = @describe;
+    if ($atlas_rdf_type) { return 418; }
+    return 303 $http_x_forwarded_prefix/vocabulary#annotation-$1;
+}
+
 # The dataset and its versions: the description to a program that asks for RDF, the Downloads
 # page to a browser. Every version is described in the one file.
 location ~ "^/(dataset|release/[0-9]+-[0-9]+)$" {
@@ -91,7 +127,8 @@ location ^~ /predicted/ {
 # "^~" keeps the data-IRI patterns below from matching these paths.
 location ^~ /downloads/ {
     root /srv/atlas/$atlas_release;
-    types { text/plain txt cff; application/json json; application/gzip gz; text/turtle ttl; application/ld+json jsonld; }
+    types { text/plain txt cff; application/json json; application/gzip gz; text/turtle ttl; application/ld+json jsonld; application/zip zip; }
+    autoindex on;  # the files of a release can be listed (downloads.json lists them with checksums)
     default_type application/octet-stream;
     gzip off;
     add_header X-Atlas-Release $atlas_release always;
@@ -139,7 +176,9 @@ location = /sparql {
 location ~ "^/taxon/([A-Za-z0-9._~-]+)$" {
     error_page 418 = @describe;
     if ($atlas_rdf_type) { return 418; }
-    return 303 $http_x_forwarded_prefix/#/taxon/$1;
+    set $atlas_taxon $1;
+    if (-f $atlas_root/page/taxon/$atlas_taxon.html) { return 303 $http_x_forwarded_prefix/page/taxon/$atlas_taxon; }
+    return 303 $http_x_forwarded_prefix/#/taxon/$atlas_taxon;
 }
 
 location ~ "^/[a-z-]+/[A-Za-z0-9._~/-]+$" {
