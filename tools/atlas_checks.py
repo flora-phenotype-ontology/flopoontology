@@ -640,8 +640,15 @@ def smoke(base: str, release: Path | None, report: Report, expect_release: bool 
         url = base + taxon[0]["t"].removeprefix(DATA_NS)
         status, headers, _b, _ = http(url, headers={"Accept": "text/html"})
         location = headers.get("Location", "") if headers else ""
-        report.check("C16c", "a taxon IRI opens the taxon page", status == 303 and "#/taxon/" in location,
-                     f"HTTP {status} -> {location[:90]}")
+        # the static page of the taxon (tools/atlas_pages.py) when there is one, else the atlas view
+        page_ok = True
+        if "/page/taxon/" in location:
+            p_status, _h, p_body, _ = http(base + "page/taxon/" + location.split("/page/taxon/", 1)[1],
+                                           headers={"Accept": "text/html"})
+            page_ok = p_status == 200 and b'"@type": "Taxon"' in p_body
+        report.check("C16c", "a taxon IRI opens the taxon page",
+                     status == 303 and ("#/taxon/" in location or "/page/taxon/" in location) and page_ok,
+                     f"HTTP {status} -> {location[:90]}" + ("" if page_ok else " (the static page is missing or has no Taxon JSON-LD)"))
     else:
         report.add("C16", "data IRIs dereference", "fail", "no annotation class or taxon found")
 
