@@ -156,6 +156,16 @@ location ^~ /feedback/ {
 
 # Traits from an uploaded image: the vision service (deploy/atlas/vision, 127.0.0.1:8790), one request at a time on CPU.
 location = /vision { return 301 $http_x_forwarded_prefix/vision/; }
+location = /vision/api/part {  # pieces of at most 48 KB (the proxies in front refuse 64 KB)
+    limit_req zone=atlas_vision_parts burst=80 nodelay;
+    limit_req_status 429;
+    client_max_body_size 64k;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For "";
+    proxy_read_timeout 30s;
+    add_header Cache-Control "no-store" always;
+    proxy_pass http://127.0.0.1:8790;
+}
 location ^~ /vision/api/ {
     limit_req zone=atlas_vision burst=6 nodelay;
     limit_req_status 429;

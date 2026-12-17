@@ -4,6 +4,9 @@
 
 GET  /vision/              the page (page.html)
 POST /vision/api/predict   form fields: kind=photo|sheet, files=1-6 JPEG/PNG images (the page shrinks them first)
+POST /vision/api/part?upload=U&image=J&part=K   raw bytes of one piece of image J (at most 48 KB): the proxies in
+                           front of the atlas refuse request bodies of 64 KB or more, so the page sends images in pieces
+POST /vision/api/assembled?upload=U&kind=photo|sheet&images=M&parts=N1,N2,...   read the images sent in pieces
 GET  /vision/api/health    {"ok": true} once the models are loaded
 
 Photographs: FLOPOVision 0.1 heads on BioCLIP 2; several photographs are one plant (probabilities averaged).
@@ -19,11 +22,12 @@ import json
 import math
 import os
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
 import torch
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from huggingface_hub import snapshot_download
 from PIL import Image
@@ -143,27 +147,78 @@ def health() -> JSONResponse:
     return JSONResponse({"ok": bool(MODELS)}, status_code=200 if MODELS else 503)
 
 
+def _image(data: bytes, name: str) -> Image.Image:
+    if len(data) > MAX_BYTES:
+        raise HTTPException(413, "An image is larger than 8 MB.")
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.draft("RGB", (MAX_SIDE, MAX_SIDE))
+        img = img.convert("RGB")
+    except Exception:
+        raise HTTPException(400, f"{name} is not an image this service can read.")
+    img.thumbnail((MAX_SIDE, MAX_SIDE))
+    return img
+
+
+# Images sent in pieces: upload id -> (time of the first piece, {(image, part): bytes}). Bounded: at most 64 uploads
+# in flight, 8 MB each, dropped after 5 minutes.
+PARTS: dict[str, tuple[float, dict[tuple[int, int], bytes]]] = {}
+PARTS_LOCK = threading.Lock()
+PART_BYTES, MAX_UPLOADS, UPLOAD_TTL = 60_000, 64, 300
+
+
+@app.post("/vision/api/part")
+async def part(request: Request, upload: str, image: int, part: int) -> JSONResponse:
+    if not (8 <= len(upload) <= 64 and upload.isalnum()) or not (0 <= image < MAX_FILES) or not (0 <= part < MAX_BYTES // 1000):
+        raise HTTPException(400, "bad piece")
+    data = await request.body()
+    if len(data) > PART_BYTES:
+        raise HTTPException(413, "piece too large")
+    now = time.time()
+    with PARTS_LOCK:
+        for key in [k for k, (t, _) in PARTS.items() if now - t > UPLOAD_TTL]:
+            del PARTS[key]
+        if upload not in PARTS and len(PARTS) >= MAX_UPLOADS:
+            raise HTTPException(503, "The service is busy; try again in a minute.")
+        started, pieces = PARTS.setdefault(upload, (now, {}))
+        if sum(map(len, pieces.values())) + len(data) > MAX_BYTES * MAX_FILES:
+            raise HTTPException(413, "The images are too large.")
+        pieces[(image, part)] = data
+    return JSONResponse({"ok": True})
+
+
+@app.post("/vision/api/assembled")
+async def assembled(upload: str, kind: str, images: int, parts: str) -> JSONResponse:
+    counts = [int(x) for x in parts.split(",") if x.strip().isdigit()]
+    if len(counts) != images:
+        raise HTTPException(400, "parts must give the number of pieces of each image")
+    with PARTS_LOCK:
+        entry = PARTS.pop(upload, None)
+    if entry is None:
+        raise HTTPException(404, "No pieces for this upload (sent more than 5 minutes ago?).")
+    pieces = entry[1]
+    try:
+        blobs = [b"".join(pieces[(j, k)] for k in range(n)) for j, n in enumerate(counts)]
+    except KeyError:
+        raise HTTPException(400, "Some pieces of the images did not arrive; try again.")
+    return await _run(kind, [_image(b, f"image {j + 1}") for j, b in enumerate(blobs)])
+
+
 @app.post("/vision/api/predict")
 async def predict(kind: str = Form(...), files: list[UploadFile] = File(...)) -> JSONResponse:
+    if not 1 <= len(files) <= MAX_FILES:
+        raise HTTPException(400, f"Give 1 to {MAX_FILES} images.")
+    return await _run(kind, [_image(await f.read(MAX_BYTES + 1), f.filename or "an image") for f in files])
+
+
+async def _run(kind: str, images: list[Image.Image]) -> JSONResponse:
     if kind not in ("photo", "sheet"):
         raise HTTPException(400, "kind must be photo or sheet")
     if not MODELS:
         raise HTTPException(503, "The models are still loading; try again in a minute.")
-    if not 1 <= len(files) <= MAX_FILES:
+    if not 1 <= len(images) <= MAX_FILES:
         raise HTTPException(400, f"Give 1 to {MAX_FILES} images.")
-    images = []
-    for f in files:
-        data = await f.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            raise HTTPException(413, "An image is larger than 8 MB.")
-        try:
-            img = Image.open(io.BytesIO(data))
-            img.draft("RGB", (MAX_SIDE, MAX_SIDE))
-            img = img.convert("RGB")
-        except Exception:
-            raise HTTPException(400, f"{f.filename} is not an image this service can read.")
-        img.thumbnail((MAX_SIDE, MAX_SIDE))
-        images.append(img)
+
     def run() -> dict:
         with LOCK:
             return predict_photos(images) if kind == "photo" else predict_sheets(images)

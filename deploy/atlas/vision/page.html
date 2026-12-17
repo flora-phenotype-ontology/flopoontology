@@ -86,9 +86,10 @@
   let chosen = [];
   let last = null;
 
-  async function shrink(file, side) {
+  const PIECE = 48 * 1024;
+  async function shrink(file, side, shortSide) {
     const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, side / (shortSide ? Math.min(bitmap.width, bitmap.height) : Math.max(bitmap.width, bitmap.height)));
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);
     canvas.height = Math.round(bitmap.height * scale);
@@ -134,13 +135,26 @@
     const kind = new FormData($("form")).get("kind");
     $("go").disabled = true;
     $("status").className = "status";
-    $("status").textContent = "Reading the images…";
+    $("status").textContent = "Preparing the images…";
     try {
-      const body = new FormData();
-      body.append("kind", kind);
-      for (const f of chosen) body.append("files", await shrink(f, kind === "sheet" ? 2000 : 1024), f.name.replace(/\.\w+$/, "") + ".jpg");
+      // The proxies in front of the atlas take at most 64 KB per request: each image goes in pieces of 48 KB.
+      // The model sees 224-pixel views (a photograph: its centre; a sheet: the whole sheet and 3 x 4 tiles), so
+      // photographs are sent with the short side 448 pixels and sheets with the long side 1,400.
       const started = performance.now();
-      const r = await fetch("api/predict", { method: "POST", body });
+      const upload = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+      const counts = [];
+      for (const [j, f] of chosen.entries()) {
+        const blob = await shrink(f, kind === "sheet" ? 1400 : 448, kind !== "sheet");
+        const n = Math.ceil(blob.size / PIECE);
+        counts.push(n);
+        for (let k = 0; k < n; k++) {
+          $("status").textContent = `Sending image ${j + 1} of ${chosen.length}…`;
+          const p = await fetch(`api/part?upload=${upload}&image=${j}&part=${k}`, { method: "POST", body: blob.slice(k * PIECE, (k + 1) * PIECE), headers: { "Content-Type": "application/octet-stream" } });
+          if (!p.ok) throw new Error(p.status === 429 ? "Too many requests; wait a minute and try again." : `The server answered ${p.status} while receiving the image.`);
+        }
+      }
+      $("status").textContent = "Reading the images…";
+      const r = await fetch(`api/assembled?upload=${upload}&kind=${kind}&images=${counts.length}&parts=${counts.join(",")}`, { method: "POST" });
       const data = await r.json().catch(() => ({ detail: `The server answered ${r.status}.` }));
       if (!r.ok) throw new Error(data.detail || `The server answered ${r.status}.`);
       last = data;
