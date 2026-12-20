@@ -137,7 +137,10 @@ def _value(row: dict) -> tuple[str, str, str]:
 
 def _remarks(row: dict, sources: dict) -> str:
     title = sources.get(row["source"], {}).get("title") or row["source"]
-    parts = [f"source: {title}", f'text: "{row["source_text"]}"', f"plant part {row['entity_id']}"]
+    parts = [f"source: {title}"]
+    if row["source_text"]:  # empty for a source whose licence does not allow its words to be passed on
+        parts.append(f'text: "{row["source_text"]}"')
+    parts.append(f"plant part {row['entity_id']}")
     if row["quality_id"]:
         parts.append(f"quality {row['quality_id']}")
     if row["unit_id"]:

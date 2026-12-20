@@ -55,8 +55,10 @@ DESCRIPTION = (
 )
 RIGHTS = (
     "The annotations are licensed CC BY 4.0. The Flora Phenotype Ontology is CC0 1.0. The "
-    "sentences quoted from the sources are included so that annotations can be checked; rights in "
-    "them remain with the sources and are not covered by this licence."
+    "words of a source (sentence and transcribed words) are included only where the licence of the "
+    "source allows redistribution, under that licence, which is named per source in the download "
+    "index; for the other sources the release holds the statement, its terms and values, the "
+    "character offsets and a link or citation to the source."
 )
 KEYWORDS = ["plant traits", "phenotype", "flora", "morphology", "ontology", "FLOPO", "Plant Ontology",
             "PATO", "biodiversity", "linked data"]
@@ -405,9 +407,13 @@ What the licence covers
 What it does not cover
   - The Flora Phenotype Ontology (graph "flopo") is released under CC0 1.0.
   - The Plant Ontology, PATO and the other ontologies keep their own licences.
-  - The sentences quoted from the floras (column "text" and "context" of the tables, the source
-    statements of the RDF) are included so that every annotation can be checked against its
-    source. Rights in them remain with the floras they come from.
+  - The words quoted from the floras (columns "source_text", "context" and "comparison" of the
+    tables, the text literals of the RDF). All floras are under copyright. Their words are part of
+    this release only for the sources whose licence allows redistribution, and stay under that
+    licence (named per source in README.txt and downloads.json: CC0, CC BY, CC BY-SA, CC BY-NC,
+    CC BY-NC-SA, or public domain). For sources with a restrictive licence or without a stated
+    licence the text fields are empty; the character offsets and the link or citation of each
+    statement lead to the words in the source.
   - Taxon names and identifiers come from IPNI, the World Checklist of Vascular Plants and World
     Flora Online, under their terms.
 

@@ -133,7 +133,9 @@ function termLink(iri, label) {
   if (isObo(iri)) return `<a href="${esc(termHref(iri))}" title="${esc(curie(iri))}">${esc(label)}</a>`;
   return `<a href="${esc(iri)}" target="_blank" rel="noopener" title="${esc(local(iri))}">${esc(label)}</a>`;
 }
+const NO_TEXT = `<span class="muted">(words not redistributed under the licence of this source; see the source)</span>`;
 function highlight(context, text) {
+  if (!context && !text) return NO_TEXT;
   if (!context) return `<span class="quote">${esc(text)}</span>`;
   const i = context.indexOf(text);
   if (i < 0) return `<span class="quote">${esc(context)}</span>`;
@@ -1828,7 +1830,7 @@ async function patterns(id) {
     if (!box) return;
     box.innerHTML = `<p>${n(count[0]?.n || 0)} records of the atlas follow this pattern. Some of them, taken as the endpoint returns them (not chosen as good examples; they show the pattern as applied, including its errors):</p>
       <div class="tablewrap"><table class="results"><thead><tr><th>Source text</th><th>Annotation</th><th>Taxon</th><th>Source</th></tr></thead><tbody>${shown
-        .map((r) => `<tr><td>“${esc(r.text)}”</td><td>${esc(r.annotation)}${r.owlClass ? ` <a href="#/query?describe=${encodeURIComponent(r.owlClass)}" title="OWL definition of the annotation class">OWL class</a>` : ""} <a href="#/query?describe=${encodeURIComponent(r.record)}" title="The RDF record">record</a></td><td><a class="sci" href="${taxonHref(r.taxonIri)}">${esc(r.taxon)}</a></td><td><span class="chip ${sourceClass(r.source)}">${esc(r.source)}</span></td></tr>`)
+        .map((r) => `<tr><td>${r.text ? `“${esc(r.text)}”` : NO_TEXT}</td><td>${esc(r.annotation)}${r.owlClass ? ` <a href="#/query?describe=${encodeURIComponent(r.owlClass)}" title="OWL definition of the annotation class">OWL class</a>` : ""} <a href="#/query?describe=${encodeURIComponent(r.record)}" title="The RDF record">record</a></td><td><a class="sci" href="${taxonHref(r.taxonIri)}">${esc(r.taxon)}</a></td><td><span class="chip ${sourceClass(r.source)}">${esc(r.source)}</span></td></tr>`)
         .join("")}</tbody></table></div>
       <p><a href="#/query?q=${encodeURIComponent(patternQuery(p, 500))}">Open this query</a> to list more records of the pattern, or change it.</p>`;
   } catch (err) {
