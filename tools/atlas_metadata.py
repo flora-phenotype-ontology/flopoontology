@@ -269,8 +269,9 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
 
 
 def citation_text(version: str) -> str:
+    doi = dois().get(version)
     return (f"{CREATOR[1]} and the Bio-Ontology Research Group. {TITLE}, version {version} "
-            f"({version_date(version)}). {release_iri(version)}")
+            f"({version_date(version)}). {release_iri(version)}" + (f", https://doi.org/{doi}" if doi else ""))
 
 
 def jsonld(meta: dict, listing: dict, history: list[dict]) -> dict:
@@ -446,7 +447,7 @@ def build(release: Path, history_path: Path = HISTORY) -> dict:
     _write(release / "downloads" / "LICENSE.txt", license_text(version))
     _write(release / "web" / "versions.json", json.dumps(
         {"version": version, "iri": release_iri(version), "license": LICENSE, "license_name": LICENSE_NAME,
-         "citation": citation_text(version), "history": history[::-1]}, ensure_ascii=False, indent=1) + "\n")
+         "citation": citation_text(version), "doi": dois().get(version, ""), "history": history[::-1]}, ensure_ascii=False, indent=1) + "\n")
     index = release / "web" / "index.html"
     if index.exists():  # for dataset search engines, which read the page and not the files beside it
         page = index.read_text(encoding="utf-8")

@@ -2199,6 +2199,7 @@ async function downloads() {
     <dl class="kv">
       <dt>Version</dt><dd><code>${esc(v.version)}</code>, with the permanent address <a href="${esc(v.iri)}"><code>${esc(v.iri)}</code></a>. A version is one build of the data; changes to the website alone do not make a new one.</dd>
       <dt>Licence</dt><dd><a href="${esc(v.license)}" target="_blank" rel="license noopener">${esc(v.license_name)}</a> for the annotations. The Flora Phenotype Ontology is CC0. The sentences quoted from the floras are there so that annotations can be checked; rights in them remain with their sources. <a href="downloads/LICENSE.txt">LICENSE.txt</a></dd>
+      ${v.doi ? `<dt>DOI</dt><dd><a href="https://doi.org/${esc(v.doi)}" target="_blank" rel="noopener">doi:${esc(v.doi)}</a>, the archived copy of this version at Zenodo.</dd>` : ""}
       <dt>Cite as</dt><dd>${esc(v.citation)} <span class="muted">(<a href="downloads/CITATION.cff">CITATION.cff</a>; please also cite the FLOPO paper, see <a href="#/about">About</a>)</span></dd>
       <dt>Metadata</dt><dd><a href="void.ttl">void.ttl</a> describes the dataset for programs (VoID and DCAT: licence, version, every graph and file with size and checksum, the sources); <a href="dataset.jsonld">dataset.jsonld</a> is the same in schema.org terms; <a href="downloads/tsv/csv-metadata.json">csv-metadata.json</a> gives the columns of the tables (CSV on the Web).</dd>
     </dl>
