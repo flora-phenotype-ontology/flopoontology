@@ -33,10 +33,22 @@ rules that are checked, and what is known about the pattern in the literature.
 | 23 | [Optional part](23-optional-part.md) | with or without stipules, pedicels absent or to 0.5 mm | 2026-11-24 |
 | 24 | [Before or after a stage](24-before-or-after-a-stage.md) | nodding after anthesis, withering before flowering | 2026-11-24 |
 | 25 | [Comparison with an implied counterpart](25-comparison-with-an-implied-counterpart.md) | paler beneath, the inner smaller | 2026-11-24 |
+| 26 | [Merosity](26-merosity.md) | flowers 5-merous, (4-)5-mères | 2026-12-24 |
+| 27 | [Number of series or rows](27-number-of-series-or-rows.md) | involucre 3-seriate, in 2 rows | 2026-12-24 |
+| 28 | [Order of division](28-order-of-division.md) | leaves 2-3-pinnate, branched 3 times | 2026-12-24 |
+| 29 | [Count per unit of length or area](29-count-per-unit.md) | 5-7 teeth per cm, glands 10-65 per sq. cm | 2026-12-24 |
 
 Patterns 19 to 25 come from the second-model review of 23 November 2026
 (`curation/opus-review-2026-11-23/patterns-decided.tsv`): 344 of 466 statements for which the
 reviewer found no pattern fall under them.
+
+Patterns 26 to 29 come from the rest of that review, finished on 24 December 2026, and from the
+108 proposals set aside in November ("counts relative to something"). Patterns 26 to 28 share one
+slot, `unit_count`: a number of units that are not parts of the bearer (members of each whorl,
+series or rows, orders of division, turns). The number chooses the value class and stays beside
+it in the record. Not built: alternatives inside alternatives (34 proposals), dimensions counted
+in cells (14), the position of the greatest width (10), gradients along a series (8), counts
+equal to those of another part (5), and reference to another part ("similar to", 10).
 
 Earlier patterns (continuum and transition between two values, stage of development, surface or
 region of the bearer) are described in `docs/annotation-context-patterns.md`.

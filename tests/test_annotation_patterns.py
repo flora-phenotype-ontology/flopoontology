@@ -550,3 +550,110 @@ def test_bound_readers_ignore_rows_whose_number_slot_holds_a_word():
     assert review_patterns.maximum_at_least("to more than 1.5 m", "height", None) is None
     assert review_patterns.lower_bound_tail("8 or more sporangia", "numerous", None) is False
     assert review_patterns.lower_bound_tail("8 or more sporangia", 8, None) is True
+
+
+# --- patterns 26 to 29 (rest of the second-model review, 2026-12-24) -----------------------------
+
+
+def test_n_merous_is_a_merosity_value_with_the_number_beside_it(res):
+    text = "Flowers 5(-7)-merous."
+    (a,), _ = annotate(res, text, {"entity_en": "flower", "quality_en": "5-merous", "source_en": "Flowers 5(-7)-merous"})
+    count = a["unit_count"]
+    assert (a["po_id"], a["value_terms"]) == ("PO_0009046", ["FLOPO_0991461"])  # flower, pentamerous
+    assert (count["unit"], count["value_low"], count["value_high"], count["value_max_extreme"]) == ("member_per_whorl", 5.0, 5.0, 7.0)
+    assert text[count["start"]:count["end"]] == "5(-7)-merous" == count["cue_text"]
+    assert a.get("value_low") is None and a.get("unit", "") == "" and a.get("phenotype_class_iri")
+    assert issues(a, text) == []
+    assert "unit_count_value_disagrees_with_number" in issues({**a, "value_terms": ["FLOPO_0991460"]}, text)
+    assert "unit_count_with_measurement" in issues({**a, "value_low": 5.0}, text)
+    assert "unit_count_cue_not_verbatim" in issues({**a, "unit_count": {**count, "start": 0, "end": 5}}, text)
+    assert "unit_count_extreme_inside_range" in issues({**a, "unit_count": {**count, "value_max_extreme": 5.0}}, text)
+    # the same class as the word alone
+    (plain,), _ = annotate(res, "Flowers pentamerous.", {"entity_en": "flower", "quality_en": "pentamerous", "source_en": "Flowers pentamerous"})
+    assert plain["phenotype_class_iri"] == a["phenotype_class_iri"] and not plain.get("unit_count")
+
+
+def test_merosity_transcribed_as_a_count_of_parts_and_in_french(res):
+    text = "Fleurs (4-) 5-mères, blanches."
+    (a,), _ = annotate(res, text, {"entity_en": "part", "quality_en": "amount", "value_low": 4, "value_high": 5,
+                                   "unit": "mères", "source_en": "Fleurs (4-) 5-mères"})
+    assert (a["po_id"], a["value_terms"], a["pato_id"]) == ("PO_0009046", ["FLOPO_0991461"], "PATO_0000141")
+    assert a["unit_count"]["value_min_extreme"] == 4.0 and a.get("unit", "") != "count"
+    assert issues(a, text) == []
+
+
+def test_a_merosity_range_over_two_values_is_held(res):
+    assertions, dispositions = annotate(res, "Flowers 4-5-merous.", {
+        "entity_en": "flower", "quality_en": "4-5-merous", "source_en": "Flowers 4-5-merous"})
+    assert assertions == [] and dispositions[0].reason == "unit_count_range_spans_values"
+
+
+def test_n_seriate_chooses_uni_bi_or_multiseriate(res):
+    text = "Involucre 5-6-seriate."
+    (a,), _ = annotate(res, text, {"entity_en": "involucre", "quality_en": "5-6-seriate", "source_en": "Involucre 5-6-seriate"})
+    assert (a["po_id"], a["value_terms"]) == ("PO_0009100", ["FLOPO_0991084"])  # multiseriate
+    assert (a["unit_count"]["unit"], a["unit_count"]["value_low"], a["unit_count"]["value_high"]) == ("series", 5.0, 6.0)
+    assert issues(a, text) == []
+    (b,), _ = annotate(res, "Ovules in 2 rows.", {"entity_en": "ovule", "quality_en": "in 2 rows", "source_en": "Ovules in 2 rows"})
+    assert b["value_terms"] == ["FLOPO_0991089"] and b["unit_count"]["unit"] == "row"
+    held, dispositions = annotate(res, "Pappus 2-3-seriate.", {
+        "entity_en": "pappus", "quality_en": "2-3-seriate", "source_en": "Pappus 2-3-seriate"})
+    assert held == [] and dispositions[0].reason == "unit_count_range_spans_values"
+
+
+def test_another_row_of_a_seriate_statement_is_left_alone(res):
+    text = "Phyllaries 3-seriate, glabrous."
+    (a,), _ = annotate(res, text, {"entity_en": "phyllary", "quality_en": "glabrous", "source_en": "Phyllaries 3-seriate, glabrous"})
+    assert a["pato_id"] == "PATO_0000453" or "PATO_0000453" in a["value_terms"]
+    assert not a.get("unit_count")
+
+
+def test_an_order_of_division_keeps_the_state_and_the_number(res):
+    text = "Leaves 3-4(-5)-pinnate."
+    (a,), _ = annotate(res, text, {"entity_en": "leaf", "quality_en": "3-4-pinnate", "source_en": "Leaves 3-4(-5)-pinnate",
+                                   "alternatives": ["5-pinnate"]})
+    count = a["unit_count"]
+    assert a["po_id"] == "PO_0025034" and "PATO_0000410" in {a["pato_id"], *a["value_terms"]}
+    assert (count["unit"], count["value_low"], count["value_high"], count["value_max_extreme"]) == ("order", 3.0, 4.0, 5.0)
+    assert issues(a, text) == []
+    (b,), _ = annotate(res, "Leaves 2-pinnate.", {"entity_en": "leaf", "quality_en": "2-pinnate", "source_en": "Leaves 2-pinnate"})
+    assert b["value_terms"] == ["FLOPO_0991014"] and b["unit_count"]["value_low"] == 2.0  # bipinnate
+    (c,), _ = annotate(res, "Stems branched 2-3 times.", {"entity_en": "stem", "quality_en": "branched", "value_low": 2,
+                                                         "value_high": 3, "unit": "times", "source_en": "Stems branched 2-3 times"})
+    assert "PATO_0000402" in {c["pato_id"], *c["value_terms"]} and c["unit_count"]["cue_text"] == "branched 2-3 times"
+    assert c.get("value_low") is None and issues(c, "Stems branched 2-3 times.") == []
+
+
+def test_turns_may_be_halves_and_orders_may_not(res):
+    from flopo2.ingest import review_patterns
+
+    assert review_patterns.read_unit_count("twisted 1.5-2 times")["unit"] == "turn"
+    assert review_patterns.read_unit_count("leaves 1.5-pinnate") is None
+    assert review_patterns.read_unit_count("1-2 times 2-branched") is None  # two branches, not two orders
+    assert review_patterns.read_unit_count("rachis 4--7 X dichotomously branched")["value_low"] == 4.0
+    assert review_patterns.read_unit_count("(2 or)3-seriate") is None
+    assert review_patterns.unit_count_quality("order", "pinnate", 2, 3) == ("PATO_0000410", "pinnate")
+    assert review_patterns.unit_count_quality("member_per_whorl", "merous", 7, 7) is None
+
+
+def test_a_count_per_centimetre_is_a_count_at_a_place_without_a_class(res):
+    text = "Leaf margins with 5-7 teeth per cm."
+    (a,), _ = annotate(res, text, {"entity_en": "leaf margin", "quality_en": "amount", "value_low": 5, "value_high": 7,
+                                   "unit": "teeth", "source_en": "Leaf margins with 5-7 teeth per cm"})
+    position = a["count_position"]
+    assert (a["pato_id"], a["value_low"], a["value_high"], a["unit"]) == ("PATO_0000070", 5.0, 7.0, "count")
+    assert (position["kind"], position["per_value"], position["per_unit"]) == ("per_length", 1.0, "cm")
+    assert text[position["start"]:position["end"]] == "per cm" and not a.get("phenotype_class_iri")
+    assert issues(a, text) == []
+    assert "count_rate_without_unit" in issues({**a, "count_position": {**position, "per_unit": ""}}, text)
+    assert "count_rate_unit_without_rate" in issues({**a, "count_position": {**position, "kind": "each_side"}}, text)
+
+
+def test_a_count_per_area_and_a_french_rate(res):
+    from flopo2.ingest import review_patterns
+
+    assert review_patterns.count_rate("glands 10-65 per sq. cm")["kind"] == "per_area"
+    assert review_patterns.count_rate("1–5 per mm 2")["kind"] == "per_area"
+    rate = review_patterns.count_rate("5-9 dents pour 2 cm")
+    assert (rate["kind"], rate["per_value"], rate["per_unit"]) == ("per_length", 2.0, "cm")
+    assert review_patterns.count_rate("flowers 1-3 per node") is None

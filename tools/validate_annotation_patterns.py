@@ -63,7 +63,8 @@ PATTERNS = {
     "11 ratio of two dimensions": ("RatioOfTwoDimensions", lambda a: bool(a.get("ratio_numerator"))),
     "12 part of a qualified whole": ("PartOfQualifiedWhole", lambda a: bool(a.get("bearer_whole"))),
     "13 indefinite count": ("IndefiniteCount", lambda a: bool(a.get("count_word"))),
-    "14 count at a position": ("CountAtAPosition", lambda a: bool(a.get("count_position"))),
+    "14 count at a position": ("CountAtAPosition", lambda a: bool(a.get("count_position"))
+                               and a["count_position"].get("kind") not in ("per_length", "per_area")),
     "15 absence of a part": ("AbsenceOfAPart", lambda a: _absence_of_part(a)),
     "16 quality of a whole towards its parts": ("QualityOfWholeTowardsParts", lambda a: bool(a.get("carrier"))),
     "19 lower bound on the maximum": ("LowerBoundOnTheMaximum", lambda a: bool(a.get("maximum_at_least"))),
@@ -73,6 +74,10 @@ PATTERNS = {
         (s.get("temporal_relation") or "present_during") != "present_during"
         for s in a.get("developmental_stage_contexts") or [])),
     "25 comparison with an implied counterpart": ("ImpliedCounterpart", lambda a: bool((a.get("towards") or {}).get("implied"))),
+    "26 merosity": ("Merosity", lambda a: (a.get("unit_count") or {}).get("unit") == "member_per_whorl"),
+    "27 number of series or rows": ("NumberOfSeriesOrRows", lambda a: (a.get("unit_count") or {}).get("unit") in ("series", "row")),
+    "28 order of division": ("OrderOfDivision", lambda a: (a.get("unit_count") or {}).get("unit") in ("order", "turn")),
+    "29 count per unit": ("CountPerUnit", lambda a: (a.get("count_position") or {}).get("kind") in ("per_length", "per_area")),
 }
 
 

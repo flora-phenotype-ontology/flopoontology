@@ -2426,6 +2426,8 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
     if res.relations:
         measurements_from_quality(rec)
         split_inline_alternatives(rec)
+        # "5-merous", "3-seriate", "2-pinnate": a number of units that are not parts (docs/odp/26-28)
+        review_patterns.unit_counts(rec, lambda name: bool(ground_bearer(res, {"entity_en": name, "po_label": name})[0]))
         normalize_counts(rec)
         counts_from_compounds(rec, res)
         indefinite_counts(rec, res)
@@ -2512,11 +2514,28 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
         span_text = text[start:end]
 
         reason = grounding.reason if grounding.kind == "unresolved" else ""
-        if reason == "missing_or_unsupported_bearer" and phenotype.get("count_entity") and _POSITIONS.search(
-            str(phenotype.get("count_container") or "")
+        unit_count = None
+        if phenotype.get("unit_count") and not reason:
+            # the number of whorl members, series, orders or turns stands beside the value it
+            # chooses (docs/odp/26-merosity.md, 27, 28)
+            read = phenotype["unit_count"]
+            cues = [m for m in re.finditer(re.escape(read["cue_text"]), span_text)]
+            if phenotype["unit_count_quality"] not in {grounding.pato_id, *grounding.value_terms}:
+                reason = "unit_count_quality_not_grounded"
+            elif len(cues) != 1:
+                reason = "unit_count_cue_not_in_source_span"
+            else:
+                unit_count = {**read, "start": start + cues[0].start(), "end": start + cues[0].end()}
+        elif phenotype.get("unit_count_unread") and reason:
+            reason = phenotype["unit_count_unread"]  # "4-5-merous": no one value holds
+        if reason == "missing_or_unsupported_bearer" and phenotype.get("count_entity") and (
+            _POSITIONS.search(str(phenotype.get("count_container") or ""))
+            or review_patterns.is_rate_container(str(phenotype.get("count_container") or ""))
         ):
             # "leaf blade with 3-10 lobes on each side": the lobes are those of the row's organ
             organ, part = str(phenotype["count_entity"]), str(phenotype.get("count_of") or "")
+            if part == "teeth" and review_patterns.is_rate_container(str(phenotype.get("count_container") or "")):
+                part = "tooth"  # "5-7 teeth per cm" of a leaf margin
             for name in dict.fromkeys((f"{organ} {part}", f"{organ.split()[0]} {part}")):
                 if part and ground_bearer(res, {"entity_en": name, "po_label": name})[0]:
                     phenotype.update({"entity_en": name, "po_label": name})
@@ -2590,7 +2609,27 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
             else:
                 count_word = {"amount": phenotype["count_word"]["amount"], "count_text": found.group(0),
                               "start": start + found.start(), "end": start + found.end()}
-        if not reason and phenotype.get("count_container") and _POSITIONS.search(phenotype["count_container"]):
+        rate = review_patterns.count_rate(span_text) if (
+            not reason and has_value and phenotype.get("count_of") and not phenotype.get("count_collection_size")) else None
+        if rate is not None:
+            # "5-7 teeth per cm", "glands 10-65 per sq. cm": the count is taken on a stated length
+            # or area (docs/odp/29-count-per-unit.md); no phenotype class, as for a count at a place
+            position = {"kind": rate["kind"], "position_text": rate["position_text"], "start": start + rate["cue_start"],
+                        "end": start + rate["cue_end"], "per_value": rate["per_value"], "per_unit": rate["per_unit"]}
+            landmark = ground_bearer(res, {"entity_en": rate["landmark"], "po_label": rate["landmark"]})[0] if rate["landmark"] else ""
+            if landmark:
+                position["landmark_term"] = landmark
+            named = str(phenotype.get("count_container") or "")
+            for organ in (str(phenotype.get("count_entity") or ""), "" if review_patterns.is_rate_container(named) else named):
+                organ_po = ground_bearer(res, {"entity_en": organ, "po_label": organ})[0] if organ else ""
+                if organ_po and organ_po != grounding.po_id:
+                    container_po = organ_po
+                    break
+            grounding.provenance.append(
+                f"count: on a stated {'area' if rate['kind'] == 'per_area' else 'length'} ({rate['position_text']!r} -> "
+                f"{rate['kind']}, {rate['per_value']:g} {rate['per_unit']}); no phenotype class, the number is not that of the whole organ"
+            )
+        elif not reason and phenotype.get("count_container") and _POSITIONS.search(phenotype["count_container"]):
             # "1-3 fruits per leaf axil": the fruits are in the axil, not part of it. The count is
             # one per place of that kind (docs/odp/14-count-at-a-position.md).
             position = count_position(res, phenotype["count_container"], span_text, start) if has_value else None
@@ -2989,6 +3028,14 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
                 assertion["bearer_context_qualities"] = counterpart["bearer_context_qualities"]
         if position is not None:
             assertion["count_position"] = position
+        if unit_count is not None:
+            assertion["unit_count"] = unit_count
+            grounding.provenance.append(
+                f"value: {unit_count['cue_text']!r} -> {unit_count['value_low']:g}"
+                + (f"-{unit_count['value_high']:g}" if unit_count["value_high"] != unit_count["value_low"] else "")
+                + f" {unit_count['unit']}; the number chooses the value and stays in the record "
+                  f"(docs/odp, pattern {review_patterns.unit_count_patterns()[unit_count['unit'].replace('row', 'series')]})"
+            )
         if count_word is not None:
             assertion["count_word"] = count_word
             grounding.provenance.append(

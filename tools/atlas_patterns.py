@@ -39,7 +39,7 @@ SELECTORS = {
     "11": "?r fb:ratioNumerator ?numerator .",
     "12": "?r fb:wholeQuality ?wholeQuality .",
     "13": "?r fb:countWord ?word .",
-    "14": "?r fb:countPosition ?position .",
+    "14": '?r fb:countPosition ?position . FILTER(?position NOT IN ("per_length", "per_area"))',
     "15": "?r fb:negated true ; fb:quality <http://purl.obolibrary.org/obo/PATO_0000467> . FILTER NOT EXISTS { ?r fb:partQuality ?x }",
     "16": "?r fb:carrier ?carrier .",
     "17": "",  # a pattern for defining value classes: no record carries it
@@ -50,6 +50,10 @@ SELECTORS = {
     "23": '?r fb:presence "variable" .',
     "24": "?r fb:stageRelation ?relation .",
     "25": "?r fb:towardsImplied true .",
+    "26": '?r fb:unitCountOf "member_per_whorl" .',
+    "27": '?r fb:unitCountOf ?unit . FILTER(?unit IN ("series", "row"))',
+    "28": '?r fb:unitCountOf ?unit . FILTER(?unit IN ("order", "turn"))',
+    "29": '?r fb:countPosition ?position . FILTER(?position IN ("per_length", "per_area"))',
     "18": "?r fb:bearerState ?state . FILTER(?state IN (obo:FLOPO_0991002, obo:FLOPO_0991117, obo:FLOPO_0991376, obo:FLOPO_0991377, obo:FLOPO_0991378, obo:FLOPO_0991379, obo:FLOPO_0991380, obo:FLOPO_0991381, obo:PATO_0002476))",
 }
 

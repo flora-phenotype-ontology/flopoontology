@@ -518,6 +518,10 @@ class Builder:
             g.add((formal, FB.countPositionText, Literal(count_position.get("position_text", ""))))
             if count_position.get("landmark_term"):
                 g.add((formal, FB.countLandmark, URIRef(iri(count_position["landmark_term"]))))
+            if count_position.get("per_unit"):  # "5-7 teeth per cm" (pattern 29): the length or area counted on
+                g.add((formal, FB.countPerValue, _number(count_position.get("per_value") or 1.0)))
+                g.add((formal, FB.countPerUnitSymbol, Literal(
+                    count_position["per_unit"] + ("2" if count_position["kind"] == "per_area" else ""))))
         at_least = a.get("maximum_at_least") or {}
         if at_least:  # "to more than 1.5 m" (pattern 19): the largest plants are at least this large
             g.add((formal, FB.maxAtLeast, _number(at_least["value"])))
@@ -539,6 +543,15 @@ class Builder:
             g.add((formal, FB.extentUnitSymbol, Literal(extent["unit"])))
             if uo:
                 self.used_terms.add(curie(uo))
+        unit_count = a.get("unit_count") or {}
+        if unit_count:  # "5-merous", "3-seriate", "2-pinnate" (patterns 26 to 28): the number beside the value
+            g.add((formal, FB.unitCountOf, Literal(unit_count["unit"])))
+            for prop, field in ((FB.unitCountLow, "value_low"), (FB.unitCountHigh, "value_high"),
+                                (FB.unitCountMinExtreme, "value_min_extreme"), (FB.unitCountMaxExtreme, "value_max_extreme")):
+                number = _number(unit_count.get(field))
+                if number is not None:
+                    g.add((formal, prop, number))
+            g.add((formal, FB.unitCountText, Literal(unit_count.get("cue_text", ""))))
         if a.get("presence_variable"):  # "with or without stipules" (pattern 23)
             g.add((formal, FB.presence, Literal("variable")))
             g.add((formal, FB.presenceText, Literal(a["presence_variable"].get("cue_text", ""))))

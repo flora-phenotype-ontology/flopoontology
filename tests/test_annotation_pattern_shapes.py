@@ -101,6 +101,23 @@ CASES = {
                             'fb:stageRelation "after" ; fb:stageText "after anthesis" .',
                             'fb:bearer obo:PO_0030112 ; fb:quality obo:PATO_0002165 ; fb:stage obo:PO_0007616 ; '
                             'fb:stageRelation "during" ; fb:stageText "at anthesis" .'),
+    "Merosity": ('fb:bearer obo:PO_0009046 ; fb:quality obo:FLOPO_0991461 ; fb:unitCountOf "member_per_whorl" ; '
+                 'fb:unitCountLow 5.0 ; fb:unitCountHigh 5.0 ; fb:unitCountMaxExtreme 7.0 ; fb:unitCountText "5(-7)-merous" .',
+                 'fb:bearer obo:PO_0009046 ; fb:quality obo:PATO_0000070 ; fb:unitCountOf "member_per_whorl" ; '
+                 'fb:unitCountLow 5.0 ; fb:unitCountHigh 5.0 ; fb:unitCountText "5-merous" .'),
+    "NumberOfSeriesOrRows": ('fb:bearer obo:PO_0009100 ; fb:quality obo:FLOPO_0991084 ; fb:unitCountOf "series" ; '
+                             'fb:unitCountLow 5.0 ; fb:unitCountHigh 6.0 ; fb:unitCountText "5-6-seriate" .',
+                             'fb:bearer obo:PO_0009100 ; fb:quality obo:FLOPO_0991084 ; fb:unitCountOf "series" ; '
+                             'fb:unitCountLow 5.0 ; fb:unitCountText "5-6-seriate" .'),
+    "OrderOfDivision": ('fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000410 ; fb:unitCountOf "order" ; '
+                        'fb:unitCountLow 3.0 ; fb:unitCountHigh 4.0 ; fb:unitCountText "3-4-pinnate" .',
+                        'fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000410 ; fb:unitCountOf "order" ; '
+                        'fb:unitCountLow 3.0 ; fb:unitCountHigh 4.0 ; fb:unitCountText "3-4-pinnate" ; fb:low 3.0 .'),
+    "CountPerUnit": ('fb:bearer obo:PO_0025518 ; fb:quality obo:PATO_0000070 ; fb:low 5.0 ; fb:high 7.0 ; fb:unit obo:UO_0000189 ; '
+                     'fb:container obo:PO_0020128 ; fb:countPosition "per_length" ; fb:countPositionText "per cm" ; '
+                     'fb:countPerValue 1.0 ; fb:countPerUnitSymbol "cm" .',
+                     'fb:bearer obo:PO_0025518 ; fb:quality obo:PATO_0000070 ; fb:low 5.0 ; fb:high 7.0 ; fb:unit obo:UO_0000189 ; '
+                     'fb:countPosition "per_length" ; fb:countPositionText "per cm" ; fb:countPerValue 1.0 .'),
     "ImpliedCounterpart": ('fb:bearer obo:PO_0009066 ; fb:quality obo:PATO_0000587 ; fb:bearerState obo:FLOPO_0991378 ; '
                            'fb:towards obo:PO_0009066 ; fb:comparison "smaller" ; fb:towardsImplied true ; '
                            'fb:towardsPosition obo:FLOPO_0991379 .',
@@ -149,6 +166,9 @@ BROKEN = {
     "maximum_at_least_has_no_range": "fb:maxAtLeast 1.5 ; fb:high 2.0 .",
     "extent_bounds_ordered": "fb:extentLow 6.0 ; fb:extentHigh 5.0 .",
     "variable_presence_without_phenotype_class": 'fb:presence "variable" ; fb:phenotypeClass ex:class .',
+    "unit_count_bounds_ordered": "fb:unitCountLow 6.0 ; fb:unitCountHigh 5.0 .",
+    "unit_count_is_not_a_measurement": 'fb:unitCountOf "order" ; fb:low 3.0 .',
+    "count_rate_has_a_unit": 'fb:countPosition "per_length" ; fb:countPositionText "per cm" .',
 }
 
 

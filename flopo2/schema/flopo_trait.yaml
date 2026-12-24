@@ -328,6 +328,16 @@ classes:
           has no phenotype_class_iri (docs/odp/23-optional-part.md).
         inlined: true
         range: PresenceVariable
+      unit_count:
+        description: >-
+          A number of units that are not parts of the bearer: the members of each whorl
+          ("5-merous"), series or rows ("3-seriate", "in 2 rows"), orders of division
+          ("2-pinnate", "branched 3 times") or turns ("twisted twice"). The quality of the
+          assertion is the value the number chooses (pentamerous, multiseriate, bipinnate) or
+          the state itself; the number is not part of the phenotype class
+          (docs/odp/26-merosity.md, 27-number-of-series-or-rows.md, 28-order-of-division.md).
+        inlined: true
+        range: UnitCount
       value_union_scope:
         description: >-
           For value_operator one_of: whether the alternatives are values of one attribute
@@ -855,6 +865,42 @@ classes:
       end:
         range: integer
         description: Exclusive offset of position_text in the source segment.
+      per_value:
+        range: float
+        description: >-
+          For per_length and per_area: the length or area the count is taken on, in per_unit
+          (2 for "5-9 teeth per 2 cm"; 1 when the source gives the unit alone).
+      per_unit:
+        description: >-
+          For per_length and per_area: the unit of length as the source gives it (mm, cm, dm,
+          m, in); for per_area the square of that unit.
+
+  UnitCount:
+    description: >-
+      A number of units that are not parts of the bearer, with the words that state it.
+    attributes:
+      unit:
+        required: true
+        range: UnitCountKind
+      value_low:
+        required: true
+        range: float
+      value_high:
+        required: true
+        range: float
+      value_min_extreme:
+        range: float
+        description: The smaller number in parentheses ("(4-)5-merous").
+      value_max_extreme:
+        range: float
+        description: The larger number in parentheses ("5(-7)-merous").
+      cue_text:
+        required: true
+        description: Exact cue copied from the source statement ("5(-7)-merous", "in 2 rows").
+      start:
+        range: integer
+      end:
+        range: integer
 
   MaximumAtLeast:
     description: A bound from below on the largest value of a dimension.
@@ -1075,6 +1121,24 @@ enums:
         description: In each axil ("per leaf axil").
       at_region:
         description: At a named region of the organ ("at the base", "at the apex", "on the margin").
+      per_length:
+        description: On a stated length of the organ ("5-7 teeth per cm", "3-5 dents pour 2 cm").
+      per_area:
+        description: On a stated area of the organ ("glands 10-65 per sq. cm", "1-5 per mm2").
+
+  UnitCountKind:
+    description: What a unit count counts.
+    permissible_values:
+      member_per_whorl:
+        description: The members of each whorl of a flower ("5-merous").
+      series:
+        description: The series in which the members of a structure stand ("3-seriate").
+      row:
+        description: The rows in which the members of a structure stand ("in 2 rows").
+      order:
+        description: The orders of division or branching ("2-pinnate", "branched 3 times").
+      turn:
+        description: The turns of a twisted or coiled part ("twisted 1.5-2 times").
 
   SpecimenConditionKind:
     description: Condition of the specimen a statement is restricted to.

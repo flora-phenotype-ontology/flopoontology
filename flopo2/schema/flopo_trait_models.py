@@ -189,6 +189,40 @@ class CountPositionKind(str, Enum):
     """
     At a named region of the organ ("at the base", "at the apex", "on the margin").
     """
+    per_length = "per_length"
+    """
+    On a stated length of the organ ("5-7 teeth per cm", "3-5 dents pour 2 cm").
+    """
+    per_area = "per_area"
+    """
+    On a stated area of the organ ("glands 10-65 per sq. cm", "1-5 per mm2").
+    """
+
+
+class UnitCountKind(str, Enum):
+    """
+    What a unit count counts.
+    """
+    member_per_whorl = "member_per_whorl"
+    """
+    The members of each whorl of a flower ("5-merous").
+    """
+    series = "series"
+    """
+    The series in which the members of a structure stand ("3-seriate").
+    """
+    row = "row"
+    """
+    The rows in which the members of a structure stand ("in 2 rows").
+    """
+    order = "order"
+    """
+    The orders of division or branching ("2-pinnate", "branched 3 times").
+    """
+    turn = "turn"
+    """
+    The turns of a twisted or coiled part ("twisted 1.5-2 times").
+    """
 
 
 class SpecimenConditionKind(str, Enum):
@@ -418,6 +452,7 @@ class SourceStatement(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -431,6 +466,7 @@ class SourceStatement(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -456,6 +492,7 @@ class UnresolvedTraitSpan(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -469,6 +506,7 @@ class UnresolvedTraitSpan(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -537,6 +575,7 @@ class TraitAssertion(ConfiguredBaseModel):
     maximum_at_least: Optional[MaximumAtLeast] = Field(default=None, description="""\"to more than 1.5 m\", \"to at least 6 cm\": the largest plants are at least this large, and how large is not said. The assertion has no value range and no phenotype_class_iri (docs/odp/19-lower-bound-on-the-maximum.md).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     extent: Optional[Extent] = Field(default=None, description="""The measured extent of a state or relation (\"exserted 5-6 mm\", \"connate for 2 mm\", \"decurrent 3-20 mm\"). The quality of the assertion is the state; the number is not part of the phenotype class (docs/odp/20-measured-extent-of-a-state.md).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     presence_variable: Optional[PresenceVariable] = Field(default=None, description="""\"with or without stipules\", \"pedicels absent or to 0.5 mm\": the part is present in some plants of the taxon and absent in others. The quality is present; the assertion has no phenotype_class_iri (docs/odp/23-optional-part.md).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
+    unit_count: Optional[UnitCount] = Field(default=None, description="""A number of units that are not parts of the bearer: the members of each whorl (\"5-merous\"), series or rows (\"3-seriate\", \"in 2 rows\"), orders of division (\"2-pinnate\", \"branched 3 times\") or turns (\"twisted twice\"). The quality of the assertion is the value the number chooses (pentamerous, multiseriate, bipinnate) or the state itself; the number is not part of the phenotype class (docs/odp/26-merosity.md, 27-number-of-series-or-rows.md, 28-order-of-division.md).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     value_union_scope: Optional[ValueUnionScope] = Field(default=ValueUnionScope.same_attribute, description="""For value_operator one_of: whether the alternatives are values of one attribute (same_attribute, the default and the primary pattern: \"white or pink\") or qualities under different attributes (across_attributes, the secondary pattern: \"woody or fleshy\"). The secondary pattern is allowed only when the primary cannot apply, and requires value_operands with the verbatim \"or\" between them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion'], 'ifabsent': 'ValueUnionScope(same_attribute)'} })
     bearer_scope: Optional[BearerScope] = Field(default=None, description="""Provenance of a positional or sub-part restriction of the named organ, such as \"beneath\", \"à la face supérieure\", \"at the apex\" or \"stellate-\". The logical content lives in anatomical_entity (bearer substituted by a more specific PO part such as leaf lamina abaxial epidermis) or in part_restrictions; this record keeps the outer organ and the exact cue so the source statement can be verified. It never participates in the FAC signature.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     qualitative_value_relation: Optional[QualitativeValueRelation] = Field(default=None, description="""A source-ordered relation between two grounded categorical values. This captures a qualitative continuum, explicit taxon-level variation, or a temporal transition without pretending that the endpoints form a finite OWL union. It is a structured annotation and is deliberately excluded from FAC and reusable FLOPO class materialization.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
@@ -544,18 +583,18 @@ class TraitAssertion(ConfiguredBaseModel):
     part_restrictions: Optional[list[PartRestriction]] = Field(default=None, description="""Qualities borne by a specifically typed anatomical part of this assertion's bearer. These compile as nested has-part restrictions and must never be flattened into qualities of the outer bearer. The list is canonicalized and sorted for stable FAC identity.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'PartRestriction']} })
     developmental_stage_contexts: Optional[list[DevelopmentalStageContext]] = Field(default=None, description="""PO developmental or life-cycle stages during which this phenotype is present. These contextualize the phenotype class as a whole; age or maturity qualities inhering in the anatomical bearer belong in bearer_context_qualities instead.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     developmental_stage_operator: Optional[ValueOperator] = Field(default=ValueOperator.atomic, description="""Logical relationship among multiple developmental-stage contexts. one_of is compiled as an anonymous OWL union in the FAC definition and never minted in FLOPO proper.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion'], 'ifabsent': 'ValueOperator(atomic)'} })
-    value_low: Optional[float] = Field(default=None, description="""Lower bound of a quantitative phenotype range (e.g. 3 in \"3-7 cm\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
-    value_high: Optional[float] = Field(default=None, description="""Upper bound of a quantitative phenotype range (e.g. 7 in \"3-7 cm\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
+    value_low: Optional[float] = Field(default=None, description="""Lower bound of a quantitative phenotype range (e.g. 3 in \"3-7 cm\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
+    value_high: Optional[float] = Field(default=None, description="""Upper bound of a quantitative phenotype range (e.g. 7 in \"3-7 cm\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
     value_low_inclusive: Optional[bool] = Field(default=True, description="""Whether value_low is an inclusive bound. True (default) renders xsd:minInclusive; False renders xsd:minExclusive for a strict lower bound. Only meaningful when value_low is set.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent'], 'ifabsent': 'True'} })
     value_high_inclusive: Optional[bool] = Field(default=True, description="""Whether value_high is an inclusive bound. True (default) renders xsd:maxInclusive; False renders xsd:maxExclusive for a strict upper bound such as the French participial \"n'atteignant pas 0,5 mm\" (reaching less than 0.5 mm). Only meaningful when value_high is set. Distinct FAC identity from an otherwise identical inclusive bound.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent'], 'ifabsent': 'True'} })
-    value_min_extreme: Optional[float] = Field(default=None, description="""Rarely reached lower extreme printed in parentheses before the usual range (\"(2-)3-8 cm\": 2). The usual range stays in value_low/value_high; the extreme is an annotation of the assertion, never part of the FAC signature or of a class restriction. Must be smaller than value_low.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
-    value_max_extreme: Optional[float] = Field(default=None, description="""Rarely reached upper extreme printed in parentheses after the usual range (\"3-8(-11) cm\": 11). Same rules as value_min_extreme; must be larger than value_high.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
+    value_min_extreme: Optional[float] = Field(default=None, description="""Rarely reached lower extreme printed in parentheses before the usual range (\"(2-)3-8 cm\": 2). The usual range stays in value_low/value_high; the extreme is an annotation of the assertion, never part of the FAC signature or of a class restriction. Must be smaller than value_low.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount']} })
+    value_max_extreme: Optional[float] = Field(default=None, description="""Rarely reached upper extreme printed in parentheses after the usual range (\"3-8(-11) cm\": 11). Same rules as value_min_extreme; must be larger than value_high.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount']} })
     source_unit: Optional[str] = Field(default=None, description="""Unit of the source when it is not an SI unit of the model (\"ft\", \"in\", \"dm\"). The values of the assertion are then converted: value in unit = value in source_unit x unit_conversion_factor. Checks against the source text divide by the factor.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     unit_conversion_factor: Optional[float] = Field(default=None, description="""Factor by which the numbers of the source were multiplied (0.3048 for feet to metres).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     ratio_numerator: Optional[str] = Field(default=None, description="""For a measurement of PATO ratio (PATO:0001470) between two dimensions of the same bearer (\"2-3 times as long as wide\"): the PATO attribute in the numerator (length). Annotation of the assertion; the value is in value_low/value_high with unit \"ratio\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     ratio_denominator: Optional[str] = Field(default=None, description="""The PATO attribute in the denominator of the ratio (width).""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     unit: Optional[str] = Field(default=None, description="""Unit for the quantitative phenotype value (Units of Measurement Ontology).""", json_schema_extra = { "linkml_meta": {'annotations': {'annotators': {'tag': 'annotators', 'value': 'sqlite:obo:uo'}},
-         'domain_of': ['TraitAssertion', 'MaximumAtLeast', 'Extent']} })
+         'domain_of': ['TraitAssertion', 'UnitCount', 'MaximumAtLeast', 'Extent']} })
     modifier: Optional[FrequencyModifier] = Field(default=None, description="""Deprecated combined hedge field retained for wire compatibility. New data must populate the orthogonal frequency, epistemic, value, and degree qualifier fields.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion']} })
     frequency_qualifier: Optional[FrequencyQualifier] = Field(default=FrequencyQualifier.unspecified, description="""Frequency force of the flora statement; unspecified preserves an absent cue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'ValueOperand'],
          'ifabsent': 'FrequencyQualifier(unspecified)'} })
@@ -628,6 +667,7 @@ class ValueOperand(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -641,6 +681,7 @@ class ValueOperand(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -695,6 +736,7 @@ class SeasonContext(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -708,6 +750,7 @@ class SeasonContext(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -737,6 +780,7 @@ class RelationalTarget(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -750,6 +794,7 @@ class RelationalTarget(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -789,6 +834,7 @@ class QualifiedWhole(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -802,6 +848,7 @@ class QualifiedWhole(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -825,6 +872,7 @@ class IndefiniteCount(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -838,6 +886,7 @@ class IndefiniteCount(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -862,6 +911,7 @@ class CountPosition(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -875,6 +925,51 @@ class CountPosition(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
+                       'MaximumAtLeast',
+                       'PresenceVariable',
+                       'SpecimenCondition',
+                       'DevelopmentalStageContext',
+                       'TermMention']} })
+    per_value: Optional[float] = Field(default=None, description="""For per_length and per_area: the length or area the count is taken on, in per_unit (2 for \"5-9 teeth per 2 cm\"; 1 when the source gives the unit alone).""", json_schema_extra = { "linkml_meta": {'domain_of': ['CountPosition']} })
+    per_unit: Optional[str] = Field(default=None, description="""For per_length and per_area: the unit of length as the source gives it (mm, cm, dm, m, in); for per_area the square of that unit.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CountPosition']} })
+
+
+class UnitCount(ConfiguredBaseModel):
+    """
+    A number of units that are not parts of the bearer, with the words that state it.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://phenomebrowser.net/flopo/flopo-trait'})
+
+    unit: UnitCountKind = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'MaximumAtLeast', 'Extent']} })
+    value_low: float = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
+    value_high: float = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
+    value_min_extreme: Optional[float] = Field(default=None, description="""The smaller number in parentheses (\"(4-)5-merous\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount']} })
+    value_max_extreme: Optional[float] = Field(default=None, description="""The larger number in parentheses (\"5(-7)-merous\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount']} })
+    cue_text: str = Field(default=..., description="""Exact cue copied from the source statement (\"5(-7)-merous\", \"in 2 rows\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['UnitCount', 'MaximumAtLeast', 'PresenceVariable']} })
+    start: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['SourceStatement',
+                       'UnresolvedTraitSpan',
+                       'ValueOperand',
+                       'SeasonContext',
+                       'RelationalTarget',
+                       'QualifiedWhole',
+                       'IndefiniteCount',
+                       'CountPosition',
+                       'UnitCount',
+                       'MaximumAtLeast',
+                       'PresenceVariable',
+                       'SpecimenCondition',
+                       'DevelopmentalStageContext',
+                       'TermMention']} })
+    end: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['SourceStatement',
+                       'UnresolvedTraitSpan',
+                       'ValueOperand',
+                       'SeasonContext',
+                       'RelationalTarget',
+                       'QualifiedWhole',
+                       'IndefiniteCount',
+                       'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -889,9 +984,9 @@ class MaximumAtLeast(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://phenomebrowser.net/flopo/flopo-trait'})
 
     value: float = Field(default=..., description="""The number, in the unit of the record (SI for lengths).""", json_schema_extra = { "linkml_meta": {'domain_of': ['ValueOperand', 'MaximumAtLeast']} })
-    unit: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'MaximumAtLeast', 'Extent']} })
+    unit: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'MaximumAtLeast', 'Extent']} })
     inclusive: Optional[bool] = Field(default=None, description="""True for \"at least\", \"or more\"; false for \"more than\", \"over\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['MaximumAtLeast']} })
-    cue_text: str = Field(default=..., description="""Exact cue copied from the source statement (\"to more than\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['MaximumAtLeast', 'PresenceVariable']} })
+    cue_text: str = Field(default=..., description="""Exact cue copied from the source statement (\"to more than\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['UnitCount', 'MaximumAtLeast', 'PresenceVariable']} })
     start: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['SourceStatement',
                        'UnresolvedTraitSpan',
                        'ValueOperand',
@@ -900,6 +995,7 @@ class MaximumAtLeast(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -913,6 +1009,7 @@ class MaximumAtLeast(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -927,11 +1024,11 @@ class Extent(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://phenomebrowser.net/flopo/flopo-trait'})
 
     quality: str = Field(default=..., description="""The state or relation measured, a class of config/extent_qualities.tsv.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
-    value_low: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
-    value_high: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
+    value_low: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
+    value_high: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'Extent']} })
     value_low_inclusive: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
     value_high_inclusive: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'Extent']} })
-    unit: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'MaximumAtLeast', 'Extent']} })
+    unit: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['TraitAssertion', 'UnitCount', 'MaximumAtLeast', 'Extent']} })
 
 
 class PresenceVariable(ConfiguredBaseModel):
@@ -940,7 +1037,7 @@ class PresenceVariable(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://phenomebrowser.net/flopo/flopo-trait'})
 
-    cue_text: str = Field(default=..., description="""Exact cue copied from the source statement (\"with or without\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['MaximumAtLeast', 'PresenceVariable']} })
+    cue_text: str = Field(default=..., description="""Exact cue copied from the source statement (\"with or without\").""", json_schema_extra = { "linkml_meta": {'domain_of': ['UnitCount', 'MaximumAtLeast', 'PresenceVariable']} })
     start: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['SourceStatement',
                        'UnresolvedTraitSpan',
                        'ValueOperand',
@@ -949,6 +1046,7 @@ class PresenceVariable(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -962,6 +1060,7 @@ class PresenceVariable(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -985,6 +1084,7 @@ class SpecimenCondition(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -998,6 +1098,7 @@ class SpecimenCondition(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -1021,6 +1122,7 @@ class DevelopmentalStageContext(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -1034,6 +1136,7 @@ class DevelopmentalStageContext(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -1058,6 +1161,7 @@ class TermMention(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -1071,6 +1175,7 @@ class TermMention(ConfiguredBaseModel):
                        'QualifiedWhole',
                        'IndefiniteCount',
                        'CountPosition',
+                       'UnitCount',
                        'MaximumAtLeast',
                        'PresenceVariable',
                        'SpecimenCondition',
@@ -1123,6 +1228,7 @@ Carrier.model_rebuild()
 QualifiedWhole.model_rebuild()
 IndefiniteCount.model_rebuild()
 CountPosition.model_rebuild()
+UnitCount.model_rebuild()
 MaximumAtLeast.model_rebuild()
 Extent.model_rebuild()
 PresenceVariable.model_rebuild()

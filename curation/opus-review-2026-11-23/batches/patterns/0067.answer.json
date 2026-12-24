@@ -1,0 +1,322 @@
+[
+ {
+  "id": "P02680",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Extend the bare-'to' cue so that it also counts after '×' ('× to 3 mm'). It is now accepted only after a letter, comma, semicolon or opening bracket. Record: whole plant, width PATO:0000921, value_high 3 mm.",
+  "reason": "'× to 3 mm' is a plain inclusive upper bound on the second dimension.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02681",
+  "decision": "existing_pattern",
+  "target": "docs/odp/05-range-with-extremes.md",
+  "fix": "Read '(3 or)4-6' as usual range 4-6 with lower extreme 3, also inside a count word. Then split '-flowered' by pattern 03: count of flower PO:0009046 with the inflorescence as container.",
+  "reason": "The bracketed '3 or' is a rare extreme of one count, not an alternative at taxon level.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02682",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "Add 'except for', 'except' and 'excepting' as negation cues with negation_scope 'quality' for the parts listed after them (petals, stamens, disc). Keep 'whole plant pubescent' as a separate positive record.",
+  "reason": "The exception denies the quality of a part that is present, which is the quality scope described in this file; only the cue word is missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02683",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Use the vein as bearer, with the sepal (and, in a second record, the petal) as container, and a 07a union of purple PATO:0000951 and brown PATO:0000952. This needs a bearer rule that reads '<colour> veins' as a colour of the vein, not as sepal 'veined'.",
+  "reason": "These are two colours of one attribute stated of the veins; the bearer was set to the sepal, so the union was not built.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02684",
+  "decision": "new_pattern",
+  "target": "alternative with its own place",
+  "fix": "A one_of record on the leaf whose operands each have their own bearer_scope: glabrous (both surfaces), or scabrous FLOPO:0991058, or densely hairy on the abaxial surface. OWL: a union of defining properties, where the scoped operands are 'has part some (leaf lamina abaxial epidermis and has characteristic some ...)'. RDF keeps the scope and cue of each operand.",
+  "reason": "Pattern 07 gives all alternatives the same bearer and 07b reads only two values; here there are three, and 'abaxially' does not apply to the first. The review of 2026-11-23 deferred the same construction.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02685",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule climber -> climbing FLOPO:0991108 already covers the transcribed quality. 'Grandes o pequeñas' has no usable size and is not annotated.",
+  "reason": "'Trepadoras' is a growth-form noun; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02686",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule liana -> lianescent FLOPO:0991412 already covers the transcribed quality.",
+  "reason": "'Liane' names the growth form of the whole plant; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02687",
+  "decision": "transcription_error",
+  "target": "peduncle PO:0009053",
+  "fix": "Correct the bearer from pedicel to peduncle. The statement can then be read as a continuum of two hair types, both of which entail hairy PATO:0000454; FLOPO has no hirtellous or tomentose value.",
+  "reason": "The text says 'common peduncle 1-2 cm long, hirtellous to subtomentose'; no pedicel is mentioned.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02688",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "Add a grounding rule for leaves and fronds: 'dying back in winter' -> deciduous (generic) PATO:0001730, keeping the season in the source words.",
+  "reason": "In fern descriptions the phrase says that the fronds are not evergreen, which is a quality of the leaf and not only an event. Dying back is not strictly shedding, so the term is an approximation.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02689",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule liana -> lianescent FLOPO:0991412 applies. 'Up to 20 m long' is a separate bounded measurement.",
+  "reason": "'Liana' is a growth-form noun; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02690",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule vine -> climbing FLOPO:0991108 applies. '0.6-2 m long' is a separate measurement.",
+  "reason": "'Vine' is a growth-form noun; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02691",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Add the ending 'sect' to config/flora_counted_parts.tsv with the part lobe, as for 'partite' and 'parted'. Record: leaf lamina lobe PO:0025517, amount 3. A second value, palmatisect FLOPO:0991282, would keep the depth of division but should come from a reviewed rule.",
+  "reason": "'3-sect' is a count inside a word, and its ending is missing from the table.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02692",
+  "decision": "new_pattern",
+  "target": "continuum over more than two values",
+  "fix": "An ordered list of values of one attribute (here shape) on the young stem: approximately quadrangular PATO:0001988, quadrangular, approximately flattened PATO:0002254. OWL: at most the union of the values. RDF: the values with their order and the 'to' cues; 'multistriate' is a separate surface quality of the middle value.",
+  "reason": "The existing continuum relates exactly two values, and here 'to' links three, one of them a compound.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02693",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule liana -> lianescent FLOPO:0991412 applies to the transcribed quality. If the cue is checked against the text, allow for the lost space in 'Lianeà' ('Liane à').",
+  "reason": "This is the growth-form noun 'Liane' joined to the next word by a digitisation error.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02694",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Take the source span as 'linear or filiform' and build a 07a union under shape: linear PATO:0001199, filiform PATO:0104351.",
+  "reason": "Both values are shapes with their own terms; the transcribed span 'or filiform' lost the first alternative.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02695",
+  "decision": "existing_pattern",
+  "target": "docs/odp/15-absence-of-a-part.md",
+  "fix": "Accept the privative word 'beardless' as its own negation cue with negation_scope 'quality'. The rules beardless -> not bearded FLOPO:0991118 and style head -> FLOPO:0986079 exist; use the style head as bearer, not the style.",
+  "reason": "The terms and rules exist; only the cue check fails, because the negation is inside the word.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02696",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule climber -> climbing FLOPO:0991108 applies.",
+  "reason": "'Trepadora' is the Spanish growth-form noun for a climber; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02697",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule climber -> climbing FLOPO:0991108 applies.",
+  "reason": "'Trepadora' is the Spanish growth-form noun for a climber; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02698",
+  "decision": "existing_pattern",
+  "target": "docs/odp/25-comparison-with-an-implied-counterpart.md",
+  "fix": "Use the hairs of the veins as bearer (trichome PO:0000282 within the leaf vein), low brightness PATO:0000327, towards the trichomes of the lamina, implied. Add 'plus foncé' as a cue and vein against lamina as a counterpart pair, and release 'darker' from its hold rule in this case.",
+  "reason": "The indumentum of the veins is compared with that of the leaf surface described just before. The review of 2026-11-23 accepted 'midrib rather paler green' under this pattern.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02699",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "Add the Spanish cue 'por axila' (and 'por nudo') to the position words. Record: inflorescence, amount 2-3, kind per_axil, landmark axil PO:0025224.",
+  "reason": "This is a count per axil; the position reader knows only English place words.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02700",
+  "decision": "existing_pattern",
+  "target": "docs/odp/12-part-of-qualified-whole.md",
+  "fix": "Add a rule that a number beside 'hairs' measures the hair. Bearer: glandular trichome PO:0004509 (the rule for 'gland-tipped hairs' exists), container bracteole PO:0009043, length 1.5-2 mm.",
+  "reason": "The length is that of the marginal hairs, a part with a fixed whole, and not a quality of the bracteole.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02701",
+  "decision": "existing_pattern",
+  "target": "docs/odp/14-count-at-a-position.md",
+  "fix": "Accept the article 'a' in the position phrase and the hyphenated 'leaf-axil' as leaf axil PO:0009023. Use the cyme (inflorescence) as bearer: amount 1, upper extreme 2 (pattern 05), kind per_axil.",
+  "reason": "This is a count of inflorescences per axil; the place was transcribed as the entity and its spelling is not recognised.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02702",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule liana -> lianescent FLOPO:0991412 applies. 'Grande' is too vague to annotate.",
+  "reason": "'Grande liane' is a growth-form noun with a size adjective; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02703",
+  "decision": "existing_pattern",
+  "target": "docs/odp/09-relation-to-another-part.md",
+  "fix": "Search for the target only after the relation words 'much shorter than', because 'anther' stands twice in the clause and fails the 'stands once' rule. Record: filament PO:0009067, decreased length PATO:0000574, towards anther PO:0009066, with the 1st and 2nd whorl kept as the restriction of the bearer.",
+  "reason": "This is an ordinary length comparison with a named part. 'As wide as 1/2 of anther' is a separate ratio (pattern 10).",
+  "confidence": "high"
+ },
+ {
+  "id": "P02704",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Add the ending 'crenate' to config/flora_counted_parts.tsv with the part tooth, as for 'dentate'. Record: leaf lamina tooth PO:0025518, amount 8-11, container leaf lamina PO:0020039.",
+  "reason": "'8-11-crenate' counts the teeth of the whole margin. The margin is where the teeth are, so this is not a count per position.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02705",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "When the transcribed quality is the attribute 'shape' and the statement is a shape word, ground the statement as the value: flower bract PO:0009034, ovate PATO:0001891. Do not send the row to the measurement reader.",
+  "reason": "This is a simple part and quality; the row was treated as a measurement because only the attribute was transcribed as quality.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02706",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Read 'pairs of lobes' as a count of collections of two, as for '-jugate', and '(2 or)3-5' as range 3-5 with lower extreme 2 (pattern 05). Bearer: leaf lamina lobe PO:0025517.",
+  "reason": "The 'or' is inside a bracketed extreme of one count and does not join two alternatives.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02707",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "Re-annotate: the rule 'in pairs' -> paired FLOPO:0991004 exists; the transcribed 'paired' must reach the same term instead of the count hold. Bearer: follicle fruit PO:0030105, or fruit.",
+  "reason": "The term exists and has fruit among its listed bearers.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02708",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "Add a grounding rule for plain 'apiculate' on bracts, leaves and apices -> mucronulate FLOPO:0991055, as 'short-apiculate' is already ruled. Ground the statement as the value when the transcribed quality is only 'shape'. Bearer: scape bract, by its existing rule.",
+  "reason": "This is a value, not a measurement. PATO has 'apiculate' only as a synonym of the attribute sharpness, so a reviewed rule is needed.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02709",
+  "decision": "existing_pattern",
+  "target": "docs/odp/21-growth-form-noun.md",
+  "fix": "Re-annotate: the rule climber -> climbing FLOPO:0991108 applies. 'Up to 20 m long' is a separate bounded measurement.",
+  "reason": "'Climber' is a growth-form noun; the hold reason dates from before pattern 21.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02710",
+  "decision": "existing_pattern",
+  "target": "docs/odp/02-bounded-measurement.md",
+  "fix": "Accept a bare 'to' after an abbreviation that ends in a full stop ('d.b.h. to 50 cm'). Add a rule that d.b.h. / dbh is the diameter PATO:0001334 of the stem PO:0009047, not of the whole plant, and keep 'd.b.h.' in the source words.",
+  "reason": "This is a plain upper bound; the cue fails because a full stop stands before 'to'.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02711",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Take the span as 'solitary or binate' and build a 07a union of solitary FLOPO:0991003 and paired FLOPO:0991004 (the rule for 'binate' exists). The bearer is the flower PO:0009046, not the inflorescence.",
+  "reason": "Both values are spatial patterns with their own terms; the transcribed span lost the first alternative.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02712",
+  "decision": "existing_pattern",
+  "target": "docs/odp/07-alternatives.md",
+  "fix": "Add the pair paired FLOPO:0991004 | bifurcated PATO:0001784 to config/flora_union_pairs.tsv as accepted, then use the 07b union on the spine.",
+  "reason": "Both words have terms, under different attributes, and a plain 'or' joins them; only the reviewed pair is missing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02713",
+  "decision": "new_pattern",
+  "target": "distance from a landmark",
+  "fix": "Slots: bearer (leaflet midvein), quality distance PATO:0000040, landmark (the distal lamina margin) in 'towards', and a range of 2-3 mm with its unit and cue. OWL: 'has part some (midvein and has characteristic some (distance and towards some leaf lamina margin))'. The numbers stay in RDF.",
+  "reason": "Pattern 20 measures the extent of a state such as exserted, and its table has no plain distance between two different parts. The review of 2026-11-23 accepted the construction, but the pattern file does not cover it.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02714",
+  "decision": "existing_pattern",
+  "target": "docs/odp/00-part-and-quality.md",
+  "fix": "Add a rule that 'thick' with a number and a length unit is the attribute thickness PATO:0000915, not the value 'thick'. Record: petiole PO:0020038, thickness 1-2 mm.",
+  "reason": "This is an ordinary measurement; the adjective was not turned into its attribute.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02715",
+  "decision": "existing_pattern",
+  "target": "docs/annotation-context-patterns.md",
+  "fix": "Use the continuum between two values, from oblong PATO:0000946 to ovate-oblong. The compound needs a reading as the intermediate of ovate PATO:0001891 and oblong, so that the second endpoint is grounded.",
+  "reason": "This is a shape continuum of one attribute; it stays unresolved because the compound endpoint has no reading.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02716",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Apply the exception for words with their own term: '3-lobed' -> trilobed PATO:0002241 on the corolla lip FLOPO:0985017, with 'obscurely' kept as a degree word and 'in basal half' as the region. No count and no container are needed.",
+  "reason": "The quality trilobed exists, so the word should not have been split into a count of lobes.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02717",
+  "decision": "transcription_error",
+  "target": "stamen PO:0009029, glabrous PATO:0000453",
+  "fix": "Correct the entity to stamen and the quality to glabrous, with the male flower as the qualified whole (pattern 12).",
+  "reason": "The text says 'étamines 3-4 mm de longueur, glabres'; the stamen was transcribed as the quality and the flower as the entity.",
+  "confidence": "high"
+ },
+ {
+  "id": "P02718",
+  "decision": "existing_pattern",
+  "target": "docs/odp/03-count-of-parts.md",
+  "fix": "Split '5-angled' by the existing table row angled -> angle: amount 5, unit count, container fruit PO:0009001, with '±' as approximately (pattern 01). The part 'angle' needs a bearer class; I found none in the PO lexicon.",
+  "reason": "This is a count inside a word that was held as a measurement without a unit.",
+  "confidence": "medium"
+ },
+ {
+  "id": "P02719",
+  "decision": "existing_pattern",
+  "target": "docs/odp/22-part-present-at-a-place.md",
+  "fix": "Add an entity_presence rule for spikelets: 'breaking up at maturity' -> abscission zone PO:0000146 present, container spikelet rachilla PO:0009080, with 'at maturity' as the state mature PATO:0001701.",
+  "reason": "In grass descriptions the phrase means that the spikelet disarticulates within itself instead of falling entire. The review of 2026-11-23 accepted this same phrase under this construction.",
+  "confidence": "high"
+ }
+]

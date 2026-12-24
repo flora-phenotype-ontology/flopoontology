@@ -1,5 +1,5 @@
-"""Readings of the annotation patterns 19 to 25 (docs/odp), added after the second-model review
-of 23 November 2026.
+"""Readings of the annotation patterns 19 to 29 (docs/odp), added after the second-model review
+of 23 November 2026 (19 to 25) and after its last 204 batches, 24 December 2026 (26 to 29).
 
 Each function reads one construction from a transcribed row and its source span and returns the
 slot of the annotation record, or ``None`` when the construction is not there. The annotator
@@ -14,6 +14,10 @@ statement unresolved.
 * 23 ``presence_variable``: "with or without stipules", "lenticellate or not", "pedicels absent or to 0.5 mm"
 * 24 a stage boundary: "after anthesis", "before flowering", "by flowering"
 * 25 ``towards`` with an implied counterpart: "paler beneath", "the inner smaller"
+* 26 ``unit_count`` of members per whorl: "flowers 5-merous", "4(-5)-mères"
+* 27 ``unit_count`` of series or rows: "involucre 3-seriate", "in 2 rows"
+* 28 ``unit_count`` of orders or turns: "leaves 2-pinnate", "branched 3 times", "twisted twice"
+* 29 a count per unit of length or area: "5-7 teeth per cm", "glands 10-65 per sq. cm"
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ from functools import lru_cache
 from pathlib import Path
 
 EXTENT_QUALITIES = Path("config/extent_qualities.tsv")
+UNIT_COUNT_VALUES = Path("config/unit_count_values.tsv")
 
 # 19 ---------------------------------------------------------------------------------------------
 _COMPARATIVE = r"(?:more|longer|taller|higher|larger|wider|broader|greater|thicker|bigger)"
@@ -261,3 +266,218 @@ def implied_counterpart(phenotype: dict, span_text: str, bearer: str, surface_cl
     out["provenance"] = (f"relation: {word.group(1)!r} with {cue.group(0)!r} -> {pato}, the part at {own} "
                          f"towards the same part at {other}")
     return out
+
+
+# 26, 27, 28 -------------------------------------------------------------------------------------
+# A number of units that are not parts of the bearer: members of each whorl, series or rows,
+# orders of division, turns. The number chooses the value class (config/unit_count_values.tsv)
+# and is kept beside it in the record.
+_N = r"\d+(?:[.,]\d+)?"
+_DASH = r"\s*(?:--|-|–|—|−)\s*"
+# "5", "4-5", "(4-)5", "5(-7)", "(3-)4-5(-6)", "5(6)"
+_UNIT_RANGE = (
+    rf"(?<![\w.,()–—−-])(?:\(\s*(?P<min>{_N}){_DASH}?\)\s*)?(?P<low>{_N})(?:{_DASH}(?P<high>{_N}))?"
+    rf"(?:\s*\(\s*(?:-|–|—|−)?\s*(?P<max>{_N})\s*\))?"
+)
+_TIMES_WORDS = {"once": 1.0, "twice": 2.0, "thrice": 3.0}
+_STATE_WORDS = {
+    "pinnate": "pinnate", "pinnately compound": "pinnate", "penné": "pinnate", "pennée": "pinnate",
+    "pennés": "pinnate", "pennées": "pinnate", "pinnado": "pinnate", "pinnada": "pinnate",
+    "pinnados": "pinnate", "pinnadas": "pinnate",
+    "pinnatifid": "pinnatifid", "pinnatisect": "pinnatisect",
+    "branched": "branched", "branching": "branched", "ramified": "branched", "ramifié": "branched",
+    "ramifiée": "branched", "ramifiés": "branched", "ramifiées": "branched", "ramificado": "branched",
+    "ramificada": "branched", "ramificados": "branched", "ramificadas": "branched",
+    "dichotomous": "dichotomous", "dichotomously branched": "dichotomous", "dichotomously forked": "dichotomous",
+    "dichotomously divided": "dichotomous", "forked": "dichotomous", "dichotomique": "dichotomous",
+    "dichotomiques": "dichotomous",
+    "twisted": "twisted", "coiled": "coiled",
+}
+_STATE = "(?P<state>" + "|".join(sorted(map(re.escape, _STATE_WORDS), key=len, reverse=True)) + ")"
+# "2-pinnate" is an order of division; "2-branched" is two branches
+_COMPOUND_STATE = "(?P<state>" + "|".join(sorted((re.escape(w) for w, s in _STATE_WORDS.items() if s.startswith("pinnat")),
+                                                  key=len, reverse=True)) + ")"
+_TIMES = r"(?:times|time|×|x|fois|veces|vez)"
+_UNIT_COUNT_CUES = [
+    # 26 merosity: "5-merous", "4(-5)-mères", "5-meras"
+    ("member_per_whorl", "merous", re.compile(
+        _UNIT_RANGE + r"\s*-?\s*(?:merous|m[eè]res?|m[eé]r[oa]s?)(?![\w-])", re.IGNORECASE)),
+    # 27 series: "3-seriate", "5-6-sérié", "2-seriadas"; "in 2 rows", "en 3 séries"
+    ("series", "seriate", re.compile(
+        _UNIT_RANGE + r"\s*-?\s*(?:seriate|s[eé]ri[eé]e?s?|seriad[oa]s?)(?![\w-])", re.IGNORECASE)),
+    ("series", "seriate", re.compile(
+        r"(?<![\w-])(?:in|en|sur)\s+" + _UNIT_RANGE
+        + r"\s+(?P<word>rows?|series|s[eé]ries?|rang[eé]es?|rangs?|hileras?|filas?)(?![\w-])", re.IGNORECASE)),
+    # 28 orders of division: "2-3-pinnate", "3 times pinnate", "2-3 fois ramifiées", "branched 3 times"
+    ("order", "", re.compile(_UNIT_RANGE + r"\s*-\s*" + _COMPOUND_STATE + r"(?![\w-])", re.IGNORECASE)),
+    ("order", "", re.compile(
+        r"(?:" + _UNIT_RANGE + r"\s*" + _TIMES + r"|(?P<times>once|twice|thrice))\s+" + _STATE + r"(?![\w-])", re.IGNORECASE)),
+    ("order", "", re.compile(
+        _STATE + r"\s+(?:" + _UNIT_RANGE + r"\s*" + _TIMES + r"|(?P<times>once|twice|thrice))(?![\w-])", re.IGNORECASE)),
+]
+_UNIT_COUNT_ROW = re.compile(
+    r"merous|m[eè]res?\b|m[eé]r[oa]s?\b|seri|s[eé]ri|\brows?\b|rang|hilera|fila|pinnat|penn[eé]|pinnad|branch|ramifi"
+    r"|ramific|dichotom|forked|twisted|coiled|\btimes?\b|\bfois\b|\bveces\b", re.IGNORECASE)
+_PLAIN_COUNT = {"amount", "number", "count", "quantity", "nombre", "número", "numero"}
+# what Qwen writes as the entity when it takes the word itself for a part
+_NOT_A_BEARER = {"", "part", "parts", "merou", "merous", "mère", "mères", "serie", "series", "sery", "row", "rows",
+                 "time", "times", "whorl member", "member"}
+
+
+@lru_cache(maxsize=1)
+def unit_count_values(path: Path = UNIT_COUNT_VALUES) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def unit_count_quality(unit: str, state: str, low: float, high: float) -> tuple[str, str] | None:
+    """``(class, label)`` of the value that holds for every number from ``low`` to ``high``:
+    the row whose interval contains both, else the row without numbers (the state itself:
+    "3-4-pinnate" is pinnate). ``None`` when the numbers fall under two values and no class
+    covers both ("4-5-merous", "1-2-seriate")."""
+
+    general = None
+    for row in unit_count_values():
+        if row["unit"] != unit or row["state"] != state:
+            continue
+        if not row["low"]:
+            general = (row["quality"], row["label"])
+        elif float(row["low"]) <= low and high <= (float(row["high"]) if row["high"] else float("inf")):
+            return row["quality"], row["label"]
+    return general
+
+
+def unit_count_patterns() -> dict[str, str]:
+    """``{unit: pattern number}`` (docs/odp)."""
+
+    return {row["unit"]: row["pattern"] for row in unit_count_values()}
+
+
+def _number(text: str | None) -> float | None:
+    return float(text.replace(",", ".")) if text else None
+
+
+def read_unit_count(text: str) -> dict | None:
+    """The unit count of a statement: ``{unit, state, value_low, value_high, value_min_extreme,
+    value_max_extreme, cue_text, cue_start, cue_end}`` (offsets within ``text``), or ``None``.
+    The cue must stand once; a statement with two ("2-seriate ... 3-seriate") is not read."""
+
+    found = []
+    for unit, state, pattern in _UNIT_COUNT_CUES:
+        for match in pattern.finditer(text or ""):
+            if not any(match.start() < other.end() and other.start() < match.end() for _, _, other in found):
+                found.append((unit, state, match))
+    if len(found) != 1:
+        return None
+    unit, state, match = found[0]
+    groups = match.groupdict()
+    if groups.get("times"):
+        low = high = _TIMES_WORDS[groups["times"].lower()]
+    else:
+        low = _number(groups.get("low"))
+        high = _number(groups.get("high")) or low
+    if low is None or high < low:
+        return None
+    if groups.get("state"):
+        state = _STATE_WORDS[" ".join(groups["state"].lower().split())]
+        if state in {"twisted", "coiled"}:
+            unit = "turn"
+    if unit != "turn" and (low != int(low) or high != int(high)):
+        return None  # only turns come in halves
+    if (groups.get("word") or "").lower().startswith(("row", "rang", "hilera", "fila")):
+        unit = "row"
+    out = {"unit": unit, "state": state, "value_low": low, "value_high": high,
+           "cue_text": match.group(0), "cue_start": match.start(), "cue_end": match.end()}
+    for key, group in (("value_min_extreme", "min"), ("value_max_extreme", "max")):
+        extreme = _number(groups.get(group))
+        if extreme is not None:
+            if (key == "value_min_extreme" and extreme >= low) or (key == "value_max_extreme" and extreme <= high):
+                return None
+            out[key] = extreme
+    return out
+
+
+def unit_counts(rec: dict, bearer_known) -> None:
+    """Rows that state a number of whorl members, series, rows, orders of division or turns
+    (docs/odp/26 to 28) are rewritten before the count reading takes "5-merous" for a count of
+    parts: the quality becomes the value the number chooses, and the number goes to
+    ``unit_count``. ``bearer_known(name)`` says whether a name grounds to a part.
+
+    A row is read only when its own quality (or, for a plain count, its entity or unit) names
+    the unit; "pappus 2-seriate, denticulate" leaves the row "denticulate" alone."""
+
+    for phenotype in rec.get("phenotypes") or []:
+        if phenotype.get("merged_into") or phenotype.get("unit_count"):
+            continue
+        quality = " ".join(str(phenotype.get("quality_en") or "").split())
+        entity = " ".join(str(phenotype.get("entity_en") or "").split())
+        unit_word = " ".join(str(phenotype.get("unit") or "").split())
+        own = bool(_UNIT_COUNT_ROW.search(quality)) or (
+            quality.lower() in _PLAIN_COUNT and bool(_UNIT_COUNT_ROW.search(f"{entity} {unit_word}")))
+        if not own:
+            continue
+        source = str(phenotype.get("source_en") or "")
+        read = read_unit_count(source)
+        if read is None:
+            continue
+        chosen = unit_count_quality("series" if read["unit"] == "row" else read["unit"], read["state"],
+                                    read["value_low"], read["value_high"])
+        if chosen is None:
+            phenotype["unit_count_unread"] = "unit_count_range_spans_values"
+            continue
+        bearer = entity
+        if _PAREN_RE.sub("", bearer).strip().lower() in _NOT_A_BEARER or not bearer_known(bearer):
+            if read["unit"] == "member_per_whorl" and re.search(r"\b(?:flowers?|fleurs?|flor(?:es)?)\b", source, re.IGNORECASE):
+                bearer = "flower"
+            else:
+                continue  # the row does not say what bears the number
+        qualifiers = phenotype.get("qualifiers") if isinstance(phenotype.get("qualifiers"), dict) else {}
+        phenotype.update({
+            "unit_count": {key: read[key] for key in read if key not in {"state", "cue_start", "cue_end"}},
+            "unit_count_quality": chosen[0], "unit_count_source_quality": quality,
+            "entity_en": bearer, "po_label": bearer, "quality_en": chosen[1], "pato_label": chosen[1],
+            "value_low": None, "value_high": None, "unit": "",
+            # the other numbers of the range are not alternative values
+            "qualifiers": {**qualifiers, "alternatives": []},
+        })
+
+
+_PAREN_RE = re.compile(r"\s*[\(\[][^\)\]]*[\)\]]")
+
+
+# 29 ---------------------------------------------------------------------------------------------
+_RATE_UNITS = {
+    "mm": ("per_length", "mm"), "cm": ("per_length", "cm"), "dm": ("per_length", "dm"), "m": ("per_length", "m"),
+    "inch": ("per_length", "in"), "in": ("per_length", "in"),
+}
+_RATE = re.compile(
+    r"(?<![\w-])(?:per|pour|por|/)\s*(?P<n>\d+(?:[.,]\d+)?)?\s*"
+    r"(?:(?P<area>sq\.?|square)\s*)?(?P<unit>mm|cm|dm|m|inch|in)\b\.?\s*(?P<exp>2|²)?"
+    r"(?:\s*\bof\s+(?:the\s+)?(?P<landmark>[a-z][a-z-]*(?:\s+[a-z][a-z-]*)?))?",
+    re.IGNORECASE,
+)
+
+
+def count_rate(span_text: str) -> dict | None:
+    """"5-7 teeth per cm", "3-5 dents pour 2 cm", "glands 10-65 per sq. cm": the count is taken on
+    a stated length or area. ``{kind, per_value, per_unit, position_text, cue_start, cue_end,
+    landmark}`` (offsets within the span) or ``None`` when the cue does not stand once."""
+
+    found = list(_RATE.finditer(span_text or ""))
+    if len(found) != 1:
+        return None
+    match = found[0]
+    kind, unit = _RATE_UNITS[match.group("unit").lower()]
+    if match.group("area") or match.group("exp"):
+        kind = "per_area"
+    text = match.group(0).rstrip(" .")
+    return {"kind": kind, "per_value": _number(match.group("n")) or 1.0, "per_unit": unit,
+            "position_text": text, "cue_start": match.start(), "cue_end": match.start() + len(text),
+            "landmark": match.group("landmark") or ""}
+
+
+def is_rate_container(container: str) -> bool:
+    """Whether the container read from "per X" is a unit of length or area, not a structure."""
+
+    return bool(re.fullmatch(r"(?:\d+(?:[.,]\d+)?\s*)?(?:sq\.?\s*|square\s+)?(?:mm|cm|dm|m|inch|in)\.?\s*(?:2|²)?(?:\s+of\b.*)?",
+                             (container or "").strip(), re.IGNORECASE))

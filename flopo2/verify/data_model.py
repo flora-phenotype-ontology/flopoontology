@@ -288,6 +288,12 @@ def pattern_issues(
             out.append(("count_position_with_phenotype_class", parsed.phenotype_class_iri))
         if position.landmark_term and not known_part(norm(position.landmark_term)):
             out.append(("count_position_landmark_unknown", str(position.landmark_term)))
+        # a count per unit of length or area (docs/odp/29-count-per-unit.md)
+        rate = getattr(position.kind, "value", position.kind) in {"per_length", "per_area"}
+        if rate and (not position.per_unit or not position.per_value or position.per_value <= 0):
+            out.append(("count_rate_without_unit", repr(position.position_text)))
+        if not rate and (position.per_unit or position.per_value is not None):
+            out.append(("count_rate_unit_without_rate", str(position.per_unit)))
 
     # --- lower bound on the maximum (docs/odp/19-lower-bound-on-the-maximum.md)
     at_least = parsed.maximum_at_least
@@ -311,6 +317,32 @@ def pattern_issues(
             out.append(("extent_without_number", str(extent.quality)))
         if parsed.value_low is not None or parsed.value_high is not None:
             out.append(("extent_with_measurement", f"{parsed.value_low}-{parsed.value_high}"))
+
+    # --- a number of units that are not parts (docs/odp/26-merosity.md, 27, 28)
+    unit_count = parsed.unit_count
+    if unit_count is not None:
+        from flopo2.ingest.review_patterns import unit_count_values
+
+        kind = getattr(unit_count.unit, "value", unit_count.unit)
+        low, high = unit_count.value_low, unit_count.value_high
+        if not _span_ok(text, unit_count.cue_text, unit_count.start, unit_count.end):
+            out.append(("unit_count_cue_not_verbatim", repr(unit_count.cue_text)))
+        if low > high or low <= 0:
+            out.append(("unit_count_bounds_not_ordered", f"{low}-{high}"))
+        if kind != "turn" and (low != int(low) or high != int(high)):
+            out.append(("unit_count_not_a_whole_number", f"{low}-{high}"))
+        if (unit_count.value_min_extreme is not None and unit_count.value_min_extreme >= low) or (
+                unit_count.value_max_extreme is not None and unit_count.value_max_extreme <= high):
+            out.append(("unit_count_extreme_inside_range", f"{unit_count.value_min_extreme}, {unit_count.value_max_extreme}"))
+        # the quality is the value that holds for every number of the range, or the state itself
+        allowed = {row["quality"] for row in unit_count_values()
+                   if row["unit"] == ("series" if kind == "row" else kind) and (
+                       not row["low"] or (float(row["low"]) <= low and high <= (float(row["high"]) if row["high"] else float("inf"))))}
+        stated = {norm(parsed.quality), *(norm(v) for v in parsed.value_terms or [])}
+        if not stated & allowed:
+            out.append(("unit_count_value_disagrees_with_number", f"{sorted(stated)} for {low:g}-{high:g} {kind}"))
+        if parsed.value_low is not None or parsed.value_high is not None:
+            out.append(("unit_count_with_measurement", f"{parsed.value_low}-{parsed.value_high}"))
 
     # --- optional part (docs/odp/23-optional-part.md)
     variable = parsed.presence_variable
@@ -538,6 +570,7 @@ def _pydantic_assertion(assertion: dict[str, Any]) -> TraitAssertion:
         "maximum_at_least": assertion.get("maximum_at_least") or None,
         "extent": assertion.get("extent") or None,
         "presence_variable": assertion.get("presence_variable") or None,
+        "unit_count": assertion.get("unit_count") or None,
         "value_union_scope": assertion.get("value_union_scope") or "same_attribute",
         "value_min_extreme": assertion.get("value_min_extreme"),
         "value_max_extreme": assertion.get("value_max_extreme"),

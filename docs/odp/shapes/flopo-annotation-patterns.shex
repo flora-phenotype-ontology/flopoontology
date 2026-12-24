@@ -210,3 +210,45 @@ BASE <http://phenomebrowser.net/flopo/shapes/>
   fb:low . {0} ;
   fb:high . {0}
 }
+
+# --- 26. merosity: "flowers 5-merous", "4(-5)-mères" ------------------------------------------
+<Merosity> @<TraitRecord> AND {
+  fb:quality [obo:FLOPO_0991458 obo:FLOPO_0991459 obo:FLOPO_0991460 obo:FLOPO_0991461 obo:FLOPO_0991462] ;
+  fb:unitCountOf ["member_per_whorl"] ;
+  fb:unitCountLow xsd:decimal ; fb:unitCountHigh xsd:decimal ;
+  fb:unitCountMinExtreme xsd:decimal ? ; fb:unitCountMaxExtreme xsd:decimal ? ;
+  fb:unitCountText LITERAL ;
+  fb:low . {0} ; fb:high . {0}                 # the number is not a count of parts
+}
+
+# --- 27. number of series or rows: "involucre 3-seriate", "in 2 rows" --------------------------
+<NumberOfSeriesOrRows> @<TraitRecord> AND {
+  fb:quality [obo:FLOPO_0991090 obo:FLOPO_0991089 obo:FLOPO_0991084] ;   # uni-, bi-, multiseriate
+  fb:unitCountOf ["series" "row"] ;
+  fb:unitCountLow xsd:decimal ; fb:unitCountHigh xsd:decimal ;
+  fb:unitCountMinExtreme xsd:decimal ? ; fb:unitCountMaxExtreme xsd:decimal ? ;
+  fb:unitCountText LITERAL ;
+  fb:low . {0} ; fb:high . {0}
+}
+
+# --- 28. order of division: "leaves 2-pinnate", "branched 3 times", "twisted twice" ------------
+<OrderOfDivision> @<TraitRecord> AND {
+  fb:quality IRI /^http:\/\/purl\.obolibrary\.org\/obo\/(PATO|FLOPO)_[0-9]+$/ + ;
+  fb:unitCountOf ["order" "turn"] ;
+  fb:unitCountLow xsd:decimal ; fb:unitCountHigh xsd:decimal ;
+  fb:unitCountMinExtreme xsd:decimal ? ; fb:unitCountMaxExtreme xsd:decimal ? ;
+  fb:unitCountText LITERAL ;
+  fb:low . {0} ; fb:high . {0}
+}
+
+# --- 29. count per unit of length or area: "5-7 teeth per cm", "glands 10-65 per sq. cm" -------
+<CountPerUnit> @<TraitRecord> AND {
+  fb:quality [obo:PATO_0000070] ;              # amount
+  fb:unit [obo:UO_0000189] ;
+  fb:countPosition ["per_length" "per_area"] ;
+  fb:countPositionText LITERAL ;
+  fb:countPerValue xsd:decimal ;
+  fb:countPerUnitSymbol ["mm" "cm" "dm" "m" "in" "mm2" "cm2" "dm2" "m2" "in2"] ;
+  fb:countLandmark IRI /^http:\/\/purl\.obolibrary\.org\/obo\/(PO|FLOPO)_[0-9]+$/ ? ;
+  fb:phenotypeClass . {0}                      # the number is not that of the whole organ
+} AND ( { fb:low xsd:decimal } OR { fb:high xsd:decimal } )

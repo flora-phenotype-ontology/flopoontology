@@ -97,3 +97,15 @@ SELECT ?record WHERE { ?record fb:countLandmark ?part ; fb:bearer ?part }
 # rule: carrier_is_not_the_bearer (docs/odp/16-quality-of-a-whole-towards-its-parts.md)
 PREFIX fb: <http://phenomebrowser.net/flopo/browse#>
 SELECT ?record WHERE { ?record fb:carrier ?part ; fb:bearer ?part }
+----------
+# rule: unit_count_bounds_ordered (docs/odp/26-merosity.md)
+PREFIX fb: <http://phenomebrowser.net/flopo/browse#>
+SELECT ?record WHERE { ?record fb:unitCountLow ?low ; fb:unitCountHigh ?high . FILTER(?low > ?high || ?low <= 0) }
+----------
+# rule: unit_count_is_not_a_measurement (docs/odp/26-merosity.md)
+PREFIX fb: <http://phenomebrowser.net/flopo/browse#>
+SELECT ?record WHERE { ?record fb:unitCountOf ?unit . { ?record fb:low ?x } UNION { ?record fb:high ?x } }
+----------
+# rule: count_rate_has_a_unit (docs/odp/29-count-per-unit.md)
+PREFIX fb: <http://phenomebrowser.net/flopo/browse#>
+SELECT ?record WHERE { ?record fb:countPosition ?kind . FILTER(?kind IN ("per_length", "per_area")) FILTER NOT EXISTS { ?record fb:countPerUnitSymbol ?unit } }
