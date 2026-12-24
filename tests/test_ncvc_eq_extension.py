@@ -134,6 +134,10 @@ def _canonical_shape(signature: str) -> str:
 
 
 BLOCKED_AFTER_FREEZE = {"EQ|PO_0000282|PATO_0104357", "EQ|PO_0000282|PATO_0104358"}
+# A released class that got its definition by part and quality after the freeze: 'whole plant
+# climbing phenotype' FLOPO:0985031 (2026-12-24). The frozen run has "climbing shrub" rows that are
+# not linked to it, so the signature is listed, excluded, as one with a FLOPO-local value.
+DEFINED_AFTER_FREEZE = {"EQ|PO_0000003|FLOPO_0991108"}
 
 
 def test_proposal_is_current_for_the_annotated_corpus(spec):
@@ -201,7 +205,9 @@ def test_proposal_is_current_for_the_annotated_corpus(spec):
     # lanate), and config/valid_combinations.tsv blocks the pairs since 2026-11-13.
     blocked_later = {s for s in fresh if s in BLOCKED_AFTER_FREEZE}
     assert all(fresh[s]["decision"] == "exclude" and "blocked" in fresh[s]["reason"] for s in blocked_later)
-    assert set(fresh) - repointed - blocked_later == {canonical[s] for s in still_open}
+    defined_later = {s for s in fresh if s in DEFINED_AFTER_FREEZE}
+    assert all(fresh[s]["decision"] == "exclude" and s in live_signatures for s in defined_later)
+    assert set(fresh) - repointed - blocked_later - defined_later == {canonical[s] for s in still_open}
     assert all(fresh[s]["decision"] == "exclude" for s in repointed)
     # Fields derived from a live label (parent, *_label, label, definition, reason) can
     # legitimately drift for an "exclude" row too: e.g. FLOPO_0980092 "silvery" is one of the 78
