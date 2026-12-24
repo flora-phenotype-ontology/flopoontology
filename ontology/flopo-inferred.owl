@@ -17,7 +17,7 @@
      xmlns:terms="http://www.geneontology.org/formats/oboInOwl#http://purl.org/dc/terms/"
      xmlns:dcterms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/flopo.owl">
-        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/flopo/releases/2026-11-30/flopo.owl"/>
+        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/flopo/releases/2026-12-24/flopo.owl"/>
         <ns2:IAO_0000700 rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0000000"/>
         <dcterms:bibliographicCitation>Hoehndorf R, Alshahrani M, Gkoutos GV, Gosline G, Groom Q, Hamann T, Kattge J, Mota de Oliveira S, Schmidt M, Sierra S, Smets E, Vos RA, Weiland C. The flora phenotype ontology (FLOPO): tool for integrating morphological traits and phenotypes of vascular plants. Journal of Biomedical Semantics 7:65 (2016). doi:10.1186/s13326-016-0107-8</dcterms:bibliographicCitation>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
@@ -35,12 +35,12 @@
         <dcterms:creator>Thomas Hamann</dcterms:creator>
         <dcterms:description>Traits and phenotypes of flowering plants occurring in digitized Floras.</dcterms:description>
         <dcterms:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:modified>
         <dcterms:references rdf:resource="https://doi.org/10.1186/s13326-016-0107-8"/>
         <dcterms:title>Flora Phenotype Ontology</dcterms:title>
         <rdfs:comment xml:lang="en">FLOPO describes the traits and phenotypes of vascular plants stated in digitized Floras as entity-quality classes over the Plant Ontology (PO) and the Phenotype And Trait Ontology (PATO), with FLOPO-local support classes where PO or PATO lack a term (provisional terms carry their upstream request in an editor note) and an ISCC-NBS colour backbone for colour values. This file is the full release with imports, logical definitions and obsolete identifiers; flopo-light.owl is the pre-classified browser view.</rdfs:comment>
         <rdfs:seeAlso rdf:resource="https://github.com/flora-phenotype-ontology/flopoontology/issues"/>
-        <owl:versionInfo>2026-11-30</owl:versionInfo>
+        <owl:versionInfo>2026-12-24</owl:versionInfo>
         <foaf:homepage rdf:resource="https://github.com/flora-phenotype-ontology/flopoontology"/>
     </owl:Ontology>
     
@@ -894114,6 +894114,32 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
     <!-- http://purl.obolibrary.org/obo/FLOPO_0900035 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0900035">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/FLOPO_0000000"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002201"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PO_0000003"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0991412"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0900039"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0980073"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0985031"/>
@@ -894159,10 +894185,12 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns1:traitOrPhenotype>phenotype</ns1:traitOrPhenotype>
+        <ns1:traitPhenotypeBasis>explicit_local_quality_value</ns1:traitPhenotypeBasis>
         <ns2:IAO_0000115 xml:lang="en">A whole plant climbing phenotype in which the climbing shoot axes are woody throughout their length.</ns2:IAO_0000115>
         <ns2:IAO_0000116 xml:lang="en">Approved FLOPO botanical concept proposal FLOPO-CAND:liana (curation/botanical_concept_proposals.tsv, curator decision accept_with_revision on 2026-09-18). Revised in place: the referent is unchanged, so the identifier is kept (definition, synonym-scope or parent repair).</ns2:IAO_0000116>
         <ns2:IAO_0000116 xml:lang="en">Logical axioms added by growth-form rows GF-L15 (curation/flopo_growth_form_logical_definitions_20260918.tsv, curator-accepted). Rationale and necessary/sufficient status are recorded per row.</ns2:IAO_0000116>
+        <ns2:IAO_0000116 xml:lang="en">Logical axioms added by growth-form rows GF-L23 (curation/flopo_growth_form_logical_definitions_20260918.tsv, added by an AI assistant at the editor&apos;s instruction, not reviewed by a botanist). Rationale and necessary/sufficient status are recorded per row.</ns2:IAO_0000116>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
         <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-18</dcterms:modified>
         <dcterms:source rdf:resource="https://tncvasconcelos.github.io/papers/Sperottoetal2020_climbers.pdf"/>
@@ -937659,10 +937687,39 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
     <!-- http://purl.obolibrary.org/obo/FLOPO_0985031 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0985031">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/FLOPO_0000000"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002201"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PO_0000003"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0991108"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0000508"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0900032"/>
-        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns1:traitOrPhenotype>phenotype</ns1:traitOrPhenotype>
+        <ns1:traitPhenotypeBasis>explicit_local_quality_value</ns1:traitPhenotypeBasis>
         <ns2:IAO_0000115 xml:lang="en">A whole-plant phenotype in which, after some growth, the plant cannot mechanically sustain its stem without an external support.</ns2:IAO_0000115>
         <ns2:IAO_0000116 xml:lang="en">Approved FLOPO botanical concept proposal FLOPO-CAND:climber (curation/botanical_concept_proposals.tsv, curator decision accept_with_revision on 2026-09-18). FLOPO-local whole-plant phenotype.</ns2:IAO_0000116>
+        <ns2:IAO_0000116 xml:lang="en">Logical axioms added by growth-form rows GF-L21 (curation/flopo_growth_form_logical_definitions_20260918.tsv, added by an AI assistant at the editor&apos;s instruction, not reviewed by a botanist). Rationale and necessary/sufficient status are recorded per row.</ns2:IAO_0000116>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-18</dcterms:created>
         <dcterms:source rdf:resource="https://tncvasconcelos.github.io/papers/Sperottoetal2020_climbers.pdf"/>
@@ -937676,10 +937733,38 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
     <!-- http://purl.obolibrary.org/obo/FLOPO_0985032 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0985032">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/FLOPO_0000000"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002201"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PO_0000003"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0991413"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0985031"/>
-        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns1:traitOrPhenotype>phenotype</ns1:traitOrPhenotype>
+        <ns1:traitPhenotypeBasis>explicit_local_quality_value</ns1:traitPhenotypeBasis>
         <ns2:IAO_0000115 xml:lang="en">A whole plant climbing phenotype in which the climbing shoot axes are not woody.</ns2:IAO_0000115>
         <ns2:IAO_0000116 xml:lang="en">Approved FLOPO botanical concept proposal FLOPO-CAND:vine (curation/botanical_concept_proposals.tsv, curator decision accept_with_revision on 2026-09-18). FLOPO-local whole-plant phenotype.</ns2:IAO_0000116>
+        <ns2:IAO_0000116 xml:lang="en">Logical axioms added by growth-form rows GF-L24 (curation/flopo_growth_form_logical_definitions_20260918.tsv, added by an AI assistant at the editor&apos;s instruction, not reviewed by a botanist). Rationale and necessary/sufficient status are recorded per row.</ns2:IAO_0000116>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-18</dcterms:created>
         <dcterms:source rdf:resource="https://tncvasconcelos.github.io/papers/Sperottoetal2020_climbers.pdf"/>
@@ -937707,6 +937792,32 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
     <!-- http://purl.obolibrary.org/obo/FLOPO_0985034 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0985034">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/FLOPO_0000000"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002201"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PO_0000003"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0991411"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0004327"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0985031"/>
         <rdfs:subClassOf>
@@ -937730,9 +937841,11 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns1:traitOrPhenotype>phenotype</ns1:traitOrPhenotype>
+        <ns1:traitPhenotypeBasis>explicit_local_quality_value</ns1:traitPhenotypeBasis>
         <ns2:IAO_0000115 xml:lang="en">A climbing phenotype in which the main stem coils helically around an external support.</ns2:IAO_0000115>
         <ns2:IAO_0000116 xml:lang="en">Approved FLOPO botanical concept proposal FLOPO-CAND:twining (curation/botanical_concept_proposals.tsv, curator decision accept on 2026-09-18). FLOPO-local whole-plant phenotype.</ns2:IAO_0000116>
+        <ns2:IAO_0000116 xml:lang="en">Logical axioms added by growth-form rows GF-L22 (curation/flopo_growth_form_logical_definitions_20260918.tsv, added by an AI assistant at the editor&apos;s instruction, not reviewed by a botanist). Rationale and necessary/sufficient status are recorded per row.</ns2:IAO_0000116>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-18</dcterms:created>
         <dcterms:source rdf:resource="https://tncvasconcelos.github.io/papers/Sperottoetal2020_climbers.pdf"/>
@@ -941233,6 +941346,94 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
         <ns3:hasExactSynonym xml:lang="en">prolonged rachilla</ns3:hasExactSynonym>
         <ns3:hasExactSynonym xml:lang="en">rachilla prolongation</ns3:hasExactSynonym>
         <rdfs:label xml:lang="en">rachilla extension</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FLOPO_0986166 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0986166">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/PO_0009034"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PO_0030121"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns2:IAO_0000115 xml:lang="en">A flower bract (PO:0009034) that is borne on the common receptacle of a capitulum inflorescence (PO:0030121) and subtends a single floret, usually thin, scale-like and chaffy, as in many Asteraceae.</ns2:IAO_0000115>
+        <ns2:IAO_0000116 xml:lang="en">Provisional FLOPO bearer; PO submission pending. FLOPO-local anatomy support class FLOPO_LOCAL:receptacular_palea (curation/flopo_anatomy_support_classes_20260918.tsv), added by an AI assistant (Claude Fable 5.2) at the editor&apos;s instruction to close the open items of the reviews of 22-24 Nov 2026, not reviewed by a botanist; the second-model review of 2026-11-14 found 336 statements using receptacular scale/receptacle scale. PO check: PO:0009038 palea is the upper bract of a grass floret (part of spikelet floret PO:0009082); the palea of an Asteraceae head is another organ. PO has only the related synonym &apos;chaff&apos; on flower bract PO:0009034. The second-model review of 2026-11-14 mapped &apos;receptacular scale&apos; (254 statements) and &apos;receptacle scale&apos; (82) to flower bract. Raised by Marco Schmidt&apos;s review of 22 Nov 2026. Replace with the PO identifier via IAO:0100001 once assigned. No PO identifier is minted locally.</ns2:IAO_0000116>
+        <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:created>
+        <ns3:hasExactSynonym xml:lang="fr">paillette réceptaculaire</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="en">receptacle scale</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="en">receptacular bract</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="en">receptacular paleae</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="en">receptacular scale</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="fr">écaille du réceptacle</ns3:hasExactSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">chaff scale</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">palea (sensu Asteraceae)</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">receptacular chaff</ns3:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">receptacular palea</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FLOPO_0986167 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0986167">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/PO_0009011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PO_0030120"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns2:IAO_0000115 xml:lang="en">A plant structure (PO:0009011) that is the portion of a spadix inflorescence (PO:0030120) bearing only sterile flowers or no flowers, between the pistillate and the staminate zone or between the staminate zone and the spadix appendix (FLOPO:0986049), together with the part of the spadix axis on which they are borne.</ns2:IAO_0000115>
+        <ns2:IAO_0000116 xml:lang="en">Provisional FLOPO bearer; PO submission pending. FLOPO-local anatomy support class FLOPO_LOCAL:spadix_sterile_zone (curation/flopo_anatomy_support_classes_20260918.tsv), added by an AI assistant (Claude Fable 5.2) at the editor&apos;s instruction to close the open items of the reviews of 22-24 Nov 2026, not reviewed by a botanist; proposed by the second-model review of 2026-11-23 (30 statements use sterile zone/spadix sterile zone). PO check: An Araceae character (cylindric, swollen, length) that completes the spadix zone classes staminate zone (FLOPO:0986101), pistillate zone (FLOPO:0986105) and appendix (FLOPO:0986049). No class for the zones of a spadix in PO. Proposed by the second-model review of 2026-11-23 and not staged then only because its parent was given as &apos;same parent as&apos; the two existing zones. Replace with the PO identifier via IAO:0100001 once assigned. No PO identifier is minted locally.</ns2:IAO_0000116>
+        <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:created>
+        <ns3:hasExactSynonym xml:lang="en">sterile zone of spadix</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="en">sterile zone of the spadix</ns3:hasExactSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">intermediate zone</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">neuter zone</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">sterile zone</ns3:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">spadix sterile zone</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FLOPO_0986168 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0986168">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/PO_0025001"/>
+        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns2:IAO_0000115 xml:lang="en">A cardinal organ part (PO:0025001) that is a slender, stiff, bristle-like, fine-pointed terminal or subterminal prolongation of a plant organ, such as a leaf, a bract, a sepal, an anther, a fruit or a pappus element; the awn of the grass spikelet (PO:0025349) is one kind.</ns2:IAO_0000115>
+        <ns2:IAO_0000116 xml:lang="en">Provisional FLOPO bearer; PO submission pending. FLOPO-local anatomy support class FLOPO_LOCAL:awn_sensu_lato (curation/flopo_anatomy_support_classes_20260918.tsv), added by an AI assistant (Claude Fable 5.2) at the editor&apos;s instruction to close the open items of the reviews of 22-24 Nov 2026, not reviewed by a botanist; statements not counted. The grass awn PO:0025349 is declared a subclass of this class. PO check: PO:0025349 awn is defined as an appendage of a glume, lemma or palea and is part of a spikelet (PO:0009051), so it holds for grasses only; floras use &apos;awn&apos; in other families too (Asteraceae pappus, Geraniaceae fruit, anthers of Ericaceae, moss leaf). Raised by Marco Schmidt&apos;s review of 22 Nov 2026 (awns under inflorescences). Replace with the PO identifier via IAO:0100001 once assigned. No PO identifier is minted locally.</ns2:IAO_0000116>
+        <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:created>
+        <ns3:hasRelatedSynonym xml:lang="en">arista (sensu lato)</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">non-grass awn</ns3:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">awn (sensu lato)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FLOPO_0986169 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0986169">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/PO_0025394"/>
+        <ns1:traitPhenotypeBasis>no_EQ_quality_definition</ns1:traitPhenotypeBasis>
+        <ns2:IAO_0000115 xml:lang="en">A pappus element (PO:0025394) that is flat and scale-like, membranous or scarious, in contrast to a bristle or an awn.</ns2:IAO_0000115>
+        <ns2:IAO_0000116 xml:lang="en">Provisional FLOPO bearer; PO submission pending. FLOPO-local anatomy support class FLOPO_LOCAL:pappus_scale (curation/flopo_anatomy_support_classes_20260918.tsv), added by an AI assistant (Claude Fable 5.2) at the editor&apos;s instruction to close the open items of the reviews of 22-24 Nov 2026, not reviewed by a botanist; statements not counted. PO check: PO has &apos;pappus scale&apos; only as a narrow synonym of pappus element PO:0025394, and lists &apos;squamella&apos; as an exact synonym of the grass lodicule PO:0009036; a scale of the pappus is neither a lodicule nor any pappus element. Raised by Marco Schmidt&apos;s review of 22 Nov 2026. Replace with the PO identifier via IAO:0100001 once assigned. No PO identifier is minted locally.</ns2:IAO_0000116>
+        <dcterms:contributor rdf:resource="https://orcid.org/0000-0001-8149-5890"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:created>
+        <ns3:hasExactSynonym xml:lang="en">pappus scales</ns3:hasExactSynonym>
+        <ns3:hasExactSynonym xml:lang="fr">écaille du pappus</ns3:hasExactSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">pappus squamella</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym xml:lang="en">squamella (sensu Asteraceae)</ns3:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">pappus scale</rdfs:label>
     </owl:Class>
     
 
@@ -982447,6 +982648,22 @@ OBSOLETE. PATO divides qualities between normal (monadic, singly-occurring) qual
         <ns3:hasRelatedSynonym>woody climber</ns3:hasRelatedSynonym>
         <ns3:inSubset rdf:resource="http://purl.obolibrary.org/obo/pato#value_slim"/>
         <rdfs:label>lianescent</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FLOPO_0991413 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/FLOPO_0991413">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0991108"/>
+        <ns1:traitPhenotypeBasis>supporting_quality_class</ns1:traitPhenotypeBasis>
+        <ns2:IAO_0000115 xml:lang="en">A climbing quality inhering in a plant by virtue of its climbing shoot axes not being woody.</ns2:IAO_0000115>
+        <ns2:IAO_0000116 xml:lang="en">FLOPO-local value class beneath FLOPO:0991108 (climbing), added 2026-12-24 for quality words of the parsed flora corpora (evidence: none counted: the counterpart of lianescent FLOPO:0991412, added to define &apos;whole plant vine phenotype&apos; FLOPO:0985032 (open items, 2026-12-24)). Candidate for submission to PATO. Review: 2026-12-24: added by an AI assistant (Claude Fable 5.2) at the editor&apos;s instruction to close the open items of the reviews of 22-24 Nov 2026, not reviewed by a botanist.</ns2:IAO_0000116>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:date>
+        <ns3:hasRelatedSynonym>herbaceous climber</ns3:hasRelatedSynonym>
+        <ns3:hasRelatedSynonym>herbaceous vine</ns3:hasRelatedSynonym>
+        <ns3:inSubset rdf:resource="http://purl.obolibrary.org/obo/pato#value_slim"/>
+        <rdfs:label>non-woody climbing</rdfs:label>
     </owl:Class>
     
 
@@ -1166097,7 +1166314,7 @@ Example of usage: &quot;blood total protein amount&quot; represents the sum of t
                 <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PO_0009062"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf rdf:nodeID="genid242944"/>
+        <rdfs:subClassOf rdf:nodeID="genid242982"/>
         <ns2:IAO_0000115>A plant structure (PO:0009011) that is the basal portion of a carpel (PO:0009030) or group of fused carpels (gynoecium; PO:0009062) and encloses the plant ovule(s) (PO:0020003).</ns2:IAO_0000115>
         <ns3:hasAlternativeId>PO:0006456</ns3:hasAlternativeId>
         <ns3:hasAlternativeId>PO:0006486</ns3:hasAlternativeId>
@@ -1166116,14 +1166333,14 @@ Example of usage: &quot;blood total protein amount&quot; represents the sum of t
         <rdfs:comment>If you are annotating to this structure for Zea mays or other grasses, please also add an annotation to the corresponding floret type. Choose the most specific term possible from: spikelet floret (PO:0009082), ear floret (PO:0006354), upper floret of pedicellate spikelet of ear (PO:0006350), upper floret of sessile spikelet of ear (PO:0006352).</rdfs:comment>
         <rdfs:label>plant ovary</rdfs:label>
     </owl:Class>
-    <owl:Restriction rdf:nodeID="genid242944">
+    <owl:Restriction rdf:nodeID="genid242982">
         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002160"/>
         <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3398"/>
     </owl:Restriction>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/PO_0009072"/>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid242944"/>
+        <owl:annotatedTarget rdf:nodeID="genid242982"/>
         <ns3:source>GO:0035670</ns3:source>
     </owl:Axiom>
     <owl:Axiom>
@@ -1179104,7 +1179321,7 @@ Example of usage: &quot;blood total protein amount&quot; represents the sum of t
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/PO_0025131">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf rdf:nodeID="genid244092"/>
+        <rdfs:subClassOf rdf:nodeID="genid244130"/>
         <ns2:IAO_0000115>An anatomical entity that is or was part of a plant.</ns2:IAO_0000115>
         <ns3:created_by>rwalls</ns3:created_by>
         <ns3:creation_date>2010-11-15T11:41:38Z</ns3:creation_date>
@@ -1179116,14 +1179333,14 @@ Example of usage: &quot;blood total protein amount&quot; represents the sum of t
         <rdfs:comment>Includes both material entities such as plant structures and immaterial entities such as plant anatomical spaces. CARO:0000000 &apos;anatomical entity&apos; is defined as: A part of a cellular organism that is either an immaterial entity or a material entity with granularity aboove the level of a protein complex.  Or, a substance produced by a cellular organism with granularity above the level of a protein complex.  Refers to BFO:0000004 &apos;independent continuant&apos;.</rdfs:comment>
         <rdfs:label>plant anatomical entity</rdfs:label>
     </owl:Class>
-    <owl:Restriction rdf:nodeID="genid244092">
+    <owl:Restriction rdf:nodeID="genid244130">
         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002160"/>
         <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_33090"/>
     </owl:Restriction>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/PO_0025131"/>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid244092"/>
+        <owl:annotatedTarget rdf:nodeID="genid244130"/>
         <ns3:source>cjm</ns3:source>
     </owl:Axiom>
     <owl:Axiom>
@@ -1189124,7 +1189341,7 @@ Example of usage: &quot;blood total protein amount&quot; represents the sum of t
     <!-- http://purl.obolibrary.org/obo/PO_0025349 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/PO_0025349">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/PO_0025001"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FLOPO_0986168"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>

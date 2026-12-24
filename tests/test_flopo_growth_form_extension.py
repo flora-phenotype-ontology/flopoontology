@@ -20,6 +20,7 @@ from tools.build_flopo_growth_form_extension import (
     HAS_CHARACTERISTIC,
     HAS_PART,
     IAO_DEFINITION,
+    IAO_EDITOR_NOTE,
     ID_BLOCK,
     OBO,
     build_module,
@@ -56,6 +57,11 @@ EXPECTED_EQ = {
     "FLOPO_0987004": ("PO_0000003", "FLOPO_0987003"),  # suffrutescent / subshrub
     "FLOPO_0900039": ("PO_0025029", "PATO_0002348"),  # shoot axis ligneous
     "FLOPO_0900042": ("PO_0009007", "PATO_0104019"),  # tissue succulent
+    # climbing habits (rows GF-L21 to GF-L24 of 2026-12-24, added by an AI assistant)
+    "FLOPO_0985031": ("PO_0000003", "FLOPO_0991108"),  # climbing
+    "FLOPO_0985034": ("PO_0000003", "FLOPO_0991411"),  # twining
+    "FLOPO_0900035": ("PO_0000003", "FLOPO_0991412"),  # lianescent / liana
+    "FLOPO_0985032": ("PO_0000003", "FLOPO_0991413"),  # non-woody climbing / vine
 }
 
 # Every named FLOPO ancestor that ELK newly infers for a released class after adding the staged module
@@ -212,9 +218,24 @@ def test_whole_plant_classes_get_the_eq_pattern_with_the_right_qualities():
         assert found == (URIRef(OBO + entity), URIRef(OBO + quality)), flopo_id
     for cls, _p, _o in graph.triples((None, OWL.equivalentClass, None)):
         assert str(cls).rsplit("/", 1)[1] in EXPECTED_EQ
-    # Climbing, vine and epiphyte stay primitive; herbaceous keeps its released EQ.
-    for flopo_id in ("FLOPO_0985031", "FLOPO_0985032", "FLOPO_0900030", "FLOPO_0022142"):
+    # Epiphyte stays primitive; herbaceous keeps its released EQ.
+    for flopo_id in ("FLOPO_0900030", "FLOPO_0022142"):
         assert (URIRef(OBO + flopo_id), None, None) not in graph
+
+
+def test_rows_added_by_an_ai_assistant_say_so_on_the_class():
+    graph = _build(include_pending=False)
+    rows = [row for row in _tsv(SPEC) if row["curator_decision"] == "ai_added"]
+    assert {row["row_id"] for row in rows} == {"GF-L21", "GF-L22", "GF-L23", "GF-L24"}
+    for row in rows:
+        assert "not reviewed by a botanist" in row["curator_notes"]
+        cls = URIRef(OBO + row["target"].replace(":", "_"))
+        notes = [str(note) for note in graph.objects(cls, IAO_EDITOR_NOTE) if row["row_id"] in str(note)]
+        assert len(notes) == 1 and "not reviewed by a botanist" in notes[0]
+        assert "curator-accepted" not in notes[0]
+    # the curator's own row on the liana keeps its own note
+    liana = [str(n) for n in graph.objects(URIRef(OBO + "FLOPO_0900035"), IAO_EDITOR_NOTE)]
+    assert any("GF-L15" in n and "curator-accepted" in n for n in liana)
 
 
 def test_local_qualities_sit_directly_under_live_pato_and_life_spans_are_disjoint():

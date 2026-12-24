@@ -5,7 +5,8 @@ Input is ``curation/flopo_anatomy_support_classes_20260918.tsv``. Rows with acti
 ``new_flopo_local`` become provisional FLOPO-local bearer classes directly beneath their closest
 live PO parent (or beneath another class of this module), with a genus-differentia definition,
 only universally true ``part_of``/``has_part`` restrictions, and exact English and French
-synonyms. Rows with action ``map_existing_po`` record bearers PO already has; they create no
+synonyms. ``curation/flopo_anatomy_support_subsumed_po.tsv`` lists, for a general class, the PO
+class that PO defines for one plant group only (awn); that PO class becomes its subclass. Rows with action ``map_existing_po`` record bearers PO already has; they create no
 class. No PO identifier is minted.
 
 Identifiers come from ``config/flopo_anatomy_support_id_registry.tsv``, which reserves the block
@@ -34,10 +35,14 @@ IAO_EDITOR_NOTE = URIRef(OBO + "IAO_0000116")
 CONTRIBUTOR = URIRef("https://orcid.org/0000-0001-8149-5890")
 ID_BLOCK = (986000, 986999)
 PROVENANCE = "Provisional FLOPO bearer; PO submission pending"
+# A row whose note says this was written by an AI assistant at the editor's instruction: the class
+# carries that note and the date of the row, not the curator provenance of 2026-09-18.
+NOT_REVIEWED = "not reviewed by a botanist"
 DEFAULT_SPEC = Path("curation/flopo_anatomy_support_classes_20260918.tsv")
 DEFAULT_REGISTRY = Path("config/flopo_anatomy_support_id_registry.tsv")
 DEFAULT_EVIDENCE = Path("curation/botanical_evidence.tsv")
 DEFAULT_PO = Path("ont/plant_ontology.obo")
+DEFAULT_SUBSUMED = Path("curation/flopo_anatomy_support_subsumed_po.tsv")
 DEFAULT_OUTPUT = Path("ontology/flopo-anatomy-support-extension.ttl")
 
 
@@ -132,6 +137,11 @@ def build_module(
         if row["action"] == "map_existing_po" and row["target_id"] not in live:
             raise ValueError(f"mapping target {row['target_id']} is not a live PO class")
 
+    subsumed: dict[str, list[str]] = {}
+    if spec_path == DEFAULT_SPEC or spec_path.resolve() == DEFAULT_SPEC.resolve():
+        for entry in _rows(spec_path.parent / DEFAULT_SUBSUMED.name):
+            subsumed.setdefault(entry["proposal_key"], []).append(entry["po_id"])
+
     graph = Graph()
     graph.bind("obo", OBO)
     graph.bind("oboInOwl", OIO)
@@ -153,16 +163,29 @@ def build_module(
         graph.add((cls, RDF.type, OWL.Class))
         graph.add((cls, RDFS.label, Literal(row["label"], lang="en")))
         graph.add((cls, IAO_DEFINITION, Literal(row["definition"], lang="en")))
-        note = (
-            f"{PROVENANCE}. Curator-approved FLOPO-local anatomy support class "
-            f"{row['proposal_key']} (Robert Hoehndorf, 2026-09-18; "
-            "curation/flopo_anatomy_support_classes_20260918.tsv). PO check: "
-            f"{row['po_check']} Replace with the PO identifier via IAO:0100001 once assigned. "
-            "No PO identifier is minted locally."
-        )
+        row_created = created
+        if NOT_REVIEWED in (row["note"] or ""):
+            dated = re.match(r"(\d{4}-\d{2}-\d{2}): (.*)", row["note"])
+            if not dated:
+                raise ValueError(f"{row['proposal_key']}: the note must start with its date")
+            row_created = dated.group(1)
+            note = (
+                f"{PROVENANCE}. FLOPO-local anatomy support class {row['proposal_key']} "
+                f"(curation/flopo_anatomy_support_classes_20260918.tsv), {dated.group(2).rstrip('.')}. "
+                f"PO check: {row['po_check']} Replace with the PO identifier via IAO:0100001 once "
+                "assigned. No PO identifier is minted locally."
+            )
+        else:
+            note = (
+                f"{PROVENANCE}. Curator-approved FLOPO-local anatomy support class "
+                f"{row['proposal_key']} (Robert Hoehndorf, 2026-09-18; "
+                "curation/flopo_anatomy_support_classes_20260918.tsv). PO check: "
+                f"{row['po_check']} Replace with the PO identifier via IAO:0100001 once assigned. "
+                "No PO identifier is minted locally."
+            )
         graph.add((cls, IAO_EDITOR_NOTE, Literal(note, lang="en")))
         graph.add((cls, DCTERMS.contributor, CONTRIBUTOR))
-        graph.add((cls, DCTERMS.created, Literal(created, datatype=XSD.date)))
+        graph.add((cls, DCTERMS.created, Literal(row_created, datatype=XSD.date)))
         for evidence_id in _split(row["evidence"]):
             if evidence_id not in evidence:
                 raise ValueError(f"unknown evidence {evidence_id}")
@@ -179,6 +202,14 @@ def build_module(
             graph.add((cls, RDFS.subClassOf, _restriction(graph, PART_OF, resolve(filler))))
         for filler in _split(row["has_part"]):
             graph.add((cls, RDFS.subClassOf, _restriction(graph, HAS_PART, resolve(filler))))
+        # a general class above a PO class that PO defines for one plant group only (awn): the PO
+        # class is declared its subclass here, since PO cannot name a FLOPO parent
+        for narrower in subsumed.pop(row["proposal_key"], []):
+            if not narrower.startswith("PO_"):
+                raise ValueError(f"{row['proposal_key']}: only a PO class can be subsumed")
+            graph.add((resolve(narrower), RDFS.subClassOf, cls))
+    if subsumed:
+        raise ValueError(f"{DEFAULT_SUBSUMED}: no class for {sorted(subsumed)}")
     return graph
 
 

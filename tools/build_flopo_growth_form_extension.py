@@ -48,7 +48,11 @@ IAO_DEFINITION = URIRef(OBO + "IAO_0000115")
 IAO_EDITOR_NOTE = URIRef(OBO + "IAO_0000116")
 CONTRIBUTOR = URIRef("https://orcid.org/0000-0001-8149-5890")
 ID_BLOCK = (987000, 987999)
-ACCEPTED = {"accept", "accept_with_revision"}
+# ``ai_added``: the row was written by an AI assistant at the editor's instruction and no botanist
+# has reviewed it. It is built like an accepted row, and the class says so in its editor note.
+AI_ADDED = "ai_added"
+AI_NOTE = "added by an AI assistant at the editor's instruction, not reviewed by a botanist"
+ACCEPTED = {"accept", "accept_with_revision", AI_ADDED}
 DECISIONS = ACCEPTED | {"", "defer", "reject"}
 ACTIONS = {
     "new_local_quality",
@@ -251,6 +255,8 @@ def build_module(
 
     def status(row: dict[str, str]) -> str:
         decision = row["curator_decision"]
+        if decision == AI_ADDED:
+            return AI_NOTE
         if decision in ACCEPTED:
             return f"curator decision {decision}"
         return "PENDING curator review (review-only; not releasable)"
@@ -386,8 +392,21 @@ def build_module(
                 graph.add((cls, DCTERMS.source, url))
             note(cls, row, "Textual definition revised in place; the referent is unchanged.")
 
-    for cls, class_rows in axiom_rows.items():
-        pending = any(row["curator_decision"] not in ACCEPTED for row in class_rows)
+    # one note for the rows a curator accepted and one for the rows an AI assistant added
+    note_groups = [
+        (cls, [row for row in class_rows if (row["curator_decision"] == AI_ADDED) == ai])
+        for cls, class_rows in axiom_rows.items()
+        for ai in (False, True)
+    ]
+    for cls, class_rows in note_groups:
+        if not class_rows:
+            continue
+        if class_rows[0]["curator_decision"] == AI_ADDED:
+            state = AI_NOTE
+        elif any(row["curator_decision"] not in ACCEPTED for row in class_rows):
+            state = "PENDING curator review (review-only; not releasable)"
+        else:
+            state = "curator-accepted"
         graph.add(
             (
                 cls,
@@ -396,12 +415,7 @@ def build_module(
                     "Logical axioms added by growth-form rows "
                     f"{', '.join(row['row_id'] for row in class_rows)} "
                     "(curation/flopo_growth_form_logical_definitions_20260918.tsv, "
-                    + (
-                        "PENDING curator review (review-only; not releasable)"
-                        if pending
-                        else "curator-accepted"
-                    )
-                    + "). Rationale and necessary/sufficient status are recorded per row.",
+                    f"{state}). Rationale and necessary/sufficient status are recorded per row.",
                     lang="en",
                 ),
             )

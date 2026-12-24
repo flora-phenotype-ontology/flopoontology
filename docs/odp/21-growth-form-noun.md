@@ -43,7 +43,12 @@ without values; PATO has no habit values, which is why they are FLOPO classes.
 
 ## Limits
 
-'whole plant climbing phenotype' FLOPO:0985031 and its two subclasses keep their identifiers and
-have no logical definition yet; the records are under the annotation class of the habit value.
+Since 2026-12-24 the named classes have this definition: 'whole plant climbing phenotype'
+FLOPO:0985031 (climbing), 'twining climbing phenotype' FLOPO:0985034 (twining), 'whole plant
+lianescent' FLOPO:0900035 (lianescent) and 'whole plant vine phenotype' FLOPO:0985032 (non-woody
+climbing FLOPO:0991413; "not woody" cannot be written in OWL EL, so it is part of the meaning
+of the habit value). The four definitions were added by an AI assistant and are not reviewed by
+a botanist. 'Simple scrambling climbing phenotype' FLOPO:0985033 has no habit value and stays
+without a logical definition.
 "Vine" is read as climbing: floras use it for woody and herbaceous climbers alike. Found by the
 second-model review of 2026-11-23 (43 of 3,114 sampled statements; 9,986 held rows).

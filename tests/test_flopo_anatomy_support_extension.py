@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 import pytest
-from rdflib import DCTERMS, OWL, RDF, RDFS, BNode, Graph, Literal, URIRef
+from rdflib import DCTERMS, OWL, RDF, RDFS, XSD, BNode, Graph, Literal, URIRef
 from rdflib.compare import isomorphic
 
 from flopo2.verify.local_bearer_table import (
@@ -55,6 +55,18 @@ def _proposed() -> dict[str, dict[str, str]]:
         for row in _tsv(SPEC)
         if row["action"] == "new_flopo_local"
         and ("flora candidate review" in row["note"] or "second-model review" in row["note"])
+        and "not reviewed by a botanist" not in row["note"]
+    }
+
+
+def _ai_added() -> dict[str, dict[str, str]]:
+    """Classes an AI assistant added at the editor's instruction (2026-12-24), not reviewed."""
+
+    allocations = load_allocations(REGISTRY)
+    return {
+        allocations[row["proposal_key"]]: row
+        for row in _tsv(SPEC)
+        if row["action"] == "new_flopo_local" and "not reviewed by a botanist" in row["note"]
     }
 
 
@@ -77,7 +89,7 @@ def _some(graph: Graph, cls: URIRef, prop: URIRef) -> set:
 
 def test_registry_block_is_reserved_and_disjoint_from_every_other_allocation():
     allocations = load_allocations(REGISTRY)
-    assert sorted(allocations.values()) == sorted(set(EXPECTED) | set(_proposed()))
+    assert sorted(allocations.values()) == sorted(set(EXPECTED) | set(_proposed()) | set(_ai_added()))
     ours = set(allocations.values())
     for path in sorted((ROOT / "config").glob("*registry*.tsv")):
         # flopo_id_registry.tsv is the release-wide index of every released FLOPO class, so it
@@ -106,7 +118,7 @@ def test_classes_are_provisional_po_parented_and_carry_provenance():
     graph = _module()
     live = live_po_ids(PO_OBO)
     declared = {str(cls) for cls in graph.subjects(RDF.type, OWL.Class)}
-    assert declared == {OBO + flopo_id for flopo_id in set(EXPECTED) | set(_proposed())}
+    assert declared == {OBO + flopo_id for flopo_id in set(EXPECTED) | set(_proposed()) | set(_ai_added())}
     for flopo_id, (label, parent, part_of) in EXPECTED.items():
         cls = URIRef(OBO + flopo_id)
         assert (cls, RDFS.label, Literal(label, lang="en")) in graph
@@ -145,6 +157,30 @@ def test_classes_are_provisional_po_parented_and_carry_provenance():
         assert {str(f).removeprefix(OBO) for f in _some(graph, cls, PART_OF)} <= live | set(proposed) | other_flopo
     indumentum = URIRef(OBO + "FLOPO_0986003")
     assert _some(graph, indumentum, HAS_PART) == {URIRef(OBO + "PO_0000282")}
+
+
+def test_classes_added_by_an_ai_assistant_carry_that_note_and_their_own_date():
+    graph = _module()
+    live = live_po_ids(PO_OBO)
+    added = _ai_added()
+    assert {row["label"] for row in added.values()} == {
+        "receptacular palea", "spadix sterile zone", "awn (sensu lato)", "pappus scale"}
+    assert not set(added) & (set(EXPECTED) | set(_proposed()))
+    for flopo_id, row in added.items():
+        cls = URIRef(OBO + flopo_id)
+        assert (cls, RDFS.label, Literal(row["label"], lang="en")) in graph
+        assert str(next(graph.objects(cls, IAO_DEFINITION))).startswith("A ")
+        note = str(next(graph.objects(cls, IAO_EDITOR_NOTE)))
+        assert "provisional flopo bearer; po submission pending" in note.lower()
+        assert "added by an AI assistant" in note and "not reviewed by a botanist" in note
+        assert "Curator-approved" not in note
+        assert (cls, DCTERMS.created, Literal(row["note"][:10], datatype=XSD.date)) in graph
+        parents = [p for p in graph.objects(cls, RDFS.subClassOf) if isinstance(p, URIRef)]
+        assert [str(p).removeprefix(OBO) for p in parents] == [row["is_a"]] and row["is_a"] in live
+        assert {str(f).removeprefix(OBO) for f in _some(graph, cls, PART_OF)} == set(filter(None, [row["part_of"]]))
+    # the grass awn of PO is a kind of the general awn; no other axiom is stated on a PO class
+    on_po = {(s, p, o) for s, p, o in graph if str(s).startswith(OBO + "PO_")}
+    assert on_po == {(URIRef(OBO + "PO_0025349"), RDFS.subClassOf, URIRef(OBO + "FLOPO_0986168"))}
 
 
 def test_no_po_identifier_is_minted_and_mapped_bearers_create_no_class():
@@ -244,10 +280,10 @@ def test_release_update_embeds_module_once_and_is_idempotent(tmp_path):
 ''',
         encoding="utf-8",
     )
-    assert update_release(release, MODULE_PATH, "2026-09-18") == len(EXPECTED) + len(_proposed())
+    assert update_release(release, MODULE_PATH, "2026-09-18") == len(EXPECTED) + len(_proposed()) + len(_ai_added())
     first = release.read_text(encoding="utf-8")
     assert first.count(BEGIN_MARKER) == 1
     assert "flopo-anatomy-support-extension.owl" not in first
     assert "flopo/releases/2026-09-18/flopo.owl" in first
-    assert update_release(release, MODULE_PATH, "2026-09-18") == len(EXPECTED) + len(_proposed())
+    assert update_release(release, MODULE_PATH, "2026-09-18") == len(EXPECTED) + len(_proposed()) + len(_ai_added())
     assert release.read_text(encoding="utf-8") == first

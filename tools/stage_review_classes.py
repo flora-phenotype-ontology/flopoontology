@@ -139,12 +139,17 @@ def main() -> None:
     parser.add_argument("--review-dir", type=Path, help="a later review round (its date is taken from the folder name)")
     parser.add_argument("--accept", type=Path,
                         help="labels accepted by hand, one per line: only these are staged, whatever their count")
+    parser.add_argument("--note",
+                        help="who proposed and checked the classes, for a round that is not a second-model review "
+                             "(the date of the round is put before it)")
     args = parser.parse_args()
     global REVIEW, DATE, NOTE
     if args.review_dir:
         REVIEW = args.review_dir
-        DATE = REVIEW.name.removeprefix("opus-review-")
+        DATE = re.search(r"\d{4}-\d{2}-\d{2}$", REVIEW.name).group(0)
         NOTE = f"{DATE}: proposed by the second-model review (Claude Opus) and accepted one by one (AI review, Claude Fable 5.2)"
+    if args.note:
+        NOTE = f"{DATE}: {args.note}"
     accepted = {_norm(line) for line in args.accept.read_text(encoding="utf-8").splitlines() if line.strip()} if args.accept else None
     res = na.load_resources()
     pato = parse_obo(Path("ont/quality.obo"))
