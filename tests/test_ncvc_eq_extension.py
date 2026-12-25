@@ -223,6 +223,10 @@ def test_proposal_is_current_for_the_annotated_corpus(spec):
         fresh_row = fresh[signature]
         expected_row = {k: v for k, v in normalized[signature].items() if k not in label_derived}
         actual_row = {k: v for k, v in fresh_row.items() if k not in label_derived}
+        if normalized[signature]["pair_status"] == "novel" and fresh_row["pair_status"] == "allowed":
+            # The guide annotated again after the pair was allowed accepts its statements ("large bulb",
+            # allowed 2026-11-15, annotated again 2026-12-25); before, a novel pair had none accepted.
+            assert expected_row.pop("accepted_assertions") <= actual_row.pop("accepted_assertions"), signature
         assert actual_row == expected_row, signature
         assert fresh_row["label"] == f"{fresh_row['po_label']} {fresh_row['pato_label']}", signature
         assert fresh_row["definition"] == _definition(fresh_row["po_label"], fresh_row["pato_label"]), signature
