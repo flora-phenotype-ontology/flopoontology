@@ -3028,6 +3028,13 @@ def annotate_record(rec: dict, res: Resources) -> tuple[list[dict], list[Disposi
                 assertion["bearer_context_qualities"] = counterpart["bearer_context_qualities"]
         if position is not None:
             assertion["count_position"] = position
+        if unit_count is not None and union is not None:
+            # "unbranched or branched 1 time": the number belongs to one alternative only, and
+            # the record states the union, so the number is not kept
+            grounding.provenance.append(
+                f"value: {unit_count['cue_text']!r} belongs to one of the alternatives; the number is not kept"
+            )
+            unit_count = None
         if unit_count is not None:
             assertion["unit_count"] = unit_count
             grounding.provenance.append(

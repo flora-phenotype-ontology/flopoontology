@@ -135,6 +135,35 @@ the three matching assets, run the full gate without this option, then update
 staging option for updates to `master`. The staging result is
 not a claim that the public release has passed the complete Dashboard.
 
+### 2026-12-24
+
+28,565 FLOPO classes (1,306 deprecated identifiers retained); every earlier identifier preserved.
+63 classes are new since 2026-11-30, from the rest of the second-model review of the words the
+floras still left open (`curation/opus-review-2026-11-23/`, `curation/review-classes-2026-12-24/`)
+and from the open items of the growth forms:
+
+- 44 quality values, FLOPO:0991413 to FLOPO:0991456, among them denticulate, imparipinnate,
+  paripinnate, tomentellous, hirtellous, pilosulous, lanceoloid, oblanceoloid, dichasial,
+  perigynous, achlorophyllous and non-woody climbing.
+- Merosity, the number of members per whorl (FLOPO:0991457), with dimerous to hexamerous
+  (FLOPO:0991458 to FLOPO:0991462).
+- 13 plant parts, FLOPO:0986166 to FLOPO:0986178, among them receptacular palea, spadix sterile
+  zone, awn (sensu lato), pappus scale, anthophore, vaginula and synangium.
+- The classes for climbing, twining, lianescent and vine whole plants (FLOPO:0985031, 0985032,
+  0985034, 0900035) have logical definitions.
+
+The new classes were proposed and checked by language models; each says so in its editor note.
+
+Four annotation patterns were added with this release (`docs/odp/`, 26 to 29): number of members
+per whorl ("flowers 5-merous"), number of series or rows ("stamens in 2 series"), order of
+division ("2-pinnate"), and counts per unit of length or area ("5-7 teeth per cm").
+
+### 2026-11-30
+
+28,502 FLOPO classes (1,306 deprecated identifiers retained). 4 classes are new: ovary superior,
+inferior and half-inferior (sensu botany) and the trait ovary position (FLOPO:0996043 to
+FLOPO:0996046).
+
 ### 2026-11-24
 
 28,498 FLOPO classes (1,306 deprecated identifiers retained); every earlier identifier preserved.

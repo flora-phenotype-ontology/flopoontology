@@ -657,3 +657,20 @@ def test_a_count_per_area_and_a_french_rate(res):
     rate = review_patterns.count_rate("5-9 dents pour 2 cm")
     assert (rate["kind"], rate["per_value"], rate["per_unit"]) == ("per_length", 2.0, "cm")
     assert review_patterns.count_rate("flowers 1-3 per node") is None
+
+
+def test_unit_count_is_dropped_when_the_record_is_a_union_of_alternatives():
+    """Source: local-corpora/eflora-other, record 3527 ("unbranched or dichasially branched 1 time").
+    Every record that keeps a unit count must pass the data-model rule that the value agrees
+    with the number; a union of alternatives keeps no number."""
+    import json
+    from pathlib import Path
+
+    from flopo2.verify.data_model import validate_jsonl
+
+    path = Path("local-corpora/eflora-other/derived/eflora-other-annotated.jsonl")
+    if not path.exists():
+        import pytest
+        pytest.skip("corpus not present")
+    result = validate_jsonl(path, stage="gated")
+    assert "unit_count_value_disagrees_with_number" not in json.dumps(result.get("errors_by_code", {}))

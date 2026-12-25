@@ -45,8 +45,8 @@ from flopo2.traitvision import labels as L
 from flopo2.traitvision import scope
 
 csv.field_size_limit(10 ** 9)
-REL = Path('local-corpora/saudi-flora/releases/20261202-0900/downloads/tsv')
-SCR = Path(os.path.expanduser('~/tmp/labels-v6'))
+REL = Path(os.environ.get('ATLAS_TSV', 'local-corpora/saudi-flora/releases/20261220-1900/downloads/tsv'))   # the tables of a release
+SCR = Path(os.environ.get('LABELS_SCRATCH', os.path.expanduser('~/tmp/labels-v6')))
 SKIP_SOURCES = {'all', 'fdac-genera', 'eflora-mfoc'}              # the sum, genus-level descriptions, the moss flora (scope.py)
 RARE = {'rarely', 'sometimes', 'occasionally', 'seldom', 'rare'}
 SPECIES = re.compile(r'^[A-Z][a-z-]+ [a-z-]+( (subsp|var|subvar|f|nothosubsp)\. [a-z-]+)?$')    # species, or infraspecific: folded to the binomial (names.py)
@@ -136,6 +136,7 @@ def classes(ent, q, text, ctx, neg):
     out = []
     for part in q.split(' to ') if ' to ' in q else q.split(' - '):
         part = part.strip()
+        part = L.FINER.get(part, part)
         if ent in LEAF and part in TEXTURE:
             out.append(('leaf_texture', TEXTURE[part]))
         if ent in ('leaf', 'leaf lamina') and part in SHAPE:

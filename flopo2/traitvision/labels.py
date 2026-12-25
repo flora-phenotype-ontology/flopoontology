@@ -32,6 +32,15 @@ MARGIN = {'PATO_0104359': 'entire', 'PATO_0001205': 'toothed', 'PATO_0001206': '
           'PATO_0001979': 'lobed'}
 COMPOUND = {'PATO_0000410': 'compound', 'FLOPO_0991014': 'compound', 'FLOPO_0980424': 'compound',
             'FLOPO_0991161': 'compound', 'PATO_0001503': 'simple'}
+# Finer classes that FLOPO gained on 2026-12-24, each under the class its words had before: without them a species whose flora
+# says "denticulate" or "liana" would lose its label. FINER is by label (labels_extra.py, labels_v6.py), the rest by identifier.
+FINER = {'hirtellous': 'hairy', 'tomentellous': 'tomentose', 'pilosulous': 'pilose', 'villosulous': 'villous',
+         'subcylindrical': 'cylindrical', 'oblanceoloid': 'oblanceolate', 'lanceoloid': 'lanceolate',
+         'twining': 'climbing', 'lianescent': 'climbing'}
+MARGIN['FLOPO_0991424'] = 'toothed'                                              # denticulate
+COMPOUND.update({'FLOPO_0991417': 'compound', 'FLOPO_0991438': 'compound'})      # imparipinnate, paripinnate
+HABIT.update({'FLOPO_0991411': 'climber', 'FLOPO_0991412': 'climber'})           # twining, lianescent
+DICHASIAL = 'FLOPO_0991425'                                                      # a dichasium is a cyme
 INFLORESCENCE = ('raceme', 'panicle', 'cyme', 'spike', 'umbel', 'corymb', 'capitulum')
 SPINE_PARTS = {'thorn', 'spine', 'prickle', 'leaf spine'}
 PRESENT, SPINY = 'PATO_0000467', 'PATO_0001365'
@@ -94,6 +103,8 @@ def classes(row, sup):
             out.append(('leaf_margin', MARGIN[v]))
     if attr == PRESENT and ent.endswith(' inflorescence') and ent.split()[0] in INFLORESCENCE:
         out.append(('inflorescence', ent.split()[0]))
+    if DICHASIAL in values and ent.endswith('inflorescence'):
+        out.append(('inflorescence', 'cyme'))
     return out
 
 

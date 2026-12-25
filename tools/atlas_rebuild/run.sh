@@ -7,7 +7,7 @@
 #
 # Environment: L (log and marker directory, default ~/tmp/atlas-rebuild), BACKUP (directory for
 # the annotation files as they were), FROM (reannotate | passes | build, default reannotate),
-# DEPLOY=0 to stop after the build.
+# BUILD=0 to stop before the build (it then runs elsewhere, e.g. on onto), DEPLOY=0 to stop after it.
 cd "$(git rev-parse --show-toplevel)" || exit 9
 export PATH=$HOME/.cache/flopo-venv/bin:$PATH PYTHONPATH=. TMPDIR=${TMPDIR:-$HOME/tmp}
 L=${L:-$HOME/tmp/atlas-rebuild}; T=tools/atlas_rebuild; FROM=${FROM:-reannotate}
@@ -67,6 +67,7 @@ if [ "$FROM" = passes ]; then
   FROM=build
 fi
 
+[ "${BUILD:-1}" = 0 ] && { say "passes done; BUILD=0, stopping before the build"; exit 0; }
 free=$(df -BG --output=avail local-corpora | tail -1 | tr -dc 0-9)
 [ "$free" -ge 150 ] || { say "only $free GB free; the build and a release need about 150 GB"; exit 6; }
 say "atlas build (room $(room) GB, disk $free GB)"; wait_room 30

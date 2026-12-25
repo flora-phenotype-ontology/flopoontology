@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 from flopo2.traitvision.baseline_v2 import RULES as SIZE_RULES
+from flopo2.traitvision.labels import FINER
 
 RARE = {'rarely', 'sometimes', 'occasionally', 'seldom', 'rare'}
 LEAF = {'leaf', 'leaf lamina', 'leaflet'}
@@ -90,6 +91,7 @@ def classes(r):
     out = []
     for part in q.split(' to ') if ' to ' in q else q.split(' - '):       # "papyraceous to coriaceous": both ends
         part = part.strip()
+        part = FINER.get(part, part)
         if ent in LEAF and part in TEXTURE:
             out.append(('leaf_texture', _fine(TEXTURE, part)))
         if ent in ('leaf', 'leaf lamina') and part in SHAPE:

@@ -216,5 +216,7 @@ def test_release_metadata_states_licence_version_and_every_file(tmp_path):
     from tools.atlas_downloads import TRAIT_COLUMNS, header
     assert names == header(TRAIT_COLUMNS)
     assert "CC-BY-4.0" in (release / "downloads" / "CITATION.cff").read_text()
-    assert "Rights in them remain with the floras" in (release / "downloads" / "LICENSE.txt").read_text()
+    rights = " ".join((release / "downloads" / "LICENSE.txt").read_text().split())
+    assert "All floras are under copyright" in rights  # reworded 2026-12-20: which words are included depends on the licence
+    assert "only for the sources whose licence allows redistribution" in rights
     assert json.loads((release / "web" / "versions.json").read_text())["history"][0]["version"] == "20261130-1200"
