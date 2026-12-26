@@ -208,6 +208,7 @@ def crawl(base: str, out: Path, report: Report, taxa: int = 10) -> None:
 
     queries: dict[str, str] = {}
     problems: list[str] = []
+    repeated: list[str] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/chromium", headless=True)
         page = browser.new_page()
@@ -231,7 +232,23 @@ def crawl(base: str, out: Path, report: Report, taxa: int = 10) -> None:
         page.on("response", on_response)
         page.on("request", on_request)
 
+        def undisturbed(action, tries: int = 6) -> None:
+            """Repeat what the browser did while a network interface of this machine went up or down: it
+            then aborts every request with ERR_NETWORK_CHANGED, also those to 127.0.0.1. Only such an
+            attempt is dropped; an error of the site is there again in the next one."""
+            for attempt in range(tries):
+                before = len(problems)
+                action()
+                if attempt == tries - 1 or not any("ERR_NETWORK_CHANGED" in x for x in problems[before:]):
+                    return
+                del problems[before:]
+                repeated.append(page.url)
+                page.goto("about:blank")
+
         def visit(route: str) -> None:
+            undisturbed(lambda: visit_once(route))
+
+        def visit_once(route: str) -> None:
             try:
                 page.goto(urllib.parse.urljoin(base, route), wait_until="networkidle", timeout=180_000)
                 page.wait_for_function("() => !document.querySelector('#view .loading')", timeout=300_000)
@@ -247,23 +264,30 @@ def crawl(base: str, out: Path, report: Report, taxa: int = 10) -> None:
         for route in routes:
             visit(route)
         # Every trait group, every example query.
-        page.goto(urllib.parse.urljoin(base, "#/traits"), wait_until="networkidle")
+        visit("#/traits")
         organs = page.eval_on_selector_all("a[href^='#/traits/']", "as => [...new Set(as.map(a => a.getAttribute('href')))]")
         for route in organs[:40]:
             visit(route)
         visit("#/query")
-        for option in page.eval_on_selector_all("#ex option", "os => os.map(o => o.textContent)"):
+
+        def example(option: str) -> None:
+            if "#/query" not in page.url:  # after an interrupted attempt
+                visit_once("#/query")
             page.select_option("#ex", label=option)
             page.click("#runq")
             page.wait_for_function("() => !document.querySelector('#qout .loading')", timeout=180_000)
             if page.query_selector("#qout .error"):
                 problems.append(f"example '{option}': {page.inner_text('#qout')[:200]}")
+
+        for option in page.eval_on_selector_all("#ex option", "os => os.map(o => o.textContent)"):
+            undisturbed(lambda: example(option))
         browser.close()
     with out.open("w") as handle:
         for q, url in queries.items():
             handle.write(json.dumps({"query": q, "page": url}) + "\n")
     report.check("C18", "browser pages render without errors", not problems,
-                 "; ".join(problems[:5]) or f"{len(routes) + len(organs[:40])} pages, {len(queries)} distinct queries")
+                 "; ".join(problems[:5]) or f"{len(routes) + len(organs[:40])} pages, {len(queries)} distinct queries"
+                 + (f", {len(repeated)} page loads repeated after a network change of this machine" if repeated else ""))
 
 
 # ----------------------------------------------------------------------- parity
